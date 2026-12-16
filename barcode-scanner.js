@@ -34,10 +34,12 @@
     });
   }
   function searchInput() {
+    var byId = document.getElementById('invSearchInput');
+    if (byId) return byId;
     var inputs = document.querySelectorAll('input');
     for (var i = 0; i < inputs.length; i++) {
       var p = inputs[i].placeholder || '';
-      if (p.indexOf('품목 검색') >= 0 || /search items/i.test(p)) return inputs[i];
+      if (p.indexOf('품목 검색') >= 0 || /search item/i.test(p)) return inputs[i];
     }
     return null;
   }
@@ -93,7 +95,7 @@
   var statusEl = overlay.querySelector('#fk-barcode-status');
   var manual = overlay.querySelector('#fk-barcode-manual');
   var result = overlay.querySelector('#fk-barcode-result');
-  var stream = null, scanning = false, currentCode = '';
+  var stream = null, scanning = false;
 
   function setStatus(ko, en) { statusEl.innerHTML = esc(ko) + '<br>' + esc(en); }
 
@@ -116,8 +118,7 @@
     setTimeout(function () {
       var btn = document.querySelector('button[aria-label="Increase ' + name.replace(/"/g, '') + '"]');
       if (!btn) return;
-      var card = btn;
-      for (var i = 0; i < 5 && card.parentElement; i++) card = card.parentElement;
+      var card = btn.closest('.inv-item-card') || btn;
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       var old = card.style.boxShadow;
       card.style.boxShadow = '0 0 0 4px #e8590c';
@@ -142,8 +143,7 @@
       (linkedName ? '<button type="button" class="fk-bc-btn" id="fk-barcode-go">품목으로 이동 / Go to item</button>' +
         '<button type="button" class="fk-bc-btn secondary" id="fk-barcode-unlink">연결 해제 / Unlink</button>' : '') +
       '</div></div>';
-    var save = result.querySelector('#fk-barcode-save');
-    save.addEventListener('click', function () {
+    result.querySelector('#fk-barcode-save').addEventListener('click', function () {
       var name = result.querySelector('#fk-barcode-item').value;
       var map = loadMap(); map[code] = name; saveMap(map);
       setStatus('바코드를 품목에 연결해 저장했습니다.', 'Barcode linked to the item and saved.');
@@ -165,10 +165,8 @@
       setStatus('바코드를 입력하거나 스캔해 주세요.', 'Please enter or scan a barcode.');
       manual.focus(); return;
     }
-    currentCode = code;
     manual.value = code;
-    var map = loadMap();
-    var linked = map[code] || '';
+    var linked = loadMap()[code] || '';
     if (!linked) {
       var items = domItems();
       for (var i = 0; i < items.length; i++) {
