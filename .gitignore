@@ -1,0 +1,19 @@
+# Signing keys, secrets, and release binaries (NEVER commit to public repo)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.aab
+*.apk
+keystore.properties
+signing.properties
+
+# Android / Gradle build artifacts
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/*.iml
+android/app/*.iml
+.DS_Store

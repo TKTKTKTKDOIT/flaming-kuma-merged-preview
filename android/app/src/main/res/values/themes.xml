@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FlamingKuma.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/kuma_cream</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.FlamingKuma</item>
+    </style>
+
+    <style name="Theme.FlamingKuma" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kuma_cream</item>
+        <item name="android:statusBarColor">@color/kuma_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

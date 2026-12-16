@@ -2246,6 +2246,47 @@
     } catch (e) {}
   }
 
+  const ANDROID_AUTH_CALLBACK_URL = 'com.flamingkuma.app://auth-callback';
+
+  function isAndroidAppWrapper() {
+    return Boolean(window.KumaAndroid && typeof window.KumaAndroid.openAuthUrl === 'function');
+  }
+
+  window.__kumaHandleNativeAuthCallback = async function(code, errMsg) {
+    const client = initSupabaseClient();
+    if (!client) return;
+    if (errMsg) {
+      authErrorMsg = isEn
+        ? 'Google sign-in was cancelled or failed. Please try again.'
+        : 'Google 로그인이 취소되었거나 실패했습니다. 다시 시도해 주세요.';
+      authViewState = 'logged_out';
+      renderAuthGate();
+      return;
+    }
+    if (!code) return;
+    authViewState = 'checking';
+    authErrorMsg = '';
+    renderAuthGate();
+    try {
+      const { data, error } = await client.auth.exchangeCodeForSession(code);
+      if (error || !data || !data.session) {
+        authErrorMsg = isEn
+          ? 'Could not complete sign-in session. Please try signing in again.'
+          : '로그인 세션을 완료할 수 없습니다. 다시 로그인해 주세요.';
+        authViewState = 'logged_out';
+        renderAuthGate();
+        return;
+      }
+      await handleAuthSession(data.session);
+    } catch (e) {
+      authErrorMsg = isEn
+        ? 'Could not complete sign-in session. Please try again.'
+        : '로그인 세션 처리 중 오류가 발생했습니다. 다시 시도해 주세요.';
+      authViewState = 'logged_out';
+      renderAuthGate();
+    }
+  };
+
   async function signInWithGoogle() {
     const btn = document.getElementById('googleLoginBtn');
     authErrorMsg = '';
@@ -2260,11 +2301,13 @@
     }
     if (btn) btn.disabled = true;
     try {
-      const redirectTo = buildOAuthRedirectUrl();
-      const { error } = await client.auth.signInWithOAuth({
+      const useNativeCustomTab = isAndroidAppWrapper();
+      const redirectTo = useNativeCustomTab ? ANDROID_AUTH_CALLBACK_URL : buildOAuthRedirectUrl();
+      const { data, error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo,
+          skipBrowserRedirect: useNativeCustomTab,
           queryParams: { prompt: 'select_account' },
         },
       });
@@ -2280,6 +2323,8 @@
             : 'Google 로그인을 시작할 수 없습니다. Supabase Auth 리디렉션 설정을 확인한 뒤 다시 시도해 주세요.';
         }
         renderAuthGate();
+      } else if (useNativeCustomTab && data && data.url) {
+        window.KumaAndroid.openAuthUrl(data.url);
       }
     } catch (e) {
       authErrorMsg = isEn
