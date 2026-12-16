@@ -78,7 +78,43 @@
     text-transform: uppercase;
     margin-top: 2px;
   }
-  .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 99px;
+    border: 1.5px solid #DFD3C3;
+    background: #F5EFE6;
+    color: #57534E;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .sync-pill.synced { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
+  .sync-pill.saving { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+  .sync-pill.offline { background: #F4F4F5; border-color: #D4D4D8; color: #52525B; }
+  .sync-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #71717A; display: inline-block; flex-shrink: 0;
+  }
+  .sync-pill.synced .sync-dot { background: #16A34A; }
+  .sync-pill.saving .sync-dot { background: #D97706; animation: syncPulse 1s infinite; }
+  .sync-pill.offline .sync-dot { background: #71717A; }
+  @keyframes syncPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @media (max-width: 440px) {
+    .topbar { padding: 0 10px; gap: 6px; }
+    .brand-name { font-size: 14.5px; }
+    .brand-sub { font-size: 9.5px; }
+    .sync-pill { padding: 0 8px; font-size: 11px; min-height: 34px; }
+    .role-btn { padding: 0 9px; font-size: 12px; min-height: 36px; }
+    .lang-toggle { min-height: 36px; }
+    .lang-toggle span { padding: 5px 8px; font-size: 11.5px; }
+  }
   .role-btn {
     display: inline-flex;
     align-items: center;
@@ -717,6 +753,10 @@
       </span>
     </button>
     <div class="topbar-right">
+      <button type="button" class="sync-pill offline" id="syncStatusBtn" onclick="manualSyncNow()" title="Sync status">
+        <span class="sync-dot" id="syncStatusDot"></span>
+        <span id="syncStatusLabel">오프라인</span>
+      </button>
       <button type="button" class="role-btn" id="roleBtn" onclick="toggleRole()">
         <span class="role-dot" id="roleDot"></span>
         <span id="roleLabel">오너</span>
@@ -930,6 +970,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
   let isEn = false;
   let isOwner = true;
@@ -951,7 +992,7 @@
     { id: 'mvp',     ico: '🏆', ko: 'MVP·상점', en: 'MVP·Shop' },
   ];
 
-  /* ── Real Points, EXP, Store Level & Daily Quests (localStorage) ── */
+  /* ── Real Points, EXP, Store Level & Daily Quests (localStorage + Supabase Sync) ── */
   const PROGRESS_STORAGE_KEY = 'flaming_kuma_progress_v1';
   const EXP_PER_LEVEL = 500;
 
@@ -1020,6 +1061,7 @@
     saveProgressState();
     renderProgressUI();
     renderNavAndDock();
+    queueProgressSync();
     showToast(isEn
       ? `+${q.pts}P & +${q.pts} EXP earned! (Total ${progressState.points}P)`
       : `+${q.pts}P · +${q.pts} EXP 적립 완료! (보유 ${progressState.points}P)`);
@@ -1225,6 +1267,7 @@
     saveInvState();
     renderInventory();
     syncHomeInventoryBadges();
+    queueInventorySync(id);
   }
 
   function toggleChecked(id) {
@@ -1237,6 +1280,7 @@
     saveInvState();
     renderInventory();
     syncHomeInventoryBadges();
+    queueInventorySync(id);
   }
 
   function setStatusFilter(status) {
@@ -1328,6 +1372,7 @@
     closeResetModal();
     renderInventory();
     syncHomeInventoryBadges();
+    syncAllInventoryReset();
     showToast(isEn ? '🗑️ Inventory reset to Unchecked' : '🗑️ 모든 품목이 미확인 상태로 초기화되었습니다');
   }
 
@@ -1687,6 +1732,7 @@
     renderProgressUI();
     syncHomeInventoryBadges();
     renderNavAndDock();
+    renderSyncStatus();
   }
 
   function toggleRole() {
@@ -1711,12 +1757,416 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  /* ── Supabase Cross-Device Sync (Realtime + Polling Fallback + Offline localStorage) ── */
+  const SUPABASE_URL = 'https://xrzwymbhirajdusrjfxv.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HaKAHgGIWDpqKXT85Qy6Vw_HITGXSBG';
+  const STORE_ID = 'flaming-kuma-main';
+
+  let sbClient = null;
+  let sbChannel = null;
+  let realtimeSubscribed = false;
+  let syncStatus = 'offline'; // 'synced' | 'saving' | 'offline'
+
+  const dirtyInvIds = new Set();
+  const invLocalVersions = {};
+  let invFlushTimer = null;
+  let remoteInvRenderTimer = null;
+
+  let dirtyProgress = false;
+  let progressLocalVersion = 0;
+
+  function renderSyncStatus() {
+    const btn = document.getElementById('syncStatusBtn');
+    const lbl = document.getElementById('syncStatusLabel');
+    if (!btn || !lbl) return;
+    btn.className = `sync-pill ${syncStatus}`;
+    if (syncStatus === 'synced') {
+      lbl.textContent = isEn ? 'Synced' : '동기화됨';
+    } else if (syncStatus === 'saving') {
+      lbl.textContent = isEn ? 'Saving' : '저장 중';
+    } else {
+      lbl.textContent = isEn ? 'Offline' : '오프라인';
+    }
+  }
+
+  function setSyncStatus(next) {
+    syncStatus = next;
+    renderSyncStatus();
+  }
+
+  function initSupabaseClient() {
+    if (sbClient) return sbClient;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        });
+      }
+    } catch (e) {
+      sbClient = null;
+    }
+    return sbClient;
+  }
+
+  function hasLocalInventoryData() {
+    return INV_ITEMS.some(it => {
+      const st = getItemState(it.id);
+      return st.qty !== null || st.checked;
+    });
+  }
+
+  function hasLocalProgressData() {
+    return (
+      progressState.points > 0 ||
+      progressState.exp !== 310 ||
+      progressState.level !== 2 ||
+      (progressState.claimedByDate && Object.keys(progressState.claimedByDate).length > 0)
+    );
+  }
+
+  function applyRemoteInventoryRows(rows) {
+    const byId = {};
+    (rows || []).forEach(r => {
+      if (r && typeof r.item_id === 'string') byId[r.item_id] = r;
+    });
+    INV_ITEMS.forEach(it => {
+      if (dirtyInvIds.has(it.id)) return;
+      const r = byId[it.id];
+      if (r) {
+        const q = (typeof r.qty === 'number' && Number.isFinite(r.qty) && r.qty >= 0) ? Math.floor(r.qty) : null;
+        invState[it.id] = { qty: q, checked: q !== null && Boolean(r.checked) };
+      } else {
+        invState[it.id] = { qty: null, checked: false };
+      }
+    });
+    saveInvState();
+    renderInventory();
+    syncHomeInventoryBadges();
+    renderNavAndDock();
+  }
+
+  function applyRemoteProgressRow(row) {
+    if (!row || dirtyProgress) return;
+    progressState = {
+      points: (typeof row.points === 'number' && Number.isFinite(row.points) && row.points >= 0) ? Math.floor(row.points) : 0,
+      exp: (typeof row.exp === 'number' && Number.isFinite(row.exp) && row.exp >= 0) ? Math.floor(row.exp) : 310,
+      level: (typeof row.level === 'number' && Number.isFinite(row.level) && row.level >= 1) ? Math.floor(row.level) : 2,
+      claimedByDate: (row.claimed_by_date && typeof row.claimed_by_date === 'object') ? row.claimed_by_date : {},
+    };
+    saveProgressState();
+    renderProgressUI();
+    renderNavAndDock();
+  }
+
+  function queueInventorySync(itemId) {
+    dirtyInvIds.add(itemId);
+    invLocalVersions[itemId] = (invLocalVersions[itemId] || 0) + 1;
+    if (!navigator.onLine || !initSupabaseClient()) {
+      setSyncStatus('offline');
+      return;
+    }
+    setSyncStatus('saving');
+    clearTimeout(invFlushTimer);
+    invFlushTimer = setTimeout(() => { flushInventorySync(); }, 220);
+  }
+
+  async function flushInventorySync() {
+    if (dirtyInvIds.size === 0) return true;
+    const client = initSupabaseClient();
+    if (!navigator.onLine || !client) {
+      setSyncStatus('offline');
+      return false;
+    }
+    const batchIds = Array.from(dirtyInvIds);
+    const snapshotVersions = {};
+    const payload = batchIds.map(id => {
+      snapshotVersions[id] = invLocalVersions[id] || 0;
+      const st = getItemState(id);
+      const q = (typeof st.qty === 'number' && Number.isFinite(st.qty) && st.qty >= 0) ? Math.floor(st.qty) : null;
+      return {
+        store_id: STORE_ID,
+        item_id: id,
+        qty: q,
+        checked: q !== null && Boolean(st.checked),
+      };
+    });
+
+    setSyncStatus('saving');
+    try {
+      const { error } = await client
+        .from('store_inventory')
+        .upsert(payload, { onConflict: 'store_id,item_id' });
+      if (error) {
+        setSyncStatus('offline');
+        return false;
+      }
+      batchIds.forEach(id => {
+        if ((invLocalVersions[id] || 0) === snapshotVersions[id]) {
+          dirtyInvIds.delete(id);
+        }
+      });
+      if (dirtyInvIds.size === 0 && !dirtyProgress) {
+        setSyncStatus('synced');
+      }
+      return true;
+    } catch (e) {
+      setSyncStatus('offline');
+      return false;
+    }
+  }
+
+  function syncAllInventoryReset() {
+    clearTimeout(invFlushTimer);
+    INV_ITEMS.forEach(it => {
+      dirtyInvIds.add(it.id);
+      invLocalVersions[it.id] = (invLocalVersions[it.id] || 0) + 1;
+    });
+    flushInventorySync();
+  }
+
+  function queueProgressSync() {
+    dirtyProgress = true;
+    progressLocalVersion += 1;
+    if (!navigator.onLine || !initSupabaseClient()) {
+      setSyncStatus('offline');
+      return;
+    }
+    flushProgressSync();
+  }
+
+  async function flushProgressSync() {
+    if (!dirtyProgress) return true;
+    const client = initSupabaseClient();
+    if (!navigator.onLine || !client) {
+      setSyncStatus('offline');
+      return false;
+    }
+    const snapVer = progressLocalVersion;
+    const payload = {
+      store_id: STORE_ID,
+      points: progressState.points,
+      exp: progressState.exp,
+      level: progressState.level,
+      claimed_by_date: progressState.claimedByDate || {},
+    };
+    setSyncStatus('saving');
+    try {
+      const { error } = await client
+        .from('store_progress')
+        .upsert(payload, { onConflict: 'store_id' });
+      if (error) {
+        setSyncStatus('offline');
+        return false;
+      }
+      if (progressLocalVersion === snapVer) {
+        dirtyProgress = false;
+      }
+      if (dirtyInvIds.size === 0 && !dirtyProgress) {
+        setSyncStatus('synced');
+      }
+      return true;
+    } catch (e) {
+      setSyncStatus('offline');
+      return false;
+    }
+  }
+
+  async function pullFromServer(opts) {
+    const options = opts || {};
+    const client = initSupabaseClient();
+    if (!navigator.onLine || !client) {
+      setSyncStatus('offline');
+      return false;
+    }
+    if (!options.silent) setSyncStatus('saving');
+    try {
+      const [invRes, progRes] = await Promise.all([
+        client.from('store_inventory').select('item_id, qty, checked, updated_at').eq('store_id', STORE_ID),
+        client.from('store_progress').select('points, exp, level, claimed_by_date, updated_at').eq('store_id', STORE_ID).maybeSingle(),
+      ]);
+
+      if (invRes.error || progRes.error) {
+        setSyncStatus('offline');
+        return false;
+      }
+
+      const invRows = invRes.data || [];
+      if (invRows.length > 0) {
+        applyRemoteInventoryRows(invRows);
+      } else if (options.allowInitialMigrate && hasLocalInventoryData()) {
+        const migrateRows = INV_ITEMS.map(it => {
+          const st = getItemState(it.id);
+          const q = (typeof st.qty === 'number' && Number.isFinite(st.qty) && st.qty >= 0) ? Math.floor(st.qty) : null;
+          return {
+            store_id: STORE_ID,
+            item_id: it.id,
+            qty: q,
+            checked: q !== null && Boolean(st.checked),
+          };
+        });
+        const { error: migErr } = await client
+          .from('store_inventory')
+          .upsert(migrateRows, { onConflict: 'store_id,item_id' });
+        if (migErr) {
+          setSyncStatus('offline');
+          return false;
+        }
+      }
+
+      if (progRes.data) {
+        applyRemoteProgressRow(progRes.data);
+      } else if (options.allowInitialMigrate && hasLocalProgressData()) {
+        const { error: progMigErr } = await client
+          .from('store_progress')
+          .upsert({
+            store_id: STORE_ID,
+            points: progressState.points,
+            exp: progressState.exp,
+            level: progressState.level,
+            claimed_by_date: progressState.claimedByDate || {},
+          }, { onConflict: 'store_id' });
+        if (progMigErr) {
+          setSyncStatus('offline');
+          return false;
+        }
+      }
+
+      if (dirtyInvIds.size === 0 && !dirtyProgress) {
+        setSyncStatus('synced');
+      }
+      return true;
+    } catch (e) {
+      setSyncStatus('offline');
+      return false;
+    }
+  }
+
+  async function flushPendingAndPull(opts) {
+    const options = opts || {};
+    if (!navigator.onLine || !initSupabaseClient()) {
+      setSyncStatus('offline');
+      return false;
+    }
+    const invOk = await flushInventorySync();
+    const progOk = await flushProgressSync();
+    const pullOk = await pullFromServer({ silent: Boolean(options.silent), allowInitialMigrate: false });
+    return invOk && progOk && pullOk;
+  }
+
+  async function manualSyncNow() {
+    if (!navigator.onLine || !initSupabaseClient()) {
+      setSyncStatus('offline');
+      showToast(isEn ? 'Offline — saved locally on this device' : '오프라인 상태입니다 · 이 기기에 로컬 저장됩니다');
+      return;
+    }
+    const ok = await flushPendingAndPull({ silent: false });
+    if (ok) {
+      showToast(isEn ? 'Synced with store server' : '매장 서버와 동기화되었습니다');
+    } else {
+      showToast(isEn ? 'Server unavailable — using local backup' : '서버 연결 불가 · 로컬 저장으로 계속 동작합니다');
+    }
+  }
+
+  function handleRemoteInventoryPayload(payload) {
+    const row = payload && payload.new;
+    if (!row || typeof row.item_id !== 'string') return;
+    if (dirtyInvIds.has(row.item_id)) return;
+    const exists = INV_ITEMS.some(it => it.id === row.item_id);
+    if (!exists) return;
+    const q = (typeof row.qty === 'number' && Number.isFinite(row.qty) && row.qty >= 0) ? Math.floor(row.qty) : null;
+    invState[row.item_id] = { qty: q, checked: q !== null && Boolean(row.checked) };
+    saveInvState();
+    clearTimeout(remoteInvRenderTimer);
+    remoteInvRenderTimer = setTimeout(() => {
+      renderInventory();
+      syncHomeInventoryBadges();
+      renderNavAndDock();
+    }, 60);
+  }
+
+  function handleRemoteProgressPayload(payload) {
+    const row = payload && payload.new;
+    if (!row) return;
+    applyRemoteProgressRow(row);
+  }
+
+  function subscribeRealtime() {
+    const client = initSupabaseClient();
+    if (!client) return;
+    if (sbChannel) {
+      try { client.removeChannel(sbChannel); } catch (e) {}
+      sbChannel = null;
+    }
+    try {
+      sbChannel = client
+        .channel('flaming-kuma-store-sync')
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'store_inventory', filter: `store_id=eq.${STORE_ID}` },
+          handleRemoteInventoryPayload
+        )
+        .on(
+          'postgres_changes',
+          { event: '*', schema: 'public', table: 'store_progress', filter: `store_id=eq.${STORE_ID}` },
+          handleRemoteProgressPayload
+        )
+        .subscribe((status) => {
+          realtimeSubscribed = (status === 'SUBSCRIBED');
+          if (status === 'SUBSCRIBED' && navigator.onLine && dirtyInvIds.size === 0 && !dirtyProgress) {
+            setSyncStatus('synced');
+          }
+        });
+    } catch (e) {
+      realtimeSubscribed = false;
+    }
+  }
+
+  function initSync() {
+    renderSyncStatus();
+    if (!navigator.onLine || !initSupabaseClient()) {
+      setSyncStatus('offline');
+    } else {
+      pullFromServer({ allowInitialMigrate: true, silent: false }).then(() => {
+        subscribeRealtime();
+      });
+    }
+
+    window.addEventListener('offline', () => {
+      realtimeSubscribed = false;
+      setSyncStatus('offline');
+    });
+
+    window.addEventListener('online', () => {
+      flushPendingAndPull({ silent: false }).then(() => {
+        if (!realtimeSubscribed) subscribeRealtime();
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        flushPendingAndPull({ silent: true });
+      }
+    });
+
+    // Gentle fallback polling if Realtime is not active or unsynced changes remain
+    setInterval(() => {
+      if (!navigator.onLine) {
+        if (syncStatus !== 'offline') setSyncStatus('offline');
+        return;
+      }
+      if (!realtimeSubscribed || dirtyInvIds.size > 0 || dirtyProgress) {
+        flushPendingAndPull({ silent: true });
+      }
+    }, 12000);
+  }
+
   loadProgressState();
   loadInvState();
   renderProgressUI();
   renderInventory();
   syncHomeInventoryBadges();
   renderNavAndDock();
+  initSync();
 </script>
 </body>
 </html>
