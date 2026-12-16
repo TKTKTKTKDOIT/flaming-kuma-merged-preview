@@ -2832,7 +2832,41 @@
     }, 12000);
   }
 
-  initAuthAndSync();
+  function initTestOwnerPreview() {
+    initSupabaseClient = function() { return null; };
+    authSession = {
+      user: {
+        id: 'test-owner-preview',
+        email: 'owner@test.local',
+        user_metadata: { full_name: isEn ? 'Test Owner' : '테스트 관리자' }
+      }
+    };
+    authMember = { store_id: STORE_ID, role: 'owner', display_name: isEn ? 'Test Owner' : '테스트 관리자' };
+    authAuthorized = true;
+    authViewState = 'authorized';
+    authErrorMsg = '';
+    isOwner = true;
+    loadProgressState();
+    loadInvState();
+    const dot = document.getElementById('roleDot');
+    if (dot) dot.classList.remove('staff');
+    const roleLbl = document.getElementById('roleLabel');
+    if (roleLbl) roleLbl.textContent = isEn ? 'Owner' : '오너';
+    const brandSub = document.getElementById('brandSub');
+    if (brandSub) brandSub.textContent = isEn ? 'OWNER OPS' : 'STORE OPS';
+    renderProgressUI();
+    renderInventory();
+    syncHomeInventoryBadges();
+    renderNavAndDock();
+    setSyncStatus('offline');
+    renderAuthGate();
+  }
+
+  if (new URLSearchParams(window.location.search).get('test_owner') === '1') {
+    initTestOwnerPreview();
+  } else {
+    initAuthAndSync();
+  }
 </script>
 </body>
 </html>
