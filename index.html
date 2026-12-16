@@ -740,10 +740,268 @@
   .inv-modal-btn.danger {
     border-color: #991B1B; background: #DC2626; color: #FFFFFF;
   }
+
+  /* ── Google Auth Gate & Header User Controls ── */
+  .app.auth-hidden { display: none; }
+  .auth-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 50% 10%, rgba(251, 146, 60, 0.14), transparent 52%),
+      #FAF6F0;
+    overflow-y: auto;
+  }
+  .auth-gate.hidden { display: none; }
+  .auth-topbar {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 85;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: #FFFFFF;
+    border: 1.5px solid #EAE0D2;
+    border-radius: 24px;
+    padding: 30px 24px 26px;
+    box-shadow: 0 12px 36px rgba(24, 24, 27, 0.08);
+    text-align: center;
+  }
+  .auth-logo {
+    width: 118px;
+    height: 130px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 8px 16px rgba(153, 27, 27, 0.16));
+  }
+  .auth-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #18181B;
+    letter-spacing: -0.4px;
+  }
+  .auth-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #57534E;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+  .google-login-btn {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 15px;
+    border: 2px solid #18181B;
+    background: #18181B;
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 3px 0 #09090B;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .google-login-btn:hover { background: #27272A; }
+  .google-login-btn:active { transform: translateY(1px); }
+  .google-login-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .google-g-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .auth-note {
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #71717A;
+    line-height: 1.5;
+  }
+  .auth-error {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: #FEF2F2;
+    border: 1.5px solid #FCA5A5;
+    color: #B91C1C;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .auth-error.show { display: block; }
+  .auth-denied-box {
+    display: none;
+    background: #FEF2F2;
+    border: 2px solid #EF4444;
+    border-radius: 16px;
+    padding: 16px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .auth-denied-box.show { display: block; }
+  .auth-denied-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #B91C1C;
+    margin-bottom: 6px;
+  }
+  .auth-denied-desc {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7F1D1D;
+    line-height: 1.5;
+  }
+  .auth-denied-user {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #FFFFFF;
+    border: 1px solid #FCA5A5;
+    font-size: 12px;
+    font-weight: 800;
+    color: #18181B;
+  }
+  .auth-signout-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 13px;
+    border: 2px solid #DFD3C3;
+    background: #FAF6F0;
+    color: #18181B;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .auth-loading {
+    display: none;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: #57534E;
+  }
+  .auth-loading.show { display: block; }
+
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 9px 0 5px;
+    border-radius: 99px;
+    border: 1.5px solid #DFD3C3;
+    background: #FFFFFF;
+    color: #18181B;
+    font-size: 12px;
+    font-weight: 800;
+    max-width: 118px;
+  }
+  .user-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #EA580C;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .user-name-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 99px;
+    border: 1.5px solid #FCA5A5;
+    background: #FFF5F5;
+    color: #B91C1C;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .logout-btn:hover { background: #FEE2E2; }
+  @media (max-width: 560px) {
+    .user-name-txt { display: none; }
+    .user-chip { padding: 0 4px; }
+    .logout-btn { padding: 0 8px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
-<div class="app">
+<!-- GOOGLE AUTH GATE (Shown when logged out or unauthorized) -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-topbar">
+    <div class="lang-toggle" onclick="toggleLang()" title="Switch KO / EN" role="button" tabindex="0">
+      <span id="authLangKo" class="active">한</span>
+      <span id="authLangEn">EN</span>
+    </div>
+  </div>
+  <div class="auth-card">
+    <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="auth-logo" />
+    <h1 class="auth-title">Flaming Kuma</h1>
+    <div class="home-flame-bar"></div>
+    <p class="auth-sub" id="authSubtitle">매장 운영 · 재고 및 발주 관리<br />허용된 매장 멤버만 로그인할 수 있습니다</p>
+
+    <div class="auth-loading" id="authLoadingBox">로그인 상태 확인 중...</div>
+
+    <div id="authLoginView">
+      <button type="button" class="google-login-btn" id="googleLoginBtn" onclick="signInWithGoogle()">
+        <span class="google-g-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </span>
+        <span id="googleLoginBtnLabel">Google로 로그인</span>
+      </button>
+      <div class="auth-error" id="authErrorBox"></div>
+      <p class="auth-note" id="authNote">로그인 후 등록된 매장 멤버 확인이 완료되면 재고·포인트가 동기화됩니다.</p>
+    </div>
+
+    <div id="authDeniedView" style="display:none;">
+      <div class="auth-denied-box show">
+        <div class="auth-denied-title" id="authDeniedTitle">⛔ 접근 권한이 없습니다</div>
+        <div class="auth-denied-desc" id="authDeniedDesc">허용 목록에 등록된 계정이 아닙니다.<br />오너에게 문의하세요.</div>
+        <div class="auth-denied-user" id="authDeniedUser"></div>
+      </div>
+      <button type="button" class="auth-signout-btn" id="authDeniedSignoutBtn" onclick="signOutUser()">로그아웃 · 다른 계정으로 로그인</button>
+    </div>
+  </div>
+</div>
+
+<div class="app auth-hidden" id="appShell">
   <header class="topbar">
     <button type="button" class="brand-wrap" onclick="openTabById('store')" aria-label="Flaming Kuma Home">
       <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma Logo" class="brand-logo" />
@@ -757,6 +1015,11 @@
         <span class="sync-dot" id="syncStatusDot"></span>
         <span id="syncStatusLabel">오프라인</span>
       </button>
+      <div class="user-chip" id="headerUserChip" style="display:none;">
+        <span class="user-avatar" id="headerUserAvatar">K</span>
+        <span class="user-name-txt" id="headerUserName">Member</span>
+      </div>
+      <button type="button" class="logout-btn" id="headerLogoutBtn" onclick="signOutUser()" style="display:none;">로그아웃</button>
       <button type="button" class="role-btn" id="roleBtn" onclick="toggleRole()">
         <span class="role-dot" id="roleDot"></span>
         <span id="roleLabel">오너</span>
@@ -1041,6 +1304,7 @@
   }
 
   function claimDailyQuest(questId) {
+    if (!authAuthorized) return;
     const q = DAILY_QUESTS.find(item => item.id === questId);
     if (!q) return;
     const today = getTodayKey();
@@ -1256,6 +1520,7 @@
   }
 
   function adjustQty(id, delta) {
+    if (!authAuthorized) return;
     const st = getItemState(id);
     let nextQty;
     if (st.qty === null) {
@@ -1271,6 +1536,7 @@
   }
 
   function toggleChecked(id) {
+    if (!authAuthorized) return;
     const st = getItemState(id);
     if (st.qty === null) {
       showToast(isEn ? 'Enter quantity first (− / +)' : '수량을 먼저 입력하세요 (− / + 버튼)');
@@ -1367,6 +1633,7 @@
   }
 
   function confirmResetInventory() {
+    if (!authAuthorized) return;
     INV_ITEMS.forEach(it => { invState[it.id] = { qty: null, checked: false }; });
     saveInvState();
     closeResetModal();
@@ -1723,6 +1990,10 @@
     isEn = !isEn;
     document.getElementById('langKo').classList.toggle('active', !isEn);
     document.getElementById('langEn').classList.toggle('active', isEn);
+    const authKo = document.getElementById('authLangKo');
+    const authEn = document.getElementById('authLangEn');
+    if (authKo) authKo.classList.toggle('active', !isEn);
+    if (authEn) authEn.classList.toggle('active', isEn);
     document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
     document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
     document.querySelectorAll('[data-ko][data-en]').forEach(el => {
@@ -1733,6 +2004,7 @@
     syncHomeInventoryBadges();
     renderNavAndDock();
     renderSyncStatus();
+    renderAuthGate();
   }
 
   function toggleRole() {
@@ -1757,15 +2029,23 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  /* ── Supabase Cross-Device Sync (Realtime + Polling Fallback + Offline localStorage) ── */
+  /* ── Supabase Auth (Google + Allowlist) & Cross-Device Sync ── */
   const SUPABASE_URL = 'https://xrzwymbhirajdusrjfxv.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HaKAHgGIWDpqKXT85Qy6Vw_HITGXSBG';
   const STORE_ID = 'flaming-kuma-main';
+  const AUTH_CACHE_KEY = 'flaming_kuma_verified_uid_v1';
 
   let sbClient = null;
   let sbChannel = null;
   let realtimeSubscribed = false;
   let syncStatus = 'offline'; // 'synced' | 'saving' | 'offline'
+
+  let authSession = null;
+  let authMember = null;
+  let authAuthorized = false;
+  let authViewState = 'checking'; // 'checking' | 'logged_out' | 'unauthorized' | 'authorized'
+  let authErrorMsg = '';
+  let authCheckSeq = 0;
 
   const dirtyInvIds = new Set();
   const invLocalVersions = {};
@@ -1774,6 +2054,114 @@
 
   let dirtyProgress = false;
   let progressLocalVersion = 0;
+
+  function resetInMemoryData() {
+    progressState = { points: 0, exp: 310, level: 2, claimedByDate: {} };
+    const blankInv = {};
+    INV_ITEMS.forEach(it => { blankInv[it.id] = { qty: null, checked: false }; });
+    invState = blankInv;
+  }
+
+  function getDisplayNameFromUser(user) {
+    if (!user) return isEn ? 'Member' : '멤버';
+    const meta = user.user_metadata || {};
+    const name = meta.full_name || meta.name || (authMember && authMember.display_name);
+    if (name && typeof name === 'string' && name.trim()) return name.trim();
+    return isEn ? 'Store Member' : '매장 멤버';
+  }
+
+  function getAvatarUrlFromUser(user) {
+    const meta = (user && user.user_metadata) || {};
+    const url = meta.avatar_url || meta.picture || '';
+    return (typeof url === 'string' && /^https:\/\//i.test(url)) ? url : '';
+  }
+
+  function renderHeaderUser() {
+    const chip = document.getElementById('headerUserChip');
+    const avatarEl = document.getElementById('headerUserAvatar');
+    const nameEl = document.getElementById('headerUserName');
+    const logoutBtn = document.getElementById('headerLogoutBtn');
+    if (!chip || !avatarEl || !nameEl || !logoutBtn) return;
+
+    if (!authAuthorized || !authSession || !authSession.user) {
+      chip.style.display = 'none';
+      logoutBtn.style.display = 'none';
+      return;
+    }
+
+    const displayName = getDisplayNameFromUser(authSession.user);
+    const avatarUrl = getAvatarUrlFromUser(authSession.user);
+    nameEl.textContent = displayName;
+    if (avatarUrl) {
+      avatarEl.innerHTML = `<img src="${avatarUrl}" alt="" class="user-avatar" referrerpolicy="no-referrer" />`;
+      avatarEl.style.background = 'transparent';
+    } else {
+      avatarEl.textContent = displayName.charAt(0).toUpperCase() || 'K';
+      avatarEl.style.background = '#EA580C';
+    }
+    chip.style.display = 'inline-flex';
+    logoutBtn.textContent = isEn ? 'Log out' : '로그아웃';
+    logoutBtn.style.display = 'inline-flex';
+  }
+
+  function renderAuthGate() {
+    const gate = document.getElementById('authGate');
+    const appShell = document.getElementById('appShell');
+    const subEl = document.getElementById('authSubtitle');
+    const loadEl = document.getElementById('authLoadingBox');
+    const loginView = document.getElementById('authLoginView');
+    const deniedView = document.getElementById('authDeniedView');
+    const googleLbl = document.getElementById('googleLoginBtnLabel');
+    const noteEl = document.getElementById('authNote');
+    const errEl = document.getElementById('authErrorBox');
+    const deniedTitle = document.getElementById('authDeniedTitle');
+    const deniedDesc = document.getElementById('authDeniedDesc');
+    const deniedUser = document.getElementById('authDeniedUser');
+    const deniedBtn = document.getElementById('authDeniedSignoutBtn');
+
+    if (subEl) {
+      subEl.innerHTML = isEn
+        ? 'Store Operations · Stock &amp; Vendor Orders<br />Only allowlisted store members can sign in'
+        : '매장 운영 · 재고 및 발주 관리<br />허용된 매장 멤버만 로그인할 수 있습니다';
+    }
+    if (loadEl) loadEl.textContent = isEn ? 'Checking sign-in status...' : '로그인 상태 확인 중...';
+    if (googleLbl) googleLbl.textContent = isEn ? 'Sign in with Google' : 'Google로 로그인';
+    if (noteEl) {
+      noteEl.textContent = isEn
+        ? 'Inventory & points sync automatically after verifying your store membership.'
+        : '로그인 후 등록된 매장 멤버 확인이 완료되면 재고·포인트가 동기화됩니다.';
+    }
+    if (deniedTitle) deniedTitle.textContent = isEn ? '⛔ Access Denied' : '⛔ 접근 권한이 없습니다';
+    if (deniedDesc) {
+      deniedDesc.innerHTML = isEn
+        ? 'This Google account is not on the store allowlist.<br />Please contact the store owner.'
+        : '허용 목록에 등록된 계정이 아닙니다.<br />오너에게 문의하세요.';
+    }
+    if (deniedBtn) deniedBtn.textContent = isEn ? 'Sign out · Switch Account' : '로그아웃 · 다른 계정으로 로그인';
+    if (deniedUser && authSession && authSession.user) {
+      deniedUser.textContent = getDisplayNameFromUser(authSession.user);
+    }
+
+    if (errEl) {
+      errEl.textContent = authErrorMsg;
+      errEl.classList.toggle('show', Boolean(authErrorMsg));
+    }
+
+    renderHeaderUser();
+
+    if (authViewState === 'authorized') {
+      if (gate) gate.classList.add('hidden');
+      if (appShell) appShell.classList.remove('auth-hidden');
+      return;
+    }
+
+    if (gate) gate.classList.remove('hidden');
+    if (appShell) appShell.classList.add('auth-hidden');
+
+    if (loadEl) loadEl.classList.toggle('show', authViewState === 'checking');
+    if (loginView) loginView.style.display = authViewState === 'logged_out' ? 'block' : 'none';
+    if (deniedView) deniedView.style.display = authViewState === 'unauthorized' ? 'block' : 'none';
+  }
 
   function renderSyncStatus() {
     const btn = document.getElementById('syncStatusBtn');
@@ -1799,7 +2187,12 @@
     try {
       if (window.supabase && typeof window.supabase.createClient === 'function') {
         sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-          auth: { persistSession: false, autoRefreshToken: false },
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true,
+            flowType: 'pkce',
+          },
         });
       }
     } catch (e) {
@@ -1808,20 +2201,245 @@
     return sbClient;
   }
 
-  function hasLocalInventoryData() {
-    return INV_ITEMS.some(it => {
-      const st = getItemState(it.id);
-      return st.qty !== null || st.checked;
-    });
+  function unsubscribeRealtime() {
+    realtimeSubscribed = false;
+    if (sbChannel && sbClient) {
+      try { sbClient.removeChannel(sbChannel); } catch (e) {}
+    }
+    sbChannel = null;
   }
 
-  function hasLocalProgressData() {
-    return (
-      progressState.points > 0 ||
-      progressState.exp !== 310 ||
-      progressState.level !== 2 ||
-      (progressState.claimedByDate && Object.keys(progressState.claimedByDate).length > 0)
-    );
+  function clearPendingSyncState() {
+    clearTimeout(invFlushTimer);
+    clearTimeout(remoteInvRenderTimer);
+    dirtyInvIds.clear();
+    dirtyProgress = false;
+  }
+
+  function buildOAuthRedirectUrl() {
+    const url = new URL(window.location.href);
+    url.hash = '';
+    url.searchParams.delete('code');
+    url.searchParams.delete('error');
+    url.searchParams.delete('error_description');
+    url.searchParams.delete('error_code');
+    return url.toString();
+  }
+
+  function cleanOAuthCallbackParamsFromUrl() {
+    try {
+      const url = new URL(window.location.href);
+      let changed = false;
+      ['code', 'error', 'error_description', 'error_code'].forEach(k => {
+        if (url.searchParams.has(k)) {
+          url.searchParams.delete(k);
+          changed = true;
+        }
+      });
+      if (url.hash && /access_token|refresh_token|error=/.test(url.hash)) {
+        url.hash = '';
+        changed = true;
+      }
+      if (changed) {
+        window.history.replaceState({}, document.title, url.toString());
+      }
+    } catch (e) {}
+  }
+
+  async function signInWithGoogle() {
+    const btn = document.getElementById('googleLoginBtn');
+    authErrorMsg = '';
+    renderAuthGate();
+    const client = initSupabaseClient();
+    if (!navigator.onLine || !client) {
+      authErrorMsg = isEn
+        ? 'Internet connection is required to sign in with Google.'
+        : 'Google 로그인을 하려면 인터넷 연결이 필요합니다.';
+      renderAuthGate();
+      return;
+    }
+    if (btn) btn.disabled = true;
+    try {
+      const redirectTo = buildOAuthRedirectUrl();
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo,
+          queryParams: { prompt: 'select_account' },
+        },
+      });
+      if (error) {
+        const rawMsg = String(error.message || '');
+        if (/provider is not enabled|unsupported provider/i.test(rawMsg)) {
+          authErrorMsg = isEn
+            ? 'Google sign-in is not enabled in Supabase Auth yet. Please enable the Google provider in Supabase Dashboard.'
+            : 'Supabase Auth에서 Google 제공자가 아직 활성화되지 않았습니다. Supabase 대시보드에서 Google 로그인을 활성화해 주세요.';
+        } else {
+          authErrorMsg = isEn
+            ? 'Could not start Google sign-in. Please check Supabase Auth redirect settings and try again.'
+            : 'Google 로그인을 시작할 수 없습니다. Supabase Auth 리디렉션 설정을 확인한 뒤 다시 시도해 주세요.';
+        }
+        renderAuthGate();
+      }
+    } catch (e) {
+      authErrorMsg = isEn
+        ? 'Could not connect to sign-in server. Please try again.'
+        : '로그인 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+      renderAuthGate();
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function signOutUser() {
+    authAuthorized = false;
+    authMember = null;
+    authSession = null;
+    authErrorMsg = '';
+    authViewState = 'logged_out';
+    unsubscribeRealtime();
+    clearPendingSyncState();
+    resetInMemoryData();
+    try { sessionStorage.removeItem(AUTH_CACHE_KEY); } catch (e) {}
+    setSyncStatus('offline');
+    renderAuthGate();
+
+    const client = initSupabaseClient();
+    if (client) {
+      try { await client.auth.signOut(); } catch (e) {}
+    }
+  }
+
+  async function handleAuthSession(session) {
+    const seq = ++authCheckSeq;
+    authSession = session || null;
+
+    if (!session || !session.user) {
+      authAuthorized = false;
+      authMember = null;
+      authViewState = 'logged_out';
+      unsubscribeRealtime();
+      clearPendingSyncState();
+      resetInMemoryData();
+      try { sessionStorage.removeItem(AUTH_CACHE_KEY); } catch (e) {}
+      setSyncStatus('offline');
+      renderAuthGate();
+      return;
+    }
+
+    const client = initSupabaseClient();
+    if (!client) {
+      authAuthorized = false;
+      authViewState = 'logged_out';
+      renderAuthGate();
+      return;
+    }
+
+    if (!navigator.onLine) {
+      let cachedUid = '';
+      try { cachedUid = sessionStorage.getItem(AUTH_CACHE_KEY) || ''; } catch (e) {}
+      if (cachedUid && cachedUid === session.user.id) {
+        authAuthorized = true;
+        authViewState = 'authorized';
+        loadProgressState();
+        loadInvState();
+        renderProgressUI();
+        renderInventory();
+        syncHomeInventoryBadges();
+        renderNavAndDock();
+        setSyncStatus('offline');
+        renderAuthGate();
+        return;
+      }
+      authAuthorized = false;
+      authViewState = 'logged_out';
+      authErrorMsg = isEn
+        ? 'Offline — connect to the internet to verify store membership.'
+        : '오프라인 상태입니다. 인터넷 연결 후 매장 멤버 권한을 확인해 주세요.';
+      renderAuthGate();
+      return;
+    }
+
+    authViewState = 'checking';
+    renderAuthGate();
+
+    try {
+      const { data: memberRow, error: memberErr } = await client
+        .from('store_members')
+        .select('store_id, role, display_name')
+        .eq('store_id', STORE_ID)
+        .maybeSingle();
+
+      if (seq !== authCheckSeq) return;
+
+      if (memberErr) {
+        authAuthorized = false;
+        authMember = null;
+        authViewState = 'unauthorized';
+        unsubscribeRealtime();
+        clearPendingSyncState();
+        resetInMemoryData();
+        renderAuthGate();
+        return;
+      }
+
+      if (!memberRow) {
+        authAuthorized = false;
+        authMember = null;
+        authViewState = 'unauthorized';
+        unsubscribeRealtime();
+        clearPendingSyncState();
+        resetInMemoryData();
+        try { sessionStorage.removeItem(AUTH_CACHE_KEY); } catch (e) {}
+        renderAuthGate();
+        return;
+      }
+
+      // Authorized allowlisted member!
+      authMember = memberRow;
+      authAuthorized = true;
+      authViewState = 'authorized';
+      authErrorMsg = '';
+      try { sessionStorage.setItem(AUTH_CACHE_KEY, session.user.id); } catch (e) {}
+
+      isOwner = (memberRow.role === 'owner');
+      const dot = document.getElementById('roleDot');
+      if (dot) dot.classList.toggle('staff', !isOwner);
+      document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
+      document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
+
+      // Start from clean in-memory state and pull authoritative server data first
+      // (prevents pre-login localStorage from overwriting server data)
+      clearPendingSyncState();
+      resetInMemoryData();
+      renderProgressUI();
+      renderInventory();
+      syncHomeInventoryBadges();
+      renderNavAndDock();
+      renderAuthGate();
+      cleanOAuthCallbackParamsFromUrl();
+
+      const ok = await pullFromServer({ silent: false });
+      if (seq !== authCheckSeq) return;
+      if (!ok) {
+        // Server unreachable right now — fall back safely to localStorage cache
+        loadProgressState();
+        loadInvState();
+        renderProgressUI();
+        renderInventory();
+        syncHomeInventoryBadges();
+        renderNavAndDock();
+      }
+      subscribeRealtime();
+    } catch (e) {
+      if (seq !== authCheckSeq) return;
+      authAuthorized = false;
+      authViewState = 'logged_out';
+      authErrorMsg = isEn
+        ? 'Failed to verify store membership. Please try again.'
+        : '매장 멤버 권한 확인 중 오류가 발생했습니다. 다시 시도해 주세요.';
+      renderAuthGate();
+    }
   }
 
   function applyRemoteInventoryRows(rows) {
@@ -1859,6 +2477,7 @@
   }
 
   function queueInventorySync(itemId) {
+    if (!authAuthorized) return;
     dirtyInvIds.add(itemId);
     invLocalVersions[itemId] = (invLocalVersions[itemId] || 0) + 1;
     if (!navigator.onLine || !initSupabaseClient()) {
@@ -1871,6 +2490,7 @@
   }
 
   async function flushInventorySync() {
+    if (!authAuthorized) return false;
     if (dirtyInvIds.size === 0) return true;
     const client = initSupabaseClient();
     if (!navigator.onLine || !client) {
@@ -1916,6 +2536,7 @@
   }
 
   function syncAllInventoryReset() {
+    if (!authAuthorized) return;
     clearTimeout(invFlushTimer);
     INV_ITEMS.forEach(it => {
       dirtyInvIds.add(it.id);
@@ -1925,6 +2546,7 @@
   }
 
   function queueProgressSync() {
+    if (!authAuthorized) return;
     dirtyProgress = true;
     progressLocalVersion += 1;
     if (!navigator.onLine || !initSupabaseClient()) {
@@ -1935,6 +2557,7 @@
   }
 
   async function flushProgressSync() {
+    if (!authAuthorized) return false;
     if (!dirtyProgress) return true;
     const client = initSupabaseClient();
     if (!navigator.onLine || !client) {
@@ -1973,6 +2596,7 @@
 
   async function pullFromServer(opts) {
     const options = opts || {};
+    if (!authAuthorized) return false;
     const client = initSupabaseClient();
     if (!navigator.onLine || !client) {
       setSyncStatus('offline');
@@ -1990,45 +2614,15 @@
         return false;
       }
 
-      const invRows = invRes.data || [];
-      if (invRows.length > 0) {
-        applyRemoteInventoryRows(invRows);
-      } else if (options.allowInitialMigrate && hasLocalInventoryData()) {
-        const migrateRows = INV_ITEMS.map(it => {
-          const st = getItemState(it.id);
-          const q = (typeof st.qty === 'number' && Number.isFinite(st.qty) && st.qty >= 0) ? Math.floor(st.qty) : null;
-          return {
-            store_id: STORE_ID,
-            item_id: it.id,
-            qty: q,
-            checked: q !== null && Boolean(st.checked),
-          };
-        });
-        const { error: migErr } = await client
-          .from('store_inventory')
-          .upsert(migrateRows, { onConflict: 'store_id,item_id' });
-        if (migErr) {
-          setSyncStatus('offline');
-          return false;
-        }
-      }
+      applyRemoteInventoryRows(invRes.data || []);
 
       if (progRes.data) {
         applyRemoteProgressRow(progRes.data);
-      } else if (options.allowInitialMigrate && hasLocalProgressData()) {
-        const { error: progMigErr } = await client
-          .from('store_progress')
-          .upsert({
-            store_id: STORE_ID,
-            points: progressState.points,
-            exp: progressState.exp,
-            level: progressState.level,
-            claimed_by_date: progressState.claimedByDate || {},
-          }, { onConflict: 'store_id' });
-        if (progMigErr) {
-          setSyncStatus('offline');
-          return false;
-        }
+      } else if (!dirtyProgress) {
+        progressState = { points: 0, exp: 310, level: 2, claimedByDate: {} };
+        saveProgressState();
+        renderProgressUI();
+        renderNavAndDock();
       }
 
       if (dirtyInvIds.size === 0 && !dirtyProgress) {
@@ -2043,17 +2637,19 @@
 
   async function flushPendingAndPull(opts) {
     const options = opts || {};
+    if (!authAuthorized) return false;
     if (!navigator.onLine || !initSupabaseClient()) {
       setSyncStatus('offline');
       return false;
     }
     const invOk = await flushInventorySync();
     const progOk = await flushProgressSync();
-    const pullOk = await pullFromServer({ silent: Boolean(options.silent), allowInitialMigrate: false });
+    const pullOk = await pullFromServer({ silent: Boolean(options.silent) });
     return invOk && progOk && pullOk;
   }
 
   async function manualSyncNow() {
+    if (!authAuthorized) return;
     if (!navigator.onLine || !initSupabaseClient()) {
       setSyncStatus('offline');
       showToast(isEn ? 'Offline — saved locally on this device' : '오프라인 상태입니다 · 이 기기에 로컬 저장됩니다');
@@ -2068,6 +2664,7 @@
   }
 
   function handleRemoteInventoryPayload(payload) {
+    if (!authAuthorized) return;
     const row = payload && payload.new;
     if (!row || typeof row.item_id !== 'string') return;
     if (dirtyInvIds.has(row.item_id)) return;
@@ -2085,18 +2682,17 @@
   }
 
   function handleRemoteProgressPayload(payload) {
+    if (!authAuthorized) return;
     const row = payload && payload.new;
     if (!row) return;
     applyRemoteProgressRow(row);
   }
 
   function subscribeRealtime() {
+    if (!authAuthorized) return;
     const client = initSupabaseClient();
     if (!client) return;
-    if (sbChannel) {
-      try { client.removeChannel(sbChannel); } catch (e) {}
-      sbChannel = null;
-    }
+    unsubscribeRealtime();
     try {
       sbChannel = client
         .channel('flaming-kuma-store-sync')
@@ -2112,7 +2708,7 @@
         )
         .subscribe((status) => {
           realtimeSubscribed = (status === 'SUBSCRIBED');
-          if (status === 'SUBSCRIBED' && navigator.onLine && dirtyInvIds.size === 0 && !dirtyProgress) {
+          if (status === 'SUBSCRIBED' && authAuthorized && navigator.onLine && dirtyInvIds.size === 0 && !dirtyProgress) {
             setSyncStatus('synced');
           }
         });
@@ -2121,14 +2717,43 @@
     }
   }
 
-  function initSync() {
+  async function initAuthAndSync() {
+    resetInMemoryData();
     renderSyncStatus();
-    if (!navigator.onLine || !initSupabaseClient()) {
-      setSyncStatus('offline');
-    } else {
-      pullFromServer({ allowInitialMigrate: true, silent: false }).then(() => {
-        subscribeRealtime();
-      });
+    renderAuthGate();
+
+    // Surface OAuth callback error nicely if redirected back with error param
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const oauthErr = params.get('error_description') || params.get('error');
+      if (oauthErr) {
+        authErrorMsg = isEn
+          ? 'Google sign-in was cancelled or failed. Please try again.'
+          : 'Google 로그인이 취소되었거나 실패했습니다. 다시 시도해 주세요.';
+        cleanOAuthCallbackParamsFromUrl();
+      }
+    } catch (e) {}
+
+    const client = initSupabaseClient();
+    if (!client) {
+      authViewState = 'logged_out';
+      authErrorMsg = isEn
+        ? 'Could not load authentication client. Please check your connection and reload.'
+        : '인증 모듈을 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.';
+      renderAuthGate();
+      return;
+    }
+
+    client.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => { handleAuthSession(session); }, 0);
+    });
+
+    try {
+      const { data } = await client.auth.getSession();
+      await handleAuthSession(data ? data.session : null);
+    } catch (e) {
+      authViewState = 'logged_out';
+      renderAuthGate();
     }
 
     window.addEventListener('offline', () => {
@@ -2137,19 +2762,21 @@
     });
 
     window.addEventListener('online', () => {
+      if (!authAuthorized) return;
       flushPendingAndPull({ silent: false }).then(() => {
         if (!realtimeSubscribed) subscribeRealtime();
       });
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && navigator.onLine) {
+      if (document.visibilityState === 'visible' && authAuthorized && navigator.onLine) {
         flushPendingAndPull({ silent: true });
       }
     });
 
     // Gentle fallback polling if Realtime is not active or unsynced changes remain
     setInterval(() => {
+      if (!authAuthorized) return;
       if (!navigator.onLine) {
         if (syncStatus !== 'offline') setSyncStatus('offline');
         return;
@@ -2160,13 +2787,7 @@
     }, 12000);
   }
 
-  loadProgressState();
-  loadInvState();
-  renderProgressUI();
-  renderInventory();
-  syncHomeInventoryBadges();
-  renderNavAndDock();
-  initSync();
+  initAuthAndSync();
 </script>
 </body>
 </html>
