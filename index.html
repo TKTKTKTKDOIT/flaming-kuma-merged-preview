@@ -627,7 +627,56 @@
     border-color: #15803D; background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
     color: #FFFFFF; box-shadow: 0 3px 0 #166534;
   }
+  .inv-check-btn.needs-qty {
+    border-style: dashed; border-color: #D1D5DB; background: #F9FAFB; color: #9CA3AF;
+    box-shadow: none;
+  }
   .inv-check-btn:active { transform: translateY(2px); }
+
+  .inv-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .inv-meta-tag.cat-pill {
+    background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74;
+  }
+
+  /* Interactive Quests, MVP Real Balance & Sub-screen Back Pill */
+  .back-pill-btn {
+    min-height: 40px; padding: 0 13px; border-radius: 99px;
+    border: 1.5px solid #DFD3C3; background: #FAF6F0; color: #18181B;
+    font-size: 13px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .quest-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 0; border-bottom: 1px dashed #E5E7EB;
+  }
+  .quest-row:last-child { border-bottom: none; }
+  .quest-info { flex: 1; min-width: 0; }
+  .quest-title { font-size: 14.5px; font-weight: 900; color: #18181B; }
+  .quest-sub { font-size: 12px; font-weight: 700; color: #57534E; margin-top: 2px; }
+  .quest-btn {
+    min-height: 46px; min-width: 112px; padding: 0 14px; border-radius: 12px;
+    border: 2px solid #EA580C; background: #FFF7ED; color: #C2410C;
+    font-size: 13.5px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+  }
+  .quest-btn.done {
+    border-color: #16A34A; background: #DCFCE7; color: #166534;
+  }
+  .keycap.done {
+    background: #DCFCE7; color: #166534; border-color: #86EFAC; box-shadow: 0 2px 0 #86EFAC;
+  }
+  .mvp-balance-card {
+    background: #FAF6F0; border: 1.5px solid #E7DCCB; border-radius: 15px;
+    padding: 14px; margin-bottom: 10px;
+  }
+  .mvp-balance-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mvp-points-big { font-size: 26px; font-weight: 900; color: #C2410C; }
+  .honest-empty {
+    padding: 18px 12px; text-align: center; color: #57534E;
+    font-size: 14px; font-weight: 700; line-height: 1.55;
+  }
 
   .inv-empty-state {
     background: #FFFFFF; border: 2px dashed #D6C3A0; border-radius: 16px;
@@ -694,14 +743,14 @@
         <div class="level-strip">
           <div class="level-top">
             <div class="level-left">
-              <span class="lv-badge">STORE LV.2</span>
+              <span class="lv-badge" id="homeLvBadge">STORE LV.2</span>
               <span class="stage-name" data-ko="쿠마 푸드트럭" data-en="Kuma Food Truck">쿠마 푸드트럭</span>
             </div>
             <span class="points-pill" id="homePointsPill">0P</span>
           </div>
           <div class="exp-row">
-            <div class="exp-bar"><div class="exp-fill"></div></div>
-            <span class="exp-text">310/500 EXP</span>
+            <div class="exp-bar"><div class="exp-fill" id="homeExpFill"></div></div>
+            <span class="exp-text" id="homeExpText">310/500 EXP</span>
           </div>
         </div>
       </div>
@@ -719,18 +768,17 @@
       <div class="ops-hub" id="homeOpsHub"></div>
     </section>
 
-    <!-- OWNER TAB 1: ALL SHIFTS (Design 1 + 2 Skeleton) -->
+    <!-- OWNER TAB 1: ALL SHIFTS -->
     <section class="tab-panel" id="panel-shifts">
       <div class="skeleton-header">
-        <h2 data-ko="📅 전체 시프트 · 크루 관리" data-en="📅 All Shifts & Crew">📅 전체 시프트 · 크루 관리</h2>
-        <span class="design-tag">Design 1 + 2</span>
+        <h2 data-ko="🕒 전체 시프트 · 크루 관리" data-en="🕒 All Shifts &amp; Crew">🕒 전체 시프트 · 크루 관리</h2>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="오늘의 크루 상태" data-en="Today's Crew Status">오늘의 크루 상태</span><span class="pill ok">16 Crew</span></h3>
-        <div class="list-row"><strong>TK (Manager · Fryer)</strong><span class="pill ok">Online · 주방</span></div>
-        <div class="list-row"><strong>Woong (Kitchen Lead)</strong><span class="pill ok">Online · 주방</span></div>
-        <div class="list-row"><strong>Nate (Drink Bar · Hall)</strong><span class="pill ok">Online · 홀</span></div>
-        <div class="list-row"><strong>Cady (Drink Bar · POS)</strong><span class="pill ok">Online · 홀</span></div>
+        <h3>
+          <span data-ko="오늘의 크루 출근 현황" data-en="Today's Crew Status">오늘의 크루 출근 현황</span>
+          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
+        </h3>
+        <div class="honest-empty" data-ko="아직 연결된 실시간 출근 기록이 없습니다. 실제 근무표·출근 데이터가 연동되면 여기에 표시됩니다." data-en="No live shift check-in data connected yet. Real crew schedules and check-ins will appear here once connected.">아직 연결된 실시간 출근 기록이 없습니다. 실제 근무표·출근 데이터가 연동되면 여기에 표시됩니다.</div>
       </div>
     </section>
 
@@ -739,7 +787,7 @@
       <div class="inv-header">
         <div>
           <h2 id="invHeaderTitle">📦 재고 확인 · 4개 벤더 발주</h2>
-          <div class="inv-header-sub" id="invHeaderSub">실제 수량을 입력하면 부족 품목이 벤더별로 자동 정리됩니다</div>
+          <div class="inv-header-sub" id="invHeaderSub">실제 수량을 입력하면 최소수량 미만 품목이 벤더별로 자동 정리됩니다</div>
         </div>
         <button class="inv-reset-btn" id="invResetBtn" onclick="openResetModal()">🗑️ 초기화</button>
       </div>
@@ -750,7 +798,8 @@
         <div class="inv-search-wrap">
           <span class="inv-search-ico">🔍</span>
           <input
-            type="search"
+            type="text"
+            inputmode="search"
             id="invSearchInput"
             class="inv-search-input"
             placeholder="품목 검색 (한글 / English)..."
@@ -767,75 +816,100 @@
       <div id="invVendorList"></div>
     </section>
 
-    <!-- OWNER TAB 3: PHOTO LOG (Design 1 + 2 Skeleton) -->
+    <!-- TAB: PHOTO LOG -->
     <section class="tab-panel" id="panel-photos">
       <div class="skeleton-header">
         <h2 data-ko="📸 4-Zone 마감 사진 로그" data-en="📸 4-Zone Photo Log">📸 4-Zone 마감 사진 로그</h2>
-        <span class="design-tag">Design 1 + 2</span>
+        <button type="button" class="back-pill-btn" onclick="openTabById(isOwner ? 'store' : 'myshift')" data-ko="← 돌아가기" data-en="← Back">← 돌아가기</button>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="구역별 사진 점검" data-en="Zone Photo Review">구역별 사진 점검</span><span class="pill warn">1 CHECK_NEEDED</span></h3>
-        <div class="list-row"><span>🧊 냉장고·창고 (Fridge)</span><span class="pill ok">OK</span></div>
-        <div class="list-row"><span>🔥 주방·튀김기 (Fryers)</span><span class="pill ok">OK</span></div>
-        <div class="list-row"><span>🧋 홀·음료바 (Prep/Bar)</span><span class="pill warn">CHECK_NEEDED</span></div>
-        <div class="list-row"><span>📦 건식 창고 (Dry)</span><span class="pill ok">OK</span></div>
+        <h3>
+          <span data-ko="구역별 사진 점검" data-en="Zone Photo Review">구역별 사진 점검</span>
+          <span class="pill" data-ko="확인 필요" data-en="Needs check">확인 필요</span>
+        </h3>
+        <div class="list-row"><span data-ko="🧊 냉장고·창고 (Fridge)" data-en="🧊 Fridge &amp; Storage">🧊 냉장고·창고 (Fridge)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
+        <div class="list-row"><span data-ko="🔥 주방·튀김기 (Fryers)" data-en="🔥 Kitchen &amp; Fryers">🔥 주방·튀김기 (Fryers)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
+        <div class="list-row"><span data-ko="🧋 홀·음료바 (Prep/Bar)" data-en="🧋 Hall &amp; Drink Bar">🧋 홀·음료바 (Prep/Bar)</span><span class="pill warn" data-ko="확인 필요" data-en="Needs check">확인 필요</span></div>
+        <div class="list-row"><span data-ko="📦 건식 창고 (Dry)" data-en="📦 Dry Storage">📦 건식 창고 (Dry)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
       </div>
     </section>
 
-    <!-- OWNER TAB 4: FRYER & SALES (Design 1 Skeleton) -->
+    <!-- OWNER TAB 4: FRYER & SALES -->
     <section class="tab-panel" id="panel-fryer">
       <div class="skeleton-header">
-        <h2 data-ko="🔥 튀김기 · 매출 정산" data-en="🔥 Fryer & Sales">🔥 튀김기 · 매출 정산</h2>
-        <span class="design-tag">Design 1</span>
+        <h2 data-ko="🔥 튀김기 · 매출 정산" data-en="🔥 Fryer &amp; Sales">🔥 튀김기 · 매출 정산</h2>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="튀김기 상태 & 정산 로그" data-en="Fryer Status & Logs">튀김기 상태 & 정산 로그</span><span class="pill ok">가동 중</span></h3>
-        <div class="list-row"><span>Fryer #1 · Corndog Oil</span><span class="pill ok">350°F OK</span></div>
-        <div class="list-row"><span>Fryer #2 · Chicken Oil</span><span class="pill ok">350°F OK</span></div>
-        <div class="list-row"><span>Shift Settlement Logs</span><span class="pill">2 Logs</span></div>
+        <h3>
+          <span data-ko="튀김기 상태 &amp; 정산 로그" data-en="Fryer Status &amp; Logs">튀김기 상태 &amp; 정산 로그</span>
+          <span class="pill" data-ko="미입력" data-en="Not entered">미입력</span>
+        </h3>
+        <div class="list-row"><span>Fryer #1 · Corndog Oil</span><span class="pill" data-ko="미입력" data-en="Not entered">미입력</span></div>
+        <div class="list-row"><span>Fryer #2 · Chicken Oil</span><span class="pill" data-ko="미입력" data-en="Not entered">미입력</span></div>
+        <div class="list-row"><span data-ko="시프트 정산 로그" data-en="Shift Settlement Logs">시프트 정산 로그</span><span class="pill" data-ko="기록 없음" data-en="No records">기록 없음</span></div>
       </div>
     </section>
 
-    <!-- STAFF TAB 1: QUESTS (Design 2 Skeleton) -->
+    <!-- STAFF TAB: QUESTS (Real Daily Point Claims) -->
     <section class="tab-panel" id="panel-quests">
       <div class="skeleton-header">
         <h2 data-ko="⚔️ 오늘의 쿠마 퀘스트" data-en="⚔️ Daily Kuma Quests">⚔️ 오늘의 쿠마 퀘스트</h2>
-        <span class="design-tag">Design 2</span>
+        <span class="points-pill" id="questsPointsPill">0P</span>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="일일 미션" data-en="Daily Missions">일일 미션</span><span class="pill">+5P ~ +25P</span></h3>
-        <div class="list-row"><span>⚡ 출근 체크인 (Clock In)</span><span class="pill ok">+5P</span></div>
-        <div class="list-row"><span>📸 4-Zone 마감 사진 업로드</span><span class="pill">+25P</span></div>
-        <div class="list-row"><span>🔥 튀김기 마감 점검</span><span class="pill">+15P</span></div>
+        <h3>
+          <span data-ko="일일 미션 (하루 1회 지급)" data-en="Daily Missions (Once per day)">일일 미션 (하루 1회 지급)</span>
+          <span class="pill" id="questsProgressPill">0/3</span>
+        </h3>
+        <div id="questsList"></div>
       </div>
     </section>
 
-    <!-- STAFF TAB 2: MY SHIFT (Design 1 Skeleton) -->
+    <!-- STAFF TAB: MY SHIFT -->
     <section class="tab-panel" id="panel-myshift">
       <div class="skeleton-header">
-        <h2 data-ko="🪪 내 근무 · 빠른 작업" data-en="🪪 My Shift & Quick Actions">🪪 내 근무 · 빠른 작업</h2>
-        <span class="design-tag">Design 1</span>
+        <h2 data-ko="🪪 내 근무 · 빠른 작업" data-en="🪪 My Shift &amp; Quick Actions">🪪 내 근무 · 빠른 작업</h2>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="스태프 52px+ 원터치 버튼" data-en="Staff 52px+ Big Buttons">스태프 52px+ 원터치 버튼</span><span class="pill ok">Ready</span></h3>
+        <h3><span data-ko="스태프 빠른 작업" data-en="Staff Quick Actions">스태프 빠른 작업</span></h3>
         <div class="big-btn-grid">
-          <button class="big-btn" onclick="openTabById('photos')">📸 4-Zone Photo</button>
-          <button class="big-btn" onclick="showToast(isEn ? '📖 Large Recipes opened!' : '📖 대용량 레시피 열림!')">📖 대용량 레시피</button>
+          <button type="button" class="big-btn" onclick="openTabById('photos')" data-ko="📸 마감 사진 체크" data-en="📸 Closing Photo Check">📸 마감 사진 체크</button>
+          <button type="button" class="big-btn" onclick="openTabById('recipes')" data-ko="🍗 레시피 / 매뉴얼" data-en="🍗 Recipes / Manual">🍗 레시피 / 매뉴얼</button>
         </div>
       </div>
     </section>
 
-    <!-- STAFF TAB 3: MVP & SHOP (Design 2 Skeleton) -->
-    <section class="tab-panel" id="panel-mvp">
+    <!-- SUB-SCREEN: RECIPES & MANUAL (Honest Placeholder) -->
+    <section class="tab-panel" id="panel-recipes">
       <div class="skeleton-header">
-        <h2 data-ko="🏆 MVP 리더보드 · 쿠마 상점" data-en="🏆 MVP Leaderboard & Shop">🏆 MVP 리더보드 · 쿠마 상점</h2>
-        <span class="design-tag">Design 2</span>
+        <h2 data-ko="🍗 레시피 · 매뉴얼" data-en="🍗 Recipes &amp; Manual">🍗 레시피 · 매뉴얼</h2>
+        <button type="button" class="back-pill-btn" onclick="openTabById(isOwner ? 'store' : 'myshift')" data-ko="← 돌아가기" data-en="← Back">← 돌아가기</button>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="주간 포인트 랭킹" data-en="Weekly Points Ranking">주간 포인트 랭킹</span><span class="pill">LV.2</span></h3>
-        <div class="list-row"><strong>🥇 TK</strong><span class="pill ok">140P</span></div>
-        <div class="list-row"><strong>🥈 Nate</strong><span class="pill">110P</span></div>
-        <div class="list-row"><strong>🥉 Cady</strong><span class="pill">60P</span></div>
+        <h3>
+          <span data-ko="대용량 프렙 레시피 · 매장 매뉴얼" data-en="Bulk Prep Recipes &amp; Store Manual">대용량 프렙 레시피 · 매장 매뉴얼</span>
+          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
+        </h3>
+        <div class="honest-empty" data-ko="레시피 준비 중입니다. 검증된 매장 레시피 데이터를 연결한 뒤 정확한 배합과 수량을 표시할 예정입니다." data-en="Recipes are coming soon. Verified store recipes and exact batch amounts will be added here once finalized.">레시피 준비 중입니다. 검증된 매장 레시피 데이터를 연결한 뒤 정확한 배합과 수량을 표시할 예정입니다.</div>
+      </div>
+    </section>
+
+    <!-- TAB: MVP & SHOP (Accessible from Both Owner & Staff) -->
+    <section class="tab-panel" id="panel-mvp">
+      <div class="skeleton-header">
+        <h2 data-ko="🏆 MVP · 포인트 &amp; 상점" data-en="🏆 MVP · Points &amp; Shop">🏆 MVP · 포인트 &amp; 상점</h2>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
+      </div>
+      <div class="sub-card">
+        <h3 data-ko="내 포인트 · 매장 레벨" data-en="My Points &amp; Store Level">내 포인트 · 매장 레벨</h3>
+        <div id="mvpBalanceBox"></div>
+      </div>
+      <div class="sub-card">
+        <h3>
+          <span data-ko="주간 포인트 랭킹" data-en="Weekly Points Ranking">주간 포인트 랭킹</span>
+          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
+        </h3>
+        <div class="honest-empty" data-ko="팀 전체 주간 랭킹은 아직 기록이 없습니다. 직원별 포인트가 집계되면 여기에 표시됩니다." data-en="No team weekly ranking records yet. Staff leaderboard standings will appear here once synced.">팀 전체 주간 랭킹은 아직 기록이 없습니다. 직원별 포인트가 집계되면 여기에 표시됩니다.</div>
       </div>
     </section>
   </main>
@@ -863,9 +937,9 @@
 
   const OWNER_TABS = [
     { id: 'store',  ico: '🏪', ko: '가상매장', en: 'Store' },
-    { id: 'shifts', ico: '📅', ko: '전체 시프트', en: 'All Shifts' },
+    { id: 'shifts', ico: '🕒', ko: '전체 시프트', en: 'All Shifts' },
     { id: 'orders', ico: '🚚', ko: '발주 관리', en: 'Orders' },
-    { id: 'photos', ico: '🖼️', ko: '사진 로그', en: 'Photos', badge: 1 },
+    { id: 'photos', ico: '🖼️', ko: '사진 로그', en: 'Photos' },
     { id: 'fryer',  ico: '🔥', ko: '튀김기/매출', en: 'Fryer/Sales' },
   ];
 
@@ -876,6 +950,140 @@
     { id: 'myshift', ico: '🪪', ko: '내 근무', en: 'My Shift' },
     { id: 'mvp',     ico: '🏆', ko: 'MVP·상점', en: 'MVP·Shop' },
   ];
+
+  /* ── Real Points, EXP, Store Level & Daily Quests (localStorage) ── */
+  const PROGRESS_STORAGE_KEY = 'flaming_kuma_progress_v1';
+  const EXP_PER_LEVEL = 500;
+
+  const DAILY_QUESTS = [
+    { id: 'clockin',     pts: 5,  ko: '✅ 출근 체크인',          en: '✅ Daily Clock In',           subKo: '하루 1회 출근 체크 시 포인트·EXP 지급', subEn: 'Earn points & EXP once per day' },
+    { id: 'photo_check', pts: 25, ko: '📸 4-Zone 마감 사진 점검', en: '📸 4-Zone Closing Photo Check', subKo: '마감 구역 사진 확인 완료 시 지급',      subEn: 'Claim after checking closing zones' },
+    { id: 'fryer_check', pts: 15, ko: '🔥 튀김기 마감 점검',      en: '🔥 Fryer Closing Check',       subKo: '튀김기 전원·오일 점검 완료 시 지급',    subEn: 'Claim after closing fryer check' },
+  ];
+
+  let progressState = { points: 0, exp: 310, level: 2, claimedByDate: {} };
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function loadProgressState() {
+    const fallback = { points: 0, exp: 310, level: 2, claimedByDate: {} };
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          fallback.points = (typeof parsed.points === 'number' && Number.isFinite(parsed.points) && parsed.points >= 0) ? Math.floor(parsed.points) : 0;
+          fallback.exp = (typeof parsed.exp === 'number' && Number.isFinite(parsed.exp) && parsed.exp >= 0) ? Math.floor(parsed.exp) : 310;
+          fallback.level = (typeof parsed.level === 'number' && Number.isFinite(parsed.level) && parsed.level >= 1) ? Math.floor(parsed.level) : 2;
+          fallback.claimedByDate = (parsed.claimedByDate && typeof parsed.claimedByDate === 'object') ? parsed.claimedByDate : {};
+        }
+      }
+    } catch (e) {}
+    progressState = fallback;
+  }
+
+  function saveProgressState() {
+    try {
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progressState));
+    } catch (e) {}
+  }
+
+  function isQuestClaimedToday(questId) {
+    const today = getTodayKey();
+    return Boolean(progressState.claimedByDate[today] && progressState.claimedByDate[today][questId]);
+  }
+
+  function claimDailyQuest(questId) {
+    const q = DAILY_QUESTS.find(item => item.id === questId);
+    if (!q) return;
+    const today = getTodayKey();
+    if (isQuestClaimedToday(questId)) {
+      showToast(isEn
+        ? `Already claimed today (${q.en})`
+        : `오늘 이미 완료한 미션입니다 (${q.ko})`);
+      return;
+    }
+    if (!progressState.claimedByDate[today]) progressState.claimedByDate[today] = {};
+    progressState.claimedByDate[today][questId] = true;
+    progressState.points += q.pts;
+    progressState.exp += q.pts;
+    while (progressState.exp >= EXP_PER_LEVEL) {
+      progressState.exp -= EXP_PER_LEVEL;
+      progressState.level += 1;
+    }
+    saveProgressState();
+    renderProgressUI();
+    renderNavAndDock();
+    showToast(isEn
+      ? `+${q.pts}P & +${q.pts} EXP earned! (Total ${progressState.points}P)`
+      : `+${q.pts}P · +${q.pts} EXP 적립 완료! (보유 ${progressState.points}P)`);
+  }
+
+  function renderProgressUI() {
+    const pct = Math.min(100, Math.round((progressState.exp / EXP_PER_LEVEL) * 100));
+    const lvText = `STORE LV.${progressState.level}`;
+    const expText = `${progressState.exp}/${EXP_PER_LEVEL} EXP`;
+    const ptsText = `${progressState.points}P`;
+
+    const homeLv = document.getElementById('homeLvBadge');
+    const homePts = document.getElementById('homePointsPill');
+    const homeExpFill = document.getElementById('homeExpFill');
+    const homeExpText = document.getElementById('homeExpText');
+    if (homeLv) homeLv.textContent = lvText;
+    if (homePts) homePts.textContent = ptsText;
+    if (homeExpFill) homeExpFill.style.width = `${pct}%`;
+    if (homeExpText) homeExpText.textContent = expText;
+
+    const qPts = document.getElementById('questsPointsPill');
+    if (qPts) qPts.textContent = ptsText;
+
+    const doneCount = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
+    const qProg = document.getElementById('questsProgressPill');
+    if (qProg) qProg.textContent = `${doneCount}/${DAILY_QUESTS.length}`;
+
+    const qList = document.getElementById('questsList');
+    if (qList) {
+      qList.innerHTML = DAILY_QUESTS.map(q => {
+        const done = isQuestClaimedToday(q.id);
+        return `
+          <div class="quest-row">
+            <div class="quest-info">
+              <div class="quest-title">${isEn ? q.en : q.ko}</div>
+              <div class="quest-sub">${isEn ? q.subEn : q.subKo}</div>
+            </div>
+            <button type="button" class="quest-btn ${done ? 'done' : ''}" onclick="claimDailyQuest('${q.id}')">
+              ${done ? (isEn ? '✅ Done' : '✅ 오늘 완료') : `+${q.pts}P ${isEn ? 'Claim' : '받기'}`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const mvpBox = document.getElementById('mvpBalanceBox');
+    if (mvpBox) {
+      mvpBox.innerHTML = `
+        <div class="mvp-balance-card">
+          <div class="mvp-balance-top">
+            <div>
+              <span class="lv-badge">${lvText}</span>
+              <span class="stage-name" style="margin-left:6px;">${isEn ? 'Kuma Food Truck' : '쿠마 푸드트럭'}</span>
+            </div>
+            <span class="mvp-points-big" id="mvpPointsValue">${ptsText}</span>
+          </div>
+          <div class="exp-row">
+            <div class="exp-bar"><div class="exp-fill" style="width:${pct}%"></div></div>
+            <span class="exp-text">${expText}</span>
+          </div>
+        </div>
+      `;
+    }
+  }
 
   /* ── Real Flaming Kuma Inventory Data (4 Vendors, 5 Categories) ── */
   const INV_STORAGE_KEY = 'flaming_kuma_inventory_v1';
@@ -962,7 +1170,7 @@
             const saved = parsed[it.id];
             if (saved && typeof saved === 'object') {
               const q = (typeof saved.qty === 'number' && Number.isFinite(saved.qty) && saved.qty >= 0) ? Math.floor(saved.qty) : null;
-              fresh[it.id] = { qty: q, checked: Boolean(saved.checked) };
+              fresh[it.id] = { qty: q, checked: q !== null && Boolean(saved.checked) };
             }
           });
         }
@@ -987,19 +1195,20 @@
 
   function isItemLow(item) {
     const st = getItemState(item.id);
-    return st.qty !== null && st.qty <= item.par;
+    return st.qty !== null && st.qty < item.par;
   }
 
   function getInvStats() {
     let low = 0, unchecked = 0, checked = 0, entered = 0;
     INV_ITEMS.forEach(it => {
       const st = getItemState(it.id);
-      if (st.qty === null) unchecked++;
-      else {
+      if (st.qty === null) {
+        unchecked++;
+      } else {
         entered++;
-        if (st.qty <= it.par) low++;
+        if (st.qty < it.par) low++;
+        if (st.checked) checked++;
       }
-      if (st.checked) checked++;
     });
     return { total: INV_ITEMS.length, low, unchecked, checked, entered };
   }
@@ -1020,6 +1229,10 @@
 
   function toggleChecked(id) {
     const st = getItemState(id);
+    if (st.qty === null) {
+      showToast(isEn ? 'Enter quantity first (− / +)' : '수량을 먼저 입력하세요 (− / + 버튼)');
+      return;
+    }
     invState[id] = { ...st, checked: !st.checked };
     saveInvState();
     renderInventory();
@@ -1065,9 +1278,9 @@
       lows.forEach(it => {
         const st = getItemState(it.id);
         const unit = isEn ? it.unitEn : it.unitKo;
-        const need = Math.max(1, it.par * 2 - st.qty);
+        const need = it.par - st.qty;
         const name = isEn ? `${it.en} (${it.ko})` : `${it.ko} (${it.en})`;
-        lines.push(`- ${name}: ${isEn ? 'Now' : '현재'} ${st.qty}${unit} / ${isEn ? 'Par' : '최소'} ${it.par}${unit} → ${isEn ? 'Order' : '권장 발주'} ${need}${unit}`);
+        lines.push(`- ${name}: ${isEn ? 'Now' : '현재'} ${st.qty}${unit} / ${isEn ? 'Par' : '최소'} ${it.par}${unit} → ${isEn ? 'Order' : '권장 발주'} +${need}${unit}`);
       });
     });
     return lines.join('\n');
@@ -1176,8 +1389,8 @@
           </div>
           <div class="inv-order-empty-msg">
             ${isEn
-              ? 'No low-stock items yet. Tap − / + below to enter actual stock counts (items at or below Par appear here automatically).'
-              : '아직 부족 품목이 없습니다. 아래 품목에서 − / + 버튼으로 실제 수량을 입력하면 최소수량 이하 품목이 벤더별로 자동 정리됩니다.'}
+              ? 'No low-stock items yet. Tap − / + below to enter actual stock counts (items below Par appear here automatically).'
+              : '아직 부족 품목이 없습니다. 아래 품목에서 − / + 버튼으로 실제 수량을 입력하면 최소수량 미만 품목이 벤더별로 자동 정리됩니다.'}
           </div>
         </div>
       `;
@@ -1194,11 +1407,11 @@
             ${lows.map(it => {
               const st = getItemState(it.id);
               const unit = isEn ? it.unitEn : it.unitKo;
-              const need = Math.max(1, it.par * 2 - st.qty);
+              const need = it.par - st.qty;
               return `
                 <div class="inv-order-line">
                   <span>${isEn ? it.en : it.ko} <small style="color:#6B7280">(${isEn ? it.ko : it.en})</small></span>
-                  <span class="inv-order-qty">${isEn ? 'Now' : '현재'} ${st.qty} / ${isEn ? 'Par' : '최소'} ${it.par} ${unit} · +${need}</span>
+                  <span class="inv-order-qty">${isEn ? 'Now' : '현재'} ${st.qty} / ${isEn ? 'Par' : '최소'} ${it.par} ${unit} · +${need}${unit}</span>
                 </div>
               `;
             }).join('')}
@@ -1222,10 +1435,10 @@
     const catMap = Object.fromEntries(INV_CATEGORIES.map(c => [c.id, c]));
     const filtered = INV_ITEMS.filter(it => {
       const st = getItemState(it.id);
-      const low = st.qty !== null && st.qty <= it.par;
+      const low = st.qty !== null && st.qty < it.par;
       if (invStatusFilter === 'low' && !low) return false;
       if (invStatusFilter === 'unchecked' && st.qty !== null) return false;
-      if (invStatusFilter === 'checked' && !st.checked) return false;
+      if (invStatusFilter === 'checked' && !(st.qty !== null && st.checked)) return false;
       if (invCatFilter !== 'all' && it.cat !== invCatFilter) return false;
       if (q) {
         const vObj = INV_VENDORS.find(v => v.id === it.vendor);
@@ -1260,13 +1473,13 @@
           </div>
           ${vItems.map(it => {
             const st = getItemState(it.id);
-            const low = st.qty !== null && st.qty <= it.par;
+            const low = st.qty !== null && st.qty < it.par;
             const unit = isEn ? it.unitEn : it.unitKo;
             const cat = catMap[it.cat];
             const cardCls = [
               'inv-item-card',
               low ? 'is-low' : '',
-              st.checked ? 'is-checked' : '',
+              (st.qty !== null && st.checked) ? 'is-checked' : '',
             ].filter(Boolean).join(' ');
 
             let statusPill;
@@ -1275,8 +1488,12 @@
             } else if (low) {
               statusPill = `<span class="inv-status-pill low">${isEn ? '⚠️ LOW' : '⚠️ 부족'}</span>`;
             } else {
-              statusPill = `<span class="inv-status-pill ok">${isEn ? 'Sufficient' : '충분'}</span>`;
+              statusPill = `<span class="inv-status-pill ok">${isEn ? 'OK' : '정상'}</span>`;
             }
+
+            const checkBtnCls = st.qty === null
+              ? 'inv-check-btn needs-qty'
+              : (st.checked ? 'inv-check-btn checked' : 'inv-check-btn');
 
             return `
               <div class="${cardCls}" data-item-id="${it.id}">
@@ -1285,7 +1502,7 @@
                     <div class="inv-item-ko">${isEn ? it.en : it.ko}</div>
                     <div class="inv-item-en">${isEn ? it.ko : it.en}</div>
                     <div class="inv-item-meta">
-                      <span class="inv-meta-tag">${cat ? cat.ico + ' ' + (isEn ? cat.en : cat.ko) : ''}</span>
+                      <span class="inv-meta-tag cat-pill">${cat ? cat.ico + ' ' + (isEn ? cat.en : cat.ko) : ''}</span>
                       <span class="inv-meta-tag">${isEn ? `Par: ${it.par} ${unit}` : `최소수량: ${it.par} ${unit}`}</span>
                     </div>
                   </div>
@@ -1302,8 +1519,8 @@
                     </div>
                     <button type="button" class="inv-qty-btn plus" aria-label="Increase ${it.en}" onclick="adjustQty('${it.id}', 1)">+</button>
                   </div>
-                  <button type="button" class="inv-check-btn ${st.checked ? 'checked' : ''}" onclick="toggleChecked('${it.id}')">
-                    ${st.checked ? (isEn ? '✅ Checked' : '✅ 확인 완료') : (isEn ? '⬜ Mark Checked' : '⬜ 확인 완료')}
+                  <button type="button" class="${checkBtnCls}" onclick="toggleChecked('${it.id}')">
+                    ${(st.qty !== null && st.checked) ? (isEn ? '✅ Checked' : '✅ 확인 완료') : (isEn ? '⬜ Mark Checked' : '⬜ 확인 완료')}
                   </button>
                 </div>
               </div>
@@ -1377,12 +1594,12 @@
 
   function renderNavAndDock() {
     const tabs = isOwner ? OWNER_TABS : STAFF_TABS;
-    if (!tabs.some(t => t.id === activeTabId)) activeTabId = 'store';
+    if (!document.getElementById('panel-' + activeTabId)) activeTabId = 'store';
 
     const stats = getInvStats();
     const nav = document.getElementById('bottomNav');
     nav.innerHTML = tabs.map(t => {
-      const badgeVal = t.id === 'orders' ? (stats.low > 0 ? stats.low : null) : t.badge;
+      const badgeVal = t.id === 'orders' ? (stats.low > 0 ? stats.low : null) : null;
       return `
         <button class="nav-item ${t.id === activeTabId ? 'active' : ''}" id="nav-${t.id}" onclick="openTabById('${t.id}')">
           <span class="nav-ico">${t.ico}${badgeVal ? `<span class="nav-badge">${badgeVal}</span>` : ''}</span>
@@ -1391,6 +1608,7 @@
       `;
     }).join('');
 
+    const clockInDone = isQuestClaimedToday('clockin');
     const dock = document.getElementById('quickDock');
     if (isOwner) {
       dock.innerHTML = `
@@ -1401,7 +1619,7 @@
     } else {
       dock.innerHTML = `
         <button type="button" class="keycap primary" onclick="openTabById('orders')"><span>${isEn ? 'Check Stock' : '재고 확인'}</span></button>
-        <button type="button" class="keycap accent" onclick="showToast(isEn ? '+5P Clocked In!' : '+5P 출근 완료!')"><span>${isEn ? 'Clock In +5P' : '출근 +5P'}</span></button>
+        <button type="button" class="keycap ${clockInDone ? 'done' : 'accent'}" id="clockInDockBtn" onclick="claimDailyQuest('clockin')"><span>${clockInDone ? (isEn ? '✅ Clocked In' : '✅ 오늘 출근 완료') : (isEn ? '✅ Clock In (+5P)' : '✅ 출근 체크 (+5P)')}</span></button>
         <button type="button" class="keycap" onclick="openTabById('mvp')"><span>${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
       `;
     }
@@ -1410,17 +1628,18 @@
       ? (isEn ? `${stats.low} Low · Order` : `부족 ${stats.low}건 · 발주`)
       : (stats.checked > 0 ? (isEn ? `Checked ${stats.checked}/${stats.total}` : `확인 ${stats.checked}/${stats.total}`) : (isEn ? 'Unchecked' : '미확인'));
 
+    const doneQuests = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
     const hub = document.getElementById('homeOpsHub');
     const opsTiles = isOwner ? [
       { title: isEn ? '4-Vendor Orders' : '재고 · 4개 벤더 발주', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
-      { title: isEn ? 'All Shifts' : '전체 시프트', badge: isEn ? 'Crew Schedule' : '크루 근무 현황', alert: false, tab: 'shifts' },
-      { title: isEn ? '4-Zone Photos' : '마감 사진 로그', badge: isEn ? 'Zone Review' : '구역별 점검', alert: false, tab: 'photos' },
-      { title: isEn ? 'Fryer · Sales' : '튀김기 · 매출', badge: isEn ? 'Daily Logs' : '상태 · 정산 로그', alert: false, tab: 'fryer' },
+      { title: isEn ? 'All Shifts' : '전체 시프트', badge: isEn ? 'Coming soon' : '준비 중', alert: false, tab: 'shifts' },
+      { title: isEn ? '4-Zone Photos' : '마감 사진 로그', badge: isEn ? 'Needs check' : '확인 필요', alert: false, tab: 'photos' },
+      { title: isEn ? 'Fryer · Sales' : '튀김기 · 매출', badge: isEn ? 'Not entered' : '미입력', alert: false, tab: 'fryer' },
     ] : [
       { title: isEn ? 'Stock Check' : '재고 · 발주 확인', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
-      { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', badge: '+5P ~ +25P', alert: false, tab: 'quests' },
-      { title: isEn ? 'My Shift' : '내 근무 · 빠른 작업', badge: isEn ? 'Shift Tools' : '시프트 작업', alert: false, tab: 'myshift' },
-      { title: isEn ? 'MVP · Shop' : 'MVP · 쿠마 상점', badge: 'LV.2 · P', alert: false, tab: 'mvp' },
+      { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
+      { title: isEn ? 'My Shift' : '내 근무 · 빠른 작업', badge: isEn ? 'Photos · Recipes' : '사진 · 레시피', alert: false, tab: 'myshift' },
+      { title: isEn ? 'MVP · Shop' : 'MVP · 쿠마 상점', badge: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
     ];
     hub.innerHTML = `
       <div class="ops-hub-head">
@@ -1446,9 +1665,11 @@
   }
 
   function openTabById(id) {
+    if (!document.getElementById('panel-' + id)) return;
     activeTabId = id;
     renderNavAndDock();
     if (id === 'orders') renderInventory();
+    if (id === 'quests' || id === 'mvp' || id === 'store') renderProgressUI();
     const scroller = document.querySelector('.main-scroll');
     if (scroller) scroller.scrollTop = 0;
   }
@@ -1458,11 +1679,12 @@
     document.getElementById('langKo').classList.toggle('active', !isEn);
     document.getElementById('langEn').classList.toggle('active', isEn);
     document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
-    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : (isEn ? 'STAFF HUB' : 'STAFF HUB');
+    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
     document.querySelectorAll('[data-ko][data-en]').forEach(el => {
       el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ko');
     });
     renderInventory();
+    renderProgressUI();
     syncHomeInventoryBadges();
     renderNavAndDock();
   }
@@ -1474,6 +1696,7 @@
     document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
     document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
     activeTabId = 'store';
+    renderProgressUI();
     renderNavAndDock();
     syncHomeInventoryBadges();
     showToast(isOwner ? (isEn ? 'Owner Mode (5 Tabs)' : '오너 모드 (5개 탭)') : (isEn ? 'Staff Mode (5 Tabs)' : '스태프 모드 (5개 탭)'));
@@ -1488,7 +1711,9 @@
     toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
+  loadProgressState();
   loadInvState();
+  renderProgressUI();
   renderInventory();
   syncHomeInventoryBadges();
   renderNavAndDock();
