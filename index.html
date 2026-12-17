@@ -1330,6 +1330,336 @@
     border-color: var(--kuma-crimson-deep); background: var(--kuma-crimson); color: #FFFFFF;
   }
 
+  /* ── Big Simple Schedule Button & Kitchen/Hall Prep+Inventory Split on Store Board ── */
+  .home-schedule-btn {
+    width: 100%;
+    min-height: 76px;
+    border-radius: 18px;
+    border: 2.5px solid var(--kuma-charcoal-deep);
+    background: linear-gradient(135deg, var(--kuma-charcoal) 0%, #272B35 65%, #342126 100%);
+    color: #FFFFFF;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 5px 0 #0F1115, 0 8px 20px rgba(21, 23, 28, 0.16);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .home-schedule-btn:hover { border-color: var(--kuma-amber); }
+  .home-schedule-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #0F1115; }
+  .home-schedule-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .home-schedule-ico {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(180deg, #F59E0B 0%, #EA580C 100%);
+    color: #FFFFFF; font-size: 24px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .home-schedule-txt { min-width: 0; }
+  .home-schedule-title {
+    font-size: 20px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.4px; line-height: 1.15;
+  }
+  .home-schedule-sub {
+    font-size: 12.5px; font-weight: 800; color: #FDE68A; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .home-schedule-cta {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border-radius: 99px;
+    background: #FFFFFF;
+    color: var(--kuma-charcoal-deep);
+    font-size: 14px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+  }
+
+  .zone-split-section { margin-bottom: 10px; }
+  .zone-split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .zone-split-card {
+    border-radius: 15px;
+    border: 2px solid var(--kuma-tile-grout);
+    background: #FFFFFF;
+    padding: 11px 12px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    box-shadow: 0 3px 0 var(--kuma-tile-grout);
+    transition: transform 0.09s ease, border-color 0.14s ease;
+  }
+  .zone-split-card:active { transform: translateY(1px); }
+  .zone-split-card.kitchen { border-left: 5px solid var(--kuma-flame); }
+  .zone-split-card.hall { border-left: 5px solid var(--kuma-moss-mid); }
+  .zone-split-card.has-alert { border-color: #DC2626; background: #FEF2F2; box-shadow: 0 3px 0 #FCA5A5; }
+  .zone-split-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .zone-split-tag {
+    font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74;
+  }
+  .zone-split-card.hall .zone-split-tag {
+    background: #ECFDF5; color: #166534; border-color: #86EFAC;
+  }
+  .zone-split-pill {
+    font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    background: #F3F4F6; color: #374151;
+  }
+  .zone-split-pill.ok { background: #DCFCE7; color: #166534; }
+  .zone-split-pill.warn { background: #FEF3C7; color: #92400E; }
+  .zone-split-pill.low { background: #DC2626; color: #FFFFFF; }
+  .zone-split-title { font-size: 15px; font-weight: 900; color: var(--kuma-ink); line-height: 1.2; }
+  .zone-split-meta { font-size: 11.5px; font-weight: 700; color: var(--kuma-muted); line-height: 1.35; }
+
+  /* ── Shared Kitchen / Hall Zone Tabs & View Mode Toggle (Prep & Inventory) ── */
+  .zone-tab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .zone-tab-btn {
+    min-height: 52px;
+    border-radius: 14px;
+    border: 2px solid var(--kuma-tile-grout);
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    padding: 7px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 13.5px;
+    font-weight: 900;
+    box-shadow: 0 3px 0 var(--kuma-tile-grout);
+    transition: transform 0.08s ease;
+  }
+  .zone-tab-btn:active { transform: translateY(1px); }
+  .zone-tab-btn .z-sub { font-size: 11px; font-weight: 800; color: var(--kuma-muted); }
+  .zone-tab-btn.active {
+    background: var(--kuma-charcoal);
+    border-color: var(--kuma-charcoal-deep);
+    color: #FFFFFF;
+    box-shadow: 0 3px 0 #09090B;
+  }
+  .zone-tab-btn.active.kitchen {
+    background: linear-gradient(180deg, #EA580C 0%, #C2410C 100%);
+    border-color: #9A3412;
+    box-shadow: 0 3px 0 #7C2D12;
+  }
+  .zone-tab-btn.active.hall {
+    background: linear-gradient(180deg, #2F6834 0%, #1F4A23 100%);
+    border-color: #143317;
+    box-shadow: 0 3px 0 #0F2912;
+  }
+  .zone-tab-btn.active .z-sub { color: #FEF08A; }
+
+  .inv-view-toggle {
+    display: flex; gap: 6px; margin-bottom: 8px;
+  }
+  .inv-view-btn {
+    flex: 1; min-height: 40px; border-radius: 11px;
+    border: 1.5px solid var(--kuma-tile-grout); background: #FAF5EC;
+    color: var(--kuma-muted); font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .inv-view-btn.active {
+    background: var(--kuma-charcoal); border-color: var(--kuma-charcoal-deep); color: #FFFFFF;
+  }
+  .inv-meta-tag.zone-kitchen { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+  .inv-meta-tag.zone-hall { background: #ECFDF5; color: #166534; border: 1px solid #86EFAC; }
+  .inv-meta-tag.loc-pill { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+  .inv-vendor-head.kitchen-sec { border-left-color: var(--kuma-flame); background: linear-gradient(90deg, #29201E 0%, #334155 100%); }
+  .inv-vendor-head.hall-sec { border-left-color: #4ADE80; background: linear-gradient(90deg, #1E2D22 0%, #27382B 100%); }
+
+  /* ── Detailed Kitchen & Hall Prep Screen (#panel-prep) ── */
+  #panel-prep, #panel-schedule { padding-bottom: 44px; }
+  .prep-bulk-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .prep-bulk-btn {
+    min-height: 42px; padding: 0 14px; border-radius: 12px;
+    border: 2px solid #15803D; background: #DCFCE7; color: #14532D;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .prep-bulk-btn.secondary {
+    border-color: var(--kuma-tile-grout); background: #FFFFFF; color: var(--kuma-ink);
+  }
+  .prep-station-box {
+    background: #FFFFFF; border: 2px solid var(--kuma-tile-grout); border-radius: 16px;
+    margin-bottom: 12px; overflow: hidden; box-shadow: 0 3px 0 var(--kuma-tile-grout);
+  }
+  .prep-station-head {
+    padding: 10px 14px; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--kuma-charcoal);
+  }
+  .prep-station-head.kitchen { background: linear-gradient(90deg, #9A3412 0%, #334155 100%); border-bottom: 3px solid var(--kuma-flame); }
+  .prep-station-head.hall { background: linear-gradient(90deg, #1F4A23 0%, #2C3E35 100%); border-bottom: 3px solid #4ADE80; }
+  .prep-station-title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+  .prep-station-cnt { font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,0.18); color: #FEF08A; }
+  .prep-item-row {
+    padding: 12px 13px; border-bottom: 1px dashed #E5DDD0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .prep-item-row:last-child { border-bottom: none; }
+  .prep-item-row.is-ready { background: #F0FDF4; }
+  .prep-item-row.is-low { background: #FEF2F2; }
+  .prep-item-info { flex: 1; min-width: 180px; }
+  .prep-item-name { font-size: 15px; font-weight: 900; color: var(--kuma-ink); line-height: 1.25; }
+  .prep-item-sub { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .prep-item-par {
+    display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 7px; background: #FEF9C3; color: #713F12; border: 1px solid #FDE047;
+  }
+  .prep-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .prep-act-btn {
+    min-height: 44px; padding: 0 12px; border-radius: 12px;
+    border: 2px solid #D1D5DB; background: #FFFFFF; color: #374151;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 0 #D1D5DB;
+  }
+  .prep-act-btn.ready.active {
+    border-color: #15803D; background: #16A34A; color: #FFFFFF; box-shadow: 0 2px 0 #14532D;
+  }
+  .prep-act-btn.low.active {
+    border-color: #B91C1C; background: #DC2626; color: #FFFFFF; box-shadow: 0 2px 0 #7F1D1D;
+  }
+
+  /* ── Interactive Store Schedule Table Screen (#panel-schedule) ── */
+  .sched-toolbar {
+    background: #FFFFFF; border: 1.5px solid var(--kuma-tile-grout); border-radius: 16px;
+    padding: 12px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(24,24,27,0.04);
+  }
+  .sched-week-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px;
+  }
+  .sched-nav-btn {
+    min-height: 40px; padding: 0 11px; border-radius: 11px;
+    border: 1.5px solid var(--kuma-tile-grout); background: #FAF5EC;
+    color: var(--kuma-ink); font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .sched-week-label { font-size: 14.5px; font-weight: 900; color: var(--kuma-charcoal); text-align: center; }
+  .sched-days-grid {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px;
+  }
+  .sched-day-btn {
+    min-height: 58px; border-radius: 12px; border: 2px solid #E5DDD0; background: #FAF6EE;
+    color: var(--kuma-ink); padding: 5px 2px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .sched-day-btn .d-name { font-size: 12.5px; font-weight: 900; }
+  .sched-day-btn .d-date { font-size: 11px; font-weight: 800; color: var(--kuma-muted); }
+  .sched-day-btn .d-cnt {
+    font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+    background: #E5E7EB; color: #374151;
+  }
+  .sched-day-btn.is-today { border-color: var(--kuma-amber); }
+  .sched-day-btn.active {
+    background: var(--kuma-charcoal); border-color: var(--kuma-charcoal-deep); color: #FFFFFF;
+    box-shadow: 0 2px 0 #09090B;
+  }
+  .sched-day-btn.active .d-date { color: #CBD5E1; }
+  .sched-day-btn.active .d-cnt { background: var(--kuma-crimson); color: #FFFFFF; }
+
+  .sched-action-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .sched-add-btn {
+    min-height: 46px; padding: 0 16px; border-radius: 13px;
+    border: 2px solid var(--kuma-crimson-deep);
+    background: linear-gradient(180deg, #CF4449 0%, var(--kuma-crimson) 100%);
+    color: #FFFFFF; font-size: 14px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 0 var(--kuma-crimson-deep);
+  }
+  .sched-card {
+    background: #FFFFFF; border: 2px solid #E5D5B5; border-radius: 15px;
+    padding: 12px 13px; margin-bottom: 9px; box-shadow: 0 3px 0 #E5D5B5;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .sched-card.zone-kitchen { border-left: 6px solid var(--kuma-flame); }
+  .sched-card.zone-hall { border-left: 6px solid var(--kuma-moss-mid); }
+  .sched-card.st-working { background: #F0FDF4; border-color: #4ADE80; border-left-width: 6px; }
+  .sched-card.st-cover { background: #FEF2F2; border-color: #FCA5A5; border-left-width: 6px; }
+  .sched-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .sched-who { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .sched-name { font-size: 16.5px; font-weight: 900; color: var(--kuma-ink); }
+  .sched-role-tag {
+    font-size: 11.5px; font-weight: 900; padding: 2px 9px; border-radius: 99px;
+  }
+  .sched-role-tag.kitchen { background: #FFF7ED; color: #C2410C; border: 1px solid #FDBA74; }
+  .sched-role-tag.hall { background: #ECFDF5; color: #166534; border: 1px solid #86EFAC; }
+  .sched-time { font-size: 14.5px; font-weight: 900; color: var(--kuma-charcoal); margin-top: 3px; }
+  .sched-station { font-size: 12.5px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .sched-card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-top: 8px; border-top: 1px dashed #E5DDD0;
+  }
+  .sched-status-btn {
+    min-height: 40px; padding: 0 13px; border-radius: 11px;
+    border: 2px solid #CBD5E1; background: #F8FAFC; color: #334155;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .sched-status-btn.working { border-color: #16A34A; background: #DCFCE7; color: #14532D; }
+  .sched-status-btn.done { border-color: #64748B; background: #E2E8F0; color: #334155; }
+  .sched-status-btn.cover { border-color: #DC2626; background: #FEE2E2; color: #991B1B; }
+  .sched-edit-btns { display: flex; gap: 6px; }
+  .sched-icon-btn {
+    min-height: 38px; padding: 0 11px; border-radius: 10px;
+    border: 1.5px solid #D1D5DB; background: #FFFFFF; color: #374151;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .sched-icon-btn.del { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+
+  .sched-week-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    background: #FFFFFF; border: 2px solid var(--kuma-tile-grout); border-radius: 15px; overflow: hidden;
+  }
+  .sched-week-table th, .sched-week-table td {
+    padding: 9px 8px; border-bottom: 1px solid #EAE0D0; text-align: left; vertical-align: top; font-size: 12.5px;
+  }
+  .sched-week-table th {
+    background: var(--kuma-charcoal); color: #FFFFFF; font-weight: 900; font-size: 12px;
+  }
+  .sched-week-table tr:last-child td { border-bottom: none; }
+  .sched-week-table tr.today-row td { background: #FFFBEB; }
+  .sched-mini-pill {
+    display: inline-block; margin: 2px 3px 2px 0; padding: 3px 7px; border-radius: 8px;
+    font-size: 11.5px; font-weight: 800; background: #F3F4F6; color: #1F2937;
+  }
+  .sched-mini-pill.kitchen { background: #FFF7ED; color: #9A3412; border: 1px solid #FED7AA; }
+  .sched-mini-pill.hall { background: #ECFDF5; color: #166534; border: 1px solid #A7F3D0; }
+
+  .sched-form-modal { max-width: 440px; max-height: 90vh; overflow-y: auto; }
+  .sched-field { margin-bottom: 11px; }
+  .sched-field label { display: block; font-size: 12.5px; font-weight: 900; color: var(--kuma-charcoal); margin-bottom: 5px; }
+  .sched-input {
+    width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 11px;
+    border: 2px solid #D6C4A8; background: #FFFFFF; font-size: 15px; font-weight: 700; color: var(--kuma-ink);
+  }
+  .sched-chip-wrap { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .sched-preset-chip {
+    padding: 6px 10px; border-radius: 99px; border: 1.5px solid #D6C4A8;
+    background: #FAF5EC; color: var(--kuma-ink); font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .sched-preset-chip.active { background: var(--kuma-charcoal); border-color: var(--kuma-charcoal-deep); color: #FFFFFF; }
+  .sched-time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
   /* ── Google Auth Gate (Re-interiored: Store #342 Crimson Mural + Charcoal Wall) ── */
   .app.auth-hidden { display: none; }
   .auth-gate {
@@ -1666,9 +1996,24 @@
 
       <div class="quad-board" id="virtualStoreBoard"></div>
 
-      <button type="button" class="home-stock-card" id="homeStockCard" onclick="openTabById('orders')">
+      <!-- BIG & SIMPLE SCHEDULE TABLE BUTTON ON STORE STATUS BOARD -->
+      <button type="button" class="home-schedule-btn" id="homeScheduleBtn" onclick="openTabById('schedule')">
+        <div class="home-schedule-left">
+          <span class="home-schedule-ico">📅</span>
+          <div class="home-schedule-txt">
+            <div class="home-schedule-title" id="homeScheduleTitle">스케줄표</div>
+            <div class="home-schedule-sub" id="homeScheduleSub">오늘 근무 현황 · 탭해서 주간/일간 근무표 관리</div>
+          </div>
+        </div>
+        <span class="home-schedule-cta" id="homeScheduleCta">열기 ›</span>
+      </button>
+
+      <!-- DETAILED KITCHEN vs HALL PREP & INVENTORY SPLIT ENTRY -->
+      <div class="zone-split-section" id="homeZoneSplitBox"></div>
+
+      <button type="button" class="home-stock-card" id="homeStockCard" onclick="openInventoryZone('all')">
         <div class="home-stock-main">
-          <div class="home-stock-kicker" data-ko="실시간 재고 · 4개 벤더 발주" data-en="LIVE INVENTORY &amp; VENDOR ORDERS">실시간 재고 · 4개 벤더 발주</div>
+          <div class="home-stock-kicker" data-ko="전체 재고 · 4개 벤더 자동 발주서" data-en="ALL INVENTORY &amp; 4-VENDOR ORDERS">전체 재고 · 4개 벤더 자동 발주서</div>
           <div class="home-stock-title" id="homeStockTitle">재고 확인 필요</div>
           <div class="home-stock-sub" id="homeStockSub">미확인 39개 · 탭해서 실제 수량을 입력하세요</div>
         </div>
@@ -1679,31 +2024,61 @@
       <div class="ops-hub" id="homeOpsHub"></div>
     </section>
 
-    <!-- OWNER TAB 1: ALL SHIFTS -->
-    <section class="tab-panel" id="panel-shifts">
-      <div class="skeleton-header">
-        <h2 data-ko="🕒 전체 시프트 · 크루 관리" data-en="🕒 All Shifts &amp; Crew">🕒 전체 시프트 · 크루 관리</h2>
+    <!-- TAB: INTERACTIVE STORE SCHEDULE TABLE (Accessible to Owner & Staff) -->
+    <section class="tab-panel" id="panel-schedule">
+      <div class="inv-header">
+        <div>
+          <h2 id="schedHeaderTitle">📅 매장 근무 스케줄표</h2>
+          <div class="inv-header-sub" id="schedHeaderSub">주방 · 홀 요일별 근무표 확인, 출근 상태 체크 및 시프트 배정</div>
+        </div>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="schedBackBtn">← 가게현황판</button>
       </div>
-      <div class="sub-card">
-        <h3>
-          <span data-ko="오늘의 크루 출근 현황" data-en="Today's Crew Status">오늘의 크루 출근 현황</span>
-          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
-        </h3>
-        <div class="honest-empty" data-ko="아직 연결된 실시간 출근 기록이 없습니다. 실제 근무표·출근 데이터가 연동되면 여기에 표시됩니다." data-en="No live shift check-in data connected yet. Real crew schedules and check-ins will appear here once connected.">아직 연결된 실시간 출근 기록이 없습니다. 실제 근무표·출근 데이터가 연동되면 여기에 표시됩니다.</div>
-      </div>
+      <div id="schedulePanelBody"></div>
     </section>
 
-    <!-- OWNER & STAFF TAB: REAL INVENTORY & VENDOR ORDERS -->
+    <!-- LEGACY OWNER SHIFTS ALIAS (Routes cleanly to Schedule) -->
+    <section class="tab-panel" id="panel-shifts">
+      <div class="skeleton-header">
+        <h2 data-ko="📅 전체 시프트 · 스케줄표" data-en="📅 All Shifts &amp; Schedule">📅 전체 시프트 · 스케줄표</h2>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 가게현황판" data-en="← Store Board">← 가게현황판</button>
+      </div>
+      <div id="shiftsAliasBody"></div>
+    </section>
+
+    <!-- TAB: DETAILED KITCHEN & HALL PREP CHECKLIST -->
+    <section class="tab-panel" id="panel-prep">
+      <div class="inv-header">
+        <div>
+          <h2 id="prepHeaderTitle">🥣 주방 · 홀 프렙 상세 체크리스트</h2>
+          <div class="inv-header-sub" id="prepHeaderSub">주방 조리 프렙(12항목)과 홀·음료바 프렙(10항목)을 파트별로 점검하세요</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="prepBackBtn">← 가게현황판</button>
+          <button type="button" class="inv-reset-btn" id="prepResetBtn" onclick="resetPrepChecklist()">🗑️ 초기화</button>
+        </div>
+      </div>
+      <div class="zone-tab-bar" id="prepZoneTabs"></div>
+      <div class="inv-summary-grid" id="prepSummaryGrid"></div>
+      <div class="prep-bulk-bar" id="prepBulkBar"></div>
+      <div id="prepStationList"></div>
+    </section>
+
+    <!-- OWNER & STAFF TAB: REAL INVENTORY & VENDOR ORDERS (SPLIT BY KITCHEN & HALL) -->
     <section class="tab-panel" id="panel-orders">
       <div class="inv-header">
         <div>
-          <h2 id="invHeaderTitle">📦 재고 확인 · 4개 벤더 발주</h2>
-          <div class="inv-header-sub" id="invHeaderSub">실제 수량을 입력하면 최소수량 미만 품목이 벤더별로 자동 정리됩니다</div>
+          <h2 id="invHeaderTitle">📦 주방 · 홀 인벤토리 &amp; 4벤더 발주</h2>
+          <div class="inv-header-sub" id="invHeaderSub">주방(24품목) · 홀/음료바(15품목) 세부 파트별 수량 확인 및 자동 발주</div>
         </div>
-        <button class="inv-reset-btn" id="invResetBtn" onclick="openResetModal()">🗑️ 초기화</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="invBackHomeBtn">← 현황판</button>
+          <button class="inv-reset-btn" id="invResetBtn" onclick="openResetModal()">🗑️ 초기화</button>
+        </div>
       </div>
 
+      <div class="zone-tab-bar" id="invZoneTabs"></div>
       <div class="inv-summary-grid" id="invSummary"></div>
+      <div class="inv-view-toggle" id="invViewToggle"></div>
 
       <div class="inv-sticky-bar">
         <div class="inv-search-wrap">
@@ -1782,8 +2157,10 @@
         <h2 data-ko="🪪 내 근무 · 빠른 작업" data-en="🪪 My Shift &amp; Quick Actions">🪪 내 근무 · 빠른 작업</h2>
       </div>
       <div class="sub-card">
-        <h3><span data-ko="스태프 빠른 작업" data-en="Staff Quick Actions">스태프 빠른 작업</span></h3>
+        <h3><span data-ko="근무표 · 프렙 · 빠른 작업" data-en="Schedule · Prep · Quick Actions">근무표 · 프렙 · 빠른 작업</span></h3>
         <div class="big-btn-grid">
+          <button type="button" class="big-btn" onclick="openTabById('schedule')" data-ko="📅 매장 스케줄표" data-en="📅 Store Schedule">📅 매장 스케줄표</button>
+          <button type="button" class="big-btn" onclick="openPrepZone('all')" data-ko="🥣 주방 · 홀 프렙" data-en="🥣 Kitchen · Hall Prep">🥣 주방 · 홀 프렙</button>
           <button type="button" class="big-btn" onclick="openTabById('photos')" data-ko="📸 마감 사진 체크" data-en="📸 Closing Photo Check">📸 마감 사진 체크</button>
           <button type="button" class="big-btn" onclick="openTabById('recipes')" data-ko="🍗 레시피 / 매뉴얼" data-en="🍗 Recipes / Manual">🍗 레시피 / 매뉴얼</button>
         </div>
@@ -1841,6 +2218,13 @@
   </div>
 </div>
 
+<div class="inv-modal-backdrop" id="scheduleModal" onclick="if(event.target===this)closeScheduleModal()">
+  <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="schedModalTitle">
+    <h3 id="schedModalTitle">📅 근무 시프트 추가</h3>
+    <div id="schedModalBody"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
   let isEn = false;
@@ -1848,19 +2232,19 @@
   let activeTabId = 'store';
 
   const OWNER_TABS = [
-    { id: 'store',  ico: '🏪', ko: '가상매장', en: 'Store' },
-    { id: 'shifts', ico: '🕒', ko: '전체 시프트', en: 'All Shifts' },
-    { id: 'orders', ico: '🚚', ko: '발주 관리', en: 'Orders' },
-    { id: 'photos', ico: '🖼️', ko: '사진 로그', en: 'Photos' },
-    { id: 'fryer',  ico: '🔥', ko: '튀김기/매출', en: 'Fryer/Sales' },
+    { id: 'store',    ico: '🏪', ko: '가상매장', en: 'Store' },
+    { id: 'schedule', ico: '📅', ko: '스케줄표', en: 'Schedule' },
+    { id: 'prep',     ico: '🥣', ko: '프렙관리', en: 'Prep' },
+    { id: 'orders',   ico: '📦', ko: '인벤토리', en: 'Inventory' },
+    { id: 'fryer',    ico: '🔥', ko: '튀김기/매출', en: 'Fryer/Sales' },
   ];
 
   const STAFF_TABS = [
-    { id: 'store',   ico: '🏪', ko: '가상매장', en: 'Store' },
-    { id: 'orders',  ico: '📦', ko: '재고·발주', en: 'Stock' },
-    { id: 'quests',  ico: '⚔️', ko: '퀘스트', en: 'Quests' },
-    { id: 'myshift', ico: '🪪', ko: '내 근무', en: 'My Shift' },
-    { id: 'mvp',     ico: '🏆', ko: 'MVP·상점', en: 'MVP·Shop' },
+    { id: 'store',    ico: '🏪', ko: '가상매장', en: 'Store' },
+    { id: 'schedule', ico: '📅', ko: '스케줄표', en: 'Schedule' },
+    { id: 'prep',     ico: '🥣', ko: '프렙체크', en: 'Prep' },
+    { id: 'orders',   ico: '📦', ko: '인벤토리', en: 'Inventory' },
+    { id: 'quests',   ico: '⚔️', ko: '퀘스트', en: 'Quests' },
   ];
 
   /* ── Real Points, EXP, Store Level & Daily Quests (localStorage + Supabase Sync) ── */
@@ -1986,7 +2370,7 @@
           <div class="mvp-balance-top">
             <div>
               <span class="lv-badge">${lvText}</span>
-              <span class="stage-name" style="margin-left:6px;">${isEn ? 'Kuma Food Truck' : '쿠마 푸드트럭'}</span>
+              <span class="stage-name" style="margin-left:6px;">${isEn ? 'Kuma Store #342' : '쿠마 스토어 #342'}</span>
             </div>
             <span class="mvp-points-big" id="mvpPointsValue">${ptsText}</span>
           </div>
@@ -1999,7 +2383,7 @@
     }
   }
 
-  /* ── Real Flaming Kuma Inventory Data (4 Vendors, 5 Categories) ── */
+  /* ── Real Flaming Kuma Inventory Data (Split in Detail: Kitchen 24 vs Hall 15) ── */
   const INV_STORAGE_KEY = 'flaming_kuma_inventory_v1';
 
   const INV_VENDORS = [
@@ -2009,67 +2393,79 @@
     { id: 'boba',  ico: '🧋', name: 'Bubble Tea Supply' },
   ];
 
-  const INV_CATEGORIES = [
-    { id: 'all',     ico: '📋', ko: '전체 카테고리', en: 'All Categories' },
-    { id: 'chicken', ico: '🍗', ko: '닭·튀김',       en: 'Chicken & Fry' },
-    { id: 'batter',  ico: '🌾', ko: '튀김가루·배터', en: 'Batter & Flour' },
-    { id: 'sauce',   ico: '🌶️', ko: '소스·양념',     en: 'Sauces & Spices' },
-    { id: 'drink',   ico: '🧋', ko: '음료·버블티',   en: 'Drinks & Boba' },
-    { id: 'pack',    ico: '📦', ko: '포장·소모품',   en: 'Packaging' },
+  // Detailed Kitchen (4) & Hall (3) Inventory Sub-Sections
+  const INV_SECTIONS = [
+    { id: 'k_protein', zone: 'kitchen', ico: '🍗', ko: '주방 · 육류/치즈/냉동튀김', en: 'Kitchen · Meats, Cheese & Fry', shelfKo: '워크인 냉장·냉동', shelfEn: 'Walk-in Cooler/Freezer' },
+    { id: 'k_batter',  zone: 'kitchen', ico: '🌾', ko: '주방 · 반죽/파우더/시즈닝', en: 'Kitchen · Batter, Flour & Spice', shelfKo: '주방 건식 파우더 선반', shelfEn: 'Kitchen Dry Rack' },
+    { id: 'k_sauce',   zone: 'kitchen', ico: '🌶️', ko: '주방 · 조리용 소스/베이스', en: 'Kitchen · Cooking Sauces', shelfKo: '주방 소스렉 · 콜드웰', shelfEn: 'Kitchen Sauce Rack' },
+    { id: 'k_fryer',   zone: 'kitchen', ico: '🔥', ko: '주방 · 튀김유/조리 소모품', en: 'Kitchen · Fryer Oil & Line Supplies', shelfKo: '튀김라인 하부 · 트레이대', shelfEn: 'Fryer Station Under-shelf' },
+    { id: 'h_cold',    zone: 'hall',    ico: '🥛', ko: '홀 · 음료바 냉장/유제품/과일', en: 'Hall · Bar Dairy & Frozen Fruit', shelfKo: '홀 음료바 언더카운터 냉장', shelfEn: 'Bar Under-counter Fridge' },
+    { id: 'h_boba',    zone: 'hall',    ico: '🧋', ko: '홀 · 보바/찻잎/파우더/시럽', en: 'Hall · Boba, Tea, Powders & Syrups', shelfKo: '홀 버블티 제조 선반', shelfEn: 'Hall Boba Bar Shelf' },
+    { id: 'h_pack',    zone: 'hall',    ico: '🛍️', ko: '홀 · 컵/빨대/포장/카운터 비품', en: 'Hall · Cups, To-Go & Counter Pack', shelfKo: '픽업바 · 카운터 하부', shelfEn: 'Pickup Counter & Cabinet' },
   ];
 
   const INV_ITEMS = [
-    // ── Gordon Food Service (GFS) ──
-    { id: 'chicken-tender',   ko: '치킨 텐더',         en: 'Chicken Tenderloin',       unitKo: '박스', unitEn: 'case', par: 3, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'fryer-oil',        ko: '튀김유 (35lb)',     en: 'Fryer Oil (35lb JIB)',     unitKo: '통',   unitEn: 'jug',  par: 4, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'french-fries',     ko: '냉동 감자튀김',     en: 'Frozen French Fries',      unitKo: '박스', unitEn: 'case', par: 3, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'sweet-potato',     ko: '냉동 고구마튀김',   en: 'Frozen Sweet Potato Fries',unitKo: '박스', unitEn: 'case', par: 2, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'chicken-bun',      ko: '치킨 샌드위치 번',  en: 'Brioche Chicken Bun',      unitKo: '팩',   unitEn: 'pack', par: 4, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'corndog-sticks',   ko: '핫도그 나무 막대',  en: 'Corn Dog Wooden Sticks',   unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'gfs',   cat: 'chicken' },
-    { id: 'tempura-mix',      ko: '튀김가루 (템푸라)', en: 'Tempura Batter Mix (5lb)', unitKo: '박스', unitEn: 'box',  par: 3, vendor: 'gfs',   cat: 'batter'  },
-    { id: 'panko',            ko: '빵가루 (판코)',     en: 'Panko Breadcrumbs',        unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'gfs',   cat: 'batter'  },
-    { id: 'ap-flour',         ko: '중력분 밀가루',     en: 'All-Purpose Flour',        unitKo: '봉',   unitEn: 'bag',  par: 2, vendor: 'gfs',   cat: 'batter'  },
-    { id: 'mayo-heavy',       ko: '업소용 마요네즈',   en: 'Heavy Duty Mayonnaise',    unitKo: '통',   unitEn: 'jug',  par: 2, vendor: 'gfs',   cat: 'sauce'   },
-    { id: 'buffalo-sauce',    ko: '버팔로 핫소스',     en: 'Buffalo Hot Sauce',        unitKo: '통',   unitEn: 'jug',  par: 2, vendor: 'gfs',   cat: 'sauce'   },
-    { id: 'bbq-sauce',        ko: 'BBQ 소스',          en: 'BBQ Sauce',                unitKo: '통',   unitEn: 'jug',  par: 2, vendor: 'gfs',   cat: 'sauce'   },
-    { id: 'ranch-dressing',   ko: '버터밀크 랜치',     en: 'Buttermilk Ranch',         unitKo: '통',   unitEn: 'jug',  par: 2, vendor: 'gfs',   cat: 'sauce'   },
-    { id: 'grease-paper',     ko: '기름종이 (트레이용)',en: 'Greaseproof Liner Paper', unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'gfs',   cat: 'pack'    },
-    { id: 'oil-filter-paper', ko: '튀김기 오일 필터지',en: 'Fryer Oil Filter Paper',   unitKo: '박스', unitEn: 'box',  par: 1, vendor: 'gfs',   cat: 'pack'    },
+    // ── KITCHEN INVENTORY (24 Items across 4 Kitchen Sub-Sections) ──
+    // 1) k_protein: 워크인 냉장·냉동 (육류·치즈·냉동튀김·번)
+    { id: 'chicken-tender',   ko: '치킨 텐더',            en: 'Chicken Tenderloin',        unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉동', locEn: 'Walk-in Freezer' },
+    { id: 'mozzarella',       ko: '모차렐라 치즈 블록',   en: 'Mozzarella Cheese Block',   unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'sams',  zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler' },
+    { id: 'beef-sausage',     ko: '소고기 핫도그 소시지', en: 'All-Beef Hot Dog Sausage',  unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'sams',  zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler' },
+    { id: 'french-fries',     ko: '냉동 감자튀김',        en: 'Frozen French Fries',       unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer' },
+    { id: 'sweet-potato',     ko: '냉동 고구마튀김',      en: 'Frozen Sweet Potato Fries', unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer' },
+    { id: 'chicken-bun',      ko: '치킨 샌드위치 번',     en: 'Brioche Chicken Bun',       unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '주방 번 렉',  locEn: 'Kitchen Bun Rack' },
 
-    // ── Sam's Club · Costco ──
-    { id: 'mozzarella',       ko: '모차렐라 치즈 블록',en: 'Mozzarella Cheese Block',  unitKo: '팩',   unitEn: 'pack', par: 4, vendor: 'sams',  cat: 'chicken' },
-    { id: 'beef-sausage',     ko: '소고기 핫도그 소시지',en: 'All-Beef Hot Dog Sausage',unitKo: '팩',  unitEn: 'pack', par: 4, vendor: 'sams',  cat: 'chicken' },
-    { id: 'cheddar-sauce',    ko: '체다 치즈 소스',    en: 'Cheddar Cheese Sauce',     unitKo: '캔',   unitEn: 'can',  par: 3, vendor: 'sams',  cat: 'sauce'   },
-    { id: 'whole-milk',       ko: '우유 (갤런)',       en: 'Whole Milk (Gallon)',      unitKo: '통',   unitEn: 'gal',  par: 6, vendor: 'sams',  cat: 'drink'   },
-    { id: 'frozen-fruit',     ko: '냉동 딸기·망고',    en: 'Frozen Strawberry & Mango',unitKo: '봉',   unitEn: 'bag',  par: 4, vendor: 'sams',  cat: 'drink'   },
-    { id: 'lemonade-mix',     ko: '레모네이드 파우더', en: 'Lemonade Powder Mix',      unitKo: '통',   unitEn: 'tub',  par: 3, vendor: 'sams',  cat: 'drink'   },
-    { id: 'sauce-cups-2oz',   ko: '2oz 소스컵 + 뚜껑', en: '2oz Sauce Cups & Lids',    unitKo: '슬리브',unitEn: 'sleeve',par: 4, vendor: 'sams', cat: 'pack'   },
-    { id: 'napkins',          ko: '냅킨',              en: 'Dispenser Napkins',        unitKo: '박스', unitEn: 'case', par: 2, vendor: 'sams',  cat: 'pack'    },
-    { id: 'customer-bags',    ko: '손님용 포장 봉투',  en: 'Customer Takeout Bags',    unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'sams',  cat: 'pack'    },
+    // 2) k_batter: 주방 건식 파우더 선반 (반죽·가루·시즈닝)
+    { id: 'corndog-mix',      ko: '한국식 핫도그 믹스',   en: 'Korean Corn Dog Mix',       unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
+    { id: 'tempura-mix',      ko: '튀김가루 (템푸라)',    en: 'Tempura Batter Mix (5lb)',  unitKo: '박스', unitEn: 'box',    par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
+    { id: 'panko',            ko: '빵가루 (판코)',        en: 'Panko Breadcrumbs',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '코팅 테이블 하부', locEn: 'Breading Table' },
+    { id: 'ap-flour',         ko: '중력분 밀가루',        en: 'All-Purpose Flour',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
+    { id: 'potato-starch',    ko: '감자 전분',            en: 'Potato Starch',             unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
+    { id: 'nashville-spice',  ko: '내슈빌 시즈닝 파우더', en: 'Nashville Hot Seasoning',   unitKo: '봉',   unitEn: 'bag',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '핫치킨 양념선반', locEn: 'Spice Shelf' },
 
-    // ── H-Mart · Korean Grocery ──
-    { id: 'potato-starch',    ko: '감자 전분',         en: 'Potato Starch',            unitKo: '봉',   unitEn: 'bag',  par: 4, vendor: 'hmart', cat: 'batter'  },
-    { id: 'corndog-mix',      ko: '한국식 핫도그 믹스',en: 'Korean Corn Dog Mix',      unitKo: '봉',   unitEn: 'bag',  par: 4, vendor: 'hmart', cat: 'batter'  },
-    { id: 'nashville-spice',  ko: '내슈빌 시즈닝 파우더',en: 'Nashville Hot Seasoning',unitKo: '봉',   unitEn: 'bag',  par: 3, vendor: 'hmart', cat: 'batter'  },
-    { id: 'soy-sauce',        ko: '진간장 (소스 베이스)',en: 'Korean Soy Sauce',       unitKo: '통',   unitEn: 'jug',  par: 2, vendor: 'hmart', cat: 'sauce'   },
-    { id: 'sriracha',         ko: '스리라차 소스',     en: 'Sriracha Chili Sauce',     unitKo: '병',   unitEn: 'btl',  par: 3, vendor: 'hmart', cat: 'sauce'   },
-    { id: 'sweet-chili',      ko: '스위트 칠리 소스',  en: 'Sweet Chili Sauce',        unitKo: '병',   unitEn: 'btl',  par: 3, vendor: 'hmart', cat: 'sauce'   },
-    { id: 'condensed-milk',   ko: '연유',              en: 'Sweetened Condensed Milk', unitKo: '캔',   unitEn: 'can',  par: 4, vendor: 'hmart', cat: 'drink'   },
+    // 3) k_sauce: 주방 조리용 소스·베이스 (소스렉·콜드웰)
+    { id: 'mayo-heavy',       ko: '업소용 마요네즈',      en: 'Heavy Duty Mayonnaise',     unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'buffalo-sauce',    ko: '버팔로 핫소스',        en: 'Buffalo Hot Sauce',         unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'bbq-sauce',        ko: 'BBQ 소스',             en: 'BBQ Sauce',                 unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'ranch-dressing',   ko: '버터밀크 랜치',        en: 'Buttermilk Ranch',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '워크인 냉장 소스', locEn: 'Cooler Sauce Shelf' },
+    { id: 'cheddar-sauce',    ko: '체다 치즈 소스',       en: 'Cheddar Cheese Sauce',      unitKo: '캔',   unitEn: 'can',    par: 3, vendor: 'sams',  zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 치즈워머 옆', locEn: 'Warmer Shelf' },
+    { id: 'soy-sauce',        ko: '진간장 (소스 베이스)', en: 'Korean Soy Sauce',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'sriracha',         ko: '스리라차 소스',        en: 'Sriracha Chili Sauce',      unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'sweet-chili',      ko: '스위트 칠리 소스',     en: 'Sweet Chili Sauce',         unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
 
-    // ── Bubble Tea Supply ──
-    { id: 'tapioca-boba',     ko: '타피오카 보바 펄',  en: 'Black Tapioca Boba Pearls',unitKo: '봉',   unitEn: 'bag',  par: 4, vendor: 'boba',  cat: 'drink'   },
-    { id: 'oolong-tea',       ko: '우롱 찻잎',         en: 'Oolong Tea Leaves',        unitKo: '봉',   unitEn: 'bag',  par: 2, vendor: 'boba',  cat: 'drink'   },
-    { id: 'matcha-powder',    ko: '말차 가루',         en: 'Matcha Green Tea Powder',  unitKo: '봉',   unitEn: 'bag',  par: 2, vendor: 'boba',  cat: 'drink'   },
-    { id: 'taro-powder',      ko: '타로 농축 파우더',  en: 'Taro Milk Tea Powder',     unitKo: '봉',   unitEn: 'bag',  par: 2, vendor: 'boba',  cat: 'drink'   },
-    { id: 'fruit-syrups',     ko: '과일 시럽 (망고·딸기 등)',en: 'Fruit Syrups (Mango/Berry)',unitKo: '병',unitEn: 'btl',par: 3, vendor: 'boba',  cat: 'drink'   },
-    { id: 'boba-cups-lids',   ko: '버블티 컵 + 리드',  en: 'Bubble Tea Cups & Lids',   unitKo: '박스', unitEn: 'case', par: 2, vendor: 'boba',  cat: 'pack'    },
-    { id: 'boba-straws',      ko: '보바 굵은 빨대',    en: 'Jumbo Boba Straws',        unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'boba',  cat: 'pack'    },
-    { id: 'cup-carriers',     ko: '음료 컵 캐리어',    en: 'Drink Cup Carriers',       unitKo: '박스', unitEn: 'box',  par: 2, vendor: 'boba',  cat: 'pack'    },
+    // 4) k_fryer: 튀김유·주방 조리 소모품
+    { id: 'fryer-oil',        ko: '튀김유 (35lb)',        en: 'Fryer Oil (35lb JIB)',      unitKo: '통',   unitEn: 'jug',    par: 4, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 옆 오일존', locEn: 'Fryer Oil Zone' },
+    { id: 'oil-filter-paper', ko: '튀김기 오일 필터지',   en: 'Fryer Oil Filter Paper',    unitKo: '박스', unitEn: 'box',    par: 1, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 하부 선반', locEn: 'Under Fryer Rack' },
+    { id: 'corndog-sticks',   ko: '핫도그 나무 막대',     en: 'Corn Dog Wooden Sticks',    unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '꼬치 작업대',     locEn: 'Skewer Prep Table' },
+    { id: 'grease-paper',     ko: '기름종이 (트레이용)',  en: 'Greaseproof Liner Paper',   unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '패스 테이블',     locEn: 'Hot Pass Shelf' },
+
+    // ── HALL & DRINK BAR INVENTORY (15 Items across 3 Hall Sub-Sections) ──
+    // 5) h_cold: 홀 음료바 냉장·유제품·과일
+    { id: 'whole-milk',       ko: '우유 (갤런)',          en: 'Whole Milk (Gallon)',       unitKo: '통',   unitEn: 'gal',    par: 6, vendor: 'sams',  zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉장고', locEn: 'Drink Bar Fridge' },
+    { id: 'condensed-milk',   ko: '연유',                 en: 'Sweetened Condensed Milk',  unitKo: '캔',   unitEn: 'can',    par: 4, vendor: 'hmart', zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 하부장', locEn: 'Drink Bar Cabinet' },
+    { id: 'frozen-fruit',     ko: '냉동 딸기·망고',       en: 'Frozen Strawberry & Mango', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'sams',  zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉동칸', locEn: 'Bar Freezer' },
+
+    // 6) h_boba: 홀 보바·찻잎·파우더·시럽
+    { id: 'tapioca-boba',     ko: '타피오카 보바 펄',     en: 'Black Tapioca Boba Pearls', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '보바 쿠커 선반', locEn: 'Boba Cooker Shelf' },
+    { id: 'oolong-tea',       ko: '우롱 찻잎',            en: 'Oolong Tea Leaves',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '티 브루잉 존',   locEn: 'Tea Brew Zone' },
+    { id: 'matcha-powder',    ko: '말차 가루',            en: 'Matcha Green Tea Powder',   unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
+    { id: 'taro-powder',      ko: '타로 농축 파우더',     en: 'Taro Milk Tea Powder',      unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
+    { id: 'lemonade-mix',     ko: '레모네이드 파우더',    en: 'Lemonade Powder Mix',       unitKo: '통',   unitEn: 'tub',    par: 3, vendor: 'sams',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
+    { id: 'fruit-syrups',     ko: '과일 시럽 (망고·딸기 등)', en: 'Fruit Syrups (Mango/Berry)', unitKo: '병', unitEn: 'btl',  par: 3, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 시럽 펌프대', locEn: 'Syrup Pump Rail' },
+
+    // 7) h_pack: 홀 컵·빨대·포장·카운터 소모품
+    { id: 'boba-cups-lids',   ko: '버블티 컵 + 리드',     en: 'Bubble Tea Cups & Lids',    unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '음료바 컵 디스펜서', locEn: 'Cup Dispenser' },
+    { id: 'boba-straws',      ko: '보바 굵은 빨대',       en: 'Jumbo Boba Straws',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 빨대통',     locEn: 'Pickup Straw Bin' },
+    { id: 'cup-carriers',     ko: '음료 컵 캐리어',       en: 'Drink Cup Carriers',        unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 하부',       locEn: 'Under Pickup Counter' },
+    { id: 'sauce-cups-2oz',   ko: '2oz 소스컵 + 뚜껑',    en: '2oz Sauce Cups & Lids',     unitKo: '슬리브', unitEn: 'sleeve', par: 4, vendor: 'sams', zone: 'hall',    subCat: 'h_pack',    locKo: '픽업 소스 소분대', locEn: 'Portion Cup Station' },
+    { id: 'napkins',          ko: '냅킨',                 en: 'Dispenser Napkins',         unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'sams',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 · 홀 테이블', locEn: 'Pickup & Dining' },
+    { id: 'customer-bags',    ko: '손님용 포장 봉투',     en: 'Customer Takeout Bags',     unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'sams',  zone: 'hall',    subCat: 'h_pack',    locKo: '포장 카운터 하부', locEn: 'To-Go Counter' },
   ];
 
   let invState = {}; // { [itemId]: { qty: number | null, checked: boolean } }
+  let invZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
+  let invGroupMode = 'section'; // 'section' (detailed Kitchen/Hall parts) | 'vendor' (4 vendors)
   let invStatusFilter = 'all'; // 'all' | 'low' | 'unchecked' | 'checked'
-  let invCatFilter = 'all';
+  let invCatFilter = 'all'; // 'all' or subCat id
   let invSearchQuery = '';
 
   function loadInvState() {
@@ -2089,18 +2485,14 @@
           });
         }
       }
-    } catch (e) {
-      // Ignore storage read errors and start unchecked
-    }
+    } catch (e) {}
     invState = fresh;
   }
 
   function saveInvState() {
     try {
       localStorage.setItem(INV_STORAGE_KEY, JSON.stringify(invState));
-    } catch (e) {
-      // Ignore storage quota errors
-    }
+    } catch (e) {}
   }
 
   function getItemState(id) {
@@ -2112,9 +2504,11 @@
     return st.qty !== null && st.qty < item.par;
   }
 
-  function getInvStats() {
+  function getInvStats(zoneFilter) {
+    const targetZone = zoneFilter || 'all';
+    const subset = targetZone === 'all' ? INV_ITEMS : INV_ITEMS.filter(it => it.zone === targetZone);
     let low = 0, unchecked = 0, checked = 0, entered = 0;
-    INV_ITEMS.forEach(it => {
+    subset.forEach(it => {
       const st = getItemState(it.id);
       if (st.qty === null) {
         unchecked++;
@@ -2124,7 +2518,7 @@
         if (st.checked) checked++;
       }
     });
-    return { total: INV_ITEMS.length, low, unchecked, checked, entered };
+    return { total: subset.length, low, unchecked, checked, entered };
   }
 
   function adjustQty(id, delta) {
@@ -2157,6 +2551,23 @@
     queueInventorySync(id);
   }
 
+  function setInvZoneFilter(zone) {
+    invZoneFilter = zone || 'all';
+    invCatFilter = 'all';
+    renderInventory();
+  }
+
+  function openInventoryZone(zone) {
+    invZoneFilter = zone || 'all';
+    invCatFilter = 'all';
+    openTabById('orders');
+  }
+
+  function setInvGroupMode(mode) {
+    invGroupMode = mode === 'vendor' ? 'vendor' : 'section';
+    renderInventory();
+  }
+
   function setStatusFilter(status) {
     invStatusFilter = (invStatusFilter === status && status !== 'all') ? 'all' : status;
     renderInventory();
@@ -2169,8 +2580,18 @@
 
   function onInvSearch(val) {
     invSearchQuery = val || '';
+    const trimmed = invSearchQuery.trim().toLowerCase();
+    if (trimmed) {
+      // Ensure barcode scanner Go-To-Item always reveals the item even if another zone/subCat tab was active
+      const exactItem = INV_ITEMS.find(it => it.en.toLowerCase() === trimmed || it.ko.toLowerCase() === trimmed);
+      if (exactItem) {
+        if (invZoneFilter !== 'all' && invZoneFilter !== exactItem.zone) invZoneFilter = 'all';
+        if (invCatFilter !== 'all' && invCatFilter !== exactItem.subCat) invCatFilter = 'all';
+        invStatusFilter = 'all';
+      }
+    }
     const clearBtn = document.getElementById('invSearchClear');
-    if (clearBtn) clearBtn.classList.toggle('show', invSearchQuery.trim().length > 0);
+    if (clearBtn) clearBtn.classList.toggle('show', trimmed.length > 0);
     renderInventory();
   }
 
@@ -2183,13 +2604,17 @@
     onInvSearch('');
   }
 
-  function buildOrderText(vendorId) {
+  function buildOrderText(vendorId, zoneOpt) {
+    const zf = zoneOpt || invZoneFilter || 'all';
     const vendors = vendorId ? INV_VENDORS.filter(v => v.id === vendorId) : INV_VENDORS;
     const lines = [];
-    const header = isEn ? '[Flaming Kuma Order List]' : '[Flaming Kuma 발주 목록]';
+    const zoneTitle = zf === 'kitchen'
+      ? (isEn ? ' (Kitchen)' : ' (🔥 주방)')
+      : (zf === 'hall' ? (isEn ? ' (Hall & Bar)' : ' (🏪 홀·음료바)') : '');
+    const header = (isEn ? '[Flaming Kuma #342 Order List' : '[Flaming Kuma #342 발주 목록') + zoneTitle + ']';
     lines.push(header);
     vendors.forEach(v => {
-      const lows = INV_ITEMS.filter(it => it.vendor === v.id && isItemLow(it));
+      const lows = INV_ITEMS.filter(it => it.vendor === v.id && (zf === 'all' || it.zone === zf) && isItemLow(it));
       if (lows.length === 0) return;
       lines.push('');
       lines.push(`${v.ico} ${v.name} (${lows.length})`);
@@ -2197,15 +2622,16 @@
         const st = getItemState(it.id);
         const unit = isEn ? it.unitEn : it.unitKo;
         const need = it.par - st.qty;
+        const zTag = it.zone === 'kitchen' ? (isEn ? '[Kitchen]' : '[주방]') : (isEn ? '[Hall]' : '[홀]');
         const name = isEn ? `${it.en} (${it.ko})` : `${it.ko} (${it.en})`;
-        lines.push(`- ${name}: ${isEn ? 'Now' : '현재'} ${st.qty}${unit} / ${isEn ? 'Par' : '최소'} ${it.par}${unit} → ${isEn ? 'Order' : '권장 발주'} +${need}${unit}`);
+        lines.push(`- ${zTag} ${name}: ${isEn ? 'Now' : '현재'} ${st.qty}${unit} / ${isEn ? 'Par' : '최소'} ${it.par}${unit} → ${isEn ? 'Order' : '권장 발주'} +${need}${unit}`);
       });
     });
     return lines.join('\n');
   }
 
-  function copyOrderList(vendorId) {
-    const text = buildOrderText(vendorId);
+  function copyOrderList(vendorId, zoneOpt) {
+    const text = buildOrderText(vendorId, zoneOpt);
     const done = () => showToast(isEn ? '📋 Order list copied!' : '📋 발주 목록이 복사되었습니다!');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -2251,19 +2677,119 @@
     showToast(isEn ? '🗑️ Inventory reset to Unchecked' : '🗑️ 모든 품목이 미확인 상태로 초기화되었습니다');
   }
 
+  function renderInvItemCard(it, secMap, vendorMap) {
+    const st = getItemState(it.id);
+    const low = st.qty !== null && st.qty < it.par;
+    const unit = isEn ? it.unitEn : it.unitKo;
+    const sec = secMap[it.subCat];
+    const vObj = vendorMap[it.vendor];
+    const cardCls = [
+      'inv-item-card',
+      low ? 'is-low' : '',
+      (st.qty !== null && st.checked) ? 'is-checked' : '',
+    ].filter(Boolean).join(' ');
+
+    let statusPill;
+    if (st.qty === null) {
+      statusPill = `<span class="inv-status-pill unchecked">${isEn ? 'Unchecked' : '미확인'}</span>`;
+    } else if (low) {
+      statusPill = `<span class="inv-status-pill low">${isEn ? '⚠️ LOW' : '⚠️ 부족'}</span>`;
+    } else {
+      statusPill = `<span class="inv-status-pill ok">${isEn ? 'OK' : '정상'}</span>`;
+    }
+
+    const checkBtnCls = st.qty === null
+      ? 'inv-check-btn needs-qty'
+      : (st.checked ? 'inv-check-btn checked' : 'inv-check-btn');
+
+    const zoneBadge = it.zone === 'kitchen'
+      ? `<span class="inv-meta-tag zone-kitchen">🔥 ${isEn ? 'Kitchen' : '주방'}</span>`
+      : `<span class="inv-meta-tag zone-hall">🏪 ${isEn ? 'Hall·Bar' : '홀·음료바'}</span>`;
+
+    return `
+      <div class="${cardCls}" data-item-id="${it.id}">
+        <div class="inv-item-top">
+          <div class="inv-item-names">
+            <div class="inv-item-ko">${isEn ? it.en : it.ko}</div>
+            <div class="inv-item-en">${isEn ? it.ko : it.en}</div>
+            <div class="inv-item-meta">
+              ${zoneBadge}
+              <span class="inv-meta-tag loc-pill">📍 ${isEn ? it.locEn : it.locKo}</span>
+              ${sec ? `<span class="inv-meta-tag cat-pill">${sec.ico} ${isEn ? sec.en.replace(/^(Kitchen|Hall)\s*·\s*/, '') : sec.ko.replace(/^(주방|홀)\s*·\s*/, '')}</span>` : ''}
+              ${vObj ? `<span class="inv-meta-tag">${vObj.ico} ${vObj.name.split(' (')[0]}</span>` : ''}
+              <span class="inv-meta-tag">${isEn ? `Par: ${it.par} ${unit}` : `최소: ${it.par} ${unit}`}</span>
+            </div>
+          </div>
+          ${statusPill}
+        </div>
+        <div class="inv-item-controls">
+          <div class="inv-qty-ctrl">
+            <button type="button" class="inv-qty-btn minus" aria-label="Decrease ${it.en}" onclick="adjustQty('${it.id}', -1)">−</button>
+            <div class="inv-qty-display">
+              <div class="inv-qty-num ${st.qty === null ? 'unchecked' : (low ? 'low' : '')}">
+                ${st.qty === null ? (isEn ? 'Unchecked' : '미확인') : st.qty}
+              </div>
+              <div class="inv-qty-unit">${unit}</div>
+            </div>
+            <button type="button" class="inv-qty-btn plus" aria-label="Increase ${it.en}" onclick="adjustQty('${it.id}', 1)">+</button>
+          </div>
+          <button type="button" class="${checkBtnCls}" onclick="toggleChecked('${it.id}')">
+            ${(st.qty !== null && st.checked) ? (isEn ? '✅ Checked' : '✅ 확인 완료') : (isEn ? '⬜ Mark Checked' : '⬜ 확인 완료')}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderInventory() {
-    const stats = getInvStats();
+    const allStats = getInvStats('all');
+    const kStats = getInvStats('kitchen');
+    const hStats = getInvStats('hall');
+    const stats = getInvStats(invZoneFilter);
 
     // Header & search placeholder text
-    document.getElementById('invHeaderTitle').textContent = isEn ? '📦 Inventory · 4-Vendor Orders' : '📦 재고 확인 · 4개 벤더 발주';
+    document.getElementById('invHeaderTitle').textContent = isEn
+      ? '📦 Kitchen · Hall Inventory & Orders'
+      : '📦 주방 · 홀 인벤토리 & 4벤더 발주';
     document.getElementById('invHeaderSub').textContent = isEn
-      ? 'Enter actual counts — low-stock items auto-group by vendor'
-      : '실제 수량을 입력하면 부족 품목이 벤더별로 자동 정리됩니다';
+      ? 'Split in detail: Kitchen (24 items, 4 zones) & Hall/Drink Bar (15 items, 3 zones)'
+      : '주방(24품목 · 4개 파트)과 홀·음료바(15품목 · 3개 파트) 세부 재고 및 자동 발주';
     document.getElementById('invResetBtn').textContent = isEn ? '🗑️ Reset' : '🗑️ 초기화';
+    const backHome = document.getElementById('invBackHomeBtn');
+    if (backHome) backHome.textContent = isEn ? '← Board' : '← 현황판';
     const searchInp = document.getElementById('invSearchInput');
-    if (searchInp) searchInp.placeholder = isEn ? 'Search item (Korean / English)...' : '품목 검색 (한글 / English)...';
+    if (searchInp) searchInp.placeholder = isEn ? 'Search item or shelf (Korean / English)...' : '품목명 · 보관위치 검색 (한글 / English)...';
 
-    // Top Summary (3 big tappable cards)
+    // 1) Big 3-Way Kitchen vs Hall Zone Tabs
+    const zoneTabsEl = document.getElementById('invZoneTabs');
+    if (zoneTabsEl) {
+      const kSub = kStats.low > 0
+        ? (isEn ? `⚠️ ${kStats.low} Low · ${kStats.checked}/${kStats.total}` : `⚠️ 부족 ${kStats.low} · 확인 ${kStats.checked}/${kStats.total}`)
+        : (isEn ? `Checked ${kStats.checked}/${kStats.total}` : `확인 ${kStats.checked}/${kStats.total}`);
+      const hSub = hStats.low > 0
+        ? (isEn ? `⚠️ ${hStats.low} Low · ${hStats.checked}/${hStats.total}` : `⚠️ 부족 ${hStats.low} · 확인 ${hStats.checked}/${hStats.total}`)
+        : (isEn ? `Checked ${hStats.checked}/${hStats.total}` : `확인 ${hStats.checked}/${hStats.total}`);
+      const aSub = allStats.low > 0
+        ? (isEn ? `⚠️ ${allStats.low} Low` : `⚠️ 부족 ${allStats.low}건`)
+        : (isEn ? `${allStats.checked}/${allStats.total} Checked` : `확인 ${allStats.checked}/${allStats.total}`);
+
+      zoneTabsEl.innerHTML = `
+        <button type="button" class="zone-tab-btn ${invZoneFilter === 'all' ? 'active' : ''}" onclick="setInvZoneFilter('all')">
+          <span>📋 ${isEn ? `All (${allStats.total})` : `전체 (${allStats.total})`}</span>
+          <span class="z-sub">${aSub}</span>
+        </button>
+        <button type="button" class="zone-tab-btn kitchen ${invZoneFilter === 'kitchen' ? 'active' : ''}" onclick="setInvZoneFilter('kitchen')">
+          <span>🔥 ${isEn ? `Kitchen (${kStats.total})` : `주방 인벤토리 (${kStats.total})`}</span>
+          <span class="z-sub">${kSub}</span>
+        </button>
+        <button type="button" class="zone-tab-btn hall ${invZoneFilter === 'hall' ? 'active' : ''}" onclick="setInvZoneFilter('hall')">
+          <span>🏪 ${isEn ? `Hall·Bar (${hStats.total})` : `홀·음료바 (${hStats.total})`}</span>
+          <span class="z-sub">${hSub}</span>
+        </button>
+      `;
+    }
+
+    // 2) Top Summary (3 big tappable cards scoped to active Zone)
     document.getElementById('invSummary').innerHTML = `
       <button type="button" class="inv-stat-btn low ${invStatusFilter === 'low' ? 'active-ring' : ''}" onclick="setStatusFilter('low')">
         <span class="inv-stat-num">${stats.low}</span>
@@ -2279,10 +2805,23 @@
       </button>
     `;
 
-    // Status filter chips
+    // 3) Grouping Mode Toggle (Detailed Kitchen/Hall Sections vs 4 Vendors)
+    const viewToggleEl = document.getElementById('invViewToggle');
+    if (viewToggleEl) {
+      viewToggleEl.innerHTML = `
+        <button type="button" class="inv-view-btn ${invGroupMode === 'section' ? 'active' : ''}" onclick="setInvGroupMode('section')">
+          🗂️ ${isEn ? 'Group by Kitchen / Hall Station' : '주방 · 홀 세부 파트별 보기'}
+        </button>
+        <button type="button" class="inv-view-btn ${invGroupMode === 'vendor' ? 'active' : ''}" onclick="setInvGroupMode('vendor')">
+          🚚 ${isEn ? 'Group by 4 Vendors' : '4개 발주 벤더별 보기'}
+        </button>
+      `;
+    }
+
+    // 4) Status filter chips
     const statusChips = [
-      { id: 'all',       lbl: isEn ? 'All' : '전체',            cnt: stats.total,     cls: '' },
-      { id: 'low',       lbl: isEn ? '⚠️ Low Only' : '⚠️ 부족만 보기', cnt: stats.low, cls: 'low-chip' },
+      { id: 'all',       lbl: isEn ? 'All' : '전체',                  cnt: stats.total,     cls: '' },
+      { id: 'low',       lbl: isEn ? '⚠️ Low Only' : '⚠️ 부족만 보기', cnt: stats.low,       cls: 'low-chip' },
       { id: 'unchecked', lbl: isEn ? '❓ Unchecked' : '❓ 미확인',      cnt: stats.unchecked, cls: '' },
       { id: 'checked',   lbl: isEn ? '✅ Checked' : '✅ 확인완료',      cnt: stats.checked,   cls: '' },
     ];
@@ -2292,45 +2831,62 @@
       </button>
     `).join('');
 
-    // Category filter chips
-    document.getElementById('invCategoryChips').innerHTML = INV_CATEGORIES.map(c => `
-      <button type="button" class="inv-chip cat-chip ${invCatFilter === c.id ? 'active' : ''}" onclick="setCategoryFilter('${c.id}')">
-        <span>${c.ico} ${isEn ? c.en : c.ko}</span>
+    // 5) Detailed Sub-Section Filter Chips (dynamically scoped to All / Kitchen / Hall)
+    const visibleSections = INV_SECTIONS.filter(s => invZoneFilter === 'all' || s.zone === invZoneFilter);
+    const allChipLabel = invZoneFilter === 'kitchen'
+      ? (isEn ? '🔥 All Kitchen Parts' : '🔥 주방 전체 파트')
+      : (invZoneFilter === 'hall' ? (isEn ? '🏪 All Hall Parts' : '🏪 홀 전체 파트') : (isEn ? '📋 All Sub-Sections' : '📋 전체 세부 파트'));
+    document.getElementById('invCategoryChips').innerHTML = `
+      <button type="button" class="inv-chip cat-chip ${invCatFilter === 'all' ? 'active' : ''}" onclick="setCategoryFilter('all')">
+        <span>${allChipLabel}</span>
       </button>
-    `).join('');
+      ${visibleSections.map(s => {
+        const cnt = INV_ITEMS.filter(it => it.subCat === s.id).length;
+        return `
+          <button type="button" class="inv-chip cat-chip ${invCatFilter === s.id ? 'active' : ''}" onclick="setCategoryFilter('${s.id}')">
+            <span>${s.ico} ${isEn ? s.en : s.ko}</span>
+            <span class="inv-chip-cnt">${cnt}</span>
+          </button>
+        `;
+      }).join('')}
+    `;
 
-    // Smart Order Box (auto-grouped by vendor for low-stock items)
+    // 6) Smart Order Box (auto-grouped by vendor for low-stock items in active zone)
     const orderBox = document.getElementById('invOrderBox');
+    const zoneLabelPrefix = invZoneFilter === 'kitchen'
+      ? (isEn ? '🔥 Kitchen ' : '🔥 주방 ')
+      : (invZoneFilter === 'hall' ? (isEn ? '🏪 Hall ' : '🏪 홀·음료바 ') : '');
     if (stats.low === 0) {
       orderBox.innerHTML = `
         <div class="inv-order-box empty">
           <div class="inv-order-head">
-            <div class="inv-order-title">${isEn ? '🧾 Auto Order List (0 Low Items)' : '🧾 벤더별 자동 발주 목록 (0건)'}</div>
+            <div class="inv-order-title">🧾 ${zoneLabelPrefix}${isEn ? 'Auto Order List (0 Low Items)' : '벤더별 자동 발주 목록 (0건)'}</div>
           </div>
           <div class="inv-order-empty-msg">
             ${isEn
-              ? 'No low-stock items yet. Tap − / + below to enter actual stock counts (items below Par appear here automatically).'
-              : '아직 부족 품목이 없습니다. 아래 품목에서 − / + 버튼으로 실제 수량을 입력하면 최소수량 미만 품목이 벤더별로 자동 정리됩니다.'}
+              ? 'No low-stock items in this zone yet. Enter actual counts below (− / +) and items below Par will appear here automatically.'
+              : '현재 선택한 구역에 부족 품목이 없습니다. 아래 품목에서 − / + 버튼으로 실제 수량을 입력하면 최소수량 미만 품목이 자동 정리됩니다.'}
           </div>
         </div>
       `;
     } else {
       const vendorOrderBlocks = INV_VENDORS.map(v => {
-        const lows = INV_ITEMS.filter(it => it.vendor === v.id && isItemLow(it));
+        const lows = INV_ITEMS.filter(it => it.vendor === v.id && (invZoneFilter === 'all' || it.zone === invZoneFilter) && isItemLow(it));
         if (lows.length === 0) return '';
         return `
           <div class="inv-order-vendor">
             <div class="inv-order-vhead">
               <span class="inv-order-vname">${v.ico} ${v.name} (${lows.length}${isEn ? '' : '건'})</span>
-              <button type="button" class="inv-copy-btn sm" onclick="copyOrderList('${v.id}')">📋 ${isEn ? 'Copy' : '복사'}</button>
+              <button type="button" class="inv-copy-btn sm" onclick="copyOrderList('${v.id}', '${invZoneFilter}')">📋 ${isEn ? 'Copy' : '복사'}</button>
             </div>
             ${lows.map(it => {
               const st = getItemState(it.id);
               const unit = isEn ? it.unitEn : it.unitKo;
               const need = it.par - st.qty;
+              const zBadge = it.zone === 'kitchen' ? '🔥' : '🏪';
               return `
                 <div class="inv-order-line">
-                  <span>${isEn ? it.en : it.ko} <small style="color:#6B7280">(${isEn ? it.ko : it.en})</small></span>
+                  <span>${zBadge} ${isEn ? it.en : it.ko} <small style="color:#6B7280">(${isEn ? it.ko : it.en})</small></span>
                   <span class="inv-order-qty">${isEn ? 'Now' : '현재'} ${st.qty} / ${isEn ? 'Par' : '최소'} ${it.par} ${unit} · +${need}${unit}</span>
                 </div>
               `;
@@ -2342,27 +2898,30 @@
       orderBox.innerHTML = `
         <div class="inv-order-box">
           <div class="inv-order-head">
-            <div class="inv-order-title">${isEn ? `🧾 Auto Order List (${stats.low} Low Items)` : `🧾 벤더별 자동 발주 목록 (${stats.low}건 부족)`}</div>
-            <button type="button" class="inv-copy-btn" onclick="copyOrderList(null)">📋 ${isEn ? 'Copy All Orders' : '전체 발주서 복사'}</button>
+            <div class="inv-order-title">🧾 ${zoneLabelPrefix}${isEn ? `Auto Order List (${stats.low} Low)` : `자동 발주 목록 (${stats.low}건 부족)`}</div>
+            <button type="button" class="inv-copy-btn" onclick="copyOrderList(null, '${invZoneFilter}')">📋 ${isEn ? 'Copy Order Sheet' : '발주서 복사'}</button>
           </div>
           ${vendorOrderBlocks}
         </div>
       `;
     }
 
-    // Filter items for main vendor-grouped checklist
+    // 7) Filter items & render grouped either by Detailed Kitchen/Hall Sub-Sections OR by 4 Vendors
     const q = invSearchQuery.trim().toLowerCase();
-    const catMap = Object.fromEntries(INV_CATEGORIES.map(c => [c.id, c]));
+    const secMap = Object.fromEntries(INV_SECTIONS.map(s => [s.id, s]));
+    const vendorMap = Object.fromEntries(INV_VENDORS.map(v => [v.id, v]));
     const filtered = INV_ITEMS.filter(it => {
+      if (invZoneFilter !== 'all' && it.zone !== invZoneFilter) return false;
       const st = getItemState(it.id);
       const low = st.qty !== null && st.qty < it.par;
       if (invStatusFilter === 'low' && !low) return false;
       if (invStatusFilter === 'unchecked' && st.qty !== null) return false;
       if (invStatusFilter === 'checked' && !(st.qty !== null && st.checked)) return false;
-      if (invCatFilter !== 'all' && it.cat !== invCatFilter) return false;
+      if (invCatFilter !== 'all' && it.subCat !== invCatFilter) return false;
       if (q) {
-        const vObj = INV_VENDORS.find(v => v.id === it.vendor);
-        const hay = `${it.ko} ${it.en} ${vObj ? vObj.name : ''}`.toLowerCase();
+        const vObj = vendorMap[it.vendor];
+        const sec = secMap[it.subCat];
+        const hay = `${it.ko} ${it.en} ${it.locKo} ${it.locEn} ${vObj ? vObj.name : ''} ${sec ? sec.ko + ' ' + sec.en : ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2372,87 +2931,925 @@
     if (filtered.length === 0) {
       listEl.innerHTML = `
         <div class="inv-empty-state">
-          ${isEn ? 'No matching items found. Try clearing search or filters.' : '조건에 맞는 품목이 없습니다. 검색어나 필터를 해제해 보세요.'}
+          ${isEn ? 'No matching items found. Try switching Kitchen/Hall tab or clearing filters.' : '조건에 맞는 품목이 없습니다. 주방/홀 탭을 전환하거나 필터를 해제해 보세요.'}
         </div>
       `;
       return;
     }
 
-    listEl.innerHTML = INV_VENDORS.map(v => {
-      const vItems = filtered.filter(it => it.vendor === v.id);
-      if (vItems.length === 0) return '';
-      const vLowCount = vItems.filter(isItemLow).length;
-      return `
-        <div class="inv-vendor-section">
-          <div class="inv-vendor-head">
-            <div class="inv-vendor-title"><span>${v.ico}</span><span>${v.name}</span></div>
-            <div class="inv-vendor-badges">
-              ${vLowCount > 0 ? `<span class="inv-vbadge low">${isEn ? `${vLowCount} Low` : `부족 ${vLowCount}`}</span>` : ''}
-              <span class="inv-vbadge">${vItems.length}${isEn ? ' items' : '개'}</span>
+    if (invGroupMode === 'section') {
+      listEl.innerHTML = INV_SECTIONS.map(sec => {
+        const secItems = filtered.filter(it => it.subCat === sec.id);
+        if (secItems.length === 0) return '';
+        const secLowCount = secItems.filter(isItemLow).length;
+        const headCls = sec.zone === 'kitchen' ? 'kitchen-sec' : 'hall-sec';
+        return `
+          <div class="inv-vendor-section">
+            <div class="inv-vendor-head ${headCls}">
+              <div class="inv-vendor-title">
+                <span>${sec.ico}</span>
+                <span>${isEn ? sec.en : sec.ko} <small style="opacity:0.82;font-weight:700;">· ${isEn ? sec.shelfEn : sec.shelfKo}</small></span>
+              </div>
+              <div class="inv-vendor-badges">
+                ${secLowCount > 0 ? `<span class="inv-vbadge low">${isEn ? `${secLowCount} Low` : `부족 ${secLowCount}`}</span>` : ''}
+                <span class="inv-vbadge">${secItems.length}${isEn ? ' items' : '개'}</span>
+              </div>
             </div>
+            ${secItems.map(it => renderInvItemCard(it, secMap, vendorMap)).join('')}
           </div>
-          ${vItems.map(it => {
-            const st = getItemState(it.id);
-            const low = st.qty !== null && st.qty < it.par;
-            const unit = isEn ? it.unitEn : it.unitKo;
-            const cat = catMap[it.cat];
-            const cardCls = [
-              'inv-item-card',
-              low ? 'is-low' : '',
-              (st.qty !== null && st.checked) ? 'is-checked' : '',
-            ].filter(Boolean).join(' ');
+        `;
+      }).join('');
+    } else {
+      listEl.innerHTML = INV_VENDORS.map(v => {
+        const vItems = filtered.filter(it => it.vendor === v.id);
+        if (vItems.length === 0) return '';
+        const vLowCount = vItems.filter(isItemLow).length;
+        return `
+          <div class="inv-vendor-section">
+            <div class="inv-vendor-head">
+              <div class="inv-vendor-title"><span>${v.ico}</span><span>${v.name}</span></div>
+              <div class="inv-vendor-badges">
+                ${vLowCount > 0 ? `<span class="inv-vbadge low">${isEn ? `${vLowCount} Low` : `부족 ${vLowCount}`}</span>` : ''}
+                <span class="inv-vbadge">${vItems.length}${isEn ? ' items' : '개'}</span>
+              </div>
+            </div>
+            ${vItems.map(it => renderInvItemCard(it, secMap, vendorMap)).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+  }
 
-            let statusPill;
-            if (st.qty === null) {
-              statusPill = `<span class="inv-status-pill unchecked">${isEn ? 'Unchecked' : '미확인'}</span>`;
-            } else if (low) {
-              statusPill = `<span class="inv-status-pill low">${isEn ? '⚠️ LOW' : '⚠️ 부족'}</span>`;
-            } else {
-              statusPill = `<span class="inv-status-pill ok">${isEn ? 'OK' : '정상'}</span>`;
-            }
+  /* ── Detailed Kitchen (12) vs Hall (10) Prep Checklist System ── */
+  const PREP_STORAGE_KEY = 'flaming_kuma_prep_detail_v1';
 
-            const checkBtnCls = st.qty === null
-              ? 'inv-check-btn needs-qty'
-              : (st.checked ? 'inv-check-btn checked' : 'inv-check-btn');
+  const PREP_STATIONS = [
+    { id: 'kp_batter',  zone: 'kitchen', ico: '🌭', ko: '주방 1 · 콘도그 반죽 & 꼬치 코팅 라인', en: 'Kitchen 1 · Corndog Batter & Skewers' },
+    { id: 'kp_chicken', zone: 'kitchen', ico: '🍗', ko: '주방 2 · 핫치킨 텐더 & 감자튀김 라인', en: 'Kitchen 2 · Hot Chicken & Fries Line' },
+    { id: 'kp_sauce',   zone: 'kitchen', ico: '🌶️', ko: '주방 3 · 주방 스퀴즈 소스 & 치즈워머', en: 'Kitchen 3 · Kitchen Sauces & Warmer' },
+    { id: 'kp_fryer',   zone: 'kitchen', ico: '🔥', ko: '주방 4 · 튀김기 예열/유량 & 패스 세팅', en: 'Kitchen 4 · Fryers & Hot Pass Setup' },
+    { id: 'hp_boba',    zone: 'hall',    ico: '🧋', ko: '홀 1 · 버블티 보바 삶기 & 음료바 베이스', en: 'Hall 1 · Boba Cooker & Drink Bar Prep' },
+    { id: 'hp_pickup',  zone: 'hall',    ico: '🛍️', ko: '홀 2 · 픽업바 포션소스컵 & 포장 스테이션', en: 'Hall 2 · Portion Cups & To-Go Packaging' },
+    { id: 'hp_floor',   zone: 'hall',    ico: '🏪', ko: '홀 3 · 키오스크/POS & 다이닝 홀 오픈', en: 'Hall 3 · Kiosk/POS & Dining Floor Setup' },
+  ];
 
-            return `
-              <div class="${cardCls}" data-item-id="${it.id}">
-                <div class="inv-item-top">
-                  <div class="inv-item-names">
-                    <div class="inv-item-ko">${isEn ? it.en : it.ko}</div>
-                    <div class="inv-item-en">${isEn ? it.ko : it.en}</div>
-                    <div class="inv-item-meta">
-                      <span class="inv-meta-tag cat-pill">${cat ? cat.ico + ' ' + (isEn ? cat.en : cat.ko) : ''}</span>
-                      <span class="inv-meta-tag">${isEn ? `Par: ${it.par} ${unit}` : `최소수량: ${it.par} ${unit}`}</span>
-                    </div>
+  const PREP_ITEMS = [
+    // Kitchen Prep (12 items)
+    { id: 'kp-corndog-batter', station: 'kp_batter',  zone: 'kitchen', ko: '핫도그 반죽 배합 · 냉장 숙성',      en: 'Mix & Chill Corndog Batter',        parKo: '배터 2통 (농도·냉장 온도 체크)', parEn: '2 tubs mixed & chilled', def: 'ready' },
+    { id: 'kp-panko-potato',   station: 'kp_batter',  zone: 'kitchen', ko: '판코 빵가루 · 감자큐브 트레이 채우기', en: 'Refill Panko & Diced Potato Trays', parKo: '코팅 팬 각 2트레이 세팅',        parEn: '2 full coating pans each', def: 'ready' },
+    { id: 'kp-skewers',        station: 'kp_batter',  zone: 'kitchen', ko: '모차렐라 · 반반 · 소시지 꼬치 선작업', en: 'Skewer Mozzarella, Half & Sausage', parKo: '메뉴별 각 2트레이 냉장 보관',    parEn: '2 trays per menu type', def: 'ready' },
+    { id: 'kp-sugar-dust',     station: 'kp_batter',  zone: 'kitchen', ko: '설탕 · 시즈닝 파우더 마감 팬 세팅',   en: 'Sugar & Hot Dust Finishing Pans',   parKo: '마감 코팅 트레이 건조 상태 유지', parEn: 'Dry finishing trays ready', def: 'unchecked' },
+
+    { id: 'kp-tender-thaw',    station: 'kp_chicken', zone: 'kitchen', ko: '치킨 텐더 해동 · 염지 배터 준비',    en: 'Thaw & Marinade Chicken Tenders',   parKo: '콜드웰 1/3팬 2개 분량',          parEn: '2x 1/3 cold-well pans', def: 'low' },
+    { id: 'kp-nashville-mix',  station: 'kp_chicken', zone: 'kitchen', ko: '템푸라 · 내슈빌 핫 시즈닝 배합',     en: 'Tempura & Nashville Hot Spice Mix', parKo: '건식 파우더 + 핫오일 디핑 볼',   parEn: 'Dry breading + hot oil bowl', def: 'ready' },
+    { id: 'kp-fries-bin',      station: 'kp_chicken', zone: 'kitchen', ko: '냉동 감자 · 고구마 튀김 서랍 보충',  en: 'Restock Fries & Sweet Potato Bins', parKo: '튀김 옆 냉동 서랍 80% 이상',     parEn: 'Fry freezer drawers 80%+ full', def: 'low' },
+    { id: 'kp-brioche-bun',    station: 'kp_chicken', zone: 'kitchen', ko: '브리오슈 번 해동 · 샌드위치 라인',   en: 'Brioche Buns & Sandwich Topping',   parKo: '번 2팩 상온 준비 · 토스터 예열', parEn: '2 packs thawed & toaster on', def: 'unchecked' },
+
+    { id: 'kp-squeeze-sauce',  station: 'kp_sauce',   zone: 'kitchen', ko: '주방 조리용 스퀴즈 소스통 보충',     en: 'Refill Kitchen Squeeze Bottles',    parKo: '버팔로·BBQ·랜치·스리라차마요 완충', parEn: 'Buffalo, BBQ, Ranch, Sriracha Mayo', def: 'ready' },
+    { id: 'kp-cheddar-warmer', station: 'kp_sauce',   zone: 'kitchen', ko: '체다 치즈 소스 워머 보온 · 잔량',    en: 'Heat & Fill Cheddar Cheese Warmer', parKo: '워머 140°F 유지 & 여분 1캔',     parEn: '140°F warmer + 1 backup can', def: 'unchecked' },
+
+    { id: 'kp-fryer-filter',   station: 'kp_fryer',   zone: 'kitchen', ko: 'Fryer #1·#2 유량 확인 · 350°F 예열', en: 'Fryer #1·#2 Oil Level & 350°F Heat', parKo: '필터링 상태 및 유량 눈금 확인',  parEn: 'Filtered & filled to oil line', def: 'ready' },
+    { id: 'kp-pass-trays',     station: 'kp_fryer',   zone: 'kitchen', ko: '튀김 바스켓 · 집게 · 기름종이 세팅', en: 'Baskets, Tongs & Greaseproof Liners', parKo: '패스 트레이 기름종이 100장 재단', parEn: '100 precut tray liners on pass', def: 'ready' },
+
+    // Hall & Drink Bar Prep (10 items)
+    { id: 'hp-boba-cook',      station: 'hp_boba',    zone: 'hall',    ko: '타피오카 보바 펄 삶기 · 당일 시럽절임', en: 'Cook & Syrup-Soak Tapioca Boba',  parKo: '보온 쿠커 1배치 (4시간 주기 교체)', parEn: '1 fresh batch (4h hold timer)', def: 'ready' },
+    { id: 'hp-tea-brew',       station: 'hp_boba',    zone: 'hall',    ko: '우롱차 · 하우스 티 베이스 브루잉',   en: 'Brew Oolong & House Tea Base',      parKo: '티 디스펜서 1통 완충 & 시간 라벨', parEn: '1 full dispenser w/ time tape', def: 'ready' },
+    { id: 'hp-powder-syrup',   station: 'hp_boba',    zone: 'hall',    ko: '말차 · 타로 · 레모네이드 · 과일시럽', en: 'Matcha, Taro, Lemonade & Syrups',  parKo: '파우더 통 채우기 & 시럽 펌프 점검', parEn: ' canisters topped & pumps clean', def: 'unchecked' },
+    { id: 'hp-bar-fridge',     station: 'hp_boba',    zone: 'hall',    ko: '음료바 냉장 우유 · 연유 · 냉동과일', en: 'Restock Bar Milk, Condensed & Fruit', parKo: '언더카운터 우유 4갤런 이상 유지', parEn: '4+ gal milk in bar cooler', def: 'ready' },
+    { id: 'hp-ice-bin',        station: 'hp_boba',    zone: 'hall',    ko: '제빙기 아이스빈 채우기 · 스쿱 위생', en: 'Fill Ice Bin & Sanitize Ice Scoop', parKo: '얼음 가득 & 스쿱 전용 홀더 보관', parEn: 'Ice bin full & scoop holder clean', def: 'ready' },
+
+    { id: 'hp-portion-cups',   station: 'hp_pickup',  zone: 'hall',    ko: '2oz 테이크아웃 소스컵 미리 소분',    en: 'Portion 2oz To-Go Sauce Cups',      parKo: '랜치·스위트칠리·핫소스 각 30컵', parEn: '30 cups each (Ranch/Chili/Hot)', def: 'low' },
+    { id: 'hp-cups-sealer',    station: 'hp_pickup',  zone: 'hall',    ko: '버블티 컵 · 실링기 예열 · 굵은빨대', en: 'Boba Cups, Cup Sealer & Straws',    parKo: '실링 필름 정렬/예열 & 빨대통 완충', parEn: 'Sealer heated & straw bin full', def: 'ready' },
+    { id: 'hp-bags-carriers',  station: 'hp_pickup',  zone: 'hall',    ko: '포장 봉투 · 컵 캐리어 · 냅킨 보충',  en: 'Takeout Bags, Cup Carriers & Napkins', parKo: '픽업대 하부 & 홀 냅킨함 채우기', parEn: 'Pickup counter & napkin dispensers', def: 'unchecked' },
+
+    { id: 'hp-kiosk-pos',      station: 'hp_floor',   zone: 'hall',    ko: '키오스크 · 카드단말기 · 영수증 용지', en: 'Kiosk, Card Reader & Receipt Paper', parKo: '화면 청결 & 영수증 여분 롤 2개', parEn: 'Screen wiped & 2 spare rolls', def: 'ready' },
+    { id: 'hp-tables-tv',      station: 'hp_floor',   zone: 'hall',    ko: '홀 테이블/소파 소독 · 메뉴 TV/음악', en: 'Sanitize Dining Tables & Menu TV',  parKo: '6개 좌석 살균 세팅 & TV 메뉴판 ON', parEn: 'All 6 tables wiped & TV menu ON', def: 'ready' },
+  ];
+
+  let prepDetailState = {}; // { [prepItemId]: 'ready' | 'low' | 'unchecked' }
+  let prepZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
+
+  function loadPrepDetailState() {
+    const fresh = {};
+    PREP_ITEMS.forEach(it => { fresh[it.id] = it.def || 'unchecked'; });
+    try {
+      const raw = localStorage.getItem(PREP_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          PREP_ITEMS.forEach(it => {
+            const v = parsed[it.id];
+            if (v === 'ready' || v === 'low' || v === 'unchecked') fresh[it.id] = v;
+          });
+        }
+      }
+    } catch (e) {}
+    prepDetailState = fresh;
+  }
+
+  function savePrepDetailState() {
+    try { localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify(prepDetailState)); } catch (e) {}
+  }
+
+  loadPrepDetailState();
+
+  function getPrepStats(zoneFilter) {
+    const zf = zoneFilter || 'all';
+    const subset = zf === 'all' ? PREP_ITEMS : PREP_ITEMS.filter(it => it.zone === zf);
+    let ready = 0, low = 0, unchecked = 0;
+    subset.forEach(it => {
+      const st = prepDetailState[it.id] || 'unchecked';
+      if (st === 'ready') ready++;
+      else if (st === 'low') low++;
+      else unchecked++;
+    });
+    return { total: subset.length, ready, low, unchecked };
+  }
+
+  function setPrepZoneFilter(zone) {
+    prepZoneFilter = zone || 'all';
+    renderPrepPanel();
+  }
+
+  function openPrepZone(zone) {
+    prepZoneFilter = zone || 'all';
+    openTabById('prep');
+  }
+
+  function setPrepItemStatus(id, targetStatus) {
+    const cur = prepDetailState[id] || 'unchecked';
+    prepDetailState[id] = (cur === targetStatus) ? 'unchecked' : targetStatus;
+    savePrepDetailState();
+    renderPrepPanel();
+    renderVirtualStoreBoard();
+    syncHomeScheduleAndZones();
+  }
+
+  function markZonePrepReady(zone) {
+    const zf = zone || prepZoneFilter || 'all';
+    PREP_ITEMS.forEach(it => {
+      if (zf === 'all' || it.zone === zf) prepDetailState[it.id] = 'ready';
+    });
+    savePrepDetailState();
+    renderPrepPanel();
+    renderVirtualStoreBoard();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? '✅ Marked prep items Ready' : '✅ 선택한 구역 프렙을 모두 준비완료로 체크했습니다');
+  }
+
+  function resetPrepChecklist() {
+    PREP_ITEMS.forEach(it => { prepDetailState[it.id] = 'unchecked'; });
+    savePrepDetailState();
+    renderPrepPanel();
+    renderVirtualStoreBoard();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? '🗑️ Prep checklist reset to Unchecked' : '🗑️ 프렙 체크리스트를 미확인 상태로 초기화했습니다');
+  }
+
+  function renderPrepPanel() {
+    const panel = document.getElementById('panel-prep');
+    if (!panel) return;
+
+    const allS = getPrepStats('all');
+    const kS = getPrepStats('kitchen');
+    const hS = getPrepStats('hall');
+    const curS = getPrepStats(prepZoneFilter);
+
+    const titleEl = document.getElementById('prepHeaderTitle');
+    const subEl = document.getElementById('prepHeaderSub');
+    const backBtn = document.getElementById('prepBackBtn');
+    const resetBtn = document.getElementById('prepResetBtn');
+    if (titleEl) titleEl.textContent = isEn ? '🥣 Kitchen & Hall Detailed Prep' : '🥣 주방 · 홀 프렙 상세 체크리스트';
+    if (subEl) subEl.textContent = isEn
+      ? 'Check off Kitchen cooking prep (12) and Hall/Drink Bar prep (10) by station'
+      : '주방 조리 프렙(12항목)과 홀·음료바 프렙(10항목)을 파트별로 자세하게 점검하세요';
+    if (backBtn) backBtn.textContent = isEn ? '← Store Board' : '← 가게현황판';
+    if (resetBtn) resetBtn.textContent = isEn ? '🗑️ Reset' : '🗑️ 초기화';
+
+    const tabsEl = document.getElementById('prepZoneTabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = `
+        <button type="button" class="zone-tab-btn ${prepZoneFilter === 'all' ? 'active' : ''}" onclick="setPrepZoneFilter('all')">
+          <span>📋 ${isEn ? `All Prep (${allS.total})` : `전체 프렙 (${allS.total})`}</span>
+          <span class="z-sub">${allS.low > 0 ? (isEn ? `! ${allS.low} Need` : `! 보충 ${allS.low}`) : `${allS.ready}/${allS.total}`}</span>
+        </button>
+        <button type="button" class="zone-tab-btn kitchen ${prepZoneFilter === 'kitchen' ? 'active' : ''}" onclick="setPrepZoneFilter('kitchen')">
+          <span>🔥 ${isEn ? `Kitchen Prep (${kS.total})` : `주방 프렙 (${kS.total})`}</span>
+          <span class="z-sub">${kS.low > 0 ? (isEn ? `! ${kS.low} Need · ${kS.ready}/${kS.total}` : `! 보충 ${kS.low} · 완료 ${kS.ready}/${kS.total}`) : (isEn ? `Ready ${kS.ready}/${kS.total}` : `완료 ${kS.ready}/${kS.total}`)}</span>
+        </button>
+        <button type="button" class="zone-tab-btn hall ${prepZoneFilter === 'hall' ? 'active' : ''}" onclick="setPrepZoneFilter('hall')">
+          <span>🏪 ${isEn ? `Hall·Bar Prep (${hS.total})` : `홀·음료바 프렙 (${hS.total})`}</span>
+          <span class="z-sub">${hS.low > 0 ? (isEn ? `! ${hS.low} Need · ${hS.ready}/${hS.total}` : `! 보충 ${hS.low} · 완료 ${hS.ready}/${hS.total}`) : (isEn ? `Ready ${hS.ready}/${hS.total}` : `완료 ${hS.ready}/${hS.total}`)}</span>
+        </button>
+      `;
+    }
+
+    const sumEl = document.getElementById('prepSummaryGrid');
+    if (sumEl) {
+      sumEl.innerHTML = `
+        <div class="inv-stat-btn low">
+          <span class="inv-stat-num">${curS.low}</span>
+          <span class="inv-stat-lbl">${isEn ? '! Need Prep' : '! 보충·제조필요'}</span>
+        </div>
+        <div class="inv-stat-btn unchecked">
+          <span class="inv-stat-num">${curS.unchecked}</span>
+          <span class="inv-stat-lbl">${isEn ? '• Unchecked' : '• 미확인'}</span>
+        </div>
+        <div class="inv-stat-btn checked">
+          <span class="inv-stat-num">${curS.ready}</span>
+          <span class="inv-stat-lbl">${isEn ? '✓ Prep Ready' : '✓ 준비완료'}</span>
+        </div>
+      `;
+    }
+
+    const bulkEl = document.getElementById('prepBulkBar');
+    if (bulkEl) {
+      const zoneWord = prepZoneFilter === 'kitchen'
+        ? (isEn ? 'Kitchen' : '주방')
+        : (prepZoneFilter === 'hall' ? (isEn ? 'Hall·Bar' : '홀·음료바') : (isEn ? 'All' : '전체'));
+      const invTarget = prepZoneFilter === 'kitchen' ? 'kitchen' : (prepZoneFilter === 'hall' ? 'hall' : 'all');
+      bulkEl.innerHTML = `
+        <button type="button" class="prep-bulk-btn" onclick="markZonePrepReady('${prepZoneFilter}')">
+          ✅ ${isEn ? `Mark ${zoneWord} Prep All Ready` : `${zoneWord} 프렙 일괄 준비완료`}
+        </button>
+        <button type="button" class="prep-bulk-btn secondary" onclick="openInventoryZone('${invTarget}')">
+          📦 ${isEn ? `Go to ${zoneWord} Inventory ›` : `${zoneWord} 인벤토리 바로가기 ›`}
+        </button>
+      `;
+    }
+
+    const listEl = document.getElementById('prepStationList');
+    if (listEl) {
+      const stations = PREP_STATIONS.filter(st => prepZoneFilter === 'all' || st.zone === prepZoneFilter);
+      listEl.innerHTML = stations.map(st => {
+        const items = PREP_ITEMS.filter(it => it.station === st.id);
+        const readyCnt = items.filter(it => prepDetailState[it.id] === 'ready').length;
+        const lowCnt = items.filter(it => prepDetailState[it.id] === 'low').length;
+        return `
+          <div class="prep-station-box">
+            <div class="prep-station-head ${st.zone}">
+              <div class="prep-station-title"><span>${st.ico}</span><span>${isEn ? st.en : st.ko}</span></div>
+              <span class="prep-station-cnt">${lowCnt > 0 ? (isEn ? `! ${lowCnt} Need · ` : `보충 ${lowCnt} · `) : ''}${readyCnt}/${items.length}</span>
+            </div>
+            ${items.map(it => {
+              const s = prepDetailState[it.id] || 'unchecked';
+              const rowCls = s === 'ready' ? 'is-ready' : (s === 'low' ? 'is-low' : '');
+              return `
+                <div class="prep-item-row ${rowCls}">
+                  <div class="prep-item-info">
+                    <div class="prep-item-name">${isEn ? it.en : it.ko}</div>
+                    <div class="prep-item-sub">${isEn ? it.ko : it.en}</div>
+                    <span class="prep-item-par">📌 ${isEn ? it.parEn : it.parKo}</span>
                   </div>
-                  ${statusPill}
+                  <div class="prep-item-actions">
+                    <button type="button" class="prep-act-btn ready ${s === 'ready' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'ready')">
+                      ${isEn ? '✓ Ready' : '✓ 준비완료'}
+                    </button>
+                    <button type="button" class="prep-act-btn low ${s === 'low' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'low')">
+                      ${isEn ? '! Refill' : '! 보충필요'}
+                    </button>
+                  </div>
                 </div>
-                <div class="inv-item-controls">
-                  <div class="inv-qty-ctrl">
-                    <button type="button" class="inv-qty-btn minus" aria-label="Decrease ${it.en}" onclick="adjustQty('${it.id}', -1)">−</button>
-                    <div class="inv-qty-display">
-                      <div class="inv-qty-num ${st.qty === null ? 'unchecked' : (low ? 'low' : '')}">
-                        ${st.qty === null ? (isEn ? 'Unchecked' : '미확인') : st.qty}
-                      </div>
-                      <div class="inv-qty-unit">${unit}</div>
-                    </div>
-                    <button type="button" class="inv-qty-btn plus" aria-label="Increase ${it.en}" onclick="adjustQty('${it.id}', 1)">+</button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  /* ── Interactive Store Schedule Table System (#panel-schedule) ── */
+  const SCHEDULE_STORAGE_KEY = 'flaming_kuma_schedule_v1';
+  const DAY_NAMES_KO = ['월', '화', '수', '목', '금', '토', '일'];
+  const DAY_NAMES_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const CREW_PRESETS = ['민준 (Minjun)', '서연 (Seoyeon)', '지훈 (Jihun)', '하은 (Haeun)', '도윤 (Doyun)', '수빈 (Subin)'];
+
+  function getTodayDowMon0() {
+    const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+    return jsDay === 0 ? 6 : jsDay - 1; // 0=Mon..6=Sun
+  }
+
+  function defaultScheduleShifts() {
+    // Realistic Store #342 weekly schedule across Mon(0)..Sun(6), split by Kitchen & Hall
+    return [
+      // Monday (0)
+      { id: 'sh-mon-1', day: 0, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 반죽 & 튀김기', stationEn: 'Open · Corndog Batter & Fryers', status: 'scheduled' },
+      { id: 'sh-mon-2', day: 0, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 삶기 & 키오스크/픽업', stationEn: 'Open · Boba Bar & Kiosk/Pickup', status: 'scheduled' },
+      { id: 'sh-mon-3', day: 0, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 튀김기 필터링', stationEn: 'Close · Hot Chicken & Fryer Filter', status: 'scheduled' },
+      { id: 'sh-mon-4', day: 0, name: '하은', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 테이블 마감', stationEn: 'Close · Drink Bar & Dining Close', status: 'scheduled' },
+      // Tuesday (1)
+      { id: 'sh-tue-1', day: 1, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 치킨 염지 & 콘도그 라인', stationEn: 'Open · Chicken Prep & Corndog', status: 'scheduled' },
+      { id: 'sh-tue-2', day: 1, name: '수빈', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 브루잉 & 포션컵 소분', stationEn: 'Open · Tea Brew & Portion Cups', status: 'scheduled' },
+      { id: 'sh-tue-3', day: 1, name: '민준', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일 점검', stationEn: 'Close · Kitchen Line & Oil Check', status: 'scheduled' },
+      { id: 'sh-tue-4', day: 1, name: '서연', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 포장/홀 정리', stationEn: 'Close · Boba Bar & To-Go Close', status: 'scheduled' },
+      // Wednesday (2)
+      { id: 'sh-wed-1', day: 2, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryer Line', status: 'working' },
+      { id: 'sh-wed-2', day: 2, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/음료바 & 키오스크', stationEn: 'Open · Boba Bar & Kiosk', status: 'working' },
+      { id: 'sh-wed-3', day: 2, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감청소', stationEn: 'Close · Hot Chicken & Hood Clean', status: 'scheduled' },
+      { id: 'sh-wed-4', day: 2, name: '수빈', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블 정리', stationEn: 'Close · Pickup & Dining Tables', status: 'scheduled' },
+      // Thursday (3)
+      { id: 'sh-thu-1', day: 3, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽/파우더 & 튀김라인', stationEn: 'Open · Batter & Fryer Line', status: 'working' },
+      { id: 'sh-thu-2', day: 3, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 포장 세팅', stationEn: 'Open · Boba Bar & To-Go Prep', status: 'working' },
+      { id: 'sh-thu-3', day: 3, name: '민준', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨/콘도그 & 재고체크', stationEn: 'Close · Fry Line & Stock Count', status: 'scheduled' },
+      { id: 'sh-thu-4', day: 3, name: '하은', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 마감 & 홀 사진체크', stationEn: 'Close · Bar Close & Photo Check', status: 'scheduled' },
+      // Friday (4) — Busy Peak Day (5 crew)
+      { id: 'sh-fri-1', day: 4, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 대량 꼬치프렙 & Fryer #1', stationEn: 'Open · Bulk Skewers & Fryer #1', status: 'scheduled' },
+      { id: 'sh-fri-2', day: 4, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Double Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-fri-3', day: 4, name: '도윤', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미드 피크 · 핫치킨 & 프라이 전담', stationEn: 'Peak Mid · Hot Chicken & Fries', status: 'scheduled' },
+      { id: 'sh-fri-4', day: 4, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 오일 필터링', stationEn: 'Close · Kitchen Lead & Oil Filter', status: 'scheduled' },
+      { id: 'sh-fri-5', day: 4, name: '수빈', zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 테이블 회전', stationEn: 'Close · Drink Bar & Floor Turn', status: 'scheduled' },
+      // Saturday (5) — Weekend Peak (5 crew)
+      { id: 'sh-sat-1', day: 5, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그/치킨 프렙 & 조리', stationEn: 'Open · Kitchen Prep & Line', status: 'scheduled' },
+      { id: 'sh-sat-2', day: 5, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 홀 오픈', stationEn: 'Open · Boba Bar & Floor Open', status: 'scheduled' },
+      { id: 'sh-sat-3', day: 5, name: '서연', zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미드 피크 · 픽업/포장 & 테이블', stationEn: 'Peak Mid · Pickup & Dining Floor', status: 'scheduled' },
+      { id: 'sh-sat-4', day: 5, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 핫치킨/콘도그 & 주방마감', stationEn: 'Close · Fryers & Kitchen Close', status: 'scheduled' },
+      { id: 'sh-sat-5', day: 5, name: '수빈', zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감 사진 점검', stationEn: 'Close · Drink Bar & Closing Check', status: 'scheduled' },
+      // Sunday (6)
+      { id: 'sh-sun-1', day: 6, name: '민준', zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨 라인', stationEn: 'Open · Corndog & Chicken Line', status: 'scheduled' },
+      { id: 'sh-sun-2', day: 6, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 카운터 픽업', stationEn: 'Open · Boba/Tea & Pickup', status: 'scheduled' },
+      { id: 'sh-sun-3', day: 6, name: '도윤', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 주간 발주체크', stationEn: 'Close · Kitchen Close & Stock', status: 'scheduled' },
+      { id: 'sh-sun-4', day: 6, name: '수빈', zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 주간 정리', stationEn: 'Close · Bar & Dining Deep Clean', status: 'scheduled' },
+    ];
+  }
+
+  let scheduleShifts = [];
+  let schedSelectedDay = getTodayDowMon0();
+  let schedWeekOffset = 0;
+  let schedZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
+  let schedViewMode = 'daily'; // 'daily' | 'weekly'
+  let schedEditingId = null;
+
+  function loadScheduleState() {
+    try {
+      const raw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          scheduleShifts = parsed;
+          return;
+        }
+      }
+    } catch (e) {}
+    scheduleShifts = defaultScheduleShifts();
+  }
+
+  function saveScheduleState() {
+    try { localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleShifts)); } catch (e) {}
+  }
+
+  loadScheduleState();
+
+  function getWeekDates(weekOffset) {
+    const now = new Date();
+    const mon0 = getTodayDowMon0();
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - mon0 + (weekOffset * 7));
+    const out = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      out.push(d);
+    }
+    return out;
+  }
+
+  function calcShiftHours(start, end) {
+    if (!start || !end) return 0;
+    const [sh, sm] = start.split(':').map(Number);
+    const [eh, em] = end.split(':').map(Number);
+    if (!Number.isFinite(sh) || !Number.isFinite(eh)) return 0;
+    const diff = (eh * 60 + (em || 0)) - (sh * 60 + (sm || 0));
+    return diff > 0 ? Math.round((diff / 60) * 10) / 10 : 0;
+  }
+
+  function selectScheduleDay(dayIdx) {
+    schedSelectedDay = dayIdx;
+    schedViewMode = 'daily';
+    renderSchedulePanel();
+  }
+
+  function shiftScheduleWeek(delta) {
+    if (delta === 0) {
+      schedWeekOffset = 0;
+      schedSelectedDay = getTodayDowMon0();
+    } else {
+      schedWeekOffset += delta;
+    }
+    renderSchedulePanel();
+  }
+
+  function setSchedZoneFilter(z) {
+    schedZoneFilter = z || 'all';
+    renderSchedulePanel();
+  }
+
+  function setSchedViewMode(m) {
+    schedViewMode = m === 'weekly' ? 'weekly' : 'daily';
+    renderSchedulePanel();
+  }
+
+  function cycleShiftAttendance(shiftId) {
+    const order = ['scheduled', 'working', 'done', 'cover'];
+    const target = scheduleShifts.find(s => s.id === shiftId);
+    if (!target) return;
+    const cur = target.status || 'scheduled';
+    target.status = order[(order.indexOf(cur) + 1) % order.length];
+    saveScheduleState();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+  }
+
+  function deleteScheduleShift(shiftId) {
+    scheduleShifts = scheduleShifts.filter(s => s.id !== shiftId);
+    saveScheduleState();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? '🗑️ Shift removed from schedule' : '🗑️ 해당 근무 시프트를 삭제했습니다');
+  }
+
+  function resetDefaultSchedule() {
+    scheduleShifts = defaultScheduleShifts();
+    saveScheduleState();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? '🔄 Default weekly schedule restored' : '🔄 기본 주간 스케줄표를 불러왔습니다');
+  }
+
+  function copyScheduleText() {
+    const dates = getWeekDates(schedWeekOffset);
+    const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
+    const lines = [];
+    if (schedViewMode === 'weekly') {
+      lines.push(isEn
+        ? `[Flaming Kuma #342 Weekly Schedule (${fmt(dates[0])} - ${fmt(dates[6])})]`
+        : `[Flaming Kuma #342 주간 스케줄표 (${fmt(dates[0])} ~ ${fmt(dates[6])})]`);
+      for (let d = 0; d < 7; d++) {
+        const dayShifts = scheduleShifts
+          .filter(s => s.day === d && (schedZoneFilter === 'all' || s.zone === schedZoneFilter))
+          .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        const dName = isEn ? DAY_NAMES_EN[d] : `${DAY_NAMES_KO[d]}요일`;
+        lines.push(`\n■ ${dName} (${fmt(dates[d])})`);
+        if (dayShifts.length === 0) {
+          lines.push(isEn ? '  - No shifts' : '  - 배정 없음');
+        } else {
+          dayShifts.forEach(s => {
+            const z = s.zone === 'kitchen' ? (isEn ? '[Kitchen]' : '[주방]') : (isEn ? '[Hall]' : '[홀]');
+            lines.push(`  - ${z} ${s.name} (${s.start}~${s.end}) · ${isEn ? (s.stationEn || s.stationKo) : s.stationKo}`);
+          });
+        }
+      }
+    } else {
+      const d = schedSelectedDay;
+      const dName = isEn ? DAY_NAMES_EN[d] : `${DAY_NAMES_KO[d]}요일`;
+      lines.push(isEn
+        ? `[Flaming Kuma #342 Schedule — ${dName} ${fmt(dates[d])}]`
+        : `[Flaming Kuma #342 근무표 — ${fmt(dates[d])} (${dName})]`);
+      const dayShifts = scheduleShifts
+        .filter(s => s.day === d && (schedZoneFilter === 'all' || s.zone === schedZoneFilter))
+        .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+      dayShifts.forEach(s => {
+        const z = s.zone === 'kitchen' ? (isEn ? '[Kitchen]' : '[주방]') : (isEn ? '[Hall]' : '[홀]');
+        lines.push(`- ${z} ${s.name}: ${s.start} ~ ${s.end} (${isEn ? (s.stationEn || s.stationKo) : s.stationKo})`);
+      });
+    }
+    const text = lines.join('\n');
+    const done = () => showToast(isEn ? '📋 Schedule copied to clipboard!' : '📋 스케줄표가 클립보드에 복사되었습니다!');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function openScheduleModal(editId) {
+    schedEditingId = editId || null;
+    const existing = editId ? scheduleShifts.find(s => s.id === editId) : null;
+    const modal = document.getElementById('scheduleModal');
+    const titleEl = document.getElementById('schedModalTitle');
+    const bodyEl = document.getElementById('schedModalBody');
+    if (!modal || !bodyEl) return;
+
+    titleEl.textContent = existing
+      ? (isEn ? '✏️ Edit Shift' : '✏️ 근무 시프트 수정')
+      : (isEn ? '📅 Add New Shift' : '📅 새 근무 시프트 추가');
+
+    const initName = existing ? existing.name : '';
+    const initZone = existing ? existing.zone : (schedZoneFilter === 'hall' ? 'hall' : 'kitchen');
+    const initStart = existing ? existing.start : '10:00';
+    const initEnd = existing ? existing.end : '16:30';
+    const initStation = existing ? (isEn ? (existing.stationEn || existing.stationKo) : existing.stationKo) : '';
+    const initDay = existing ? existing.day : schedSelectedDay;
+
+    const dayChecksHtml = DAY_NAMES_KO.map((ko, idx) => {
+      const lbl = isEn ? DAY_NAMES_EN[idx] : ko;
+      const checked = idx === initDay ? 'checked' : '';
+      return `
+        <label style="display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:10px;border:1.5px solid #D6C4A8;background:#FAF5EC;font-size:12.5px;font-weight:900;cursor:pointer;">
+          <input type="${existing ? 'radio' : 'checkbox'}" name="schedDayPick" value="${idx}" ${checked} />
+          <span>${lbl}</span>
+        </label>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="sched-field">
+        <label>${isEn ? '1. Crew Name' : '1. 근무자 이름'}</label>
+        <input type="text" id="schedFormName" class="sched-input" placeholder="${isEn ? 'Enter crew name' : '이름 입력 (예: 민준)'}" value="${initName.replace(/"/g, '&quot;')}" />
+        <div class="sched-chip-wrap">
+          ${CREW_PRESETS.map(c => {
+            const shortName = c.split(' (')[0];
+            return `<button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormName').value='${shortName}'">${shortName}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? '2. Zone (Kitchen vs Hall)' : '2. 근무 파트 (주방 / 홀)'}</label>
+        <input type="hidden" id="schedFormZone" value="${initZone}" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" id="schedZonePickK" class="zone-tab-btn kitchen ${initZone === 'kitchen' ? 'active' : ''}" onclick="pickSchedModalZone('kitchen')">
+            <span>🔥 ${isEn ? 'Kitchen' : '주방 파트'}</span>
+          </button>
+          <button type="button" id="schedZonePickH" class="zone-tab-btn hall ${initZone === 'hall' ? 'active' : ''}" onclick="pickSchedModalZone('hall')">
+            <span>🏪 ${isEn ? 'Hall · Bar' : '홀 · 음료바'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? (existing ? '3. Day of Week' : '3. Days (Multi-select supported)') : (existing ? '3. 근무 요일' : '3. 근무 요일 (여러 요일 동시 선택 가능)')}</label>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">${dayChecksHtml}</div>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? '4. Shift Time' : '4. 근무 시간'}</label>
+        <div class="sched-time-grid">
+          <input type="time" id="schedFormStart" class="sched-input" value="${initStart}" />
+          <input type="time" id="schedFormEnd" class="sched-input" value="${initEnd}" />
+        </div>
+        <div class="sched-chip-wrap">
+          <button type="button" class="sched-preset-chip" onclick="setSchedModalTime('10:00','16:30')">${isEn ? 'Open 10:00-16:30' : '오픈 10:00~16:30'}</button>
+          <button type="button" class="sched-preset-chip" onclick="setSchedModalTime('12:00','19:00')">${isEn ? 'Mid 12:00-19:00' : '미드 12:00~19:00'}</button>
+          <button type="button" class="sched-preset-chip" onclick="setSchedModalTime('16:00','22:00')">${isEn ? 'Close 16:00-22:00' : '마감 16:00~22:00'}</button>
+          <button type="button" class="sched-preset-chip" onclick="setSchedModalTime('10:30','21:30')">${isEn ? 'Full 10:30-21:30' : '풀타임 10:30~21:30'}</button>
+        </div>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? '5. Assigned Station / Note' : '5. 담당 포지션 · 업무 메모'}</label>
+        <input type="text" id="schedFormStation" class="sched-input" placeholder="${isEn ? 'e.g. Corndog & Fryer #1 / Boba Bar' : '예: 콘도그·튀김기 / 버블티·키오스크'}" value="${initStation.replace(/"/g, '&quot;')}" />
+        <div class="sched-chip-wrap">
+          <button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormStation').value='${isEn ? 'Open · Corndog Batter & Fryers' : '오픈 · 콘도그 반죽 & 튀김기'}'">🔥 ${isEn ? 'Corndog·Fryer' : '콘도그·튀김'}</button>
+          <button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormStation').value='${isEn ? 'Hot Chicken Prep & Fryer Filter' : '핫치킨 프렙 & 오일 필터링'}'">🍗 ${isEn ? 'Hot Chicken' : '핫치킨·필터'}</button>
+          <button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormStation').value='${isEn ? 'Boba Cooker & Drink Bar' : '보바 삶기 & 버블티 음료바'}'">🧋 ${isEn ? 'Boba·Drink Bar' : '보바·음료바'}</button>
+          <button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormStation').value='${isEn ? 'Kiosk, To-Go Pack & Dining Tables' : '키오스크 · 포장 & 홀 테이블'}'">🏪 ${isEn ? 'Kiosk·Pickup' : '키오스크·포장'}</button>
+        </div>
+      </div>
+
+      <div class="inv-modal-actions" style="margin-top:14px;">
+        <button type="button" class="inv-modal-btn" onclick="closeScheduleModal()">${isEn ? 'Cancel' : '취소'}</button>
+        <button type="button" class="inv-modal-btn danger" onclick="saveScheduleModal()">${isEn ? 'Save Shift' : '스케줄 저장'}</button>
+      </div>
+    `;
+    modal.classList.add('open');
+  }
+
+  function pickSchedModalZone(zone) {
+    const inp = document.getElementById('schedFormZone');
+    if (inp) inp.value = zone;
+    const kBtn = document.getElementById('schedZonePickK');
+    const hBtn = document.getElementById('schedZonePickH');
+    if (kBtn) kBtn.classList.toggle('active', zone === 'kitchen');
+    if (hBtn) hBtn.classList.toggle('active', zone === 'hall');
+  }
+
+  function setSchedModalTime(s, e) {
+    const si = document.getElementById('schedFormStart');
+    const ei = document.getElementById('schedFormEnd');
+    if (si) si.value = s;
+    if (ei) ei.value = e;
+  }
+
+  function closeScheduleModal() {
+    const modal = document.getElementById('scheduleModal');
+    if (modal) modal.classList.remove('open');
+    schedEditingId = null;
+  }
+
+  function saveScheduleModal() {
+    const name = (document.getElementById('schedFormName').value || '').trim();
+    const zone = document.getElementById('schedFormZone').value === 'hall' ? 'hall' : 'kitchen';
+    const start = document.getElementById('schedFormStart').value || '10:00';
+    const end = document.getElementById('schedFormEnd').value || '16:30';
+    const stationVal = (document.getElementById('schedFormStation').value || '').trim()
+      || (zone === 'kitchen' ? (isEn ? 'Kitchen Line' : '주방 조리·프렙') : (isEn ? 'Hall & Drink Bar' : '홀 · 음료바'));
+    const pickedDays = Array.from(document.querySelectorAll('input[name="schedDayPick"]:checked')).map(el => Number(el.value));
+
+    if (!name) {
+      showToast(isEn ? 'Please enter a crew name' : '근무자 이름을 입력해 주세요');
+      document.getElementById('schedFormName').focus();
+      return;
+    }
+    if (pickedDays.length === 0) {
+      showToast(isEn ? 'Select at least one day' : '근무 요일을 하나 이상 선택해 주세요');
+      return;
+    }
+
+    if (schedEditingId) {
+      const target = scheduleShifts.find(s => s.id === schedEditingId);
+      if (target) {
+        target.name = name;
+        target.zone = zone;
+        target.day = pickedDays[0];
+        target.start = start;
+        target.end = end;
+        target.stationKo = stationVal;
+        target.stationEn = stationVal;
+        schedSelectedDay = target.day;
+      }
+    } else {
+      pickedDays.forEach((dIdx, i) => {
+        scheduleShifts.push({
+          id: 'sh-' + Date.now() + '-' + dIdx + '-' + i,
+          day: dIdx,
+          name,
+          zone,
+          start,
+          end,
+          stationKo: stationVal,
+          stationEn: stationVal,
+          status: 'scheduled',
+        });
+      });
+      schedSelectedDay = pickedDays[0];
+    }
+
+    saveScheduleState();
+    closeScheduleModal();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? '✅ Schedule saved!' : '✅ 스케줄표에 저장되었습니다!');
+  }
+
+  function renderSchedulePanel() {
+    const bodyEl = document.getElementById('schedulePanelBody');
+    if (!bodyEl) return;
+
+    const titleEl = document.getElementById('schedHeaderTitle');
+    const subEl = document.getElementById('schedHeaderSub');
+    const backEl = document.getElementById('schedBackBtn');
+    if (titleEl) titleEl.textContent = isEn ? '📅 Store Crew Schedule' : '📅 매장 근무 스케줄표';
+    if (subEl) subEl.textContent = isEn
+      ? 'Kitchen & Hall weekly/daily shift schedule, live attendance & shift assignment'
+      : '주방 · 홀 요일별 근무표 확인, 실시간 출근 체크 및 시프트 추가/수정';
+    if (backEl) backEl.textContent = isEn ? '← Store Board' : '← 가게현황판';
+
+    const dates = getWeekDates(schedWeekOffset);
+    const todayMon0 = getTodayDowMon0();
+    const fmtDate = (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
+    const weekTitle = `${dates[0].getFullYear()}.${fmtDate(dates[0])} (${isEn ? DAY_NAMES_EN[0] : DAY_NAMES_KO[0]}) ~ ${fmtDate(dates[6])} (${isEn ? DAY_NAMES_EN[6] : DAY_NAMES_KO[6]})`;
+
+    const dayShiftsAll = scheduleShifts
+      .filter(s => s.day === schedSelectedDay)
+      .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    const dayKitchenCnt = dayShiftsAll.filter(s => s.zone === 'kitchen').length;
+    const dayHallCnt = dayShiftsAll.filter(s => s.zone === 'hall').length;
+    const dayWorkingCnt = dayShiftsAll.filter(s => s.status === 'working').length;
+    const dayShiftsFiltered = dayShiftsAll.filter(s => schedZoneFilter === 'all' || s.zone === schedZoneFilter);
+
+    const statusMeta = (st) => {
+      if (st === 'working') return { cls: 'working', cardCls: 'st-working', txt: isEn ? '🟢 On Shift' : '🟢 출근중' };
+      if (st === 'done') return { cls: 'done', cardCls: '', txt: isEn ? '✅ Completed' : '✅ 퇴근완료' };
+      if (st === 'cover') return { cls: 'cover', cardCls: 'st-cover', txt: isEn ? '⚠️ Cover Needed' : '⚠️ 대타·조정필요' };
+      return { cls: '', cardCls: '', txt: isEn ? '🕒 Scheduled' : '🕒 근무예정' };
+    };
+
+    let mainContentHtml = '';
+    if (schedViewMode === 'weekly') {
+      mainContentHtml = `
+        <div style="overflow-x:auto;margin-bottom:12px;">
+          <table class="sched-week-table">
+            <thead>
+              <tr>
+                <th style="width:76px;">${isEn ? 'Day' : '요일'}</th>
+                <th>🔥 ${isEn ? 'Kitchen Shifts' : '주방 근무자'}</th>
+                <th>🏪 ${isEn ? 'Hall · Bar Shifts' : '홀 · 음료바 근무자'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dates.map((dt, idx) => {
+                const isTodayRow = schedWeekOffset === 0 && idx === todayMon0;
+                const kList = scheduleShifts.filter(s => s.day === idx && s.zone === 'kitchen').sort((a, b) => a.start.localeCompare(b.start));
+                const hList = scheduleShifts.filter(s => s.day === idx && s.zone === 'hall').sort((a, b) => a.start.localeCompare(b.start));
+                return `
+                  <tr class="${isTodayRow ? 'today-row' : ''}" onclick="selectScheduleDay(${idx})" style="cursor:pointer;">
+                    <td>
+                      <div style="font-weight:900;color:var(--kuma-ink);">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}${isTodayRow ? (isEn ? ' · Today' : ' · 오늘') : ''}</div>
+                      <div style="font-size:11px;color:var(--kuma-muted);font-weight:800;">${dt.getMonth() + 1}/${dt.getDate()}</div>
+                    </td>
+                    <td>
+                      ${kList.length ? kList.map(s => `<span class="sched-mini-pill kitchen">${s.name} ${s.start.slice(0,5)}~${s.end.slice(0,5)}</span>`).join('') : `<span style="color:#9CA3AF;">—</span>`}
+                    </td>
+                    <td>
+                      ${hList.length ? hList.map(s => `<span class="sched-mini-pill hall">${s.name} ${s.start.slice(0,5)}~${s.end.slice(0,5)}</span>`).join('') : `<span style="color:#9CA3AF;">—</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      const selDate = dates[schedSelectedDay];
+      const dayHeaderLabel = `${selDate.getMonth() + 1}/${selDate.getDate()} (${isEn ? DAY_NAMES_EN[schedSelectedDay] : DAY_NAMES_KO[schedSelectedDay] + '요일'})${schedWeekOffset === 0 && schedSelectedDay === todayMon0 ? (isEn ? ' · TODAY' : ' · 오늘') : ''}`;
+
+      mainContentHtml = `
+        <div class="zone-tab-bar">
+          <button type="button" class="zone-tab-btn ${schedZoneFilter === 'all' ? 'active' : ''}" onclick="setSchedZoneFilter('all')">
+            <span>📋 ${isEn ? `All (${dayShiftsAll.length})` : `전체 (${dayShiftsAll.length}명)`}</span>
+            <span class="z-sub">${dayWorkingCnt > 0 ? (isEn ? `🟢 ${dayWorkingCnt} On Shift` : `🟢 출근중 ${dayWorkingCnt}명`) : dayHeaderLabel}</span>
+          </button>
+          <button type="button" class="zone-tab-btn kitchen ${schedZoneFilter === 'kitchen' ? 'active' : ''}" onclick="setSchedZoneFilter('kitchen')">
+            <span>🔥 ${isEn ? `Kitchen (${dayKitchenCnt})` : `주방 (${dayKitchenCnt}명)`}</span>
+            <span class="z-sub">${isEn ? 'Fryer · Prep' : '조리 · 프렙'}</span>
+          </button>
+          <button type="button" class="zone-tab-btn hall ${schedZoneFilter === 'hall' ? 'active' : ''}" onclick="setSchedZoneFilter('hall')">
+            <span>🏪 ${isEn ? `Hall·Bar (${dayHallCnt})` : `홀·음료바 (${dayHallCnt}명)`}</span>
+            <span class="z-sub">${isEn ? 'Boba · Counter' : '음료 · 카운터'}</span>
+          </button>
+        </div>
+
+        ${dayShiftsFiltered.length === 0 ? `
+          <div class="inv-empty-state">
+            ${isEn ? 'No shifts scheduled for this filter. Tap "+ Add Shift" to assign crew.' : '배정된 근무가 없습니다. 위 "+ 근무 추가" 버튼으로 스케줄을 등록하세요.'}
+          </div>
+        ` : dayShiftsFiltered.map(s => {
+          const sm = statusMeta(s.status);
+          const hrs = calcShiftHours(s.start, s.end);
+          return `
+            <div class="sched-card zone-${s.zone} ${sm.cardCls}">
+              <div class="sched-card-top">
+                <div>
+                  <div class="sched-who">
+                    <span class="sched-name">${s.name}</span>
+                    <span class="sched-role-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall·Bar' : '🏪 홀·음료바')}</span>
                   </div>
-                  <button type="button" class="${checkBtnCls}" onclick="toggleChecked('${it.id}')">
-                    ${(st.qty !== null && st.checked) ? (isEn ? '✅ Checked' : '✅ 확인 완료') : (isEn ? '⬜ Mark Checked' : '⬜ 확인 완료')}
-                  </button>
+                  <div class="sched-time">🕒 ${s.start} ~ ${s.end}${hrs ? ` (${hrs}${isEn ? 'h' : '시간'})` : ''}</div>
+                  <div class="sched-station">📌 ${isEn ? (s.stationEn || s.stationKo) : s.stationKo}</div>
                 </div>
               </div>
+              <div class="sched-card-foot">
+                <button type="button" class="sched-status-btn ${sm.cls}" onclick="cycleShiftAttendance('${s.id}')">
+                  ${sm.txt} <small style="opacity:0.75;">(${isEn ? 'tap' : '탭 전환'})</small>
+                </button>
+                ${isOwner ? `
+                  <div class="sched-edit-btns">
+                    <button type="button" class="sched-icon-btn" onclick="openScheduleModal('${s.id}')">✏️ ${isEn ? 'Edit' : '수정'}</button>
+                    <button type="button" class="sched-icon-btn del" onclick="deleteScheduleShift('${s.id}')">🗑️ ${isEn ? 'Delete' : '삭제'}</button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    bodyEl.innerHTML = `
+      <div class="sched-toolbar">
+        <div class="sched-week-row">
+          <button type="button" class="sched-nav-btn" onclick="shiftScheduleWeek(-1)">◀ ${isEn ? 'Prev' : '이전 주'}</button>
+          <div>
+            <div class="sched-week-label">${weekTitle}</div>
+            ${schedWeekOffset !== 0 ? `<div style="text-align:center;margin-top:3px;"><button type="button" class="table-clear-btn" onclick="shiftScheduleWeek(0)">${isEn ? 'Back to This Week' : '이번 주로 이동'}</button></div>` : ''}
+          </div>
+          <button type="button" class="sched-nav-btn" onclick="shiftScheduleWeek(1)">${isEn ? 'Next' : '다음 주'} ▶</button>
+        </div>
+
+        <div class="sched-days-grid">
+          ${dates.map((dt, idx) => {
+            const cnt = scheduleShifts.filter(s => s.day === idx).length;
+            const isToday = schedWeekOffset === 0 && idx === todayMon0;
+            const isAct = schedViewMode === 'daily' && idx === schedSelectedDay;
+            return `
+              <button type="button" class="sched-day-btn ${isToday ? 'is-today' : ''} ${isAct ? 'active' : ''}" onclick="selectScheduleDay(${idx})">
+                <span class="d-name">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}</span>
+                <span class="d-date">${dt.getMonth() + 1}/${dt.getDate()}</span>
+                <span class="d-cnt">${cnt}${isEn ? '' : '명'}</span>
+              </button>
             `;
           }).join('')}
         </div>
+      </div>
+
+      <div class="inv-view-toggle">
+        <button type="button" class="inv-view-btn ${schedViewMode === 'daily' ? 'active' : ''}" onclick="setSchedViewMode('daily')">
+          📋 ${isEn ? 'Daily Shift Detail' : '요일별 근무 상세'}
+        </button>
+        <button type="button" class="inv-view-btn ${schedViewMode === 'weekly' ? 'active' : ''}" onclick="setSchedViewMode('weekly')">
+          📊 ${isEn ? '7-Day Weekly Table' : '주간 전체 스케줄표'}
+        </button>
+      </div>
+
+      <div class="sched-action-row">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          ${isOwner ? `<button type="button" class="sched-add-btn" onclick="openScheduleModal(null)">+ ${isEn ? 'Add Shift' : '근무 추가'}</button>` : ''}
+          <button type="button" class="inv-copy-btn sm" onclick="copyScheduleText()">📋 ${isEn ? 'Copy Schedule' : '스케줄 복사'}</button>
+        </div>
+        ${isOwner ? `<button type="button" class="sched-icon-btn" onclick="resetDefaultSchedule()">🔄 ${isEn ? 'Sample Reset' : '기본표 복원'}</button>` : ''}
+      </div>
+
+      ${mainContentHtml}
+    `;
+  }
+
+  function syncHomeScheduleAndZones() {
+    // 1) Update Big Simple Schedule Button on Store Status Board (#homeScheduleBtn)
+    const todayIdx = getTodayDowMon0();
+    const todayShifts = scheduleShifts.filter(s => s.day === todayIdx);
+    const kCnt = todayShifts.filter(s => s.zone === 'kitchen').length;
+    const hCnt = todayShifts.filter(s => s.zone === 'hall').length;
+    const wCnt = todayShifts.filter(s => s.status === 'working').length;
+    const dLabel = isEn ? DAY_NAMES_EN[todayIdx] : `${DAY_NAMES_KO[todayIdx]}요일`;
+
+    const sTitle = document.getElementById('homeScheduleTitle');
+    const sSub = document.getElementById('homeScheduleSub');
+    const sCta = document.getElementById('homeScheduleCta');
+    if (sTitle) sTitle.textContent = isEn ? 'Schedule' : '스케줄표';
+    if (sSub) {
+      const workTxt = wCnt > 0 ? (isEn ? ` · 🟢 ${wCnt} On Shift` : ` · 🟢 출근중 ${wCnt}명`) : '';
+      sSub.textContent = isEn
+        ? `Today (${dLabel}) ${todayShifts.length} Crew · 🔥 Kitchen ${kCnt} · 🏪 Hall ${hCnt}${workTxt}`
+        : `오늘(${dLabel}) ${todayShifts.length}명 근무 · 🔥주방 ${kCnt}명 · 🏪홀 ${hCnt}명${workTxt}`;
+    }
+    if (sCta) sCta.textContent = isEn ? 'Open ›' : '열기 ›';
+
+    // 2) Update 2x2 Kitchen vs Hall Prep & Inventory Split Box (#homeZoneSplitBox)
+    const splitBox = document.getElementById('homeZoneSplitBox');
+    if (splitBox) {
+      const kp = getPrepStats('kitchen');
+      const hp = getPrepStats('hall');
+      const ki = getInvStats('kitchen');
+      const hi = getInvStats('hall');
+
+      const prepPill = (st) => st.low > 0
+        ? { cls: 'low', txt: isEn ? `! ${st.low} Need` : `보충 ${st.low}건` }
+        : (st.ready === st.total ? { cls: 'ok', txt: isEn ? 'All Ready' : '준비완료' } : { cls: 'warn', txt: `${st.ready}/${st.total}` });
+
+      const invPill = (st) => st.low > 0
+        ? { cls: 'low', txt: isEn ? `⚠️ ${st.low} Low` : `부족 ${st.low}건` }
+        : (st.checked > 0 ? { cls: 'ok', txt: `${st.checked}/${st.total}` } : { cls: '', txt: isEn ? `${st.total} Items` : `${st.total}품목` });
+
+      const kpP = prepPill(kp);
+      const hpP = prepPill(hp);
+      const kiP = invPill(ki);
+      const hiP = invPill(hi);
+
+      splitBox.innerHTML = `
+        <div class="zone-split-grid">
+          <button type="button" class="zone-split-card kitchen ${kp.low > 0 ? 'has-alert' : ''}" onclick="openPrepZone('kitchen')">
+            <div class="zone-split-top">
+              <span class="zone-split-tag">🔥 ${isEn ? 'KITCHEN PREP' : '주방 프렙'}</span>
+              <span class="zone-split-pill ${kpP.cls}">${kpP.txt}</span>
+            </div>
+            <div class="zone-split-title">${isEn ? 'Kitchen Prep (12)' : '주방 프렙 체크 (12)'}</div>
+            <div class="zone-split-meta">${isEn ? 'Batter · Skewers · Tenders · Sauces · Fryers' : '반죽·꼬치 · 치킨염지 · 소스통 · 튀김라인'}</div>
+          </button>
+
+          <button type="button" class="zone-split-card hall ${hp.low > 0 ? 'has-alert' : ''}" onclick="openPrepZone('hall')">
+            <div class="zone-split-top">
+              <span class="zone-split-tag">🏪 ${isEn ? 'HALL · BAR PREP' : '홀 · 음료바 프렙'}</span>
+              <span class="zone-split-pill ${hpP.cls}">${hpP.txt}</span>
+            </div>
+            <div class="zone-split-title">${isEn ? 'Hall & Bar Prep (10)' : '홀 · 음료바 프렙 (10)'}</div>
+            <div class="zone-split-meta">${isEn ? 'Boba · Tea Base · 2oz Cups · To-Go · Kiosk' : '보바삶기 · 티베이스 · 2oz소스컵 · 포장 · POS'}</div>
+          </button>
+
+          <button type="button" class="zone-split-card kitchen ${ki.low > 0 ? 'has-alert' : ''}" onclick="openInventoryZone('kitchen')">
+            <div class="zone-split-top">
+              <span class="zone-split-tag">🔥 ${isEn ? 'KITCHEN STOCK' : '주방 인벤토리'}</span>
+              <span class="zone-split-pill ${kiP.cls}">${kiP.txt}</span>
+            </div>
+            <div class="zone-split-title">${isEn ? 'Kitchen Inventory (24)' : '주방 인벤토리 (24)'}</div>
+            <div class="zone-split-meta">${isEn ? 'Meats/Cheese · Powders · Cooking Sauces · Oil' : '육류/치즈/감자 · 반죽파우더 · 조리소스 · 오일'}</div>
+          </button>
+
+          <button type="button" class="zone-split-card hall ${hi.low > 0 ? 'has-alert' : ''}" onclick="openInventoryZone('hall')">
+            <div class="zone-split-top">
+              <span class="zone-split-tag">🏪 ${isEn ? 'HALL · BAR STOCK' : '홀 인벤토리'}</span>
+              <span class="zone-split-pill ${hiP.cls}">${hiP.txt}</span>
+            </div>
+            <div class="zone-split-title">${isEn ? 'Hall Inventory (15)' : '홀 · 음료바 인벤토리 (15)'}</div>
+            <div class="zone-split-meta">${isEn ? 'Milk/Fruit · Boba/Tea/Syrups · Cups/Bags' : '우유/과일 · 보바/찻잎/시럽 · 컵/빨대/포장봉투'}</div>
+          </button>
+        </div>
       `;
-    }).join('');
+    }
   }
 
   function syncHomeInventoryBadges() {
-    const stats = getInvStats();
+    const stats = getInvStats('all');
+    const kStats = getInvStats('kitchen');
+    const hStats = getInvStats('hall');
     const card = document.getElementById('homeStockCard');
     const titleEl = document.getElementById('homeStockTitle');
     const subEl = document.getElementById('homeStockSub');
@@ -2460,10 +3857,10 @@
 
     if (stats.low > 0) {
       if (card) card.classList.add('has-low');
-      if (titleEl) titleEl.textContent = isEn ? `Low Stock Alert (${stats.low})` : `부족 품목 ${stats.low}건 · 발주 필요`;
+      if (titleEl) titleEl.textContent = isEn ? `Low Stock Alert (${stats.low} Items)` : `부족 품목 ${stats.low}건 · 4개 벤더 발주서 보기`;
       if (subEl) subEl.textContent = isEn
-        ? `Checked ${stats.checked}/${stats.total} · Tap to view vendor order list`
-        : `확인완료 ${stats.checked}/${stats.total} · 탭해서 벤더별 발주 목록 보기`;
+        ? `🔥 Kitchen ${kStats.low} Low · 🏪 Hall ${hStats.low} Low (Checked ${stats.checked}/${stats.total})`
+        : `🔥 주방 부족 ${kStats.low}건 · 🏪 홀 부족 ${hStats.low}건 (확인완료 ${stats.checked}/${stats.total})`;
       if (pillEl) {
         pillEl.textContent = isEn ? `${stats.low} LOW` : `부족 ${stats.low}건`;
         pillEl.className = 'home-stock-pill low';
@@ -2471,11 +3868,11 @@
     } else if (stats.checked > 0 || stats.entered > 0) {
       if (card) card.classList.remove('has-low');
       if (titleEl) titleEl.textContent = isEn
-        ? `Stock Check (${stats.checked}/${stats.total})`
-        : `재고 확인 진행 중 (${stats.checked}/${stats.total})`;
+        ? `Total Stock Check (${stats.checked}/${stats.total})`
+        : `전체 인벤토리 확인 (${stats.checked}/${stats.total})`;
       if (subEl) subEl.textContent = isEn
-        ? `Unchecked ${stats.unchecked} · No low-stock items entered`
-        : `미확인 ${stats.unchecked}개 · 현재 부족 품목 없음`;
+        ? `🔥 Kitchen ${kStats.checked}/${kStats.total} · 🏪 Hall ${hStats.checked}/${hStats.total}`
+        : `🔥 주방 ${kStats.checked}/${kStats.total} · 🏪 홀 ${hStats.checked}/${hStats.total} 확인완료`;
       if (pillEl) {
         pillEl.textContent = stats.unchecked === 0
           ? (isEn ? 'All Entered' : '입력 완료')
@@ -2484,12 +3881,12 @@
       }
     } else {
       if (card) card.classList.remove('has-low');
-      if (titleEl) titleEl.textContent = isEn ? 'Check Today\'s Stock' : '재고 확인 필요';
+      if (titleEl) titleEl.textContent = isEn ? 'All Store Inventory & Vendor Orders' : '전체 인벤토리 · 4개 벤더 자동 발주서';
       if (subEl) subEl.textContent = isEn
-        ? `${stats.total} items unchecked · Tap to enter actual counts`
-        : `미확인 ${stats.total}개 · 탭해서 실제 수량을 입력하세요`;
+        ? `🔥 Kitchen 24 items + 🏪 Hall 15 items (Total ${stats.total})`
+        : `🔥 주방 24품목 + 🏪 홀·음료바 15품목 (총 ${stats.total}개 통합 발주)`;
       if (pillEl) {
-        pillEl.textContent = isEn ? 'Unchecked' : '미확인';
+        pillEl.textContent = isEn ? 'Open All' : '전체보기';
         pillEl.className = 'home-stock-pill';
       }
     }
@@ -2511,6 +3908,7 @@
       }
     }
 
+    syncHomeScheduleAndZones();
     renderVirtualStoreBoard();
   }
 
@@ -2592,15 +3990,6 @@
     showToast(isEn ? 'All tables marked clean & open' : '모든 테이블을 빈자리(정리완료)로 전환했습니다');
   }
 
-  function cyclePrepStation(key) {
-    const order = ['ready', 'low', 'unchecked'];
-    const cur = floorState.prep[key] || 'unchecked';
-    floorState.prep[key] = order[(order.indexOf(cur) + 1) % order.length];
-    saveFloorState();
-    renderVirtualStoreBoard();
-    showToast(isEn ? 'Prep station status updated' : '프렙 상태가 업데이트되었습니다');
-  }
-
   function syncFryerTabPills() {
     const mapLabel = (st) => {
       if (st === 'active') return { txt: isEn ? 'Active 350°F' : '가동 350°F', cls: 'pill ok' };
@@ -2633,9 +4022,15 @@
   function renderVirtualStoreBoard() {
     const board = document.getElementById('virtualStoreBoard');
     syncFryerTabPills();
+    syncHomeScheduleAndZones();
     if (!board) return;
 
-    const stats = getInvStats();
+    const stats = getInvStats('all');
+    const kInv = getInvStats('kitchen');
+    const hInv = getInvStats('hall');
+    const kPrep = getPrepStats('kitchen');
+    const hPrep = getPrepStats('hall');
+    const allPrep = getPrepStats('all');
     const clockInDone = isQuestClaimedToday('clockin');
 
     // 1. HALL (홀 · 카운터/픽업/키오스크)
@@ -2685,28 +4080,13 @@
       ? (isEn ? `${dirtyCount} Wipe` : `정리 ${dirtyCount}`)
       : (isEn ? `${occCount}/6 Used` : `사용 ${occCount}/6`);
 
-    // 4. PREP STATUS (프렙상태 · 프렙라인 & 실시간 재고)
-    const prepDefs = [
-      { key: 'batter', ko: '반죽·가루', en: 'Batter·Flour' },
-      { key: 'cold', ko: '치즈·소시지', en: 'Cold Well' },
-      { key: 'fry', ko: '감자·치킨', en: 'Fries·Chicken' },
-      { key: 'sauce', ko: '소스·음료', en: 'Sauce·Drinks' },
-    ];
-    let prepReady = 0, prepLow = 0;
-    prepDefs.forEach(p => {
-      const s = floorState.prep[p.key];
-      if (s === 'ready') prepReady++;
-      if (s === 'low') prepLow++;
-    });
-    const prepAlert = stats.low > 0 || prepLow > 0;
-    const prepStatusCls = prepAlert ? 'alert' : (prepReady === prepDefs.length ? 'ok' : 'warn');
+    // 4. PREP & STOCK STATUS (주방 vs 홀 프렙 & 인벤토리 요약)
+    const prepAlert = stats.low > 0 || allPrep.low > 0;
+    const prepStatusCls = prepAlert ? 'alert' : (allPrep.ready === allPrep.total ? 'ok' : 'warn');
     const prepStatusTxt = stats.low > 0
-      ? (isEn ? `${stats.low} Low` : `부족 ${stats.low}`)
-      : (prepLow > 0 ? (isEn ? `${prepLow} Refill` : `보충 ${prepLow}`) : (isEn ? `${prepReady}/4 Ready` : `완료 ${prepReady}/4`));
-    const checkedPct = stats.total > 0 ? Math.round((stats.checked / stats.total) * 100) : 0;
-
-    const hallTarget = isOwner ? 'shifts' : 'myshift';
-    const kitchenTarget = isOwner ? 'fryer' : 'recipes';
+      ? (isEn ? `${stats.low} Low` : `재고부족 ${stats.low}`)
+      : (allPrep.low > 0 ? (isEn ? `${allPrep.low} Refill` : `프렙보충 ${allPrep.low}`) : `${allPrep.ready}/${allPrep.total}`);
+    const checkedPct = allPrep.total > 0 ? Math.round((allPrep.ready / allPrep.total) * 100) : 0;
 
     board.innerHTML = `
       <!-- Q1: 홀 (HALL) -->
@@ -2743,8 +4123,8 @@
           </button>
         </div>
         <div class="quad-foot">
-          <button type="button" class="quad-link-btn" onclick="openTabById('${hallTarget}')">
-            <span>${isOwner ? (isEn ? 'Crew Shifts' : '전체 시프트 관리') : (isEn ? 'My Shift' : '내 근무 · 빠른작업')}</span>
+          <button type="button" class="quad-link-btn" onclick="openPrepZone('hall')">
+            <span>${isEn ? `🏪 Hall Prep (${hPrep.ready}/${hPrep.total})` : `🏪 홀·음료바 프렙 (${hPrep.ready}/${hPrep.total})`}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -2783,8 +4163,8 @@
           </button>
         </div>
         <div class="quad-foot">
-          <button type="button" class="quad-link-btn" onclick="openTabById('${kitchenTarget}')">
-            <span>${isOwner ? (isEn ? 'Fryer · Sales' : '튀김기 · 매출 정산') : (isEn ? 'Recipes · Manual' : '레시피 · 매뉴얼')}</span>
+          <button type="button" class="quad-link-btn" onclick="openPrepZone('kitchen')">
+            <span>${isEn ? `🔥 Kitchen Prep (${kPrep.ready}/${kPrep.total})` : `🔥 주방 조리 프렙 (${kPrep.ready}/${kPrep.total})`}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -2828,44 +4208,47 @@
         </div>
       </article>
 
-      <!-- Q4: 프렙상태 (PREP STATUS) -->
+      <!-- Q4: 주방·홀 프렙 & 인벤토리 (SPLIT PREP & STOCK) -->
       <article class="quad-card zone-prep" id="quad-prep">
         <div class="quad-head">
           <div class="quad-title-wrap">
-            <div class="quad-code">04 · PREP &amp; STOCK</div>
-            <div class="quad-title"><span>🥣</span><span>${isEn ? 'Prep Status' : '프렙상태'}</span></div>
+            <div class="quad-code">04 · KITCHEN / HALL PREP</div>
+            <div class="quad-title"><span>🥣</span><span>${isEn ? 'Prep & Stock' : '프렙 · 재고'}</span></div>
           </div>
           <span class="quad-status ${prepStatusCls}">${prepStatusTxt}</span>
         </div>
         <div class="quad-body">
-          <div class="prep-stock-strip ${stats.low > 0 ? 'has-low' : ''}">
+          <div class="prep-stock-strip ${allPrep.low > 0 ? 'has-low' : ''}">
             <div class="prep-stock-top">
-              <span>${isEn ? `Stock ${stats.checked}/${stats.total}` : `재고 확인 ${stats.checked}/${stats.total}`}</span>
-              <span>${stats.low > 0 ? (isEn ? `${stats.low} LOW` : `부족 ${stats.low}건`) : `${checkedPct}%`}</span>
+              <span>${isEn ? `Prep ${allPrep.ready}/${allPrep.total}` : `프렙 완료 ${allPrep.ready}/${allPrep.total}`}</span>
+              <span>${allPrep.low > 0 ? (isEn ? `! ${allPrep.low} Need` : `보충 ${allPrep.low}건`) : `${checkedPct}%`}</span>
             </div>
             <div class="prep-bar-track">
-              <div class="prep-bar-fill" style="width:${stats.low > 0 ? Math.max(24, checkedPct) : checkedPct}%"></div>
+              <div class="prep-bar-fill" style="width:${allPrep.low > 0 ? Math.max(24, checkedPct) : checkedPct}%"></div>
             </div>
           </div>
           <div class="prep-tape-grid">
-            ${prepDefs.map(p => {
-              const st = floorState.prep[p.key] || 'unchecked';
-              const cls = st === 'ready' ? 'p-ready' : (st === 'low' ? 'p-low' : '');
-              const stTxt = st === 'ready'
-                ? (isEn ? '✓ Ready' : '✓ 준비완료')
-                : (st === 'low' ? (isEn ? '! Refill' : '! 보충필요') : (isEn ? '• Check' : '• 미확인'));
-              return `
-                <button type="button" class="prep-tape-btn ${cls}" onclick="cyclePrepStation('${p.key}')">
-                  <span class="prep-tape-name">${isEn ? p.en : p.ko}</span>
-                  <span class="prep-tape-state">${stTxt}</span>
-                </button>
-              `;
-            }).join('')}
+            <button type="button" class="prep-tape-btn ${kPrep.low > 0 ? 'p-low' : (kPrep.ready === kPrep.total ? 'p-ready' : '')}" onclick="openPrepZone('kitchen')">
+              <span class="prep-tape-name">🔥 ${isEn ? 'Kitchen Prep' : '주방 프렙'}</span>
+              <span class="prep-tape-state">${kPrep.low > 0 ? (isEn ? `! ${kPrep.low} Refill` : `! 보충 ${kPrep.low}건`) : `${kPrep.ready}/${kPrep.total} ${isEn ? 'Ready' : '완료'}`}</span>
+            </button>
+            <button type="button" class="prep-tape-btn ${hPrep.low > 0 ? 'p-low' : (hPrep.ready === hPrep.total ? 'p-ready' : '')}" onclick="openPrepZone('hall')">
+              <span class="prep-tape-name">🏪 ${isEn ? 'Hall·Bar Prep' : '홀 프렙'}</span>
+              <span class="prep-tape-state">${hPrep.low > 0 ? (isEn ? `! ${hPrep.low} Refill` : `! 보충 ${hPrep.low}건`) : `${hPrep.ready}/${hPrep.total} ${isEn ? 'Ready' : '완료'}`}</span>
+            </button>
+            <button type="button" class="prep-tape-btn ${kInv.low > 0 ? 'p-low' : (kInv.checked > 0 ? 'p-ready' : '')}" onclick="openInventoryZone('kitchen')">
+              <span class="prep-tape-name">🔥 ${isEn ? 'Kitchen Stock' : '주방 재고'}</span>
+              <span class="prep-tape-state">${kInv.low > 0 ? (isEn ? `⚠️ ${kInv.low} Low` : `⚠️ 부족 ${kInv.low}`) : `${kInv.checked}/${kInv.total} ${isEn ? 'Chk' : '확인'}`}</span>
+            </button>
+            <button type="button" class="prep-tape-btn ${hInv.low > 0 ? 'p-low' : (hInv.checked > 0 ? 'p-ready' : '')}" onclick="openInventoryZone('hall')">
+              <span class="prep-tape-name">🏪 ${isEn ? 'Hall Stock' : '홀 재고'}</span>
+              <span class="prep-tape-state">${hInv.low > 0 ? (isEn ? `⚠️ ${hInv.low} Low` : `⚠️ 부족 ${hInv.low}`) : `${hInv.checked}/${hInv.total} ${isEn ? 'Chk' : '확인'}`}</span>
+            </button>
           </div>
         </div>
         <div class="quad-foot">
-          <button type="button" class="quad-link-btn" onclick="openTabById('orders')">
-            <span>${isEn ? 'Stock · 4-Vendor Order' : '재고 · 4벤더 발주/바코드'}</span>
+          <button type="button" class="quad-link-btn" onclick="openPrepZone('all')">
+            <span>${isEn ? 'Detailed Prep Checklist ›' : '주방·홀 프렙 상세보기'}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -2877,10 +4260,13 @@
     const tabs = isOwner ? OWNER_TABS : STAFF_TABS;
     if (!document.getElementById('panel-' + activeTabId)) activeTabId = 'store';
 
-    const stats = getInvStats();
+    const stats = getInvStats('all');
+    const prepStats = getPrepStats('all');
     const nav = document.getElementById('bottomNav');
     nav.innerHTML = tabs.map(t => {
-      const badgeVal = t.id === 'orders' ? (stats.low > 0 ? stats.low : null) : null;
+      const badgeVal = t.id === 'orders'
+        ? (stats.low > 0 ? stats.low : null)
+        : (t.id === 'prep' ? (prepStats.low > 0 ? prepStats.low : null) : null);
       return `
         <button class="nav-item ${t.id === activeTabId ? 'active' : ''}" id="nav-${t.id}" onclick="openTabById('${t.id}')">
           <span class="nav-ico">${t.ico}${badgeVal ? `<span class="nav-badge">${badgeVal}</span>` : ''}</span>
@@ -2893,34 +4279,31 @@
     const dock = document.getElementById('quickDock');
     if (isOwner) {
       dock.innerHTML = `
-        <button type="button" class="keycap primary" onclick="openTabById('orders')"><span>${isEn ? 'Order Sheet' : '재고 · 발주서'}</span></button>
-        <button type="button" class="keycap" onclick="openTabById('shifts')"><span>${isEn ? 'Crew Shifts' : '전체 시프트'}</span></button>
-        <button type="button" class="keycap accent" onclick="openTabById('mvp')"><span>${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
+        <button type="button" class="keycap primary" onclick="openPrepZone('all')"><span>🥣 ${isEn ? 'Prep List' : '주방·홀 프렙'}</span></button>
+        <button type="button" class="keycap" onclick="openInventoryZone('all')"><span>📦 ${isEn ? 'Inventory' : '주방·홀 재고'}</span></button>
+        <button type="button" class="keycap accent" onclick="openTabById('mvp')"><span>🏆 ${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
       `;
     } else {
       dock.innerHTML = `
-        <button type="button" class="keycap primary" onclick="openTabById('orders')"><span>${isEn ? 'Check Stock' : '재고 확인'}</span></button>
+        <button type="button" class="keycap primary" onclick="openPrepZone('all')"><span>🥣 ${isEn ? 'Prep Check' : '프렙 체크'}</span></button>
         <button type="button" class="keycap ${clockInDone ? 'done' : 'accent'}" id="clockInDockBtn" onclick="claimDailyQuest('clockin')"><span>${clockInDone ? (isEn ? '✅ Clocked In' : '✅ 오늘 출근 완료') : (isEn ? '✅ Clock In (+5P)' : '✅ 출근 체크 (+5P)')}</span></button>
-        <button type="button" class="keycap" onclick="openTabById('mvp')"><span>${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
+        <button type="button" class="keycap" onclick="openTabById('mvp')"><span>🏆 ${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
       `;
     }
 
-    const orderBadgeText = stats.low > 0
-      ? (isEn ? `${stats.low} Low · Order` : `부족 ${stats.low}건 · 발주`)
-      : (stats.checked > 0 ? (isEn ? `Checked ${stats.checked}/${stats.total}` : `확인 ${stats.checked}/${stats.total}`) : (isEn ? 'Unchecked' : '미확인'));
-
     const doneQuests = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
+    const todayShiftsCnt = scheduleShifts.filter(s => s.day === getTodayDowMon0()).length;
     const hub = document.getElementById('homeOpsHub');
     const opsTiles = isOwner ? [
-      { title: isEn ? '4-Vendor Orders' : '재고 · 4개 벤더 발주', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
-      { title: isEn ? 'All Shifts' : '전체 시프트', badge: isEn ? 'Coming soon' : '준비 중', alert: false, tab: 'shifts' },
-      { title: isEn ? '4-Zone Photos' : '마감 사진 로그', badge: isEn ? 'Needs check' : '확인 필요', alert: false, tab: 'photos' },
-      { title: isEn ? 'Fryer · Sales' : '튀김기 · 매출', badge: isEn ? 'Live status' : '현황 연동', alert: floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil', tab: 'fryer' },
+      { title: isEn ? 'Store Schedule' : '📅 매장 스케줄표', badge: isEn ? `Today ${todayShiftsCnt} Crew` : `오늘 ${todayShiftsCnt}명 배정`, alert: false, tab: 'schedule' },
+      { title: isEn ? 'Kitchen & Hall Prep' : '🥣 주방 · 홀 프렙', badge: `${prepStats.ready}/${prepStats.total} ${isEn ? 'Ready' : '준비완료'}`, alert: prepStats.low > 0, tab: 'prep' },
+      { title: isEn ? '4-Zone Photos' : '📸 마감 사진 로그', badge: isEn ? 'Needs check' : '확인 필요', alert: false, tab: 'photos' },
+      { title: isEn ? 'Fryer · Sales' : '🔥 튀김기 · 매출', badge: isEn ? 'Live status' : '현황 연동', alert: floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil', tab: 'fryer' },
     ] : [
-      { title: isEn ? 'Stock Check' : '재고 · 발주 확인', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
-      { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
-      { title: isEn ? 'My Shift' : '내 근무 · 빠른 작업', badge: isEn ? 'Photos · Recipes' : '사진 · 레시피', alert: false, tab: 'myshift' },
-      { title: isEn ? 'MVP · Shop' : 'MVP · 쿠마 상점', badge: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
+      { title: isEn ? 'Store Schedule' : '📅 매장 스케줄표', badge: isEn ? `Today ${todayShiftsCnt} Crew` : `오늘 ${todayShiftsCnt}명 근무`, alert: false, tab: 'schedule' },
+      { title: isEn ? 'Daily Quests' : '⚔️ 오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
+      { title: isEn ? 'Photos · Manual' : '🪪 사진 · 레시피', badge: isEn ? 'Closing · Recipes' : '마감사진 · 매뉴얼', alert: false, tab: 'myshift' },
+      { title: isEn ? 'MVP · Shop' : '🏆 MVP · 쿠마 상점', badge: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
     ];
     hub.innerHTML = `
       <div class="ops-hub-head">
@@ -2948,11 +4331,14 @@
   }
 
   function openTabById(id) {
-    if (!document.getElementById('panel-' + id)) return;
-    activeTabId = id;
+    const resolvedId = (id === 'shifts') ? 'schedule' : id;
+    if (!document.getElementById('panel-' + resolvedId)) return;
+    activeTabId = resolvedId;
     renderNavAndDock();
-    if (id === 'orders') renderInventory();
-    if (id === 'quests' || id === 'mvp' || id === 'store') renderProgressUI();
+    if (resolvedId === 'orders') renderInventory();
+    if (resolvedId === 'prep') renderPrepPanel();
+    if (resolvedId === 'schedule') renderSchedulePanel();
+    if (resolvedId === 'quests' || resolvedId === 'mvp' || resolvedId === 'store') renderProgressUI();
     const scroller = document.querySelector('.main-scroll');
     if (scroller) scroller.scrollTop = 0;
   }
@@ -2971,6 +4357,8 @@
       el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ko');
     });
     renderInventory();
+    renderPrepPanel();
+    renderSchedulePanel();
     renderProgressUI();
     syncHomeInventoryBadges();
     renderNavAndDock();
@@ -2986,9 +4374,11 @@
     document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
     activeTabId = 'store';
     renderProgressUI();
+    renderPrepPanel();
+    renderSchedulePanel();
     renderNavAndDock();
     syncHomeInventoryBadges();
-    showToast(isOwner ? (isEn ? 'Owner Mode (5 Tabs)' : '오너 모드 (5개 탭)') : (isEn ? 'Staff Mode (5 Tabs)' : '스태프 모드 (5개 탭)'));
+    showToast(isOwner ? (isEn ? 'Owner Mode' : '오너 모드') : (isEn ? 'Staff Mode' : '스태프 모드'));
   }
 
   let toastTimer = null;
@@ -3826,6 +5216,8 @@
     const brandSub = document.getElementById('brandSub');
     if (brandSub) brandSub.textContent = isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS';
     renderProgressUI();
+    renderPrepPanel();
+    renderSchedulePanel();
     renderInventory();
     syncHomeInventoryBadges();
     renderNavAndDock();
