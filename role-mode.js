@@ -41,22 +41,24 @@
     if (!panel) return;
     var e = en();
     panel.innerHTML =
-      '<div class="skeleton-header"><h2>' + (e ? '⚙️ Owner Settings' : '⚙️ 오너 설정') + '</h2>' +
+      '<div class="skeleton-header"><h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-boss.webp" alt="Boss Kuma" class="kuma-char-xs" />' + (e ? 'Owner Settings' : '오너 설정') + '</h2>' +
       '<span class="design-tag">' + (e ? 'Owner only' : '오너 전용') + '</span></div>' +
-      '<div class="sub-card"><h3>' + (e ? 'Store & Members' : '매장 · 직원 관리') + '</h3>' +
+      '<div class="sub-card"><h3>' + (e ? 'Store & Operations' : '매장 · 운영 바로가기') + '</h3>' +
       '<div class="honest-empty">' + (e
-        ? 'Member roles come from store_members (owner / staff). Staff see only today check, stock & barcode, my shift, and points/quests. A member-management editor is not connected yet.'
-        : '직원 권한은 store_members의 role(owner / staff) 기준입니다. 직원은 오늘 체크, 재고·바코드, 내 근무, 포인트/퀘스트만 봅니다. 직원 관리 편집 화면은 아직 연결되지 않았습니다.') +
+        ? 'Member roles come from store_members (owner / staff). Staff see only Store, Schedule, Prep, Inventory, Recipes, and Quests.'
+        : '직원 권한은 store_members의 role(owner / staff) 기준입니다. 직원은 오너 전용 화면(튀김기·설정)을 열 수 없습니다.') +
       '</div><div class="big-btn-grid">' +
-      '<button type="button" class="big-btn" data-fk-go="shifts">' + (e ? '🕒 Shifts · Crew' : '🕒 시프트 · 직원 관리 자리') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="fryer">' + (e ? '🔥 Fryer · Sales' : '🔥 튀김기 · 매출/정산') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="photos">' + (e ? '📸 Photo Log' : '📸 사진 로그') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="orders">' + (e ? '📦 Stock · Orders' : '📦 재고 · 발주') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="recipes">' + (e ? '🍗 Menu · Recipes' : '🍗 메뉴 · 레시피 도감') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="schedule">' + (e ? '📅 Schedule · Crew' : '📅 스케줄 · 크루/지인') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="fryer">' + (e ? '🔥 3 Fryers · Oil' : '🔥 튀김기 3대 · 오일') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="photos">' + (e ? '📸 4-Zone Photos' : '📸 4구역 마감 사진') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="orders">' + (e ? '📦 Stock · 9 Vendors' : '📦 재고 · 9개 벤더') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="prep">' + (e ? '🥣 Kitchen · Hall Prep' : '🥣 주방 · 홀 프렙') + '</button>' +
       '</div></div>' +
-      '<div class="sub-card"><h3>' + (e ? 'Staff Screens' : '직원 화면') + '</h3>' +
+      '<div class="sub-card"><h3>' + (e ? 'Staff Preview & Display' : '직원 미리보기 · 언어') + '</h3>' +
       '<div class="big-btn-grid">' +
       '<button type="button" class="big-btn" data-fk-go="quests">' + (e ? '⚔️ Points · Quests' : '⚔️ 포인트 · 퀘스트') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="mvp">' + (e ? '🏆 MVP · Points' : '🏆 MVP · 포인트') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="mvp">' + (e ? '🏆 MVP · VIP Crew' : '🏆 MVP · 크루/지인') + '</button>' +
       '<button type="button" class="big-btn" id="fkStaffPreviewBtn">' + (e ? '👀 Preview Staff Mode' : '👀 직원 화면 미리보기') + '</button>' +
       '<button type="button" class="big-btn" id="fkLangBtn">' + (e ? '🌐 한국어 / English' : '🌐 한국어 / English') + '</button>' +
       '</div></div>';

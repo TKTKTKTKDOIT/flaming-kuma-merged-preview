@@ -2554,6 +2554,218 @@
     .topbar-call-btn span#topbarCallLbl { display: none; }
     .topbar-call-btn { padding: 0 9px; }
   }
+
+  /* ── Nano Kuma Characters, Simple 1-Tap Buttons & Rich Visual Guides ── */
+  .kuma-char-xs { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; border-radius: 50%; background: #FAF6F0; padding: 2px; border: 1.5px solid rgba(184, 52, 57, 0.25); }
+  .kuma-char-sm { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; border-radius: 50%; background: #FAF6F0; padding: 2px; border: 1.5px solid rgba(184, 52, 57, 0.28); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .kuma-char-md { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; border-radius: 16px; background: #FAF6F0; padding: 3px; border: 1.5px solid #E2D5C0; box-shadow: 0 3px 10px rgba(21,23,28,0.12); }
+  .auth-mascot { width: 112px; height: 112px; object-fit: contain; margin: 0 auto 6px; display: block; filter: drop-shadow(0 6px 14px rgba(184,52,57,0.2)); }
+  .auth-wordmark { max-width: 210px; height: auto; margin: 0 auto 8px; display: block; }
+
+  .facade-mascot { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; border-radius: 14px; background: rgba(255,255,255,0.94); padding: 3px; border: 1.5px solid rgba(245,158,11,0.65); box-shadow: 0 4px 12px rgba(0,0,0,0.22); }
+  .quad-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .quad-mascot { width: 36px; height: 36px; object-fit: contain; border-radius: 10px; background: #FAF6F0; padding: 2px; border: 1.5px solid rgba(214,196,168,0.85); flex-shrink: 0; }
+
+  /* Simple 1-Tap Home Menu & Recipe Card */
+  .home-menu-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 8px; padding: 12px 14px; border-radius: 16px; cursor: pointer; text-align: left;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFF5E9 100%);
+    border: 2px solid #D9B99B; color: var(--kuma-ink);
+    box-shadow: 0 4px 14px rgba(184,52,57,0.09);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .home-menu-btn:hover { border-color: var(--kuma-crimson); transform: translateY(-1px); }
+  .home-menu-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+  .home-menu-thumbs { display: flex; align-items: center; flex-shrink: 0; }
+  .home-menu-thumbs img {
+    width: 38px; height: 38px; object-fit: cover; border-radius: 10px;
+    border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    background: #FFFFFF;
+  }
+  .home-menu-thumbs img + img { margin-left: -10px; }
+  .home-menu-title { font-size: 15.5px; font-weight: 900; color: var(--kuma-ink); line-height: 1.25; }
+  .home-menu-sub { font-size: 12.5px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .home-menu-cta {
+    padding: 7px 12px; border-radius: 99px; background: var(--kuma-crimson); color: #FFFFFF;
+    font-size: 12.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* Inventory Scope Switcher (Core 39 vs Full Master 114) */
+  .inv-scope-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px;
+  }
+  .inv-scope-btn {
+    padding: 10px 10px; border-radius: 13px; border: 1.5px solid #D6C4A8; background: #FFFFFF;
+    color: var(--kuma-ink); font-size: 13px; font-weight: 900; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    transition: all 0.14s ease;
+  }
+  .inv-scope-btn small { font-size: 11px; font-weight: 700; color: var(--kuma-muted); }
+  .inv-scope-btn.active { background: var(--kuma-charcoal); color: #FFFFFF; border-color: var(--kuma-crimson); box-shadow: 0 3px 10px rgba(21,23,28,0.16); }
+  .inv-scope-btn.active small { color: #FDE68A; }
+
+  /* Visual Recipes & Menu Guide (#panel-recipes) */
+  .rec-hero-strip {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+    background: linear-gradient(135deg, #252830 0%, #1E2026 100%); color: #FFFFFF;
+    border: 1.5px solid #3A3D49; margin-bottom: 11px;
+  }
+  .rec-hero-title { font-size: 15px; font-weight: 900; color: #FFFFFF; line-height: 1.3; }
+  .rec-hero-sub { font-size: 12.5px; font-weight: 600; color: #CBD5E1; margin-top: 3px; line-height: 1.4; }
+
+  .rec-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .rec-tab-btn {
+    padding: 11px 6px; border-radius: 12px; border: 1.5px solid #D6C4A8; background: #FFFFFF;
+    color: var(--kuma-ink); font-size: 13px; font-weight: 900; cursor: pointer;
+    white-space: nowrap; transition: all 0.14s ease;
+  }
+  .rec-tab-btn.active { background: var(--kuma-crimson); color: #FFFFFF; border-color: var(--kuma-crimson-deep); box-shadow: 0 3px 10px rgba(184,52,57,0.22); }
+  @media (max-width: 480px) {
+    .rec-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .rec-filter-row {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .rec-search {
+    flex: 1; min-width: 170px; padding: 11px 14px; border-radius: 12px;
+    border: 1.5px solid #D6C4A8; background: #FFFFFF; font-size: 14px; font-weight: 700; color: var(--kuma-ink);
+  }
+  .rec-toggle-pill {
+    padding: 10px 13px; border-radius: 12px; border: 1.5px solid #D6C4A8; background: #FAF5EC;
+    color: var(--kuma-ink); font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .rec-toggle-pill.on { background: #1E2026; color: #FDE68A; border-color: #1E2026; }
+
+  .rec-quick-callout {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px; border-radius: 13px; background: #FFFBEB; border: 1.5px solid #F59E0B;
+    color: #78350F; font-size: 13.5px; cursor: pointer; margin-bottom: 12px;
+  }
+  .rec-callout-cta { font-weight: 900; color: #B45309; white-space: nowrap; }
+
+  .rec-sec-title {
+    font-size: 15px; font-weight: 900; color: var(--kuma-ink); margin: 14px 0 9px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .rec-sec-cnt {
+    font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+    background: #EAE0D2; color: #57534E;
+  }
+
+  .rec-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  @media (max-width: 560px) { .rec-grid { grid-template-columns: 1fr; } }
+
+  .rec-card {
+    background: #FFFFFF; border: 1.5px solid #E5D9C7; border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(21,23,28,0.05);
+  }
+  .rec-card.is-inactive { opacity: 0.88; border-style: dashed; border-color: #CBD5E1; background: #F8FAFC; }
+  .rec-photo-wrap { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #FAF6F0; cursor: pointer; overflow: hidden; }
+  .rec-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rec-photo-tues {
+    position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 99px;
+    background: #DC2626; color: #FFFFFF; font-size: 11px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .rec-body { padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .rec-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .rec-name { font-size: 15px; font-weight: 900; color: var(--kuma-ink); line-height: 1.3; }
+  .rec-inactive-tag { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: #E2E8F0; color: #475569; white-space: nowrap; }
+  .rec-price-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .rec-price { font-size: 15px; font-weight: 900; color: var(--kuma-crimson); }
+  .rec-tues { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: #FEF3C7; color: #92400E; }
+  .rec-steps { font-size: 13.5px; line-height: 1.55; color: #27272A; background: #FAF6F0; padding: 8px 10px; border-radius: 10px; }
+  .rec-note { font-size: 12.5px; line-height: 1.45; color: #6B3B08; font-weight: 700; }
+
+  .rec-slush-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 520px) { .rec-slush-row { grid-template-columns: repeat(2, 1fr); } }
+  .rec-slush-card {
+    background: #FFFFFF; border: 1.5px solid #E5D9C7; border-radius: 14px; padding: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  }
+  .rec-slush-card img { width: 100%; height: 96px; object-fit: contain; background: #FFFFFF; border-radius: 8px; }
+  .rec-slush-card span { font-size: 12.5px; font-weight: 900; color: var(--kuma-ink); }
+
+  .rec-batch-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .rec-batch-card {
+    background: #FFFFFF; border: 1.5px solid #E5D9C7; border-left: 5px solid var(--kuma-crimson);
+    border-radius: 14px; padding: 13px 14px;
+  }
+  .rec-batch-card.hall { border-left-color: var(--kuma-moss); }
+  .rec-batch-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .rec-batch-head h4 { font-size: 15.5px; font-weight: 900; color: var(--kuma-ink); }
+  .rec-batch-badge { font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 99px; background: #F3ECE0; color: #57534E; }
+  .rec-batch-ing { font-size: 14.5px; line-height: 1.6; color: #18181B; background: #FAF6F0; padding: 9px 11px; border-radius: 10px; }
+  .rec-batch-step { font-size: 13.5px; line-height: 1.55; color: #3F3F46; margin-top: 7px; font-weight: 600; }
+
+  .rec-board-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .rec-board-grid { grid-template-columns: 1fr; } }
+  .rec-board-card {
+    background: #FFFFFF; border: 1.5px solid #D6C4A8; border-radius: 15px; overflow: hidden;
+    padding: 0; cursor: pointer; text-align: left; box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  }
+  .rec-board-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #1E2026; }
+  .rec-board-cap { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: 13.5px; font-weight: 900; color: var(--kuma-ink); }
+
+  /* Lightbox & Prep Quick Recipe Modal */
+  .kuma-lightbox-modal { max-width: 720px !important; width: 96% !important; padding: 14px !important; }
+  .kuma-lightbox-img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; background: #15171C; display: block; margin-bottom: 10px; }
+  .kuma-rec-modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .kuma-rec-modal-thumb { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1.5px solid #E5D9C7; flex-shrink: 0; }
+  .kuma-rec-verified { display: inline-block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: #166534; background: #DCFCE7; padding: 2px 8px; border-radius: 99px; }
+  .kuma-rec-box { background: #FAF6F0; border: 1.5px solid #E5D9C7; border-radius: 12px; padding: 11px 13px; margin-bottom: 9px; }
+  .kuma-rec-box.method { background: #FFFBEB; border-color: #FDE68A; }
+  .kuma-rec-lbl { font-size: 12px; font-weight: 900; color: #78350F; margin-bottom: 5px; }
+  .kuma-rec-line { font-size: 14.5px; line-height: 1.6; font-weight: 700; color: #18181B; }
+  .prep-recipe-pill {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 5px 10px;
+    border-radius: 99px; border: 1.5px solid #B83439; background: #FEF2F2; color: #991B1B;
+    font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+
+  /* Crew & VIP Friend Character Cards */
+  .crew-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 480px) { .crew-grid { grid-template-columns: 1fr; } }
+  .crew-card {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+    background: #FFFFFF; border: 1.5px solid #E5D9C7;
+  }
+  .crew-card.zone-manager { border-color: #F59E0B; background: #FFFDF5; }
+  .crew-card.zone-kitchen { border-left: 4px solid var(--kuma-crimson); }
+  .crew-card.zone-hall { border-left: 4px solid var(--kuma-moss); }
+  .crew-card.vip { background: linear-gradient(135deg, #1E2026 0%, #2C2F3A 100%); border: 1.5px solid #F59E0B; color: #FFFFFF; }
+  .crew-avatar { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: #FAF6F0; padding: 2px; flex-shrink: 0; border: 1.5px solid rgba(214,196,168,0.8); }
+  .crew-info { flex: 1; min-width: 0; }
+  .crew-name { font-size: 14.5px; font-weight: 900; line-height: 1.25; }
+  .crew-role { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .crew-card.vip .crew-role { color: #CBD5E1; }
+  .crew-vip-badge { display: inline-block; margin-top: 2px; padding: 2px 7px; border-radius: 99px; background: rgba(245,158,11,0.22); color: #FDE68A; font-size: 11px; font-weight: 900; }
+  .crew-add-btn {
+    width: 34px; height: 34px; border-radius: 10px; border: none; background: var(--kuma-crimson);
+    color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+  }
+  .sched-who-avatar { width: 32px; height: 32px; object-fit: contain; border-radius: 9px; background: #FAF6F0; padding: 2px; border: 1px solid #E2D5C0; flex-shrink: 0; }
+
+  /* 4-Zone Closing Photo Cards */
+  .photo-zone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .photo-zone-grid { grid-template-columns: 1fr; } }
+  .photo-zone-card {
+    background: #FFFFFF; border: 1.5px solid #E5D9C7; border-radius: 15px; padding: 13px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .photo-zone-card.is-done { border-color: #86EFAC; background: #F0FDF4; }
+  .photo-zone-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .photo-zone-title { font-size: 14.5px; font-weight: 900; color: var(--kuma-ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .photo-zone-sub { font-size: 12.5px; color: var(--kuma-muted); margin-top: 3px; line-height: 1.4; }
+  .photo-zone-thumb { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 1px solid #D6C4A8; }
+  .photo-zone-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .photo-upload-lbl { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-align: center; }
 </style>
 </head>
 <body>
@@ -2566,7 +2778,8 @@
     </div>
   </div>
   <div class="auth-card">
-    <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="auth-logo" />
+    <img src="./assets/characters/kuma-welcome.webp" alt="Flaming Kuma #342" class="auth-mascot" />
+    <img src="./assets/brand/wordmark.webp" alt="Flaming Kuma" class="auth-wordmark" />
     <h1 class="auth-title">Flaming Kuma #342</h1>
     <div class="home-flame-bar"></div>
     <p class="auth-sub" id="authSubtitle">매장 운영 · 재고 및 발주 관리<br />허용된 매장 멤버만 로그인할 수 있습니다</p>
@@ -2643,9 +2856,7 @@
       <div class="store-facade">
         <div class="facade-top">
           <div class="facade-brand">
-            <div class="facade-logo-ring">
-              <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="home-logo-img" />
-            </div>
+            <img src="./assets/characters/kuma-welcome.webp" alt="Flaming Kuma #342" class="facade-mascot" />
             <div class="facade-info">
               <div class="facade-kicker">UNIT 342 · CORNDOGS &amp; HOT CHICKEN</div>
               <h1 class="home-title">Flaming Kuma</h1>
@@ -2687,13 +2898,29 @@
       <!-- BIG & SIMPLE SCHEDULE TABLE BUTTON ON STORE STATUS BOARD -->
       <button type="button" class="home-schedule-btn" id="homeScheduleBtn" onclick="openTabById('schedule')">
         <div class="home-schedule-left">
-          <span class="home-schedule-ico">📅</span>
+          <img src="./assets/characters/kuma-boss.webp" alt="Schedule" class="kuma-char-sm" />
           <div class="home-schedule-txt">
-            <div class="home-schedule-title" id="homeScheduleTitle">스케줄표</div>
-            <div class="home-schedule-sub" id="homeScheduleSub">오늘 근무 현황 · 탭해서 주간/일간 근무표 관리</div>
+            <div class="home-schedule-title" id="homeScheduleTitle">스케줄표 · 크루</div>
+            <div class="home-schedule-sub" id="homeScheduleSub">오늘 근무 현황 · 실제 근무자 15명 + 지인 캐릭터 6명</div>
           </div>
         </div>
         <span class="home-schedule-cta" id="homeScheduleCta">열기 ›</span>
+      </button>
+
+      <!-- SIMPLE 1-TAP VISUAL MENU & RECIPE BOOK ENTRY -->
+      <button type="button" class="home-menu-btn" id="homeMenuBtn" onclick="openTabById('recipes')">
+        <div class="home-menu-left">
+          <div class="home-menu-thumbs" aria-hidden="true">
+            <img src="./assets/photos/cd-potato.webp" alt="" loading="lazy" />
+            <img src="./assets/photos/sand-chicago.webp" alt="" loading="lazy" />
+            <img src="./assets/photos/drink-brown-sugar.webp" alt="" loading="lazy" />
+          </div>
+          <div class="home-schedule-txt">
+            <div class="home-menu-title" data-ko="🍗 메뉴 사진 · 레시피 도감" data-en="🍗 Menu Photos &amp; Recipes">🍗 메뉴 사진 · 레시피 도감</div>
+            <div class="home-menu-sub" data-ko="콘도그 20종 · 치킨·음료 실사 사진 · 배합표 · TV 메뉴판" data-en="Corndogs · Chicken · Boba Photos · Batch Formulas · TV Boards">콘도그 20종 · 치킨·음료 실사 사진 · 배합표 · TV 메뉴판</div>
+          </div>
+        </div>
+        <span class="home-menu-cta" data-ko="보기 ›" data-en="Open ›">보기 ›</span>
       </button>
 
       <!-- DETAILED KITCHEN vs HALL PREP & INVENTORY SPLIT ENTRY -->
@@ -2701,7 +2928,7 @@
 
       <button type="button" class="home-stock-card" id="homeStockCard" onclick="openInventoryZone('all')">
         <div class="home-stock-main">
-          <div class="home-stock-kicker" data-ko="전체 재고 · 4개 벤더 자동 발주서" data-en="ALL INVENTORY &amp; 4-VENDOR ORDERS">전체 재고 · 4개 벤더 자동 발주서</div>
+          <div class="home-stock-kicker" data-ko="핵심 39 + 전체 114품목 · 9개 벤더 발주" data-en="CORE 39 + FULL 114 · 9-VENDOR ORDERS">핵심 39 + 전체 114품목 · 9개 벤더 발주</div>
           <div class="home-stock-title" id="homeStockTitle">재고 확인 필요</div>
           <div class="home-stock-sub" id="homeStockSub">미확인 39개 · 탭해서 실제 수량을 입력하세요</div>
         </div>
@@ -2764,12 +2991,15 @@
       <div id="prepStationList"></div>
     </section>
 
-    <!-- OWNER & STAFF TAB: REAL INVENTORY & VENDOR ORDERS (SPLIT BY KITCHEN & HALL) -->
+    <!-- OWNER & STAFF TAB: REAL INVENTORY & VENDOR ORDERS (CORE 39 + FULL 114 MASTER / 9 VENDORS) -->
     <section class="tab-panel" id="panel-orders">
       <div class="inv-header">
-        <div>
-          <h2 id="invHeaderTitle">📦 주방 · 홀 인벤토리 &amp; 4벤더 발주</h2>
-          <div class="inv-header-sub" id="invHeaderSub">주방(24품목) · 홀/음료바(15품목) 세부 파트별 수량 확인 및 자동 발주</div>
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <img src="./assets/characters/kuma-stock.webp" alt="Stock Kuma" class="kuma-char-sm" />
+          <div>
+            <h2 id="invHeaderTitle">📦 주방 · 홀 인벤토리 &amp; 9벤더 발주</h2>
+            <div class="inv-header-sub" id="invHeaderSub">핵심 39품목 유지 + 나머지 벤더/품목(총 114품목) 확장</div>
+          </div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="invBackHomeBtn">← 현황판</button>
@@ -2777,6 +3007,7 @@
         </div>
       </div>
 
+      <div class="inv-scope-bar" id="invScopeBar"></div>
       <div class="zone-tab-bar" id="invZoneTabs"></div>
       <div class="inv-summary-grid" id="invSummary"></div>
       <div class="inv-view-toggle" id="invViewToggle"></div>
@@ -2803,44 +3034,40 @@
       <div id="invVendorList"></div>
     </section>
 
-    <!-- TAB: PHOTO LOG -->
+    <!-- TAB: REAL 4-ZONE CLOSING PHOTO LOG -->
     <section class="tab-panel" id="panel-photos">
       <div class="skeleton-header">
         <h2 data-ko="📸 4-Zone 마감 사진 로그" data-en="📸 4-Zone Photo Log">📸 4-Zone 마감 사진 로그</h2>
         <button type="button" class="back-pill-btn" onclick="openTabById(isOwner ? 'store' : 'myshift')" data-ko="← 돌아가기" data-en="← Back">← 돌아가기</button>
       </div>
-      <div class="sub-card">
-        <h3>
-          <span data-ko="구역별 사진 점검" data-en="Zone Photo Review">구역별 사진 점검</span>
-          <span class="pill" data-ko="확인 필요" data-en="Needs check">확인 필요</span>
-        </h3>
-        <div class="list-row"><span data-ko="🏪 홀 · 카운터/픽업바 (Hall)" data-en="🏪 Hall &amp; Pickup Counter">🏪 홀 · 카운터/픽업바 (Hall)</span><span class="pill warn" data-ko="확인 필요" data-en="Needs check">확인 필요</span></div>
-        <div class="list-row"><span data-ko="🔥 주방 · 튀김기 라인 (Kitchen)" data-en="🔥 Kitchen &amp; Fryers">🔥 주방 · 튀김기 라인 (Kitchen)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
-        <div class="list-row"><span data-ko="🪑 가게테이블 · 다이닝 홀 (Tables)" data-en="🪑 Dining Tables &amp; Lounge">🪑 가게테이블 · 다이닝 홀 (Tables)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
-        <div class="list-row"><span data-ko="🥣 프렙라인 · 냉장/건식 (Prep)" data-en="🥣 Prep Line &amp; Storage">🥣 프렙라인 · 냉장/건식 (Prep)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
-      </div>
+      <div id="photosPanelBody"></div>
     </section>
 
-    <!-- OWNER TAB 4: FRYER & SALES -->
+    <!-- OWNER TAB 4: 3 FRYERS & SALES -->
     <section class="tab-panel" id="panel-fryer">
       <div class="skeleton-header">
-        <h2 data-ko="🔥 튀김기 · 매출 정산" data-en="🔥 Fryer &amp; Sales">🔥 튀김기 · 매출 정산</h2>
+        <h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-chef.webp" alt="Chef Kuma" class="kuma-char-xs" /><span data-ko="🔥 튀김기 3대 · 오일 관리" data-en="🔥 3 Fryers &amp; Oil Schedule">🔥 튀김기 3대 · 오일 관리</span></h2>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 현황판" data-en="← Board">← 현황판</button>
       </div>
       <div class="sub-card">
         <h3>
-          <span data-ko="튀김기 상태 &amp; 정산 로그" data-en="Fryer Status &amp; Logs">튀김기 상태 &amp; 정산 로그</span>
-          <span class="pill" id="fryerSummaryPill" data-ko="미입력" data-en="Not entered">미입력</span>
+          <span data-ko="튀김기 3대 실시간 상태 (3일 주기 오일 교체)" data-en="3 Fryers Live Status (3-Day Oil Cycle)">튀김기 3대 실시간 상태 (3일 주기 오일 교체)</span>
+          <span class="pill" id="fryerSummaryPill" data-ko="가동중" data-en="Active">가동중</span>
         </h3>
-        <div class="list-row"><span>Fryer #1 · Corndog Oil</span><button type="button" class="pill" id="fryerTabPill1" onclick="cycleKitchenStation('fryer1')" style="border:none;cursor:pointer;">대기</button></div>
-        <div class="list-row"><span>Fryer #2 · Chicken Oil</span><button type="button" class="pill" id="fryerTabPill2" onclick="cycleKitchenStation('fryer2')" style="border:none;cursor:pointer;">대기</button></div>
-        <div class="list-row"><span data-ko="시프트 정산 로그" data-en="Shift Settlement Logs">시프트 정산 로그</span><span class="pill" data-ko="기록 없음" data-en="No records">기록 없음</span></div>
+        <div class="list-row"><span>🌭 Fryer #1 · Corndog Oil (핫도그)</span><button type="button" class="pill" id="fryerTabPill1" onclick="cycleKitchenStation('fryer1')" style="border:none;cursor:pointer;">대기</button></div>
+        <div class="list-row"><span>🍟 Fryer #2 · Fries Oil (프라이즈)</span><button type="button" class="pill" id="fryerTabPill2" onclick="cycleKitchenStation('fryer2')" style="border:none;cursor:pointer;">대기</button></div>
+        <div class="list-row"><span>🍗 Fryer #3 · Chicken Oil (치킨)</span><button type="button" class="pill" id="fryerTabPill3" onclick="cycleKitchenStation('fryer3')" style="border:none;cursor:pointer;">대기</button></div>
+        <div class="list-row" style="margin-top:8px;padding-top:10px;border-top:1px dashed #E2D5C0;">
+          <span id="oilLastChangedLabel" style="font-size:13px;font-weight:800;color:var(--kuma-muted);">🛢️ 최근 오일 교체: 기록 없음</span>
+          <button type="button" class="inv-copy-btn sm" onclick="recordOilChangeNow()" data-ko="🛢️ 오늘 교체 기록" data-en="🛢️ Log Oil Change">🛢️ 오늘 교체 기록</button>
+        </div>
       </div>
     </section>
 
     <!-- STAFF TAB: QUESTS (Real Daily Point Claims) -->
     <section class="tab-panel" id="panel-quests">
       <div class="skeleton-header">
-        <h2 data-ko="⚔️ 오늘의 쿠마 퀘스트" data-en="⚔️ Daily Kuma Quests">⚔️ 오늘의 쿠마 퀘스트</h2>
+        <h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-mvp.webp" alt="MVP Kuma" class="kuma-char-xs" /><span data-ko="⚔️ 오늘의 쿠마 퀘스트" data-en="⚔️ Daily Kuma Quests">⚔️ 오늘의 쿠마 퀘스트</span></h2>
         <span class="points-pill" id="questsPointsPill">0P</span>
       </div>
       <div class="sub-card">
@@ -2861,33 +3088,27 @@
         <h3><span data-ko="근무표 · 프렙 · 빠른 작업" data-en="Schedule · Prep · Quick Actions">근무표 · 프렙 · 빠른 작업</span></h3>
         <div class="big-btn-grid">
           <button type="button" class="big-btn" onclick="openTabById('team')" data-ko="📢 팀원 호출 · 구역" data-en="📢 Team Call &amp; Zones">📢 팀원 호출 · 구역</button>
+          <button type="button" class="big-btn" onclick="openTabById('recipes')" data-ko="🍗 메뉴 · 레시피 도감" data-en="🍗 Menu &amp; Recipes">🍗 메뉴 · 레시피 도감</button>
           <button type="button" class="big-btn" onclick="openTabById('schedule')" data-ko="📅 매장 스케줄표" data-en="📅 Store Schedule">📅 매장 스케줄표</button>
           <button type="button" class="big-btn" onclick="openPrepZone('all')" data-ko="🥣 주방 · 홀 프렙" data-en="🥣 Kitchen · Hall Prep">🥣 주방 · 홀 프렙</button>
           <button type="button" class="big-btn" onclick="openTabById('photos')" data-ko="📸 마감 사진 체크" data-en="📸 Closing Photo Check">📸 마감 사진 체크</button>
-          <button type="button" class="big-btn" onclick="openTabById('recipes')" data-ko="🍗 레시피 / 매뉴얼" data-en="🍗 Recipes / Manual">🍗 레시피 / 매뉴얼</button>
         </div>
       </div>
     </section>
 
-    <!-- SUB-SCREEN: RECIPES & MANUAL (Honest Placeholder) -->
+    <!-- SUB-SCREEN: VISUAL MENU PHOTOS & VERIFIED RECIPES -->
     <section class="tab-panel" id="panel-recipes">
       <div class="skeleton-header">
-        <h2 data-ko="🍗 레시피 · 매뉴얼" data-en="🍗 Recipes &amp; Manual">🍗 레시피 · 매뉴얼</h2>
-        <button type="button" class="back-pill-btn" onclick="openTabById(isOwner ? 'store' : 'myshift')" data-ko="← 돌아가기" data-en="← Back">← 돌아가기</button>
+        <h2 data-ko="🍗 메뉴 사진 · 레시피 도감" data-en="🍗 Menu Photos &amp; Recipes">🍗 메뉴 사진 · 레시피 도감</h2>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 가게현황판" data-en="← Store Board">← 가게현황판</button>
       </div>
-      <div class="sub-card">
-        <h3>
-          <span data-ko="대용량 프렙 레시피 · 매장 매뉴얼" data-en="Bulk Prep Recipes &amp; Store Manual">대용량 프렙 레시피 · 매장 매뉴얼</span>
-          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
-        </h3>
-        <div class="honest-empty" data-ko="레시피 준비 중입니다. 검증된 매장 레시피 데이터를 연결한 뒤 정확한 배합과 수량을 표시할 예정입니다." data-en="Recipes are coming soon. Verified store recipes and exact batch amounts will be added here once finalized.">레시피 준비 중입니다. 검증된 매장 레시피 데이터를 연결한 뒤 정확한 배합과 수량을 표시할 예정입니다.</div>
-      </div>
+      <div id="recipesPanelBody"></div>
     </section>
 
-    <!-- TAB: MVP & SHOP (Accessible from Both Owner & Staff) -->
+    <!-- TAB: MVP, STORE CREW & VIP FRIEND CHARACTERS -->
     <section class="tab-panel" id="panel-mvp">
       <div class="skeleton-header">
-        <h2 data-ko="🏆 MVP · 포인트 &amp; 상점" data-en="🏆 MVP · Points &amp; Shop">🏆 MVP · 포인트 &amp; 상점</h2>
+        <h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-mvp.webp" alt="MVP Kuma" class="kuma-char-xs" /><span data-ko="🏆 MVP · 쿠마 크루 &amp; 지인" data-en="🏆 MVP · Crew &amp; VIP Friends">🏆 MVP · 쿠마 크루 &amp; 지인</span></h2>
         <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
       </div>
       <div class="sub-card">
@@ -2895,11 +3116,7 @@
         <div id="mvpBalanceBox"></div>
       </div>
       <div class="sub-card">
-        <h3>
-          <span data-ko="주간 포인트 랭킹" data-en="Weekly Points Ranking">주간 포인트 랭킹</span>
-          <span class="pill" data-ko="준비 중" data-en="Coming soon">준비 중</span>
-        </h3>
-        <div class="honest-empty" data-ko="팀 전체 주간 랭킹은 아직 기록이 없습니다. 직원별 포인트가 집계되면 여기에 표시됩니다." data-en="No team weekly ranking records yet. Staff leaderboard standings will appear here once synced.">팀 전체 주간 랭킹은 아직 기록이 없습니다. 직원별 포인트가 집계되면 여기에 표시됩니다.</div>
+        <div id="mvpCrewRosterBox"></div>
       </div>
     </section>
   </main>
@@ -2941,7 +3158,25 @@
   </div>
 </div>
 
+<div class="inv-modal-backdrop" id="kumaLightboxModal" onclick="if(event.target===this)closeKumaLightbox()">
+  <div class="inv-modal kuma-lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="kumaLightboxTitle">
+    <h3 id="kumaLightboxTitle" style="margin-bottom:8px;"></h3>
+    <img id="kumaLightboxImg" class="kuma-lightbox-img" src="" alt="" />
+    <p id="kumaLightboxSub" style="font-size:13.5px;line-height:1.5;color:#3F3F46;margin-bottom:10px;"></p>
+    <div class="inv-modal-actions">
+      <button type="button" class="inv-modal-btn danger" onclick="closeKumaLightbox()" data-ko="닫기" data-en="Close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="inv-modal-backdrop" id="prepRecipeModal" onclick="if(event.target===this)closePrepRecipeModal()">
+  <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true">
+    <div id="prepRecipeBody"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="./kuma-data.js?v=1"></script>
 <script>
   let isEn = false;
   let isOwner = true;
@@ -3103,7 +3338,7 @@
   /* ── Real Flaming Kuma Inventory Data (Split in Detail: Kitchen 24 vs Hall 15) ── */
   const INV_STORAGE_KEY = 'flaming_kuma_inventory_v1';
 
-  const INV_VENDORS = [
+  const INV_VENDORS = (window.KUMA_DATA && window.KUMA_DATA.VENDORS) ? window.KUMA_DATA.VENDORS : [
     { id: 'gfs',   ico: '🚚', name: 'Gordon Food Service (GFS)' },
     { id: 'sams',  ico: '🏬', name: "Sam's Club · Costco" },
     { id: 'hmart', ico: '🛒', name: 'H-Mart · Korean Grocery' },
@@ -3121,69 +3356,76 @@
     { id: 'h_pack',    zone: 'hall',    ico: '🛍️', ko: '홀 · 컵/빨대/포장/카운터 비품', en: 'Hall · Cups, To-Go & Counter Pack', shelfKo: '픽업바 · 카운터 하부', shelfEn: 'Pickup Counter & Cabinet' },
   ];
 
-  const INV_ITEMS = [
-    // ── KITCHEN INVENTORY (24 Items across 4 Kitchen Sub-Sections) ──
-    // 1) k_protein: 워크인 냉장·냉동 (육류·치즈·냉동튀김·번)
-    { id: 'chicken-tender',   ko: '치킨 텐더',            en: 'Chicken Tenderloin',        unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉동', locEn: 'Walk-in Freezer' },
-    { id: 'mozzarella',       ko: '모차렐라 치즈 블록',   en: 'Mozzarella Cheese Block',   unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'sams',  zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler' },
-    { id: 'beef-sausage',     ko: '소고기 핫도그 소시지', en: 'All-Beef Hot Dog Sausage',  unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'sams',  zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler' },
-    { id: 'french-fries',     ko: '냉동 감자튀김',        en: 'Frozen French Fries',       unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer' },
-    { id: 'sweet-potato',     ko: '냉동 고구마튀김',      en: 'Frozen Sweet Potato Fries', unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer' },
-    { id: 'chicken-bun',      ko: '치킨 샌드위치 번',     en: 'Brioche Chicken Bun',       unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_protein', locKo: '주방 번 렉',  locEn: 'Kitchen Bun Rack' },
+  const CORE_INV_ITEMS = [
+    // ── KITCHEN INVENTORY (24 Core Items across 4 Kitchen Sub-Sections) ──
+    { id: 'chicken-tender',   ko: '치킨 텐더',            en: 'Chicken Tenderloin',        unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉동', locEn: 'Walk-in Freezer', core: true },
+    { id: 'mozzarella',       ko: '모차렐라 치즈 블록',   en: 'Mozzarella Cheese Block',   unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'sams',        zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler', core: true },
+    { id: 'beef-sausage',     ko: '소고기 핫도그 소시지', en: 'All-Beef Hot Dog Sausage',  unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'pay4less',    zone: 'kitchen', subCat: 'k_protein', locKo: '워크인 냉장', locEn: 'Walk-in Cooler', core: true },
+    { id: 'french-fries',     ko: '냉동 감자튀김',        en: 'Frozen French Fries',       unitKo: '박스', unitEn: 'case',   par: 3, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer', core: true },
+    { id: 'sweet-potato',     ko: '냉동 고구마튀김',      en: 'Frozen Sweet Potato Fries', unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_protein', locKo: '튀김 냉동고', locEn: 'Fry Freezer', core: true },
+    { id: 'chicken-bun',      ko: '치킨 샌드위치 번',     en: 'Brioche Chicken Bun',       unitKo: '팩',   unitEn: 'pack',   par: 4, vendor: 'webstaurant', zone: 'kitchen', subCat: 'k_protein', locKo: '주방 번 렉',  locEn: 'Kitchen Bun Rack', core: true },
 
-    // 2) k_batter: 주방 건식 파우더 선반 (반죽·가루·시즈닝)
-    { id: 'corndog-mix',      ko: '한국식 핫도그 믹스',   en: 'Korean Corn Dog Mix',       unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
-    { id: 'tempura-mix',      ko: '튀김가루 (템푸라)',    en: 'Tempura Batter Mix (5lb)',  unitKo: '박스', unitEn: 'box',    par: 3, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
-    { id: 'panko',            ko: '빵가루 (판코)',        en: 'Panko Breadcrumbs',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '코팅 테이블 하부', locEn: 'Breading Table' },
-    { id: 'ap-flour',         ko: '중력분 밀가루',        en: 'All-Purpose Flour',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
-    { id: 'potato-starch',    ko: '감자 전분',            en: 'Potato Starch',             unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack' },
-    { id: 'nashville-spice',  ko: '내슈빌 시즈닝 파우더', en: 'Nashville Hot Seasoning',   unitKo: '봉',   unitEn: 'bag',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_batter',  locKo: '핫치킨 양념선반', locEn: 'Spice Shelf' },
+    { id: 'corndog-mix',      ko: '한국식 핫도그 믹스',   en: 'Korean Corn Dog Mix',       unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'chicago',     zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack', core: true },
+    { id: 'tempura-mix',      ko: '튀김가루 (템푸라)',    en: 'Tempura Batter Mix (5lb)',  unitKo: '박스', unitEn: 'box',    par: 3, vendor: 'gfs',         zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack', core: true },
+    { id: 'panko',            ko: '빵가루 (판코)',        en: 'Panko Breadcrumbs',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_batter',  locKo: '코팅 테이블 하부', locEn: 'Breading Table', core: true },
+    { id: 'ap-flour',         ko: '중력분 밀가루',        en: 'All-Purpose Flour',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack', core: true },
+    { id: 'potato-starch',    ko: '감자 전분',            en: 'Potato Starch',             unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'pay4less',    zone: 'kitchen', subCat: 'k_batter',  locKo: '주방 파우더선반', locEn: 'Dry Powder Rack', core: true },
+    { id: 'nashville-spice',  ko: '내슈빌 시즈닝 파우더', en: 'Nashville Hot Seasoning',   unitKo: '봉',   unitEn: 'bag',    par: 3, vendor: 'inhouse',     zone: 'kitchen', subCat: 'k_batter',  locKo: '핫치킨 양념선반', locEn: 'Spice Shelf', core: true },
 
-    // 3) k_sauce: 주방 조리용 소스·베이스 (소스렉·콜드웰)
-    { id: 'mayo-heavy',       ko: '업소용 마요네즈',      en: 'Heavy Duty Mayonnaise',     unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
-    { id: 'buffalo-sauce',    ko: '버팔로 핫소스',        en: 'Buffalo Hot Sauce',         unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
-    { id: 'bbq-sauce',        ko: 'BBQ 소스',             en: 'BBQ Sauce',                 unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
-    { id: 'ranch-dressing',   ko: '버터밀크 랜치',        en: 'Buttermilk Ranch',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_sauce',   locKo: '워크인 냉장 소스', locEn: 'Cooler Sauce Shelf' },
-    { id: 'cheddar-sauce',    ko: '체다 치즈 소스',       en: 'Cheddar Cheese Sauce',      unitKo: '캔',   unitEn: 'can',    par: 3, vendor: 'sams',  zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 치즈워머 옆', locEn: 'Warmer Shelf' },
-    { id: 'soy-sauce',        ko: '진간장 (소스 베이스)', en: 'Korean Soy Sauce',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
-    { id: 'sriracha',         ko: '스리라차 소스',        en: 'Sriracha Chili Sauce',      unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
-    { id: 'sweet-chili',      ko: '스위트 칠리 소스',     en: 'Sweet Chili Sauce',         unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'hmart', zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack' },
+    { id: 'mayo-heavy',       ko: '업소용 마요네즈',      en: 'Heavy Duty Mayonnaise',     unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
+    { id: 'buffalo-sauce',    ko: '버팔로 핫소스',        en: 'Buffalo Hot Sauce',         unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
+    { id: 'bbq-sauce',        ko: 'BBQ 소스',             en: 'BBQ Sauce',                 unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
+    { id: 'ranch-dressing',   ko: '버터밀크 랜치',        en: 'Buttermilk Ranch',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_sauce',   locKo: '워크인 냉장 소스', locEn: 'Cooler Sauce Shelf', core: true },
+    { id: 'cheddar-sauce',    ko: '체다 치즈 소스',       en: 'Cheddar Cheese Sauce',      unitKo: '캔',   unitEn: 'can',    par: 3, vendor: 'sams',        zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 치즈워머 옆', locEn: 'Warmer Shelf', core: true },
+    { id: 'soy-sauce',        ko: '진간장 (소스 베이스)', en: 'Korean Soy Sauce',          unitKo: '통',   unitEn: 'jug',    par: 2, vendor: 'pay4less',    zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
+    { id: 'sriracha',         ko: '스리라차 소스',        en: 'Sriracha Chili Sauce',      unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'pay4less',    zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
+    { id: 'sweet-chili',      ko: '스위트 칠리 소스',     en: 'Sweet Chili Sauce',         unitKo: '병',   unitEn: 'btl',    par: 3, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_sauce',   locKo: '주방 소스선반', locEn: 'Kitchen Sauce Rack', core: true },
 
-    // 4) k_fryer: 튀김유·주방 조리 소모품
-    { id: 'fryer-oil',        ko: '튀김유 (35lb)',        en: 'Fryer Oil (35lb JIB)',      unitKo: '통',   unitEn: 'jug',    par: 4, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 옆 오일존', locEn: 'Fryer Oil Zone' },
-    { id: 'oil-filter-paper', ko: '튀김기 오일 필터지',   en: 'Fryer Oil Filter Paper',    unitKo: '박스', unitEn: 'box',    par: 1, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 하부 선반', locEn: 'Under Fryer Rack' },
-    { id: 'corndog-sticks',   ko: '핫도그 나무 막대',     en: 'Corn Dog Wooden Sticks',    unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '꼬치 작업대',     locEn: 'Skewer Prep Table' },
-    { id: 'grease-paper',     ko: '기름종이 (트레이용)',  en: 'Greaseproof Liner Paper',   unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',   zone: 'kitchen', subCat: 'k_fryer',   locKo: '패스 테이블',     locEn: 'Hot Pass Shelf' },
+    { id: 'fryer-oil',        ko: '튀김유 (35lb)',        en: 'Fryer Oil (35lb JIB)',      unitKo: '통',   unitEn: 'jug',    par: 4, vendor: 'usfoods',     zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 옆 오일존', locEn: 'Fryer Oil Zone', core: true },
+    { id: 'oil-filter-paper', ko: '튀김기 오일 필터지',   en: 'Fryer Oil Filter Paper',    unitKo: '박스', unitEn: 'box',    par: 1, vendor: 'amazon',      zone: 'kitchen', subCat: 'k_fryer',   locKo: '튀김기 하부 선반', locEn: 'Under Fryer Rack', core: true },
+    { id: 'corndog-sticks',   ko: '핫도그 나무 막대',     en: 'Corn Dog Wooden Sticks',    unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'gfs',         zone: 'kitchen', subCat: 'k_fryer',   locKo: '꼬치 작업대',     locEn: 'Skewer Prep Table', core: true },
+    { id: 'grease-paper',     ko: '기름종이 (트레이용)',  en: 'Greaseproof Liner Paper',   unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'webstaurant', zone: 'kitchen', subCat: 'k_fryer',   locKo: '패스 테이블',     locEn: 'Hot Pass Shelf', core: true },
 
-    // ── HALL & DRINK BAR INVENTORY (15 Items across 3 Hall Sub-Sections) ──
-    // 5) h_cold: 홀 음료바 냉장·유제품·과일
-    { id: 'whole-milk',       ko: '우유 (갤런)',          en: 'Whole Milk (Gallon)',       unitKo: '통',   unitEn: 'gal',    par: 6, vendor: 'sams',  zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉장고', locEn: 'Drink Bar Fridge' },
-    { id: 'condensed-milk',   ko: '연유',                 en: 'Sweetened Condensed Milk',  unitKo: '캔',   unitEn: 'can',    par: 4, vendor: 'hmart', zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 하부장', locEn: 'Drink Bar Cabinet' },
-    { id: 'frozen-fruit',     ko: '냉동 딸기·망고',       en: 'Frozen Strawberry & Mango', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'sams',  zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉동칸', locEn: 'Bar Freezer' },
+    // ── HALL & DRINK BAR INVENTORY (15 Core Items across 3 Hall Sub-Sections) ──
+    { id: 'whole-milk',       ko: '우유 (갤런)',          en: 'Whole Milk (Gallon)',       unitKo: '통',   unitEn: 'gal',    par: 6, vendor: 'sams',        zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉장고', locEn: 'Drink Bar Fridge', core: true },
+    { id: 'condensed-milk',   ko: '연유',                 en: 'Sweetened Condensed Milk',  unitKo: '캔',   unitEn: 'can',    par: 4, vendor: 'usfoods',     zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 하부장', locEn: 'Drink Bar Cabinet', core: true },
+    { id: 'frozen-fruit',     ko: '냉동 딸기·망고',       en: 'Frozen Strawberry & Mango', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'sams',        zone: 'hall',    subCat: 'h_cold',    locKo: '음료바 냉동칸', locEn: 'Bar Freezer', core: true },
 
-    // 6) h_boba: 홀 보바·찻잎·파우더·시럽
-    { id: 'tapioca-boba',     ko: '타피오카 보바 펄',     en: 'Black Tapioca Boba Pearls', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '보바 쿠커 선반', locEn: 'Boba Cooker Shelf' },
-    { id: 'oolong-tea',       ko: '우롱 찻잎',            en: 'Oolong Tea Leaves',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '티 브루잉 존',   locEn: 'Tea Brew Zone' },
-    { id: 'matcha-powder',    ko: '말차 가루',            en: 'Matcha Green Tea Powder',   unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
-    { id: 'taro-powder',      ko: '타로 농축 파우더',     en: 'Taro Milk Tea Powder',      unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
-    { id: 'lemonade-mix',     ko: '레모네이드 파우더',    en: 'Lemonade Powder Mix',       unitKo: '통',   unitEn: 'tub',    par: 3, vendor: 'sams',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack' },
-    { id: 'fruit-syrups',     ko: '과일 시럽 (망고·딸기 등)', en: 'Fruit Syrups (Mango/Berry)', unitKo: '병', unitEn: 'btl',  par: 3, vendor: 'boba',  zone: 'hall',    subCat: 'h_boba',    locKo: '음료 시럽 펌프대', locEn: 'Syrup Pump Rail' },
+    { id: 'tapioca-boba',     ko: '타피오카 보바 펄',     en: 'Black Tapioca Boba Pearls', unitKo: '봉',   unitEn: 'bag',    par: 4, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_boba',    locKo: '보바 쿠커 선반', locEn: 'Boba Cooker Shelf', core: true },
+    { id: 'oolong-tea',       ko: '우롱 찻잎',            en: 'Oolong Tea Leaves',         unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_boba',    locKo: '티 브루잉 존',   locEn: 'Tea Brew Zone', core: true },
+    { id: 'matcha-powder',    ko: '말차 가루',            en: 'Matcha Green Tea Powder',   unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack', core: true },
+    { id: 'taro-powder',      ko: '타로 농축 파우더',     en: 'Taro Milk Tea Powder',      unitKo: '봉',   unitEn: 'bag',    par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack', core: true },
+    { id: 'lemonade-mix',     ko: '레모네이드 파우더',    en: 'Lemonade Powder Mix',       unitKo: '통',   unitEn: 'tub',    par: 3, vendor: 'usfoods',     zone: 'hall',    subCat: 'h_boba',    locKo: '음료 파우더렉', locEn: 'Bar Powder Rack', core: true },
+    { id: 'fruit-syrups',     ko: '과일 시럽 (망고·딸기 등)', en: 'Fruit Syrups (Mango/Berry)', unitKo: '병', unitEn: 'btl',  par: 3, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_boba',    locKo: '음료 시럽 펌프대', locEn: 'Syrup Pump Rail', core: true },
 
-    // 7) h_pack: 홀 컵·빨대·포장·카운터 소모품
-    { id: 'boba-cups-lids',   ko: '버블티 컵 + 리드',     en: 'Bubble Tea Cups & Lids',    unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '음료바 컵 디스펜서', locEn: 'Cup Dispenser' },
-    { id: 'boba-straws',      ko: '보바 굵은 빨대',       en: 'Jumbo Boba Straws',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 빨대통',     locEn: 'Pickup Straw Bin' },
-    { id: 'cup-carriers',     ko: '음료 컵 캐리어',       en: 'Drink Cup Carriers',        unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'boba',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 하부',       locEn: 'Under Pickup Counter' },
-    { id: 'sauce-cups-2oz',   ko: '2oz 소스컵 + 뚜껑',    en: '2oz Sauce Cups & Lids',     unitKo: '슬리브', unitEn: 'sleeve', par: 4, vendor: 'sams', zone: 'hall',    subCat: 'h_pack',    locKo: '픽업 소스 소분대', locEn: 'Portion Cup Station' },
-    { id: 'napkins',          ko: '냅킨',                 en: 'Dispenser Napkins',         unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'sams',  zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 · 홀 테이블', locEn: 'Pickup & Dining' },
-    { id: 'customer-bags',    ko: '손님용 포장 봉투',     en: 'Customer Takeout Bags',     unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'sams',  zone: 'hall',    subCat: 'h_pack',    locKo: '포장 카운터 하부', locEn: 'To-Go Counter' },
+    { id: 'boba-cups-lids',   ko: '버블티 컵 + 리드',     en: 'Bubble Tea Cups & Lids',    unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_pack',    locKo: '음료바 컵 디스펜서', locEn: 'Cup Dispenser', core: true },
+    { id: 'boba-straws',      ko: '보바 굵은 빨대',       en: 'Jumbo Boba Straws',         unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 빨대통',     locEn: 'Pickup Straw Bin', core: true },
+    { id: 'cup-carriers',     ko: '음료 컵 캐리어',       en: 'Drink Cup Carriers',        unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'webstaurant', zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 하부',       locEn: 'Under Pickup Counter', core: true },
+    { id: 'sauce-cups-2oz',   ko: '2oz 소스컵 + 뚜껑',    en: '2oz Sauce Cups & Lids',     unitKo: '슬리브', unitEn: 'sleeve', par: 4, vendor: 'sams',      zone: 'hall',    subCat: 'h_pack',    locKo: '픽업 소스 소분대', locEn: 'Portion Cup Station', core: true },
+    { id: 'napkins',          ko: '냅킨',                 en: 'Dispenser Napkins',         unitKo: '박스', unitEn: 'case',   par: 2, vendor: 'sams',        zone: 'hall',    subCat: 'h_pack',    locKo: '픽업바 · 홀 테이블', locEn: 'Pickup & Dining', core: true },
+    { id: 'customer-bags',    ko: '손님용 포장 봉투',     en: 'Customer Takeout Bags',     unitKo: '박스', unitEn: 'box',    par: 2, vendor: 'sams',        zone: 'hall',    subCat: 'h_pack',    locKo: '포장 카운터 하부', locEn: 'To-Go Counter', core: true },
   ];
 
+  const INV_ITEMS = CORE_INV_ITEMS.concat((window.KUMA_DATA && window.KUMA_DATA.EXTRA_INV_ITEMS) ? window.KUMA_DATA.EXTRA_INV_ITEMS : []);
+
   let invState = {}; // { [itemId]: { qty: number | null, checked: boolean } }
+  let invScope = 'core'; // 'core' (39 key items) | 'all' (all 114 items & 9 vendors)
   let invZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
-  let invGroupMode = 'section'; // 'section' (detailed Kitchen/Hall parts) | 'vendor' (4 vendors)
+  let invGroupMode = 'section'; // 'section' (detailed Kitchen/Hall parts) | 'vendor' (9 vendors)
   let invStatusFilter = 'all'; // 'all' | 'low' | 'unchecked' | 'checked'
   let invCatFilter = 'all'; // 'all' or subCat id
   let invSearchQuery = '';
+
+  function getActiveInvItems(scopeOpt) {
+    const sc = scopeOpt || invScope;
+    return sc === 'all' ? INV_ITEMS : INV_ITEMS.filter(it => it.core);
+  }
+
+  function setInvScope(sc) {
+    invScope = sc === 'all' ? 'all' : 'core';
+    invCatFilter = 'all';
+    renderInventory();
+  }
 
   function loadInvState() {
     const fresh = {};
@@ -3221,9 +3463,10 @@
     return st.qty !== null && st.qty < item.par;
   }
 
-  function getInvStats(zoneFilter) {
+  function getInvStats(zoneFilter, scopeOpt) {
     const targetZone = zoneFilter || 'all';
-    const subset = targetZone === 'all' ? INV_ITEMS : INV_ITEMS.filter(it => it.zone === targetZone);
+    const base = getActiveInvItems(scopeOpt);
+    const subset = targetZone === 'all' ? base : base.filter(it => it.zone === targetZone);
     let low = 0, unchecked = 0, checked = 0, entered = 0;
     subset.forEach(it => {
       const st = getItemState(it.id);
@@ -3299,12 +3542,17 @@
     invSearchQuery = val || '';
     const trimmed = invSearchQuery.trim().toLowerCase();
     if (trimmed) {
-      // Ensure barcode scanner Go-To-Item always reveals the item even if another zone/subCat tab was active
+      // Ensure barcode scanner Go-To-Item or text search always reveals matching items across all 114 items
       const exactItem = INV_ITEMS.find(it => it.en.toLowerCase() === trimmed || it.ko.toLowerCase() === trimmed);
       if (exactItem) {
+        if (!exactItem.core && invScope !== 'all') invScope = 'all';
         if (invZoneFilter !== 'all' && invZoneFilter !== exactItem.zone) invZoneFilter = 'all';
         if (invCatFilter !== 'all' && invCatFilter !== exactItem.subCat) invCatFilter = 'all';
         invStatusFilter = 'all';
+      } else if (invScope === 'core') {
+        const coreHit = CORE_INV_ITEMS.some(it => `${it.ko} ${it.en}`.toLowerCase().includes(trimmed));
+        const extraHit = INV_ITEMS.some(it => !it.core && `${it.ko} ${it.en}`.toLowerCase().includes(trimmed));
+        if (!coreHit && extraHit) invScope = 'all';
       }
     }
     const clearBtn = document.getElementById('invSearchClear');
@@ -3459,6 +3707,7 @@
   }
 
   function renderInventory() {
+    const scopedItems = getActiveInvItems();
     const allStats = getInvStats('all');
     const kStats = getInvStats('kitchen');
     const hStats = getInvStats('hall');
@@ -3466,16 +3715,31 @@
 
     // Header & search placeholder text
     document.getElementById('invHeaderTitle').textContent = isEn
-      ? '📦 Kitchen · Hall Inventory & Orders'
-      : '📦 주방 · 홀 인벤토리 & 4벤더 발주';
+      ? '📦 Kitchen · Hall Inventory & 9 Vendors'
+      : '📦 주방 · 홀 인벤토리 & 9개 벤더 발주';
     document.getElementById('invHeaderSub').textContent = isEn
-      ? 'Split in detail: Kitchen (24 items, 4 zones) & Hall/Drink Bar (15 items, 3 zones)'
-      : '주방(24품목 · 4개 파트)과 홀·음료바(15품목 · 3개 파트) 세부 재고 및 자동 발주';
+      ? `Core ${CORE_INV_ITEMS.length} daily items + ${INV_ITEMS.length - CORE_INV_ITEMS.length} extra master items (${INV_ITEMS.length} total)`
+      : `핵심 ${CORE_INV_ITEMS.length}품목 유지 + 나머지 벤더/품목 ${INV_ITEMS.length - CORE_INV_ITEMS.length}개 추가 (총 ${INV_ITEMS.length}품목)`;
     document.getElementById('invResetBtn').textContent = isEn ? '🗑️ Reset' : '🗑️ 초기화';
     const backHome = document.getElementById('invBackHomeBtn');
     if (backHome) backHome.textContent = isEn ? '← Board' : '← 현황판';
     const searchInp = document.getElementById('invSearchInput');
-    if (searchInp) searchInp.placeholder = isEn ? 'Search item or shelf (Korean / English)...' : '품목명 · 보관위치 검색 (한글 / English)...';
+    if (searchInp) searchInp.placeholder = isEn ? 'Search item or vendor (Korean / English)...' : '품목명 · 벤더 검색 (한글 / English)...';
+
+    // 0) Simple 2-Button Scope Bar: Core 39 vs Full 114 Master
+    const scopeEl = document.getElementById('invScopeBar');
+    if (scopeEl) {
+      scopeEl.innerHTML = `
+        <button type="button" class="inv-scope-btn ${invScope === 'core' ? 'active' : ''}" onclick="setInvScope('core')">
+          <span>⭐ ${isEn ? `Core Daily (${CORE_INV_ITEMS.length})` : `핵심 체크 (${CORE_INV_ITEMS.length}품목)`}</span>
+          <small>${isEn ? 'Fast daily check' : '매일 빠른 재고 확인'}</small>
+        </button>
+        <button type="button" class="inv-scope-btn ${invScope === 'all' ? 'active' : ''}" onclick="setInvScope('all')">
+          <span>📦 ${isEn ? `Full Master (${INV_ITEMS.length})` : `전체 마스터 (${INV_ITEMS.length}품목)`}</span>
+          <small>${isEn ? 'All 9 confirmed vendors' : '9개 확정 벤더 전체 포함'}</small>
+        </button>
+      `;
+    }
 
     // 1) Big 3-Way Kitchen vs Hall Zone Tabs
     const zoneTabsEl = document.getElementById('invZoneTabs');
@@ -3522,15 +3786,15 @@
       </button>
     `;
 
-    // 3) Grouping Mode Toggle (Detailed Kitchen/Hall Sections vs 4 Vendors)
+    // 3) Grouping Mode Toggle (Detailed Kitchen/Hall Sections vs 9 Vendors)
     const viewToggleEl = document.getElementById('invViewToggle');
     if (viewToggleEl) {
       viewToggleEl.innerHTML = `
         <button type="button" class="inv-view-btn ${invGroupMode === 'section' ? 'active' : ''}" onclick="setInvGroupMode('section')">
-          🗂️ ${isEn ? 'Group by Kitchen / Hall Station' : '주방 · 홀 세부 파트별 보기'}
+          🗂️ ${isEn ? 'By Kitchen / Hall Station' : '주방 · 홀 세부 파트별'}
         </button>
         <button type="button" class="inv-view-btn ${invGroupMode === 'vendor' ? 'active' : ''}" onclick="setInvGroupMode('vendor')">
-          🚚 ${isEn ? 'Group by 4 Vendors' : '4개 발주 벤더별 보기'}
+          🚚 ${isEn ? 'By 9 Vendors' : '9개 발주 벤더별'}
         </button>
       `;
     }
@@ -3558,7 +3822,7 @@
         <span>${allChipLabel}</span>
       </button>
       ${visibleSections.map(s => {
-        const cnt = INV_ITEMS.filter(it => it.subCat === s.id).length;
+        const cnt = scopedItems.filter(it => it.subCat === s.id).length;
         return `
           <button type="button" class="inv-chip cat-chip ${invCatFilter === s.id ? 'active' : ''}" onclick="setCategoryFilter('${s.id}')">
             <span>${s.ico} ${isEn ? s.en : s.ko}</span>
@@ -3588,7 +3852,7 @@
       `;
     } else {
       const vendorOrderBlocks = INV_VENDORS.map(v => {
-        const lows = INV_ITEMS.filter(it => it.vendor === v.id && (invZoneFilter === 'all' || it.zone === invZoneFilter) && isItemLow(it));
+        const lows = scopedItems.filter(it => it.vendor === v.id && (invZoneFilter === 'all' || it.zone === invZoneFilter) && isItemLow(it));
         if (lows.length === 0) return '';
         return `
           <div class="inv-order-vendor">
@@ -3623,11 +3887,11 @@
       `;
     }
 
-    // 7) Filter items & render grouped either by Detailed Kitchen/Hall Sub-Sections OR by 4 Vendors
+    // 7) Filter items & render grouped either by Detailed Kitchen/Hall Sub-Sections OR by 9 Vendors
     const q = invSearchQuery.trim().toLowerCase();
     const secMap = Object.fromEntries(INV_SECTIONS.map(s => [s.id, s]));
     const vendorMap = Object.fromEntries(INV_VENDORS.map(v => [v.id, v]));
-    const filtered = INV_ITEMS.filter(it => {
+    const filtered = scopedItems.filter(it => {
       if (invZoneFilter !== 'all' && it.zone !== invZoneFilter) return false;
       const st = getItemState(it.id);
       const low = st.qty !== null && st.qty < it.par;
@@ -3998,7 +4262,7 @@
       const invTarget = prepZoneFilter === 'kitchen' ? 'kitchen' : (prepZoneFilter === 'hall' ? 'hall' : 'all');
       bulkEl.innerHTML = `
         <button type="button" class="prep-bulk-btn" onclick="markZonePrepReady('${prepZoneFilter}')">
-          ✅ ${isEn ? `Mark ${zoneWord} Prep All Ready` : `${zoneWord} 프렙 일괄 준비완료`}
+          ✅ ${isEn ? (prepZoneFilter === 'all' ? 'Mark All Prep Ready' : `Mark ${zoneWord} Prep Ready`) : `${zoneWord} 프렙 일괄 준비완료`}
         </button>
         <button type="button" class="prep-bulk-btn secondary" onclick="openInventoryZone('${invTarget}')">
           📦 ${isEn ? `Go to ${zoneWord} Inventory ›` : `${zoneWord} 인벤토리 바로가기 ›`}
@@ -4038,6 +4302,7 @@
               const lowWhoHtml = (s === 'low' && itemMeta && itemMeta.name)
                 ? `<span class="prep-act-who">👤 ${escHtml(itemMeta.name)}${metaTime ? ` · ${metaTime}` : ''}</span>`
                 : '';
+              const hasRec = Boolean(window.KUMA_DATA && window.KUMA_DATA.PREP_RECIPES_MAP && window.KUMA_DATA.PREP_RECIPES_MAP[it.id]);
               return `
                 <div class="prep-item-row ${rowCls}">
                   <div class="prep-item-info">
@@ -4047,6 +4312,7 @@
                       <span class="prep-item-par">📌 ${isEn ? it.parEn : it.parKo}</span>
                       ${checkedByHtml}
                     </div>
+                    ${hasRec ? `<div><button type="button" class="prep-recipe-pill" onclick="openPrepRecipeModal('${it.id}')">📖 ${isEn ? 'Formula' : '정밀 배합표'}</button></div>` : ''}
                   </div>
                   <div class="prep-item-actions">
                     <button type="button" class="prep-act-btn ready ${s === 'ready' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'ready')">
@@ -4068,10 +4334,27 @@
   }
 
   /* ── Interactive Store Schedule Table System (#panel-schedule) ── */
-  const SCHEDULE_STORAGE_KEY = 'flaming_kuma_schedule_v1';
+  const SCHEDULE_STORAGE_KEY = 'flaming_kuma_schedule_v2';
   const DAY_NAMES_KO = ['월', '화', '수', '목', '금', '토', '일'];
   const DAY_NAMES_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const CREW_PRESETS = ['민준 (Minjun)', '서연 (Seoyeon)', '지훈 (Jihun)', '하은 (Haeun)', '도윤 (Doyun)', '수빈 (Subin)'];
+  const CREW_PRESETS = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE)
+    ? window.KUMA_DATA.CREW_ACTIVE.map(c => c.name)
+    : ['TK', 'Woong', 'Maddy', 'Ellie', 'Nate', 'David', 'Camille', 'Spencer', 'Cady', 'Kyung', 'Samuel', 'Ale', 'Zach', 'Jinu Kim', 'Akemi'];
+  const VIP_FRIEND_PRESETS = (window.KUMA_DATA && window.KUMA_DATA.CREW_VIP)
+    ? window.KUMA_DATA.CREW_VIP
+    : [];
+
+  function getCrewAvatarSrc(name, zone) {
+    const chars = (window.KUMA_DATA && window.KUMA_DATA.CHARACTERS) || {};
+    const lower = String(name || '').trim().toLowerCase();
+    const vipHit = VIP_FRIEND_PRESETS.find(v => v.name.toLowerCase() === lower || v.id.toLowerCase() === lower);
+    if (vipHit) return (chars.vip && chars.vip.src) || './assets/characters/kuma-vip.webp';
+    const actHit = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE || []).find(c => c.name.toLowerCase() === lower);
+    if (actHit && chars[actHit.avatar]) return chars[actHit.avatar].src;
+    return zone === 'hall'
+      ? ((chars.barista && chars.barista.src) || './assets/characters/kuma-barista.webp')
+      : ((chars.chef && chars.chef.src) || './assets/characters/kuma-chef.webp');
+  }
 
   function getTodayDowMon0() {
     const jsDay = new Date().getDay(); // 0=Sun..6=Sat
@@ -4079,45 +4362,45 @@
   }
 
   function defaultScheduleShifts() {
-    // Realistic Store #342 weekly schedule across Mon(0)..Sun(6), split by Kitchen & Hall
+    // Store #342 weekly schedule using real active crew across Mon(0)..Sun(6), split by Kitchen & Hall
     return [
       // Monday (0)
-      { id: 'sh-mon-1', day: 0, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 반죽 & 튀김기', stationEn: 'Open · Corndog Batter & Fryers', status: 'scheduled' },
-      { id: 'sh-mon-2', day: 0, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 삶기 & 키오스크/픽업', stationEn: 'Open · Boba Bar & Kiosk/Pickup', status: 'scheduled' },
-      { id: 'sh-mon-3', day: 0, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 튀김기 필터링', stationEn: 'Close · Hot Chicken & Fryer Filter', status: 'scheduled' },
-      { id: 'sh-mon-4', day: 0, name: '하은', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 테이블 마감', stationEn: 'Close · Drink Bar & Dining Close', status: 'scheduled' },
-      // Tuesday (1)
-      { id: 'sh-tue-1', day: 1, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 치킨 염지 & 콘도그 라인', stationEn: 'Open · Chicken Prep & Corndog', status: 'scheduled' },
-      { id: 'sh-tue-2', day: 1, name: '수빈', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 브루잉 & 포션컵 소분', stationEn: 'Open · Tea Brew & Portion Cups', status: 'scheduled' },
-      { id: 'sh-tue-3', day: 1, name: '민준', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일 점검', stationEn: 'Close · Kitchen Line & Oil Check', status: 'scheduled' },
-      { id: 'sh-tue-4', day: 1, name: '서연', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 포장/홀 정리', stationEn: 'Close · Boba Bar & To-Go Close', status: 'scheduled' },
+      { id: 'sh-mon-1', day: 0, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 반죽 & 튀김기', stationEn: 'Open · Corndog Batter & Fryers', status: 'scheduled' },
+      { id: 'sh-mon-2', day: 0, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 삶기 & 키오스크/픽업', stationEn: 'Open · Boba Bar & Kiosk/Pickup', status: 'scheduled' },
+      { id: 'sh-mon-3', day: 0, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 튀김기 필터링', stationEn: 'Close · Hot Chicken & Fryer Filter', status: 'scheduled' },
+      { id: 'sh-mon-4', day: 0, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 테이블 마감', stationEn: 'Close · Drink Bar & Dining Close', status: 'scheduled' },
+      // Tuesday (1) — Hot Dog Tuesday 30% OFF
+      { id: 'sh-tue-1', day: 1, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 화요 특가 콘도그 대량 프렙', stationEn: 'Open · Hot Dog Tuesday Bulk Prep', status: 'scheduled' },
+      { id: 'sh-tue-2', day: 1, name: 'Kyung',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 브루잉 & 포션컵 소분', stationEn: 'Open · Tea Brew & Portion Cups', status: 'scheduled' },
+      { id: 'sh-tue-3', day: 1, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일 점검', stationEn: 'Close · Kitchen Line & Oil Check', status: 'scheduled' },
+      { id: 'sh-tue-4', day: 1, name: 'Akemi',   zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 포장/홀 정리', stationEn: 'Close · Boba Bar & To-Go Close', status: 'scheduled' },
       // Wednesday (2)
-      { id: 'sh-wed-1', day: 2, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryer Line', status: 'working' },
-      { id: 'sh-wed-2', day: 2, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/음료바 & 키오스크', stationEn: 'Open · Boba Bar & Kiosk', status: 'working' },
-      { id: 'sh-wed-3', day: 2, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감청소', stationEn: 'Close · Hot Chicken & Hood Clean', status: 'scheduled' },
-      { id: 'sh-wed-4', day: 2, name: '수빈', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블 정리', stationEn: 'Close · Pickup & Dining Tables', status: 'scheduled' },
+      { id: 'sh-wed-1', day: 2, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryer Line', status: 'working' },
+      { id: 'sh-wed-2', day: 2, name: 'Ale',     zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/음료바 & 키오스크', stationEn: 'Open · Boba Bar & Kiosk', status: 'working' },
+      { id: 'sh-wed-3', day: 2, name: 'Camille', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감청소', stationEn: 'Close · Hot Chicken & Hood Clean', status: 'scheduled' },
+      { id: 'sh-wed-4', day: 2, name: 'Zach',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블 정리', stationEn: 'Close · Pickup & Dining Tables', status: 'scheduled' },
       // Thursday (3)
-      { id: 'sh-thu-1', day: 3, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽/파우더 & 튀김라인', stationEn: 'Open · Batter & Fryer Line', status: 'working' },
-      { id: 'sh-thu-2', day: 3, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 포장 세팅', stationEn: 'Open · Boba Bar & To-Go Prep', status: 'working' },
-      { id: 'sh-thu-3', day: 3, name: '민준', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨/콘도그 & 재고체크', stationEn: 'Close · Fry Line & Stock Count', status: 'scheduled' },
-      { id: 'sh-thu-4', day: 3, name: '하은', zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 마감 & 홀 사진체크', stationEn: 'Close · Bar Close & Photo Check', status: 'scheduled' },
+      { id: 'sh-thu-1', day: 3, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽/파우더 & 튀김라인', stationEn: 'Open · Batter & Fryer Line', status: 'working' },
+      { id: 'sh-thu-2', day: 3, name: 'Jinu Kim',zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 포장 세팅', stationEn: 'Open · Boba Bar & To-Go Prep', status: 'working' },
+      { id: 'sh-thu-3', day: 3, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨/콘도그 & 재고체크', stationEn: 'Close · Fry Line & Stock Count', status: 'scheduled' },
+      { id: 'sh-thu-4', day: 3, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 마감 & 홀 사진체크', stationEn: 'Close · Bar Close & Photo Check', status: 'scheduled' },
       // Friday (4) — Busy Peak Day (5 crew)
-      { id: 'sh-fri-1', day: 4, name: '민준', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 대량 꼬치프렙 & Fryer #1', stationEn: 'Open · Bulk Skewers & Fryer #1', status: 'scheduled' },
-      { id: 'sh-fri-2', day: 4, name: '서연', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Double Boba & Kiosk', status: 'scheduled' },
-      { id: 'sh-fri-3', day: 4, name: '도윤', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미드 피크 · 핫치킨 & 프라이 전담', stationEn: 'Peak Mid · Hot Chicken & Fries', status: 'scheduled' },
-      { id: 'sh-fri-4', day: 4, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 오일 필터링', stationEn: 'Close · Kitchen Lead & Oil Filter', status: 'scheduled' },
-      { id: 'sh-fri-5', day: 4, name: '수빈', zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 테이블 회전', stationEn: 'Close · Drink Bar & Floor Turn', status: 'scheduled' },
+      { id: 'sh-fri-1', day: 4, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 대량 꼬치프렙 & Fryer #1', stationEn: 'Open · Bulk Skewers & Fryer #1', status: 'scheduled' },
+      { id: 'sh-fri-2', day: 4, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Double Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-fri-3', day: 4, name: 'Camille', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미드 피크 · 핫치킨 & 프라이 전담', stationEn: 'Peak Mid · Hot Chicken & Fries', status: 'scheduled' },
+      { id: 'sh-fri-4', day: 4, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 오일 필터링', stationEn: 'Close · Kitchen Lead & Oil Filter', status: 'scheduled' },
+      { id: 'sh-fri-5', day: 4, name: 'Kyung',   zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 테이블 회전', stationEn: 'Close · Drink Bar & Floor Turn', status: 'scheduled' },
       // Saturday (5) — Weekend Peak (5 crew)
-      { id: 'sh-sat-1', day: 5, name: '도윤', zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그/치킨 프렙 & 조리', stationEn: 'Open · Kitchen Prep & Line', status: 'scheduled' },
-      { id: 'sh-sat-2', day: 5, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 홀 오픈', stationEn: 'Open · Boba Bar & Floor Open', status: 'scheduled' },
-      { id: 'sh-sat-3', day: 5, name: '서연', zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미드 피크 · 픽업/포장 & 테이블', stationEn: 'Peak Mid · Pickup & Dining Floor', status: 'scheduled' },
-      { id: 'sh-sat-4', day: 5, name: '지훈', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 핫치킨/콘도그 & 주방마감', stationEn: 'Close · Fryers & Kitchen Close', status: 'scheduled' },
-      { id: 'sh-sat-5', day: 5, name: '수빈', zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감 사진 점검', stationEn: 'Close · Drink Bar & Closing Check', status: 'scheduled' },
+      { id: 'sh-sat-1', day: 5, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그/치킨 프렙 & 조리', stationEn: 'Open · Kitchen Prep & Line', status: 'scheduled' },
+      { id: 'sh-sat-2', day: 5, name: 'Akemi',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 홀 오픈', stationEn: 'Open · Boba Bar & Floor Open', status: 'scheduled' },
+      { id: 'sh-sat-3', day: 5, name: 'Ale',     zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미드 피크 · 픽업/포장 & 테이블', stationEn: 'Peak Mid · Pickup & Dining Floor', status: 'scheduled' },
+      { id: 'sh-sat-4', day: 5, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 핫치킨/콘도그 & 주방마감', stationEn: 'Close · Fryers & Kitchen Close', status: 'scheduled' },
+      { id: 'sh-sat-5', day: 5, name: 'Jinu Kim',zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감 사진 점검', stationEn: 'Close · Drink Bar & Closing Check', status: 'scheduled' },
       // Sunday (6)
-      { id: 'sh-sun-1', day: 6, name: '민준', zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨 라인', stationEn: 'Open · Corndog & Chicken Line', status: 'scheduled' },
-      { id: 'sh-sun-2', day: 6, name: '하은', zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 카운터 픽업', stationEn: 'Open · Boba/Tea & Pickup', status: 'scheduled' },
-      { id: 'sh-sun-3', day: 6, name: '도윤', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 주간 발주체크', stationEn: 'Close · Kitchen Close & Stock', status: 'scheduled' },
-      { id: 'sh-sun-4', day: 6, name: '수빈', zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 주간 정리', stationEn: 'Close · Bar & Dining Deep Clean', status: 'scheduled' },
+      { id: 'sh-sun-1', day: 6, name: 'Maddy',   zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨 라인', stationEn: 'Open · Corndog & Chicken Line', status: 'scheduled' },
+      { id: 'sh-sun-2', day: 6, name: 'Zach',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 카운터 픽업', stationEn: 'Open · Boba/Tea & Pickup', status: 'scheduled' },
+      { id: 'sh-sun-3', day: 6, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 주간 발주체크', stationEn: 'Close · Kitchen Close & Stock', status: 'scheduled' },
+      { id: 'sh-sun-4', day: 6, name: 'Cady',    zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 주간 정리', stationEn: 'Close · Bar & Dining Deep Clean', status: 'scheduled' },
     ];
   }
 
@@ -4191,8 +4474,15 @@
   }
 
   function setSchedViewMode(m) {
-    schedViewMode = m === 'weekly' ? 'weekly' : 'daily';
+    schedViewMode = (m === 'weekly' || m === 'crew') ? m : 'daily';
     renderSchedulePanel();
+  }
+
+  function quickAddShiftForCrew(name, zone) {
+    openScheduleModal(null);
+    const inp = document.getElementById('schedFormName');
+    if (inp) inp.value = name || '';
+    if (zone) pickSchedModalZone(zone);
   }
 
   function cycleShiftAttendance(shiftId) {
@@ -4300,14 +4590,23 @@
 
     bodyEl.innerHTML = `
       <div class="sched-field">
-        <label>${isEn ? '1. Crew Name' : '1. 근무자 이름'}</label>
-        <input type="text" id="schedFormName" class="sched-input" placeholder="${isEn ? 'Enter crew name' : '이름 입력 (예: 민준)'}" value="${initName.replace(/"/g, '&quot;')}" />
+        <label>${isEn ? '1. Crew Name (15 Active + 6 VIP Characters)' : '1. 근무자 이름 (실제 근무자 15명 · ⭐ 지인 캐릭터 6명)'}</label>
+        <input type="text" id="schedFormName" class="sched-input" placeholder="${isEn ? 'Enter crew name (e.g. Maddy)' : '이름 입력 (예: Maddy, Nate)'}" value="${initName.replace(/"/g, '&quot;')}" />
         <div class="sched-chip-wrap">
           ${CREW_PRESETS.map(c => {
-            const shortName = c.split(' (')[0];
-            return `<button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormName').value='${shortName}'">${shortName}</button>`;
+            const safe = c.replace(/'/g, "\\'");
+            return `<button type="button" class="sched-preset-chip" onclick="document.getElementById('schedFormName').value='${safe}'">${c}</button>`;
           }).join('')}
         </div>
+        ${VIP_FRIEND_PRESETS.length ? `
+          <div style="font-size:11.5px;font-weight:900;color:#92400E;margin-top:8px;">⭐ ${isEn ? 'Friends & VIP Characters' : '지인 · VIP 캐릭터'}</div>
+          <div class="sched-chip-wrap">
+            ${VIP_FRIEND_PRESETS.map(v => {
+              const safe = v.name.replace(/'/g, "\\'");
+              return `<button type="button" class="sched-preset-chip" style="background:#FFFBEB;border-color:#F59E0B;color:#78350F;" onclick="document.getElementById('schedFormName').value='${safe}'">⭐ ${v.name}</button>`;
+            }).join('')}
+          </div>
+        ` : ''}
       </div>
 
       <div class="sched-field">
@@ -4507,6 +4806,10 @@
           </table>
         </div>
       `;
+    } else if (schedViewMode === 'crew') {
+      mainContentHtml = (typeof window.buildCrewAndVipHtml === 'function')
+        ? window.buildCrewAndVipHtml(true)
+        : '';
     } else {
       const selDate = dates[schedSelectedDay];
       const dayHeaderLabel = `${selDate.getMonth() + 1}/${selDate.getDate()} (${isEn ? DAY_NAMES_EN[schedSelectedDay] : DAY_NAMES_KO[schedSelectedDay] + '요일'})${schedWeekOffset === 0 && schedSelectedDay === todayMon0 ? (isEn ? ' · TODAY' : ' · 오늘') : ''}`;
@@ -4534,16 +4837,20 @@
         ` : dayShiftsFiltered.map(s => {
           const sm = statusMeta(s.status);
           const hrs = calcShiftHours(s.start, s.end);
+          const avSrc = getCrewAvatarSrc(s.name, s.zone);
           return `
             <div class="sched-card zone-${s.zone} ${sm.cardCls}">
               <div class="sched-card-top">
-                <div>
-                  <div class="sched-who">
-                    <span class="sched-name">${s.name}</span>
-                    <span class="sched-role-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall·Bar' : '🏪 홀·음료바')}</span>
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                  <img src="${avSrc}" alt="${s.name}" class="sched-who-avatar" loading="lazy" />
+                  <div>
+                    <div class="sched-who">
+                      <span class="sched-name">${s.name}</span>
+                      <span class="sched-role-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall·Bar' : '🏪 홀·음료바')}</span>
+                    </div>
+                    <div class="sched-time">🕒 ${s.start} ~ ${s.end}${hrs ? ` (${hrs}${isEn ? 'h' : '시간'})` : ''}</div>
+                    <div class="sched-station">📌 ${isEn ? (s.stationEn || s.stationKo) : s.stationKo}</div>
                   </div>
-                  <div class="sched-time">🕒 ${s.start} ~ ${s.end}${hrs ? ` (${hrs}${isEn ? 'h' : '시간'})` : ''}</div>
-                  <div class="sched-station">📌 ${isEn ? (s.stationEn || s.stationKo) : s.stationKo}</div>
                 </div>
               </div>
               <div class="sched-card-foot">
@@ -4603,12 +4910,15 @@
         </div>
       </div>
 
-      <div class="inv-view-toggle">
+      <div class="inv-view-toggle" style="grid-template-columns:repeat(3,1fr);">
         <button type="button" class="inv-view-btn ${schedViewMode === 'daily' ? 'active' : ''}" onclick="setSchedViewMode('daily')">
-          📋 ${isEn ? 'Daily Shift Detail' : '요일별 근무 상세'}
+          📋 ${isEn ? 'Daily' : '요일별'}
         </button>
         <button type="button" class="inv-view-btn ${schedViewMode === 'weekly' ? 'active' : ''}" onclick="setSchedViewMode('weekly')">
-          📊 ${isEn ? '7-Day Weekly Table' : '주간 전체 스케줄표'}
+          📊 ${isEn ? 'Weekly' : '주간표'}
+        </button>
+        <button type="button" class="inv-view-btn ${schedViewMode === 'crew' ? 'active' : ''}" onclick="setSchedViewMode('crew')">
+          👥 ${isEn ? `Crew·VIP (${CREW_PRESETS.length + VIP_FRIEND_PRESETS.length})` : `크루·지인 (${CREW_PRESETS.length + VIP_FRIEND_PRESETS.length})`}
         </button>
       </div>
 
@@ -4625,7 +4935,7 @@
   }
 
   /* ── On-Site Team Comms (Call / Text / Page) & 4-Zone Crew Assignment System ── */
-  const TEAM_STORAGE_KEY = 'flaming_kuma_team_v1';
+  const TEAM_STORAGE_KEY = 'flaming_kuma_team_v2';
   const CALL_LOG_STORAGE_KEY = 'flaming_kuma_call_log_v1';
 
   const FLOOR_ZONES = [
@@ -4660,12 +4970,12 @@
 
   function defaultTeamMembers() {
     return [
-      { id: 'tm-minjun',  name: '민준', nameEn: 'Minjun',  roleKo: '주방 리드', roleEn: 'Kitchen Lead', phone: '010-2341-0342', zone: 'kitchen', taskKo: 'Fryer #1 콘도그 · 반죽 라인', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
-      { id: 'tm-seoyeon', name: '서연', nameEn: 'Seoyeon', roleKo: '홀 · 음료바', roleEn: 'Hall · Boba Bar', phone: '010-3812-0342', zone: 'hall',    taskKo: '키오스크 · 보바/음료 픽업바', taskEn: 'Kiosk · Boba & Pickup Bar', status: 'working' },
-      { id: 'tm-doyun',   name: '도윤', nameEn: 'Doyun',   roleKo: '주방 조리', roleEn: 'Kitchen Fry',  phone: '010-5591-0342', zone: 'kitchen', taskKo: 'Fryer #2 핫치킨 텐더 · 감자', taskEn: 'Fryer #2 Hot Chicken & Fries', status: 'working' },
-      { id: 'tm-haeun',   name: '하은', nameEn: 'Haeun',   roleKo: '홀 · 다이닝', roleEn: 'Dining Floor', phone: '010-4920-0342', zone: 'tables',  taskKo: 'T1~W2 테이블 정리 · 손님 응대', taskEn: 'Tables T1-W2 & Guest Care', status: 'working' },
-      { id: 'tm-jihun',   name: '지훈', nameEn: 'Jihun',   roleKo: '프렙 · 재고', roleEn: 'Prep & Stock', phone: '010-6104-0342', zone: 'prep',    taskKo: '워크인 냉장 · 소스/꼬치 프렙', taskEn: 'Walk-in Cooler · Sauce & Skewers', status: 'working' },
-      { id: 'tm-subin',   name: '수빈', nameEn: 'Subin',   roleKo: '홀 스태프', roleEn: 'Hall Staff',   phone: '010-7748-0342', zone: 'break',   taskKo: '오후 16:00 마감 시프트 대기', taskEn: 'Standby for 16:00 Close Shift', status: 'break' },
+      { id: 'tm-maddy',  name: 'Maddy',  nameEn: 'Maddy',  roleKo: '매니저 · 주방 리드', roleEn: 'Manager · Kitchen Lead', phone: '', zone: 'kitchen', taskKo: 'Fryer #1 콘도그 · 반죽 라인', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
+      { id: 'tm-cady',   name: 'Cady',   nameEn: 'Cady',   roleKo: '홀 · 음료바',        roleEn: 'Hall · Boba Bar',        phone: '', zone: 'hall',    taskKo: '키오스크 · 보바/슬러시 픽업바', taskEn: 'Kiosk · Boba & Slush Bar', status: 'working' },
+      { id: 'tm-david',  name: 'David',  nameEn: 'David',  roleKo: '주방 조리',          roleEn: 'Kitchen Fry',            phone: '', zone: 'kitchen', taskKo: 'Fryer #2 감자 · #3 핫치킨', taskEn: 'Fryer #2 Fries & #3 Hot Chicken', status: 'working' },
+      { id: 'tm-ellie',  name: 'Ellie',  nameEn: 'Ellie',  roleKo: '홀 · 다이닝',        roleEn: 'Dining Floor',           phone: '', zone: 'tables',  taskKo: 'T1~W2 테이블 정리 · 손님 응대', taskEn: 'Tables T1-W2 & Guest Care', status: 'working' },
+      { id: 'tm-nate',   name: 'Nate',   nameEn: 'Nate',   roleKo: '프렙 · 재고',        roleEn: 'Prep & Stock',           phone: '', zone: 'prep',    taskKo: '워크인 냉장 · 소스/꼬치 프렙', taskEn: 'Walk-in Cooler · Sauce & Skewers', status: 'working' },
+      { id: 'tm-kyung',  name: 'Kyung',  nameEn: 'Kyung',  roleKo: '주방 스태프',        roleEn: 'Kitchen Crew',           phone: '', zone: 'break',   taskKo: '오후 16:00 마감 시프트 대기', taskEn: 'Standby for 16:00 Close Shift', status: 'break' },
     ];
   }
 
@@ -5209,7 +5519,7 @@
     bodyEl.innerHTML = `
       <div class="sched-field">
         <label>${isEn ? '1. Crew Name' : '1. 팀원 이름'}</label>
-        <input type="text" id="tmFormName" class="sched-input" placeholder="${isEn ? 'e.g. Minjun' : '예: 민준'}" value="${escHtml(initName)}" />
+        <input type="text" id="tmFormName" class="sched-input" placeholder="${isEn ? 'e.g. Maddy' : '예: Maddy'}" value="${escHtml(initName)}" />
       </div>
       <div class="sched-field">
         <label>${isEn ? '2. Role / Position' : '2. 직책 · 담당 역할'}</label>
@@ -5217,7 +5527,7 @@
       </div>
       <div class="sched-field">
         <label>${isEn ? '3. Phone Number (for Call / SMS)' : '3. 연락처 (전화 · 문자 연결용)'}</label>
-        <input type="tel" id="tmFormPhone" class="sched-input" placeholder="010-0000-0000" value="${escHtml(initPhone)}" />
+        <input type="tel" id="tmFormPhone" class="sched-input" placeholder="${isEn ? 'Optional (local only)' : '선택 입력 (기기 내 저장)'}"  value="${escHtml(initPhone)}" />
       </div>
       <div class="sched-field">
         <label>${isEn ? '4. Assigned Floor Zone' : '4. 배정 근무 구역'}</label>
@@ -5661,7 +5971,7 @@
 
     if (stats.low > 0) {
       if (card) card.classList.add('has-low');
-      if (titleEl) titleEl.textContent = isEn ? `Low Stock Alert (${stats.low} Items)` : `부족 품목 ${stats.low}건 · 4개 벤더 발주서 보기`;
+      if (titleEl) titleEl.textContent = isEn ? `Low Stock Alert (${stats.low} Items)` : `부족 품목 ${stats.low}건 · 9개 벤더 발주서 보기`;
       if (subEl) subEl.textContent = isEn
         ? `🔥 Kitchen ${kStats.low} Low · 🏪 Hall ${hStats.low} Low (Checked ${stats.checked}/${stats.total})`
         : `🔥 주방 부족 ${kStats.low}건 · 🏪 홀 부족 ${hStats.low}건 (확인완료 ${stats.checked}/${stats.total})`;
@@ -5673,7 +5983,7 @@
       if (card) card.classList.remove('has-low');
       if (titleEl) titleEl.textContent = isEn
         ? `Total Stock Check (${stats.checked}/${stats.total})`
-        : `전체 인벤토리 확인 (${stats.checked}/${stats.total})`;
+        : `인벤토리 확인 (${stats.checked}/${stats.total})`;
       if (subEl) subEl.textContent = isEn
         ? `🔥 Kitchen ${kStats.checked}/${kStats.total} · 🏪 Hall ${hStats.checked}/${hStats.total}`
         : `🔥 주방 ${kStats.checked}/${kStats.total} · 🏪 홀 ${hStats.checked}/${hStats.total} 확인완료`;
@@ -5685,12 +5995,12 @@
       }
     } else {
       if (card) card.classList.remove('has-low');
-      if (titleEl) titleEl.textContent = isEn ? 'All Store Inventory & Vendor Orders' : '전체 인벤토리 · 4개 벤더 자동 발주서';
+      if (titleEl) titleEl.textContent = isEn ? 'Inventory & 9-Vendor Auto Order' : '재고 체크 · 9개 벤더 자동 발주서';
       if (subEl) subEl.textContent = isEn
-        ? `🔥 Kitchen 24 items + 🏪 Hall 15 items (Total ${stats.total})`
-        : `🔥 주방 24품목 + 🏪 홀·음료바 15품목 (총 ${stats.total}개 통합 발주)`;
+        ? `Core ${CORE_INV_ITEMS.length} daily + ${INV_ITEMS.length - CORE_INV_ITEMS.length} extra master items (${INV_ITEMS.length} total)`
+        : `핵심 ${CORE_INV_ITEMS.length}품목 + 추가 벤더 ${INV_ITEMS.length - CORE_INV_ITEMS.length}품목 (총 ${INV_ITEMS.length}품목)`;
       if (pillEl) {
-        pillEl.textContent = isEn ? 'Open All' : '전체보기';
+        pillEl.textContent = isEn ? 'Open' : '열기 ›';
         pillEl.className = 'home-stock-pill';
       }
     }
@@ -5722,7 +6032,7 @@
   function defaultFloorState() {
     return {
       hall: { kiosk: 'ok', pickup: 'ok', entrance: 'ok' },
-      kitchen: { fryer1: 'active', fryer2: 'active', hood: 'ok' },
+      kitchen: { fryer1: 'active', fryer2: 'active', fryer3: 'active', hood: 'ok', oilChangedAt: '' },
       tables: { T1: 'open', T2: 'occupied', T3: 'open', W1: 'open', W2: 'dirty', SOFA: 'open' },
       prep: { batter: 'ready', cold: 'ready', fry: 'low', sauce: 'unchecked' },
     };
@@ -5767,7 +6077,7 @@
   }
 
   function cycleKitchenStation(key) {
-    if (key === 'fryer1' || key === 'fryer2') {
+    if (key === 'fryer1' || key === 'fryer2' || key === 'fryer3') {
       const order = ['active', 'oil', 'idle'];
       const cur = floorState.kitchen[key] || 'idle';
       floorState.kitchen[key] = order[(order.indexOf(cur) + 1) % order.length];
@@ -5777,6 +6087,16 @@
     saveFloorState();
     renderVirtualStoreBoard();
     showToast(isEn ? 'Kitchen status updated' : '주방 상태가 업데이트되었습니다');
+  }
+
+  function recordOilChangeNow() {
+    floorState.kitchen.oilChangedAt = getTodayKey();
+    floorState.kitchen.fryer1 = 'active';
+    floorState.kitchen.fryer2 = 'active';
+    floorState.kitchen.fryer3 = 'active';
+    saveFloorState();
+    renderVirtualStoreBoard();
+    showToast(isEn ? '🛢️ Oil change logged (next change in 3 days)' : '🛢️ 오늘 오일 교체 완료 기록 (3일 주기)');
   }
 
   function cycleTableStatus(id) {
@@ -5802,19 +6122,29 @@
     };
     const f1 = mapLabel(floorState.kitchen.fryer1);
     const f2 = mapLabel(floorState.kitchen.fryer2);
+    const f3 = mapLabel(floorState.kitchen.fryer3);
     const p1 = document.getElementById('fryerTabPill1');
     const p2 = document.getElementById('fryerTabPill2');
+    const p3 = document.getElementById('fryerTabPill3');
     const sum = document.getElementById('fryerSummaryPill');
+    const oilLbl = document.getElementById('oilLastChangedLabel');
     if (p1) { p1.textContent = f1.txt; p1.className = f1.cls; }
     if (p2) { p2.textContent = f2.txt; p2.className = f2.cls; }
+    if (p3) { p3.textContent = f3.txt; p3.className = f3.cls; }
+    if (oilLbl) {
+      const dt = floorState.kitchen.oilChangedAt;
+      oilLbl.textContent = dt
+        ? (isEn ? `🛢️ Last oil change: ${dt} (3-day cycle)` : `🛢️ 최근 오일 교체: ${dt} (3일 주기)`)
+        : (isEn ? '🛢️ Oil change cycle: Every 3 days' : '🛢️ 오일 교체 주기: 3일마다 1회');
+    }
     if (sum) {
-      const hasOil = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil';
-      const activeCnt = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0);
+      const hasOil = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
+      const activeCnt = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0) + (floorState.kitchen.fryer3 === 'active' ? 1 : 0);
       if (hasOil) {
         sum.textContent = isEn ? 'Oil check' : '오일 점검';
         sum.className = 'pill warn';
       } else if (activeCnt > 0) {
-        sum.textContent = isEn ? `${activeCnt}/2 Active` : `${activeCnt}/2 가동중`;
+        sum.textContent = isEn ? `${activeCnt}/3 Active` : `${activeCnt}/3 가동중`;
         sum.className = 'pill ok';
       } else {
         sum.textContent = isEn ? 'Standby' : '대기';
@@ -5846,14 +6176,14 @@
       ? (isEn ? `${hallIssues} Check` : `점검 ${hallIssues}`)
       : (isEn ? 'Ready' : '정상');
 
-    // 2. KITCHEN (주방 · 튀김기/조리라인)
-    const oilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil';
+    // 2. KITCHEN (주방 · 튀김기 3대/조리라인)
+    const oilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
     const hoodWarn = floorState.kitchen.hood !== 'ok';
-    const activeFryers = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0);
+    const activeFryers = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0) + (floorState.kitchen.fryer3 === 'active' ? 1 : 0);
     const kitchenStatusCls = oilWarn ? 'alert' : (hoodWarn ? 'warn' : (activeFryers > 0 ? 'ok' : 'neutral'));
     const kitchenStatusTxt = oilWarn
       ? (isEn ? 'Oil Alert' : '오일교체')
-      : (hoodWarn ? (isEn ? 'Clean' : '청소필요') : (activeFryers > 0 ? (isEn ? `${activeFryers}/2 Hot` : `${activeFryers}/2 가동`) : (isEn ? 'Standby' : '대기')));
+      : (hoodWarn ? (isEn ? 'Clean' : '청소필요') : (activeFryers > 0 ? (isEn ? `${activeFryers}/3 Hot` : `${activeFryers}/3 가동`) : (isEn ? 'Standby' : '대기')));
 
     const fryerMeta = (st) => {
       if (st === 'active') return { cls: 'st-active', chip: isEn ? '350°F' : '가동중' };
@@ -5862,6 +6192,7 @@
     };
     const f1m = fryerMeta(floorState.kitchen.fryer1);
     const f2m = fryerMeta(floorState.kitchen.fryer2);
+    const f3m = fryerMeta(floorState.kitchen.fryer3);
 
     // 3. TABLES (가게테이블 · 다이닝 홀)
     const tableDefs = [
@@ -5896,9 +6227,12 @@
       <!-- Q1: 홀 (HALL) -->
       <article class="quad-card zone-hall" id="quad-hall">
         <div class="quad-head">
-          <div class="quad-title-wrap">
-            <div class="quad-code">01 · HALL &amp; BAR</div>
-            <div class="quad-title"><span>🏪</span><span>${isEn ? 'Hall' : '홀'}</span></div>
+          <div class="quad-head-left">
+            <img src="./assets/characters/kuma-barista.webp" alt="Barista Kuma" class="quad-mascot" loading="lazy" />
+            <div class="quad-title-wrap">
+              <div class="quad-code">01 · HALL &amp; BAR</div>
+              <div class="quad-title"><span>${isEn ? 'Hall' : '홀 · 음료바'}</span></div>
+            </div>
           </div>
           <span class="quad-status ${hallStatusCls}">${hallStatusTxt}</span>
         </div>
@@ -5935,12 +6269,15 @@
         </div>
       </article>
 
-      <!-- Q2: 주방 (KITCHEN) -->
+      <!-- Q2: 주방 (KITCHEN · 3 FRYERS) -->
       <article class="quad-card zone-kitchen" id="quad-kitchen">
         <div class="quad-head">
-          <div class="quad-title-wrap">
-            <div class="quad-code">02 · KITCHEN LINE</div>
-            <div class="quad-title"><span>🔥</span><span>${isEn ? 'Kitchen' : '주방'}</span></div>
+          <div class="quad-head-left">
+            <img src="./assets/characters/kuma-chef.webp" alt="Chef Kuma" class="quad-mascot" loading="lazy" />
+            <div class="quad-title-wrap">
+              <div class="quad-code">02 · KITCHEN 3-FRYER</div>
+              <div class="quad-title"><span>${isEn ? 'Kitchen' : '주방 · 튀김기 3대'}</span></div>
+            </div>
           </div>
           <span class="quad-status ${kitchenStatusCls}">${kitchenStatusTxt}</span>
         </div>
@@ -5948,24 +6285,24 @@
         <div class="quad-body">
           <button type="button" class="zone-row-btn ${f1m.cls}" onclick="cycleKitchenStation('fryer1')">
             <div class="zone-row-left">
-              <div class="zone-row-name">Fryer #1 · ${isEn ? 'Corndog' : '콘도그'}</div>
+              <div class="zone-row-name">🌭 Fryer #1 · ${isEn ? 'Corndog' : '핫도그'}</div>
               <div class="zone-row-meta">${isEn ? 'Tap: Hot / Oil / Off' : '탭: 가동 / 교체 / 대기'}</div>
             </div>
             <span class="zone-chip">${f1m.chip}</span>
           </button>
           <button type="button" class="zone-row-btn ${f2m.cls}" onclick="cycleKitchenStation('fryer2')">
             <div class="zone-row-left">
-              <div class="zone-row-name">Fryer #2 · ${isEn ? 'Chicken' : '치킨'}</div>
-              <div class="zone-row-meta">${isEn ? 'Hot tenders line' : '핫치킨 텐더 전용'}</div>
+              <div class="zone-row-name">🍟 Fryer #2 · ${isEn ? 'Fries' : '프라이즈'}</div>
+              <div class="zone-row-meta">${isEn ? 'Fries & Tots line' : '감튀 · 타츠 전용'}</div>
             </div>
             <span class="zone-chip">${f2m.chip}</span>
           </button>
-          <button type="button" class="zone-row-btn ${floorState.kitchen.hood === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleKitchenStation('hood')">
+          <button type="button" class="zone-row-btn ${f3m.cls}" onclick="cycleKitchenStation('fryer3')">
             <div class="zone-row-left">
-              <div class="zone-row-name">${isEn ? 'Hood · Steel Line' : '후드 · 조리라인'}</div>
-              <div class="zone-row-meta">${isEn ? 'Vent & fryer deck' : '스텐 후드 · 위생'}</div>
+              <div class="zone-row-name">🍗 Fryer #3 · ${isEn ? 'Chicken' : '치킨'}</div>
+              <div class="zone-row-meta">${isEn ? 'Hot tenders line' : '핫치킨 텐더 전용'}</div>
             </div>
-            <span class="zone-chip">${floorState.kitchen.hood === 'ok' ? (isEn ? 'Clean' : '정상') : (isEn ? 'Wipe' : '청소')}</span>
+            <span class="zone-chip">${f3m.chip}</span>
           </button>
         </div>
         <div class="quad-foot">
@@ -5979,9 +6316,12 @@
       <!-- Q3: 가게테이블 (TABLES) -->
       <article class="quad-card zone-tables" id="quad-tables">
         <div class="quad-head">
-          <div class="quad-title-wrap">
-            <div class="quad-code">03 · DINING FLOOR</div>
-            <div class="quad-title"><span>🪑</span><span>${isEn ? 'Store Tables' : '가게테이블'}</span></div>
+          <div class="quad-head-left">
+            <img src="./assets/characters/kuma-welcome.webp" alt="Dining Kuma" class="quad-mascot" loading="lazy" />
+            <div class="quad-title-wrap">
+              <div class="quad-code">03 · DINING FLOOR</div>
+              <div class="quad-title"><span>${isEn ? 'Store Tables' : '가게테이블'}</span></div>
+            </div>
           </div>
           <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
         </div>
@@ -6009,7 +6349,7 @@
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openTabById('photos')">
-            <span>${isEn ? '4-Zone Photo Check' : '홀 · 테이블 사진 점검'}</span>
+            <span>${isEn ? '4-Zone Photo Check' : '4구역 마감 사진 점검'}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -6018,9 +6358,12 @@
       <!-- Q4: 주방·홀 프렙 & 인벤토리 (SPLIT PREP & STOCK) -->
       <article class="quad-card zone-prep" id="quad-prep">
         <div class="quad-head">
-          <div class="quad-title-wrap">
-            <div class="quad-code">04 · KITCHEN / HALL PREP</div>
-            <div class="quad-title"><span>🥣</span><span>${isEn ? 'Prep & Stock' : '프렙 · 재고'}</span></div>
+          <div class="quad-head-left">
+            <img src="./assets/characters/kuma-stock.webp" alt="Stock Kuma" class="quad-mascot" loading="lazy" />
+            <div class="quad-title-wrap">
+              <div class="quad-code">04 · PREP &amp; STOCK</div>
+              <div class="quad-title"><span>${isEn ? 'Prep & Stock' : '프렙 · 재고'}</span></div>
+            </div>
           </div>
           <span class="quad-status ${prepStatusCls}">${prepStatusTxt}</span>
         </div>
@@ -6120,16 +6463,17 @@
     const doneQuests = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
     const todayShiftsCnt = scheduleShifts.filter(s => s.day === getTodayDowMon0()).length;
     const hub = document.getElementById('homeOpsHub');
+    const anyOilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
     const opsTiles = isOwner ? [
-      { title: isEn ? 'Store Schedule' : '📅 매장 스케줄표', badge: isEn ? `Today ${todayShiftsCnt} Crew` : `오늘 ${todayShiftsCnt}명 배정`, alert: false, tab: 'schedule' },
-      { title: isEn ? 'Kitchen & Hall Prep' : '🥣 주방 · 홀 프렙', badge: `${prepStats.ready}/${prepStats.total} ${isEn ? 'Ready' : '준비완료'}`, alert: prepStats.low > 0, tab: 'prep' },
-      { title: isEn ? '4-Zone Photos' : '📸 마감 사진 로그', badge: isEn ? 'Needs check' : '확인 필요', alert: false, tab: 'photos' },
-      { title: isEn ? 'Fryer · Sales' : '🔥 튀김기 · 매출', badge: isEn ? 'Live status' : '현황 연동', alert: floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil', tab: 'fryer' },
+      { title: isEn ? '🍗 Menu · Recipes' : '🍗 메뉴 · 레시피', badge: isEn ? 'Photos · Formulas · TV' : '실사 · 배합표 · 메뉴판', alert: false, tab: 'recipes' },
+      { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', badge: isEn ? 'Walk-in · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
+      { title: isEn ? '🔥 3 Fryers · Oil' : '🔥 튀김기 3대 · 오일', badge: anyOilWarn ? (isEn ? 'Oil check!' : '오일교체 필요') : (isEn ? '3-day oil cycle' : '3일 주기 관리'), alert: anyOilWarn, tab: 'fryer' },
+      { title: isEn ? '🏆 MVP · VIP Crew' : '🏆 MVP · 크루/지인', badge: `${CREW_PRESETS.length}+${VIP_FRIEND_PRESETS.length} ${isEn ? 'Members' : '명 캐릭터'}`, alert: false, tab: 'mvp' },
     ] : [
-      { title: isEn ? 'Store Schedule' : '📅 매장 스케줄표', badge: isEn ? `Today ${todayShiftsCnt} Crew` : `오늘 ${todayShiftsCnt}명 근무`, alert: false, tab: 'schedule' },
-      { title: isEn ? 'Daily Quests' : '⚔️ 오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
-      { title: isEn ? 'Photos · Manual' : '🪪 사진 · 레시피', badge: isEn ? 'Closing · Recipes' : '마감사진 · 매뉴얼', alert: false, tab: 'myshift' },
-      { title: isEn ? 'MVP · Shop' : '🏆 MVP · 쿠마 상점', badge: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
+      { title: isEn ? '🍗 Menu · Recipes' : '🍗 메뉴 · 레시피', badge: isEn ? 'Photos · Formulas' : '실사 · 배합표', alert: false, tab: 'recipes' },
+      { title: isEn ? '⚔️ Daily Quests' : '⚔️ 오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
+      { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', badge: isEn ? 'Closing Check' : '마감 점검 · 첨부', alert: false, tab: 'photos' },
+      { title: isEn ? '🏆 MVP · VIP Crew' : '🏆 MVP · 크루/지인', badge: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
     ];
     hub.innerHTML = `
       <div class="ops-hub-head">
@@ -6165,6 +6509,9 @@
     if (resolvedId === 'orders') renderInventory();
     if (resolvedId === 'prep') renderPrepPanel();
     if (resolvedId === 'schedule') renderSchedulePanel();
+    if (resolvedId === 'recipes' && typeof window.renderRecipesPanel === 'function') window.renderRecipesPanel();
+    if (resolvedId === 'photos' && typeof window.renderPhotosPanel === 'function') window.renderPhotosPanel();
+    if (resolvedId === 'mvp' && typeof window.renderMvpRoster === 'function') window.renderMvpRoster();
     if (resolvedId === 'quests' || resolvedId === 'mvp' || resolvedId === 'store') renderProgressUI();
     const scroller = document.querySelector('.main-scroll');
     if (scroller) scroller.scrollTop = 0;
@@ -6188,6 +6535,9 @@
     renderSchedulePanel();
     renderTeamPanel();
     renderProgressUI();
+    if (typeof window.renderRecipesPanel === 'function') window.renderRecipesPanel();
+    if (typeof window.renderPhotosPanel === 'function') window.renderPhotosPanel();
+    if (typeof window.renderMvpRoster === 'function') window.renderMvpRoster();
     syncHomeInventoryBadges();
     renderNavAndDock();
     renderSyncStatus();
@@ -6205,6 +6555,9 @@
     renderPrepPanel();
     renderSchedulePanel();
     renderTeamPanel();
+    if (typeof window.renderRecipesPanel === 'function') window.renderRecipesPanel();
+    if (typeof window.renderPhotosPanel === 'function') window.renderPhotosPanel();
+    if (typeof window.renderMvpRoster === 'function') window.renderMvpRoster();
     renderNavAndDock();
     syncHomeInventoryBadges();
     showToast(isOwner ? (isEn ? 'Owner Mode' : '오너 모드') : (isEn ? 'Staff Mode' : '스태프 모드'));
@@ -7075,12 +7428,18 @@
   }
 
   if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol) && !isAndroidAppWrapper()) {
+    const isLocalPreview = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      if (isLocalPreview) {
+        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+      } else {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
     });
   }
 </script>
+<script src="./kuma-features.js?v=1"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=1"></script>
+<script src="./role-mode.js?v=2"></script>
 </body>
 </html>

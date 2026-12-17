@@ -3,12 +3,14 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v5';
+const CACHE_NAME = 'flaming-kuma-pwa-v6';
 const APP_SHELL = [
   './',
   './index.html',
+  './kuma-data.js?v=1',
+  './kuma-features.js?v=1',
   './barcode-scanner.js?v=2',
-  './role-mode.js?v=1',
+  './role-mode.js?v=2',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
@@ -16,7 +18,16 @@ const APP_SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './assets/brand/wordmark.webp',
+  './assets/brand/cover-spread.webp',
+  './assets/characters/kuma-chef.webp',
+  './assets/characters/kuma-barista.webp',
+  './assets/characters/kuma-stock.webp',
+  './assets/characters/kuma-boss.webp',
+  './assets/characters/kuma-mvp.webp',
+  './assets/characters/kuma-welcome.webp',
+  './assets/characters/kuma-vip.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -72,8 +83,11 @@ self.addEventListener('fetch', (event) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          return res;
         }
-        return res;
+        return caches.match(req)
+          .then((cached) => cached || caches.match(req, { ignoreSearch: true }))
+          .then((cached) => cached || res);
       })
       .catch(() =>
         caches.match(req).then((cached) => cached || caches.match(req, { ignoreSearch: true }))
