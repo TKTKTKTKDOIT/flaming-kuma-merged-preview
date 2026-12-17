@@ -3353,22 +3353,23 @@
   }
   .sched-matrix-wrap { overflow-x: auto; }
   .sched-matrix-table {
-    width: 100%; border-collapse: separate; border-spacing: 5px; min-width: 560px;
+    width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; min-width: 600px;
   }
+  .sched-matrix-table td { vertical-align: top; }
   .sched-matrix-table th {
-    font-size: 14px; font-weight: 900; color: #3F3F46; padding: 6px 2px; text-align: center;
+    font-size: 13.5px; font-weight: 900; color: #3F3F46; padding: 6px 2px; text-align: center;
   }
   .sched-matrix-table th.is-today {
     background: #FEF3C7; color: #92400E; border-radius: 10px;
   }
   .sched-matrix-table th.slot-lbl {
-    text-align: left; padding-left: 4px; width: 76px; vertical-align: middle;
+    text-align: center; padding: 8px 2px 4px; width: 52px; vertical-align: top;
   }
   .sched-matrix-cell {
-    width: 100%; min-height: 112px; padding: 6px 5px; border-radius: 13px;
+    width: 100%; min-height: 112px; padding: 5px 4px; border-radius: 13px;
     border: 2px solid #E5D9C7; background: #FAF7F2; cursor: pointer;
     display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px;
-    text-align: left; vertical-align: top; transition: border-color 0.12s ease, transform 0.1s ease;
+    text-align: left; transition: border-color 0.12s ease, transform 0.1s ease;
   }
   .sched-matrix-cell:hover { border-color: var(--kuma-crimson); background: #FFFDF9; }
   .sched-matrix-cell:active { transform: scale(0.97); }
@@ -3831,14 +3832,14 @@
 
   /* Available-Only Weekly Table inside Availability Tab */
   .avail-only-pill {
-    display: flex; align-items: center; gap: 4px;
-    padding: 4px 6px; border-radius: 99px;
+    display: flex; align-items: center; gap: 3px;
+    padding: 3px 5px; border-radius: 99px;
     background: #F0FDF4; border: 1.5px solid #86EFAC; color: #14532D;
-    font-size: 12px; font-weight: 900; line-height: 1.15;
+    font-size: 11px; font-weight: 900; line-height: 1.15;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .avail-only-pill.submitted { background: #16A34A; border-color: #15803D; color: #FFFFFF; }
-  .avail-only-pill .ao-no { font-size: 10.5px; opacity: 0.85; font-weight: 900; }
+  .avail-only-pill .ao-no { font-size: 10px; opacity: 0.85; font-weight: 900; }
   .avail-filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .avail-filter-pill {
     min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #D6C4A8;
