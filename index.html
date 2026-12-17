@@ -3293,6 +3293,107 @@
   .assign-action-btn.cover { background: #DC2626; border-color: #991B1B; color: #FFFFFF; }
   .assign-action-btn.danger { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
 
+
+  /* ── v10 Exact Spatial Table Floor Map (tables.jpeg), 7-Day Schedule Matrix, Hall/Kitchen-Only & Kuma Logo Buttons ── */
+  .kuma-btn-ico {
+    width: 22px; height: 22px; object-fit: contain; display: inline-block; flex-shrink: 0; vertical-align: -4px;
+  }
+  .kuma-btn-ico.sm { width: 18px; height: 18px; vertical-align: -3px; }
+  .nav-kuma-ico { width: 26px; height: 26px; object-fit: contain; display: block; margin: 0 auto; }
+
+  /* Fix MVP card title contrast on cream background */
+  #panel-mvp .stage-name { color: #18181B !important; font-weight: 900 !important; }
+
+  /* 2-Zone Hall & Kitchen Only Map */
+  .team-zone-map.two-zones { grid-template-columns: repeat(2, 1fr) !important; }
+  @media (max-width: 520px) { .team-zone-map.two-zones { grid-template-columns: 1fr !important; } }
+
+  /* Exact Spatial Floor Plan matching user's tables.jpeg (10 tables: 2xT6, 2xT4, 6xT2) */
+  .kuma-floor-map {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr 0.95fr 0.95fr;
+    grid-template-rows: 58px 54px 54px 58px;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 14px;
+    background: #F6EFE4;
+    border: 2px solid #D9C4A7;
+  }
+  .kuma-floor-map .wood-table-btn {
+    min-height: 0 !important;
+    height: 100%;
+    padding: 4px 3px !important;
+    border-radius: 11px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+  .kuma-floor-map .wood-table-id { font-size: 14.5px !important; font-weight: 900; line-height: 1.1; }
+  .kuma-floor-map .wood-table-cap { font-size: 10.5px; font-weight: 800; opacity: 0.78; }
+  .kuma-floor-map .wood-table-st { font-size: 11px !important; font-weight: 900; margin-top: 1px; }
+
+  /* Exact positions from tables.jpeg */
+  .ft-t6-l { grid-column: 1; grid-row: 1 / span 2; }
+  .ft-t4-l { grid-column: 1; grid-row: 3 / span 2; }
+  .ft-t2-1 { grid-column: 2; grid-row: 1; }
+  .ft-t2-2 { grid-column: 3; grid-row: 1; }
+  .ft-t2-3 { grid-column: 4 / span 2; grid-row: 1; }
+  .ft-t2-4 { grid-column: 4; grid-row: 2 / span 2; }
+  .ft-t2-5 { grid-column: 5; grid-row: 2; }
+  .ft-t2-6 { grid-column: 5; grid-row: 3; }
+  .ft-t4-b { grid-column: 2; grid-row: 4; }
+  .ft-t6-b { grid-column: 3 / span 2; grid-row: 4; }
+
+  /* Ultra-Clean 7-Day Matrix Schedule Table (matches Availability table style!) */
+  .sched-matrix-card {
+    background: #FFFFFF; border: 2px solid #DFCBB0; border-radius: 18px; padding: 12px; margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(21,23,28,0.06);
+  }
+  .sched-matrix-wrap { overflow-x: auto; }
+  .sched-matrix-table {
+    width: 100%; border-collapse: separate; border-spacing: 5px; min-width: 560px;
+  }
+  .sched-matrix-table th {
+    font-size: 14px; font-weight: 900; color: #3F3F46; padding: 6px 2px; text-align: center;
+  }
+  .sched-matrix-table th.is-today {
+    background: #FEF3C7; color: #92400E; border-radius: 10px;
+  }
+  .sched-matrix-table th.slot-lbl {
+    text-align: left; padding-left: 4px; width: 76px; vertical-align: middle;
+  }
+  .sched-matrix-cell {
+    width: 100%; min-height: 112px; padding: 6px 5px; border-radius: 13px;
+    border: 2px solid #E5D9C7; background: #FAF7F2; cursor: pointer;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 4px;
+    text-align: left; vertical-align: top; transition: border-color 0.12s ease, transform 0.1s ease;
+  }
+  .sched-matrix-cell:hover { border-color: var(--kuma-crimson); background: #FFFDF9; }
+  .sched-matrix-cell:active { transform: scale(0.97); }
+  .sched-matrix-cell.is-today { background: #FFFBEB; border-color: #FCD34D; }
+  .sched-matrix-cell.has-cover { background: #FEF2F2; border-color: #EF4444; }
+  .sm-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    padding: 4px 6px; border-radius: 8px; background: #FFFFFF; border: 1.5px solid #E5D9C7;
+    border-left: 4px solid var(--kuma-crimson); font-size: 12.5px; font-weight: 900; color: #18181B;
+    line-height: 1.15; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .sm-pill.hall { border-left-color: var(--kuma-moss); }
+  .sm-pill.working { background: #DCFCE7; border-color: #86EFAC; border-left-color: #16A34A; color: #14532D; }
+  .sm-pill.cover { background: #DC2626; border-color: #991B1B; border-left-color: #7F1D1D; color: #FFFFFF; }
+  .sm-pill.done { opacity: 0.6; }
+  .sm-add-hint {
+    margin-top: auto; text-align: center; font-size: 11.5px; font-weight: 900;
+    color: #166534; background: #DCFCE7; border-radius: 7px; padding: 3px 4px;
+  }
+  .sm-legend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 10px; padding-top: 8px; border-top: 1.5px dashed #E5D9C7; font-size: 13px; font-weight: 800; color: #57534E;
+  }
+  .sm-legend-items { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
 </style>
 </head>
 <body>
@@ -3349,13 +3450,13 @@
     </button>
     <div class="topbar-right">
       <button type="button" class="topbar-call-btn" id="topbarCallBtn" onclick="openTabById('team')" title="팀원 호출 · 구역 현황">
-        <span>🔔</span>
+        <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-btn-ico" />
         <span id="topbarCallLbl">호출</span>
         <span class="call-badge" id="topbarCallBadge" style="display:none;">0</span>
       </button>
       <button type="button" class="topbar-settings-btn" id="topbarSettingsBtn" onclick="openTabById('settings')" title="설정 · 언어 · 계정">
         <span class="topbar-sync-dot offline" id="topbarSyncDot"></span>
-        <span>⚙️</span>
+        <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-btn-ico" />
         <span id="topbarSettingsLbl" data-ko="설정" data-en="Menu">설정</span>
       </button>
     </div>
@@ -3375,7 +3476,7 @@
             </div>
           </div>
           <div class="store-info-pills">
-            <a href="tel:7657700167" class="store-phone-pill">📞 (765) 770-0167</a>
+            <a href="tel:7657700167" class="store-phone-pill"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico sm" /> (765) 770-0167</a>
             <button type="button" class="store-live-pill" id="homeLiveShiftPill" onclick="openTabById('schedule')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-sched-ico" /> 오늘 근무</button>
           </div>
         </div>
@@ -3712,18 +3813,18 @@
   let activeTabId = 'store';
 
   const OWNER_TABS = [
-    { id: 'store',    ico: '🏪', ko: '매장',   en: 'Store' },
+    { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
     { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
-    { id: 'prep',     ico: '🥣', ko: '프렙',   en: 'Prep' },
-    { id: 'orders',   ico: '📦', ko: '재고',   en: 'Stock' },
+    { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
+    { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
     { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
 
   const STAFF_TABS = [
-    { id: 'store',    ico: '🏪', ko: '매장',   en: 'Store' },
+    { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
     { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
-    { id: 'prep',     ico: '🥣', ko: '프렙',   en: 'Prep' },
-    { id: 'orders',   ico: '📦', ko: '재고',   en: 'Stock' },
+    { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
+    { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
     { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
 
@@ -4709,7 +4810,7 @@
     { id: 'hp-bags-carriers',  station: 'hp_pickup',  zone: 'hall',    ko: '포장 봉투 · 컵 캐리어 · 냅킨 보충',  en: 'Takeout Bags, Cup Carriers & Napkins', parKo: '봉투·캐리어·냅킨 3구역 완충', parEn: '3 pickup pack bins stocked',      parQty: 3,   unitKo: '묶음', unitEn: 'pack', defQty: 2,  def: 'unchecked' },
 
     { id: 'hp-kiosk-pos',      station: 'hp_floor',   zone: 'hall',    ko: '키오스크 · 카드단말기 · 영수증 용지', en: 'Kiosk, Card Reader & Receipt Paper', parKo: '화면 청결 & 여분 롤 3개',       parEn: 'Screen clean & 3 spare rolls',    parQty: 3,   unitKo: '롤',   unitEn: 'roll', defQty: 3,  def: 'ready' },
-    { id: 'hp-tables-tv',      station: 'hp_floor',   zone: 'hall',    ko: '홀 테이블/소파 소독 · 메뉴 TV/음악', en: 'Sanitize Dining Tables & Menu TV',  parKo: '좌석 6개 살균 & TV 메뉴판 ON',   parEn: 'All 6 tables wiped & TV ON',      parQty: 6,   unitKo: '석',   unitEn: 'tbl',  defQty: 6,  def: 'ready' },
+    { id: 'hp-tables-tv',      station: 'hp_floor',   zone: 'hall',    ko: '홀 테이블 10개 소독 · 메뉴 TV/음악', en: 'Sanitize 10 Dining Tables & TV',   parKo: 'T6·T4·T2 총 10테이블 살균 & TV ON', parEn: 'All 10 tables (T6/T4/T2) wiped', parQty: 10,  unitKo: '개',   unitEn: 'tbl',  defQty: 10, def: 'ready' },
   ];
 
   let prepQtyState = {}; // { [prepItemId]: number }
@@ -5360,15 +5461,46 @@
     const slotLbl = slot === 'am'
       ? (isEn ? 'AM (10:00 AM – 4:30 PM)' : '오전 (오전 10:00 – 오후 4:30)')
       : (isEn ? 'PM (4:00 PM – 10:00 PM)' : '오후 (오후 4:00 – 오후 10:00)');
-    const assignedNames = new Set(
-      scheduleShifts.filter(s => s.day === day && getShiftSlot(s.start) === slot).map(s => s.name)
-    );
+    const slotShifts = scheduleShifts
+      .filter(s => s.day === day && getShiftSlot(s.start) === slot)
+      .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    const assignedNames = new Set(slotShifts.map(s => s.name));
     const availList = getAvailableCrewForSlot(day, slot);
     const otherList = CREW_PRESETS.filter(n => !availList.includes(n));
 
     if (titleEl) {
-      titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${dLbl} (${dates[day].getMonth() + 1}/${dates[day].getDate()}) · ${slot === 'am' ? (isEn ? 'AM' : '오전') : (isEn ? 'PM' : '오후')} ${isEn ? 'Assign' : '배정'}</span>`;
+      titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${dLbl} (${dates[day].getMonth() + 1}/${dates[day].getDate()}) · ${slot === 'am' ? (isEn ? 'AM' : '오전') : (isEn ? 'PM' : '오후')}</span>`;
     }
+
+    const assignedSectionHtml = slotShifts.length > 0 ? `
+      <div style="margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:900;color:#18181B;margin-bottom:7px;">${isEn ? `Assigned (${slotShifts.length}) — Tap to Manage / Cover` : `배정된 근무자 (${slotShifts.length}명) — 탭해서 출근·대타·시간수정`}</div>
+        <div class="slot-cell-stack">
+          ${slotShifts.map(s => {
+            const stCls = s.status === 'working' ? 'st-working' : (s.status === 'cover' ? 'st-cover' : (s.status === 'done' ? 'st-done' : ''));
+            const stTag = s.status === 'cover'
+              ? `<span class="k-tag cover">${isEn ? 'Cover' : '대타필요'}</span>`
+              : (s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On' : '출근중'}</span>`
+                : (s.status === 'done' ? `<span class="k-tag done">${isEn ? 'Done' : '퇴근'}</span>` : ''));
+            return `
+              <button type="button" class="slot-shift-chip zone-${s.zone} ${stCls}" onclick="closeScheduleModal();openShiftActionModal('${s.id}', 'actions')">
+                <span class="slot-chip-left">
+                  ${KUMA_LOGO_ICO}
+                  <span>
+                    <span class="slot-chip-name">
+                      <span>${escHtml(s.name)}</span>
+                      <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
+                    </span>
+                    <span class="slot-chip-time">${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</span>
+                  </span>
+                </span>
+                ${stTag || `<span class="k-tag done">${isEn ? 'Manage' : '관리'}</span>`}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
 
     const renderBtn = (name, isAv) => {
       const assigned = assignedNames.has(name);
@@ -5383,16 +5515,17 @@
 
     bodyEl.innerHTML = `
       <div style="font-size:14.5px;font-weight:800;color:#57534E;margin-bottom:10px;">${slotLbl}</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+      ${assignedSectionHtml}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
         <button type="button" class="zone-tab-btn kitchen ${zone === 'kitchen' ? 'active' : ''}" onclick="setSlotAssignZone('kitchen')">
-          <span>${isEn ? 'Kitchen' : '주방 배정'}</span>
+          <span>${isEn ? 'Assign Kitchen' : '주방으로 배정'}</span>
         </button>
         <button type="button" class="zone-tab-btn hall ${zone === 'hall' ? 'active' : ''}" onclick="setSlotAssignZone('hall')">
-          <span>${isEn ? 'Hall · Bar' : '홀 배정'}</span>
+          <span>${isEn ? 'Assign Hall' : '홀로 배정'}</span>
         </button>
       </div>
 
-      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availList.length}) — Tap to Assign` : `가능 크루 (${availList.length}명) — 터치하면 즉시 배정`}</div>
+      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availList.length}) — Tap to Toggle` : `가능 크루 (${availList.length}명) — 터치하면 즉시 배정/해제`}</div>
       <div class="assign-crew-grid">
         ${availList.length ? availList.map(n => renderBtn(n, true)).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available.' : '가능으로 체크된 크루가 없습니다.'}</div>`}
       </div>
@@ -5403,7 +5536,7 @@
       </div>
 
       <div style="margin-top:16px;">
-        <button type="button" class="numpad-confirm-btn" onclick="closeScheduleModal()">${isEn ? 'Done' : '배정 완료'}</button>
+        <button type="button" class="numpad-confirm-btn" onclick="closeScheduleModal()">${isEn ? 'Done' : '완료'}</button>
       </div>
     `;
   }
@@ -5775,79 +5908,67 @@
         </div>
       `;
     } else {
-      // Main View: Interactive Touch-Assignment Schedule Table (Mon–Sun × AM / PM)
-      const renderSlotCell = (dayIdx, slot) => {
+      // Main View: Ultra-Clean 7-Column Matrix (Mon-Sun x AM/PM — exact same style as Availability table!)
+      const renderMatrixCell = (dayIdx, slot) => {
         const list = scheduleShifts
           .filter(s => s.day === dayIdx && getShiftSlot(s.start) === slot)
-          .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+          .sort((a, b) => (a.zone === 'kitchen' ? -1 : 1));
         const availCnt = getAvailableCrewForSlot(dayIdx, slot).length;
-        const chipsHtml = list.map(s => {
-          const stCls = s.status === 'working' ? 'st-working' : (s.status === 'cover' ? 'st-cover' : (s.status === 'done' ? 'st-done' : ''));
-          const statusTag = s.status === 'cover'
-            ? `<span class="k-tag cover">${isEn ? 'Cover' : '대타필요'}</span>`
-            : (s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On' : '출근중'}</span>`
-              : (s.status === 'done' ? `<span class="k-tag done">${isEn ? 'Done' : '퇴근'}</span>` : ''));
-          return `
-            <button type="button" class="slot-shift-chip zone-${s.zone} ${stCls}" onclick="openShiftActionModal('${s.id}', 'actions')">
-              <span class="slot-chip-left">
-                ${KUMA_LOGO_ICO}
-                <span>
-                  <span class="slot-chip-name">
-                    <span>${escHtml(s.name)}</span>
-                    <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
-                  </span>
-                  <span class="slot-chip-time">${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</span>
-                </span>
-              </span>
-              ${statusTag}
-            </button>
-          `;
+        const hasCov = list.some(s => s.status === 'cover');
+        const isTodayCol = schedWeekOffset === 0 && dayIdx === todayMon0;
+        const pillsHtml = list.map(s => {
+          const stCls = s.status === 'cover' ? 'cover' : (s.status === 'working' ? 'working' : (s.status === 'done' ? 'done' : ''));
+          return `<span class="sm-pill ${s.zone} ${stCls}">${escHtml(s.name)}</span>`;
         }).join('');
-
         return `
-          <div class="slot-cell-stack">
-            ${chipsHtml}
-            <button type="button" class="slot-add-btn" onclick="openSlotAssignModal(${dayIdx}, '${slot}')">
-              <span>+ ${isEn ? 'Assign' : '배정'}</span>
-              <span class="avail-cnt-tag">${isEn ? `Avail ${availCnt}` : `가능 ${availCnt}`}</span>
+          <td>
+            <button type="button" class="sched-matrix-cell ${isTodayCol ? 'is-today' : ''} ${hasCov ? 'has-cover' : ''}" onclick="openSlotAssignModal(${dayIdx}, '${slot}')">
+              ${pillsHtml}
+              <span class="sm-add-hint">+ ${availCnt}</span>
             </button>
-          </div>
+          </td>
         `;
       };
 
       mainContentHtml = `
-        <div class="sched-tbl-wrap">
-          <table class="sched-v9-table">
-            <thead>
-              <tr>
-                <th>${isEn ? 'Day' : '요일'}</th>
-                <th>
-                  <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Morning (AM)' : '오전 근무'}</span></span>
-                  <span class="slot-sub">${isEn ? '10:00 AM – 4:30 PM' : '오전 10:00 – 오후 4:30'}</span>
-                </th>
-                <th>
-                  <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Afternoon / Close (PM)' : '오후 · 마감 근무'}</span></span>
-                  <span class="slot-sub">${isEn ? '4:00 PM – 10:00 PM' : '오후 4:00 – 오후 10:00'}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dates.map((dt, idx) => {
-                const isTodayRow = schedWeekOffset === 0 && idx === todayMon0;
-                return `
-                  <tr class="${isTodayRow ? 'today-row' : ''}">
-                    <td>
-                      <div class="sched-day-lbl">${isEn ? DAY_NAMES_EN[idx] : `${DAY_NAMES_KO[idx]}요일`}</div>
-                      <div class="sched-day-date">${fmtDate(dt)}</div>
-                      ${isTodayRow ? `<span class="sched-today-tag">${isEn ? 'TODAY' : '오늘'}</span>` : ''}
-                    </td>
-                    <td>${renderSlotCell(idx, 'am')}</td>
-                    <td>${renderSlotCell(idx, 'pm')}</td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+        <div class="sched-matrix-card">
+          <div class="avail-head">
+            <div>
+              <div class="avail-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Weekly Schedule Table (AM / PM)' : '주간 근무 스케줄표 (오전 / 오후)'}</span></div>
+              <div class="avail-sub">${isEn ? 'Tap any day/slot cell to assign, edit, or swap cover.' : '요일·시간 칸을 터치해 바로 배정 · 출근체크 · 대타 교체를 하세요.'}</div>
+            </div>
+          </div>
+          <div class="sched-matrix-wrap">
+            <table class="sched-matrix-table">
+              <thead>
+                <tr>
+                  <th class="slot-lbl">${isEn ? 'Slot' : '시간'}</th>
+                  ${dates.map((dt, idx) => {
+                    const isTodayCol = schedWeekOffset === 0 && idx === todayMon0;
+                    return `<th class="${isTodayCol ? 'is-today' : ''}">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}<br/><small style="font-weight:700;color:${isTodayCol ? '#B45309' : '#9CA3AF'};">${dt.getMonth() + 1}/${dt.getDate()}</small></th>`;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="slot-lbl"><span class="k-tag am">${isEn ? 'AM' : '오전'}</span><br/><small>10–4</small></th>
+                  ${dates.map((_, idx) => renderMatrixCell(idx, 'am')).join('')}
+                </tr>
+                <tr>
+                  <th class="slot-lbl"><span class="k-tag pm">${isEn ? 'PM' : '오후'}</span><br/><small>4–10</small></th>
+                  ${dates.map((_, idx) => renderMatrixCell(idx, 'pm')).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sm-legend-row">
+            <div class="sm-legend-items">
+              <span class="k-tag kitchen">${isEn ? 'Red = Kitchen' : '빨강선 = 주방'}</span>
+              <span class="k-tag hall">${isEn ? 'Green = Hall' : '초록선 = 홀'}</span>
+              <span class="k-tag cover">${isEn ? 'Solid Red = Cover' : '빨강칸 = 대타필요'}</span>
+            </div>
+            <span>${isEn ? '+N = Available Crew' : '+숫자 = 가능 인원'}</span>
+          </div>
         </div>
       `;
     }
@@ -5879,15 +6000,13 @@
   }
 
   /* ── On-Site Team Comms (Call / Text / Page) & 4-Zone Crew Assignment System ── */
-  const TEAM_STORAGE_KEY = 'flaming_kuma_team_v2';
+  const TEAM_STORAGE_KEY = 'flaming_kuma_team_v3';
   const CALL_LOG_STORAGE_KEY = 'flaming_kuma_call_log_v1';
 
   const FLOOR_ZONES = [
-    { id: 'hall',    ico: '🏪', ko: '홀 · 카운터/픽업바', en: 'Hall · Counter/Bar',  shortKo: '홀·바',   shortEn: 'Hall' },
-    { id: 'kitchen', ico: '🔥', ko: '주방 · 튀김기 라인', en: 'Kitchen · Fryers',    shortKo: '주방',    shortEn: 'Kitchen' },
-    { id: 'tables',  ico: '🪑', ko: '가게테이블 · 다이닝', en: 'Dining Tables',      shortKo: '테이블',  shortEn: 'Tables' },
-    { id: 'prep',    ico: '🥣', ko: '프렙 · 냉장/재고실', en: 'Prep & Storage',      shortKo: '프렙실',  shortEn: 'Prep' },
-    { id: 'break',   ico: '☕', ko: '휴식 · 대기',        en: 'Break / Standby',     shortKo: '휴식·대기', shortEn: 'Break' },
+    { id: 'hall',    ico: '', ko: '홀',        en: 'Hall',            shortKo: '홀',        shortEn: 'Hall' },
+    { id: 'kitchen', ico: '', ko: '주방',      en: 'Kitchen',         shortKo: '주방',      shortEn: 'Kitchen' },
+    { id: 'break',   ico: '', ko: '휴식 · 대기', en: 'Break / Standby', shortKo: '휴식·대기', shortEn: 'Break' },
   ];
 
   const CALL_PRESETS = [
@@ -5909,17 +6028,17 @@
   }
 
   function getFloorZoneMeta(zoneId) {
-    return FLOOR_ZONES.find(z => z.id === zoneId) || FLOOR_ZONES[4];
+    return FLOOR_ZONES.find(z => z.id === zoneId) || FLOOR_ZONES[2];
   }
 
   function defaultTeamMembers() {
     return [
-      { id: 'tm-maddy',  name: 'Maddy',  nameEn: 'Maddy',  roleKo: '매니저 · 주방 리드', roleEn: 'Manager · Kitchen Lead', phone: '', zone: 'kitchen', taskKo: 'Fryer #1 콘도그 · 반죽 라인', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
-      { id: 'tm-cady',   name: 'Cady',   nameEn: 'Cady',   roleKo: '홀 · 음료바',        roleEn: 'Hall · Boba Bar',        phone: '', zone: 'hall',    taskKo: '키오스크 · 보바/슬러시 픽업바', taskEn: 'Kiosk · Boba & Slush Bar', status: 'working' },
-      { id: 'tm-david',  name: 'David',  nameEn: 'David',  roleKo: '주방 조리',          roleEn: 'Kitchen Fry',            phone: '', zone: 'kitchen', taskKo: 'Fryer #2 감자 · #3 핫치킨', taskEn: 'Fryer #2 Fries & #3 Hot Chicken', status: 'working' },
-      { id: 'tm-ellie',  name: 'Ellie',  nameEn: 'Ellie',  roleKo: '홀 · 다이닝',        roleEn: 'Dining Floor',           phone: '', zone: 'tables',  taskKo: 'T1~W2 테이블 정리 · 손님 응대', taskEn: 'Tables T1-W2 & Guest Care', status: 'working' },
-      { id: 'tm-nate',   name: 'Nate',   nameEn: 'Nate',   roleKo: '프렙 · 재고',        roleEn: 'Prep & Stock',           phone: '', zone: 'prep',    taskKo: '워크인 냉장 · 소스/꼬치 프렙', taskEn: 'Walk-in Cooler · Sauce & Skewers', status: 'working' },
-      { id: 'tm-kyung',  name: 'Kyung',  nameEn: 'Kyung',  roleKo: '주방 스태프',        roleEn: 'Kitchen Crew',           phone: '', zone: 'break',   taskKo: '오후 16:00 마감 시프트 대기', taskEn: 'Standby for 16:00 Close Shift', status: 'break' },
+      { id: 'tm-maddy', name: 'Maddy', nameEn: 'Maddy', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #1 핫도그 · 반죽', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
+      { id: 'tm-david', name: 'David', nameEn: 'David', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #2 감자 · #3 치킨', taskEn: 'Fryer #2 Fries & #3 Chicken', status: 'working' },
+      { id: 'tm-nate',  name: 'Nate',  nameEn: 'Nate',  roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: '주방 프렙 · 소스/꼬치', taskEn: 'Kitchen Prep & Skewers', status: 'working' },
+      { id: 'tm-cady',  name: 'Cady',  nameEn: 'Cady',  roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '키오스크 · 음료/픽업바', taskEn: 'Kiosk · Boba & Pickup Bar', status: 'working' },
+      { id: 'tm-ellie', name: 'Ellie', nameEn: 'Ellie', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '홀 테이블 · 손님 응대', taskEn: 'Dining Tables & Guest Care', status: 'working' },
+      { id: 'tm-kyung', name: 'Kyung', nameEn: 'Kyung', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'break',   taskKo: '오후 4:00 마감 대기', taskEn: 'Standby for 4:00 PM Close', status: 'break' },
     ];
   }
 
@@ -6173,7 +6292,7 @@
 
     const targetOptions = [
       `<option value="all::all" ${teamCallDraft.targetType === 'all' ? 'selected' : ''}>📢 ${isEn ? 'All Crew (Storewide)' : '매장 전체 팀원 호출'}</option>`,
-      ...FLOOR_ZONES.slice(0, 4).map(z => {
+      ...FLOOR_ZONES.slice(0, 2).map(z => {
         const sel = teamCallDraft.targetType === 'zone' && teamCallDraft.targetId === z.id ? 'selected' : '';
         return `<option value="zone::${z.id}" ${sel}>${z.ico} ${isEn ? z.en + ' (Zone)' : z.ko + ' (구역 전체)'}</option>`;
       }),
@@ -6607,7 +6726,7 @@
     if (!bar) return;
     const workingCnt = teamMembers.filter(m => m.status === 'working').length;
     const unreadCnt = getUnreadCalls().length;
-    const zones4 = FLOOR_ZONES.slice(0, 4);
+    const zones4 = FLOOR_ZONES.slice(0, 2);
 
     bar.innerHTML = `
       <div class="home-team-top">
@@ -6654,13 +6773,13 @@
     const titleEl = document.getElementById('teamHeaderTitle');
     const subEl = document.getElementById('teamHeaderSub');
     const backEl = document.getElementById('teamBackBtn');
-    if (titleEl) titleEl.textContent = isEn ? '📢 On-Site Crew · Zones & Call' : '📢 현장 팀원 · 구역 배정 & 호출';
+    if (titleEl) titleEl.textContent = isEn ? 'Hall & Kitchen Assignment · Page' : '홀 · 주방 배치 & 현장 호출';
     if (subEl) subEl.textContent = isEn
-      ? 'See who is assigned to each store zone, reassign positions, and call/text/page instantly'
-      : '각 팀원의 배정 구역과 업무를 한눈에 보고 원터치 호출·전화·문자 및 구역 배정을 관리하세요';
+      ? 'Assign staff to Hall or Kitchen only and send instant floor pages'
+      : '쿠마는 홀과 주방에만 인원을 배정합니다 · 원터치 호출 및 배치 관리';
     if (backEl) backEl.textContent = isEn ? '← Store Board' : '← 가게현황판';
 
-    const zones4 = FLOOR_ZONES.slice(0, 4);
+    const zones4 = FLOOR_ZONES.slice(0, 2);
     const filteredCrew = teamZoneFilter === 'all'
       ? teamMembers
       : teamMembers.filter(m => m.zone === teamZoneFilter);
@@ -6675,29 +6794,29 @@
       <!-- 1) ONE-TAP FLOOR BROADCAST BAR -->
       <div class="team-broadcast-bar">
         <button type="button" class="team-quick-btn urgent" onclick="openTeamCallModal('all','all',true)">
-          <span>🚨 ${isEn ? 'Urgent All-Call' : '전체 긴급 호출'}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Urgent All-Call' : '전체 긴급 호출'}</span>
           <span class="tq-sub">${isEn ? 'Alert every floor crew' : '매장 전체 팀원 즉시 알림'}</span>
         </button>
         <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','kitchen',false)">
-          <span>🔥 ${isEn ? 'Page Kitchen' : '주방 구역 호출'}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Page Kitchen' : '주방 호출'}</span>
           <span class="tq-sub">${getZoneMembers('kitchen', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
         </button>
         <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','hall',false)">
-          <span>🏪 ${isEn ? 'Page Hall · Bar' : '홀·음료바 호출'}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Page Hall' : '홀 호출'}</span>
           <span class="tq-sub">${getZoneMembers('hall', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
         </button>
         <button type="button" class="team-quick-btn" onclick="openTeamCallModal('all','all',false)">
-          <span>🔔 ${isEn ? 'Custom Page' : '메시지 호출'}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Custom Page' : '메시지 호출'}</span>
           <span class="tq-sub">${isEn ? 'Pick crew / preset' : '대상 · 메시지 직접 선택'}</span>
         </button>
       </div>
 
       <!-- 2) 4-ZONE LIVE ASSIGNMENT BOARD -->
       <div class="crew-section-head">
-        <span class="crew-section-title">🗺️ ${isEn ? '4-Zone Live Crew Assignment' : '구역별 팀원 배치 현황 (탭해서 필터)'}</span>
+        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Hall & Kitchen Assignment' : '홀 · 주방 배치 현황 (탭해서 필터)'}</span></span>
         ${teamZoneFilter !== 'all' ? `<button type="button" class="table-clear-btn" onclick="setTeamZoneFilter('all')">${isEn ? 'Show All Zones' : '전체 구역 보기'}</button>` : ''}
       </div>
-      <div class="team-zone-map">
+      <div class="team-zone-map two-zones">
         ${zones4.map(z => {
           const zCrew = getZoneMembers(z.id, false);
           const activeCnt = zCrew.filter(m => m.status === 'working').length;
@@ -6717,7 +6836,7 @@
               </div>
               <div class="tz-foot">
                 <button type="button" class="quad-crew-add-btn" onclick="event.stopPropagation();openTeamMemberModal(null,'${z.id}')">+ ${isEn ? 'Add' : '배정'}</button>
-                <button type="button" class="tz-call-btn" onclick="event.stopPropagation();openTeamCallModal('zone','${z.id}')">🔔 ${isEn ? 'Page Zone' : '구역 호출'}</button>
+                <button type="button" class="tz-call-btn" onclick="event.stopPropagation();openTeamCallModal('zone','${z.id}')">${KUMA_LOGO_ICO} ${isEn ? 'Page' : '호출'}</button>
               </div>
             </div>
           `;
@@ -6726,8 +6845,8 @@
 
       <!-- 3) CREW DIRECTORY: ZONE REASSIGN + PAGE / CALL / SMS -->
       <div class="crew-section-head">
-        <span class="crew-section-title">👥 ${isEn ? `Team Directory (${filteredCrew.length})` : `팀원별 배정 구역 · 바로 연락 (${filteredCrew.length}명)`}</span>
-        <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, '${teamZoneFilter === 'all' ? 'hall' : teamZoneFilter}')">+ ${isEn ? 'Add Crew' : '팀원 추가'}</button>
+        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? `Staff Directory (${filteredCrew.length})` : `근무자 홀/주방 배치 (${filteredCrew.length}명)`}</span></span>
+        <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, '${teamZoneFilter === 'all' ? 'hall' : teamZoneFilter}')">+ ${isEn ? 'Add Staff' : '근무자 추가'}</button>
       </div>
 
       <div class="crew-grid">
@@ -6769,7 +6888,7 @@
               </div>
 
               <div class="crew-actions ${m.phone ? '' : 'single-act'}">
-                <button type="button" class="crew-act-btn page" onclick="openTeamCallModal('member','${m.id}')">🔔 ${isEn ? 'Page Crew' : '현장 호출'}</button>
+                <button type="button" class="crew-act-btn page" onclick="openTeamCallModal('member','${m.id}')">${KUMA_LOGO_ICO} ${isEn ? 'Page' : '현장 호출'}</button>
                 ${m.phone ? `<button type="button" class="crew-act-btn call" onclick="triggerDirectPhone('${m.id}')">📞 ${isEn ? 'Call' : '전화'}</button>` : ''}
                 ${m.phone ? `<button type="button" class="crew-act-btn sms" onclick="triggerDirectSms('${m.id}')">💬 ${isEn ? 'Text' : '문자'}</button>` : ''}
                 <button type="button" class="crew-act-btn edit" onclick="openTeamMemberModal('${m.id}')" title="${isEn ? 'Edit member' : '정보·구역 수정'}">✏️</button>
@@ -6900,13 +7019,13 @@
   }
 
   /* ── Re-interiored Virtual Store #342 · 4-Split Live Status Board ── */
-  const FLOOR_STORAGE_KEY = 'flaming_kuma_floor_v1';
+  const FLOOR_STORAGE_KEY = 'flaming_kuma_floor_v2';
 
   function defaultFloorState() {
     return {
       hall: { kiosk: 'ok', pickup: 'ok', entrance: 'ok' },
       kitchen: { fryer1: 'active', fryer2: 'active', fryer3: 'active', hood: 'ok', oilChangedAt: '' },
-      tables: { T1: 'open', T2: 'occupied', T3: 'open', W1: 'open', W2: 'dirty', SOFA: 'open' },
+      tables: { T6_L: 'open', T4_L: 'open', T2_1: 'open', T2_2: 'occupied', T2_3: 'open', T2_4: 'open', T2_5: 'dirty', T2_6: 'open', T4_B: 'open', T6_B: 'occupied' },
       prep: { batter: 'ready', cold: 'ready', fry: 'low', sauce: 'unchecked' },
     };
   }
@@ -7067,14 +7186,18 @@
     const f2m = fryerMeta(floorState.kitchen.fryer2);
     const f3m = fryerMeta(floorState.kitchen.fryer3);
 
-    // 3. TABLES (가게테이블 · 다이닝 홀)
+    // 3. TABLES (실제 매장 테이블 배치도 — tables.jpeg: T6×2, T4×2, T2×6 = 총 10테이블)
     const tableDefs = [
-      { id: 'T1', label: 'T1', subKo: '4인', subEn: '4P' },
-      { id: 'T2', label: 'T2', subKo: '4인', subEn: '4P' },
-      { id: 'T3', label: 'T3', subKo: '4인', subEn: '4P' },
-      { id: 'W1', label: 'W1', subKo: '창가', subEn: 'Win' },
-      { id: 'W2', label: 'W2', subKo: '창가', subEn: 'Win' },
-      { id: 'SOFA', label: isEn ? 'SOFA' : '소파', subKo: '대기', subEn: 'Wait', isSofa: true },
+      { id: 'T6_L', label: 'T6', capKo: '6인', capEn: '6P', posCls: 'ft-t6-l' },
+      { id: 'T4_L', label: 'T4', capKo: '4인', capEn: '4P', posCls: 'ft-t4-l' },
+      { id: 'T2_1', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-1' },
+      { id: 'T2_2', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-2' },
+      { id: 'T2_3', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-3' },
+      { id: 'T2_4', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-4' },
+      { id: 'T2_5', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-5' },
+      { id: 'T2_6', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-6' },
+      { id: 'T4_B', label: 'T4', capKo: '4인', capEn: '4P', posCls: 'ft-t4-b' },
+      { id: 'T6_B', label: 'T6', capKo: '6인', capEn: '6P', posCls: 'ft-t6-b' },
     ];
     let occCount = 0, dirtyCount = 0, openCount = 0;
     tableDefs.forEach(t => {
@@ -7086,7 +7209,7 @@
     const tableStatusCls = dirtyCount > 0 ? 'warn' : (occCount > 0 ? 'neutral' : 'ok');
     const tableStatusTxt = dirtyCount > 0
       ? (isEn ? `${dirtyCount} Wipe` : `정리 ${dirtyCount}`)
-      : (isEn ? `${occCount}/6 Used` : `사용 ${occCount}/6`);
+      : (isEn ? `${occCount}/10 Used` : `사용 ${occCount}/10`);
 
     // 4. PREP & STOCK STATUS (주방 vs 홀 프렙 & 인벤토리 요약)
     const prepAlert = stats.low > 0 || allPrep.low > 0;
@@ -7198,18 +7321,18 @@
           </div>
           <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
         </div>
-        ${renderQuadCrewStrip('tables')}
         <div class="quad-body">
-          <div class="table-floor-grid">
+          <div class="kuma-floor-map" aria-label="Flaming Kuma Dining Table Floor Plan">
             ${tableDefs.map(t => {
               const st = floorState.tables[t.id] || 'open';
               const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
-              const stLabel = t.isSofa
-                ? (st === 'occupied' ? (isEn ? 'Wait' : '대기') : (st === 'dirty' ? (isEn ? 'Tidy' : '정돈') : (isEn ? 'Open' : '비움')))
-                : (st === 'occupied' ? (isEn ? 'Seated' : '식사중') : (st === 'dirty' ? (isEn ? 'Wipe' : '정리') : (isEn ? 'Open' : '빈자리')));
+              const stLabel = st === 'occupied'
+                ? (isEn ? 'Seated' : '식사중')
+                : (st === 'dirty' ? (isEn ? 'Wipe' : '정리') : (isEn ? 'Open' : '빈자리'));
               return `
-                <button type="button" class="wood-table-btn ${t.isSofa ? 'sofa' : ''} ${cls}" onclick="cycleTableStatus('${t.id}')" title="${t.label}">
+                <button type="button" class="wood-table-btn ${t.posCls} ${cls}" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
                   <span class="wood-table-id">${t.label}</span>
+                  <span class="wood-table-cap">${isEn ? t.capEn : t.capKo}</span>
                   <span class="wood-table-st">${stLabel}</span>
                 </button>
               `;
@@ -7240,7 +7363,6 @@
           </div>
           <span class="quad-status ${prepStatusCls}">${prepStatusTxt}</span>
         </div>
-        ${renderQuadCrewStrip('prep')}
         <div class="quad-body">
           <div class="prep-stock-strip ${allPrep.low > 0 ? 'has-low' : ''}">
             <div class="prep-stock-top">
@@ -7327,21 +7449,24 @@
     const anyOilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
     if (hub) {
       const quick3 = isOwner ? [
-        { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', sub: isEn ? 'Cooler · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
-        { title: isEn ? '🔥 3 Fryers · Oil' : '🔥 튀김기 3대 · 오일', sub: anyOilWarn ? (isEn ? 'Oil change needed!' : '오일교체 필요!') : (isEn ? '3-day oil cycle' : '3일 주기 오일관리'), alert: anyOilWarn, tab: 'fryer' },
-        { title: isEn ? '🏆 MVP · Crew (21)' : '🏆 MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
+        { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Cooler · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
+        { title: isEn ? '3 Fryers · Oil' : '튀김기 3대 · 오일', sub: anyOilWarn ? (isEn ? 'Oil change needed!' : '오일교체 필요!') : (isEn ? '3-day oil cycle' : '3일 주기 오일관리'), alert: anyOilWarn, tab: 'fryer' },
+        { title: isEn ? 'MVP · Crew (21)' : 'MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ] : [
-        { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', sub: isEn ? 'Closing photo check' : '마감 사진 점검 (+25P)', alert: false, tab: 'photos' },
-        { title: isEn ? '⚔️ Daily Quests' : '⚔️ 오늘의 퀘스트', sub: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
-        { title: isEn ? '🏆 MVP · Crew (21)' : '🏆 MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
+        { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Closing photo check' : '마감 사진 점검 (+25P)', alert: false, tab: 'photos' },
+        { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', sub: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
+        { title: isEn ? 'MVP · Crew (21)' : 'MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ];
       hub.innerHTML = `
         <div class="home-quick3-grid">
           ${quick3.map(t => `
             <button type="button" class="home-quick3-btn ${t.alert ? 'alert' : ''}" onclick="openTabById('${t.tab}')">
-              <div>
-                <div class="home-quick3-title">${t.title}</div>
-                <div class="home-quick3-sub">${t.sub}</div>
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-btn-ico" style="width:28px;height:28px;" />
+                <div>
+                  <div class="home-quick3-title">${t.title}</div>
+                  <div class="home-quick3-sub">${t.sub}</div>
+                </div>
               </div>
               <span style="font-size:20px;font-weight:900;color:var(--kuma-muted);">›</span>
             </button>
@@ -8299,6 +8424,6 @@
 </script>
 <script src="./kuma-features.js?v=3"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=3"></script>
+<script src="./role-mode.js?v=4"></script>
 </body>
 </html>

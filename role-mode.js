@@ -42,22 +42,23 @@
     var e = en();
     var isOwnerCapable = effectiveOwner() && actualRole() === 'owner';
 
+    var kIco = '<img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico sm" /> ';
     var commonBtns =
-      '<button type="button" class="big-btn" data-fk-go="team">' + (e ? '📢 Team Call & Zones' : '📢 현장 팀원 호출 · 구역') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="photos">' + (e ? '📸 4-Zone Closing Photos' : '📸 4구역 마감 사진') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="quests">' + (e ? '⚔️ Daily Quests & Points' : '⚔️ 오늘의 퀘스트 · 포인트') + '</button>' +
-      '<button type="button" class="big-btn" data-fk-go="mvp">' + (e ? '🏆 MVP · Store Level · 21 Crew' : '🏆 MVP · 매장레벨 · 크루 21') + '</button>' +
-      '<button type="button" class="big-btn" id="fkLangBtn">' + (e ? '🌐 한국어 / English' : '🌐 한국어 / English') + '</button>';
+      '<button type="button" class="big-btn" data-fk-go="team">' + kIco + (e ? 'Hall &amp; Kitchen · Page' : '홀 · 주방 배치 &amp; 호출') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="photos">' + kIco + (e ? '4-Zone Closing Photos' : '4구역 마감 사진') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="quests">' + kIco + (e ? 'Daily Quests &amp; Points' : '오늘의 퀘스트 · 포인트') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="mvp">' + kIco + (e ? 'MVP · Store Level · 21 Crew' : 'MVP · 매장레벨 · 크루 21') + '</button>' +
+      '<button type="button" class="big-btn" id="fkLangBtn">' + kIco + (e ? '한국어 / English' : '한국어 / English') + '</button>';
 
     var ownerBtns = isOwnerCapable ? (
-      '<button type="button" class="big-btn" data-fk-go="fryer">' + (e ? '🔥 3 Fryers · Oil Cycle' : '🔥 튀김기 3대 · 오일 관리') + '</button>' +
-      '<button type="button" class="big-btn" id="fkFillParBtn">' + (e ? '⚡ Fill Unchecked Stock w/ Par' : '⚡ 미확인 재고 적정수량 채우기') + '</button>' +
-      '<button type="button" class="big-btn" id="fkResetSchedBtn">' + (e ? '🔄 Restore Default Schedule' : '🔄 기본 주간 시간표 복원') + '</button>' +
-      '<button type="button" class="big-btn" id="fkStaffPreviewBtn">' + (e ? '👀 Preview Staff Mode' : '👀 직원 화면 미리보기') + '</button>'
+      '<button type="button" class="big-btn" data-fk-go="fryer">' + kIco + (e ? '3 Fryers · Oil Cycle' : '튀김기 3대 · 오일 관리') + '</button>' +
+      '<button type="button" class="big-btn" id="fkFillParBtn">' + kIco + (e ? 'Fill Unchecked Stock w/ Par' : '미확인 재고 적정수량 채우기') + '</button>' +
+      '<button type="button" class="big-btn" id="fkResetSchedBtn">' + kIco + (e ? 'Restore Default Schedule' : '기본 주간 시간표 복원') + '</button>' +
+      '<button type="button" class="big-btn" id="fkStaffPreviewBtn">' + kIco + (e ? 'Preview Staff Mode' : '직원 화면 미리보기') + '</button>'
     ) : '';
 
     var exitPreviewBtn = (!effectiveOwner() && actualRole() === 'owner') ? (
-      '<button type="button" class="big-btn" id="fkBackOwnerBtn" style="background:#1E2026;color:#FFFFFF;">' + (e ? '👑 Back to Owner Mode' : '👑 오너 모드로 돌아가기') + '</button>'
+      '<button type="button" class="big-btn" id="fkBackOwnerBtn" style="background:#1E2026;color:#FFFFFF;">' + kIco + (e ? 'Back to Owner Mode' : '오너 모드로 돌아가기') + '</button>'
     ) : '';
 
     box.innerHTML =
