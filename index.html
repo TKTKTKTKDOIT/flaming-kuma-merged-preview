@@ -2729,22 +2729,22 @@
     font-size: 12px; font-weight: 900; cursor: pointer;
   }
 
-  /* Crew & VIP Friend Character Cards */
-  .crew-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-  @media (max-width: 480px) { .crew-grid { grid-template-columns: 1fr; } }
-  .crew-card {
+  /* Crew & VIP Friend Character Cards (scoped to .crew-section-block so #panel-team cards keep their layout) */
+  .crew-section-block .crew-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 480px) { .crew-section-block .crew-grid { grid-template-columns: 1fr; } }
+  .crew-section-block .crew-card {
     display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
     background: #FFFFFF; border: 1.5px solid #E5D9C7;
   }
-  .crew-card.zone-manager { border-color: #F59E0B; background: #FFFDF5; }
-  .crew-card.zone-kitchen { border-left: 4px solid var(--kuma-crimson); }
-  .crew-card.zone-hall { border-left: 4px solid var(--kuma-moss); }
-  .crew-card.vip { background: linear-gradient(135deg, #1E2026 0%, #2C2F3A 100%); border: 1.5px solid #F59E0B; color: #FFFFFF; }
-  .crew-avatar { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: #FAF6F0; padding: 2px; flex-shrink: 0; border: 1.5px solid rgba(214,196,168,0.8); }
-  .crew-info { flex: 1; min-width: 0; }
-  .crew-name { font-size: 14.5px; font-weight: 900; line-height: 1.25; }
-  .crew-role { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
-  .crew-card.vip .crew-role { color: #CBD5E1; }
+  .crew-section-block .crew-card.zone-manager { border-color: #F59E0B; background: #FFFDF5; }
+  .crew-section-block .crew-card.zone-kitchen { border-left: 4px solid var(--kuma-crimson); }
+  .crew-section-block .crew-card.zone-hall { border-left: 4px solid var(--kuma-moss); }
+  .crew-section-block .crew-card.vip { background: linear-gradient(135deg, #1E2026 0%, #2C2F3A 100%); border: 1.5px solid #F59E0B; color: #FFFFFF; }
+  .crew-section-block .crew-avatar { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: #FAF6F0; padding: 2px; flex-shrink: 0; border: 1.5px solid rgba(214,196,168,0.8); }
+  .crew-section-block .crew-info { flex: 1; min-width: 0; }
+  .crew-section-block .crew-name { font-size: 14.5px; font-weight: 900; line-height: 1.25; }
+  .crew-section-block .crew-role { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .crew-section-block .crew-card.vip .crew-role { color: #CBD5E1; }
   .crew-vip-badge { display: inline-block; margin-top: 2px; padding: 2px 7px; border-radius: 99px; background: rgba(245,158,11,0.22); color: #FDE68A; font-size: 11px; font-weight: 900; }
   .crew-add-btn {
     width: 34px; height: 34px; border-radius: 10px; border: none; background: var(--kuma-crimson);
