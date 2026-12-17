@@ -2387,7 +2387,9 @@ window.KUMA_DATA = {
       "roleKo": "매니저",
       "roleEn": "Manager",
       "tag": "Boss",
-      "avatar": "boss"
+      "avatar": "boss",
+      "empNo": "01",
+      "code": "#01"
     },
     {
       "id": "woong",
@@ -2396,7 +2398,9 @@ window.KUMA_DATA = {
       "roleKo": "매니저",
       "roleEn": "Manager",
       "tag": "Owner",
-      "avatar": "boss"
+      "avatar": "boss",
+      "empNo": "02",
+      "code": "#02"
     },
     {
       "id": "maddy",
@@ -2405,7 +2409,9 @@ window.KUMA_DATA = {
       "roleKo": "주방",
       "roleEn": "Kitchen",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "03",
+      "code": "#03"
     },
     {
       "id": "ellie",
@@ -2414,7 +2420,9 @@ window.KUMA_DATA = {
       "roleKo": "주방",
       "roleEn": "Kitchen",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "04",
+      "code": "#04"
     },
     {
       "id": "nate",
@@ -2423,7 +2431,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "05",
+      "code": "#05"
     },
     {
       "id": "david",
@@ -2432,7 +2442,9 @@ window.KUMA_DATA = {
       "roleKo": "주방",
       "roleEn": "Kitchen",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "06",
+      "code": "#06"
     },
     {
       "id": "camille",
@@ -2441,7 +2453,9 @@ window.KUMA_DATA = {
       "roleKo": "주방·홀",
       "roleEn": "Kitchen·Hall",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "07",
+      "code": "#07"
     },
     {
       "id": "spencer",
@@ -2450,7 +2464,9 @@ window.KUMA_DATA = {
       "roleKo": "주방",
       "roleEn": "Kitchen",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "08",
+      "code": "#08"
     },
     {
       "id": "cady",
@@ -2459,7 +2475,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "09",
+      "code": "#09"
     },
     {
       "id": "kyung",
@@ -2468,7 +2486,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "10",
+      "code": "#10"
     },
     {
       "id": "samuel",
@@ -2477,7 +2497,9 @@ window.KUMA_DATA = {
       "roleKo": "주방",
       "roleEn": "Kitchen",
       "tag": "",
-      "avatar": "chef"
+      "avatar": "chef",
+      "empNo": "11",
+      "code": "#11"
     },
     {
       "id": "ale",
@@ -2486,7 +2508,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "12",
+      "code": "#12"
     },
     {
       "id": "zach",
@@ -2495,7 +2519,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "13",
+      "code": "#13"
     },
     {
       "id": "Jinu Kim",
@@ -2504,7 +2530,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "14",
+      "code": "#14"
     },
     {
       "id": "Akemi",
@@ -2513,7 +2541,9 @@ window.KUMA_DATA = {
       "roleKo": "홀",
       "roleEn": "Hall",
       "tag": "",
-      "avatar": "barista"
+      "avatar": "barista",
+      "empNo": "15",
+      "code": "#15"
     },
     {
       "id": "Aiden",
@@ -2522,7 +2552,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Hall/Kitchen",
       "zone": "hall",
       "avatar": "barista",
-      "tag": ""
+      "tag": "",
+      "empNo": "16",
+      "code": "#16"
     },
     {
       "id": "Jay",
@@ -2531,7 +2563,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
       "avatar": "chef",
-      "tag": ""
+      "tag": "",
+      "empNo": "17",
+      "code": "#17"
     },
     {
       "id": "Jobdori",
@@ -2540,7 +2574,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
       "avatar": "chef",
-      "tag": ""
+      "tag": "",
+      "empNo": "18",
+      "code": "#18"
     },
     {
       "id": "Phd OH ㅅF",
@@ -2549,7 +2585,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Hall",
       "zone": "hall",
       "avatar": "barista",
-      "tag": ""
+      "tag": "",
+      "empNo": "19",
+      "code": "#19"
     },
     {
       "id": "Gun",
@@ -2558,7 +2596,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
       "avatar": "stock",
-      "tag": ""
+      "tag": "",
+      "empNo": "20",
+      "code": "#20"
     },
     {
       "id": "꼰대킹",
@@ -2567,7 +2607,9 @@ window.KUMA_DATA = {
       "roleEn": "Crew · Hall",
       "zone": "hall",
       "avatar": "welcome",
-      "tag": ""
+      "tag": "",
+      "empNo": "21",
+      "code": "#21"
     }
   ],
   "CREW_VIP": [],

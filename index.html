@@ -3470,6 +3470,421 @@
   .tbl-dot.sz-4 { background: #B8DFB3; }
   .tbl-dot.sz-2 { background: #B9D2F2; }
 
+
+  /* ── v12 PROFESSIONAL LOGO-SHAPED KUMA BUTTON UI/UX, STAFF SERIAL BADGES (#01~#21) & AVAILABILITY SUBMIT ── */
+
+  /* Permanent Employee Serial Number Badges (#01~#21) */
+  .crew-avatar-wrap { position: relative; flex-shrink: 0; }
+  .emp-serial-badge {
+    position: absolute; bottom: -5px; right: -5px;
+    background: linear-gradient(135deg, #B81D24, #7F1D1D); color: #FFF8EE;
+    border: 2px solid #FFFFFF; border-radius: 99px;
+    font-size: 10px; font-weight: 900; padding: 1px 5px; line-height: 1.25;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+  }
+  .emp-code-inline {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 1px 6px; border-radius: 99px;
+    background: #1E2026; color: #FDE68A; font-size: 11.5px; font-weight: 900;
+    letter-spacing: 0.02em; vertical-align: 1px; margin-right: 3px;
+  }
+  .emp-code-inline.light { background: rgba(255,255,255,0.22); color: #FEF08A; }
+
+  /* ── 1. FLOATING DIE-CUT KUMA LOGO BOTTOM NAVIGATION (ZERO BORING RECTANGLES!) ── */
+  .bottom-nav {
+    min-height: 76px !important;
+    padding: 4px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: linear-gradient(180deg, #1E2026 0%, #14161B 100%) !important;
+    border-top: 2.5px solid #B83439 !important;
+    border-radius: 24px 24px 0 0 !important;
+    overflow: visible !important;
+    box-shadow: 0 -8px 24px rgba(15, 17, 22, 0.32) !important;
+  }
+  .bottom-nav .nav-item {
+    position: relative !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-height: 62px !important;
+    padding: 2px 2px 4px !important;
+    gap: 2px !important;
+    overflow: visible !important;
+    transition: transform 0.18s cubic-bezier(.22,1.25,.36,1) !important;
+  }
+  .bottom-nav .nav-item .nav-ico {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.2s cubic-bezier(.22,1.25,.36,1), filter 0.2s ease !important;
+  }
+  .bottom-nav .nav-item .nav-corndog-ico {
+    width: 38px !important;
+    height: 38px !important;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.45)) saturate(0.88) brightness(0.92);
+    transition: transform 0.2s cubic-bezier(.22,1.25,.36,1), filter 0.2s ease !important;
+  }
+  .bottom-nav .nav-item span:last-child {
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    color: #CBD5E1 !important;
+    padding: 2px 9px;
+    border-radius: 99px;
+    transition: all 0.18s ease;
+  }
+  .bottom-nav .nav-item.active {
+    background: transparent !important;
+  }
+  .bottom-nav .nav-item.active .nav-ico {
+    transform: translateY(-10px) scale(1.22) !important;
+  }
+  .bottom-nav .nav-item.active .nav-corndog-ico {
+    filter: drop-shadow(0 0 9px rgba(245, 158, 11, 0.92)) drop-shadow(0 5px 10px rgba(184, 29, 36, 0.72)) saturate(1.12) brightness(1.06) !important;
+  }
+  .bottom-nav .nav-item.active span:last-child {
+    background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #F59E0B;
+    box-shadow: 0 3px 10px rgba(220,38,38,0.42);
+    transform: translateY(-3px);
+  }
+  .bottom-nav .nav-item:active .nav-ico { transform: scale(0.92) !important; }
+
+  /* ── 2. TOPBAR PROTRUDING DIE-CUT KUMA LOGO CREST BUTTONS ── */
+  .topbar {
+    min-height: 68px !important;
+    overflow: visible !important;
+    background: linear-gradient(180deg, #242730 0%, #171920 100%) !important;
+    border-bottom: 2.5px solid #B83439 !important;
+  }
+  .brand-wordmark-btn {
+    position: relative !important;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFEEDB 100%) !important;
+    border: 2px solid #F59E0B !important;
+    border-radius: 999px !important;
+    padding: 5px 15px 5px 46px !important;
+    box-shadow: 0 4px 0 #8A1C1C, 0 6px 14px rgba(0,0,0,0.3) !important;
+    overflow: visible !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  }
+  .brand-wordmark-btn:active { transform: translateY(2px) !important; box-shadow: 0 2px 0 #8A1C1C !important; }
+  .brand-bear-ico {
+    position: absolute !important;
+    left: -6px !important;
+    top: 50% !important;
+    transform: translateY(-54%) !important;
+    width: 48px !important;
+    height: 48px !important;
+    filter: drop-shadow(0 3px 6px rgba(153, 27, 27, 0.45));
+  }
+  .topbar-call-btn, .topbar-settings-btn {
+    position: relative !important;
+    min-height: 44px !important;
+    border-radius: 999px !important;
+    padding: 0 15px 0 40px !important;
+    overflow: visible !important;
+    font-size: 14.5px !important;
+    font-weight: 900 !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  }
+  .topbar-call-btn {
+    background: linear-gradient(135deg, #E11D48 0%, #991B1B 100%) !important;
+    border: 2px solid #F59E0B !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 0 #6B1115, 0 5px 12px rgba(220,38,38,0.35) !important;
+  }
+  .topbar-settings-btn {
+    background: linear-gradient(135deg, #323642 0%, #1E2026 100%) !important;
+    border: 2px solid rgba(245, 158, 11, 0.72) !important;
+    color: #FFF8EE !important;
+    box-shadow: 0 4px 0 #0F1116, 0 5px 12px rgba(0,0,0,0.3) !important;
+  }
+  .topbar-call-btn:active, .topbar-settings-btn:active { transform: translateY(2px) !important; }
+  .topbar-call-btn .kuma-btn-ico, .topbar-settings-btn .kuma-btn-ico {
+    position: absolute !important;
+    left: -4px !important;
+    top: 50% !important;
+    transform: translateY(-55%) !important;
+    width: 40px !important;
+    height: 40px !important;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+  }
+  @media (max-width: 460px) {
+    .topbar-call-btn, .topbar-settings-btn {
+      padding: 0 !important;
+      width: 46px !important;
+      height: 46px !important;
+      justify-content: center !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .topbar-call-btn .kuma-btn-ico, .topbar-settings-btn .kuma-btn-ico {
+      position: static !important;
+      transform: none !important;
+      width: 42px !important;
+      height: 42px !important;
+    }
+  }
+
+  /* ── 3. SCULPTED PROTRUDING KUMA CREST BUTTON SYSTEM (REPLAING BORING FLAT RECTANGLES!) ── */
+  .store-phone-pill, .store-live-pill {
+    position: relative !important;
+    border-radius: 999px !important;
+    min-height: 44px !important;
+    padding: 0 16px 0 42px !important;
+    overflow: visible !important;
+    box-shadow: 0 4px 0 rgba(21,23,28,0.18) !important;
+    transition: transform 0.12s ease !important;
+  }
+  .store-phone-pill {
+    background: linear-gradient(135deg, #2B2E38, #171920) !important;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 4px 0 #0F1116 !important;
+  }
+  .store-live-pill {
+    background: linear-gradient(135deg, #FFFDF9, #FFF0DC) !important;
+    border: 2px solid #D97706 !important;
+    box-shadow: 0 4px 0 #B45309 !important;
+  }
+  .store-phone-pill img, .store-live-pill img {
+    position: absolute !important; left: -4px !important; top: 50% !important;
+    transform: translateY(-54%) !important; width: 40px !important; height: 40px !important;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.28));
+  }
+  .store-phone-pill:active, .store-live-pill:active { transform: translateY(2px) !important; }
+
+  /* Home 3 Quick Actions -> Sculpted Stadium Kuma Crest Medallion Buttons */
+  .home-quick3-grid { gap: 14px !important; margin-top: 18px !important; }
+  .home-quick3-btn {
+    position: relative !important;
+    min-height: 64px !important;
+    padding: 10px 18px 10px 60px !important;
+    border-radius: 999px !important;
+    border: 2px solid #D9B99B !important;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFF4E4 100%) !important;
+    box-shadow: 0 5px 0 #CBB08D, 0 8px 18px rgba(21,23,28,0.09) !important;
+    overflow: visible !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  }
+  .home-quick3-btn:hover { border-color: var(--kuma-crimson) !important; transform: translateY(-1px); }
+  .home-quick3-btn:active { transform: translateY(3px) !important; box-shadow: 0 2px 0 #CBB08D !important; }
+  .home-quick3-btn .kuma-crest-seal {
+    position: absolute; left: -6px; top: 50%; transform: translateY(-54%);
+    width: 56px; height: 56px; object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(153,27,27,0.34));
+  }
+
+  /* Pure Die-Cut Kuma Logo Stamp Trigger (Quadrant Call / Round Controls) */
+  .quad-zone-call-mini {
+    width: 38px !important; height: 38px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    transition: transform 0.14s ease !important;
+  }
+  .quad-zone-call-mini img {
+    width: 34px; height: 34px; object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(184,29,36,0.38));
+  }
+  .quad-zone-call-mini:hover { transform: scale(1.12); }
+  .quad-zone-call-mini:active { transform: scale(0.92); }
+
+  /* Quadrant 04 Split Buttons & Quadrant Footer Links -> Curved Kuma Pill Crests */
+  .prep-tape-btn {
+    border-radius: 22px !important;
+    border-width: 2px !important;
+    box-shadow: 0 4px 0 rgba(184, 52, 57, 0.16) !important;
+    padding: 10px 12px !important;
+    transition: transform 0.12s ease !important;
+  }
+  .prep-tape-btn:active { transform: translateY(2px) !important; }
+  .quad-link-btn {
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #FFFDF9, #FAF1E3) !important;
+    border: 1.5px solid #DFCBB0 !important;
+    margin: 6px 10px 10px !important;
+    width: calc(100% - 20px) !important;
+    box-shadow: 0 3px 0 #DFCBB0 !important;
+  }
+  .quad-link-btn:active { transform: translateY(2px); }
+
+  /* Universal Sculpted Stadium Crest Style for Primary/Tab/Action/Settings Buttons */
+  .sched-v9-tab, .rec-tab-btn, .inv-scope-btn, .zone-tab-btn, .inv-view-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 4px 0 #D6C4A8 !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  }
+  .sched-v9-tab.active, .rec-tab-btn.active, .inv-scope-btn.active, .zone-tab-btn.active, .inv-view-btn.active {
+    box-shadow: 0 4px 0 #7F1D1D !important;
+  }
+  .sched-v9-tab:active, .rec-tab-btn:active, .inv-scope-btn:active, .zone-tab-btn:active, .inv-view-btn:active {
+    transform: translateY(2px) !important;
+  }
+
+  .sched-v8-week-btn, .kuma-round-act {
+    border-radius: 50% !important;
+    width: 46px !important; height: 46px !important;
+    min-width: 46px !important; min-height: 46px !important;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #FFFDF9, #F5E6D3) !important;
+    border: 2px solid #D6C4A8 !important;
+    box-shadow: 0 3px 0 #CBB08D !important;
+    color: var(--kuma-crimson) !important;
+    font-size: 20px !important; font-weight: 900 !important; cursor: pointer;
+  }
+  .kuma-round-act { background: linear-gradient(135deg, #DC2626, #991B1B) !important; color: #FFFFFF !important; border-color: #F59E0B !important; box-shadow: 0 3px 0 #7F1D1D !important; }
+
+  .back-pill-btn, .inv-reset-btn, .sched-mini-util-btn, .table-clear-btn, .avail-quick-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.14) !important;
+  }
+
+  /* Circular 3D Medallion − / + Controls & Stadium Action Buttons in Inventory, Prep, Modals & Settings */
+  .inv-qty-btn {
+    border-radius: 50% !important;
+    box-shadow: 0 4px 0 rgba(21,23,28,0.18) !important;
+    border: 2px solid #D6C4A8 !important;
+  }
+  .inv-qty-btn.plus {
+    background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+    color: #FFFFFF !important;
+    border-color: #F59E0B !important;
+    box-shadow: 0 4px 0 #7F1D1D !important;
+  }
+  .inv-qty-num-btn, .inv-check-btn, .prep-act-btn, .prep-bulk-btn, .prep-qty-pill, .prep-recipe-pill,
+  .inv-modal-btn, .assign-action-btn, .crew-act-btn, .team-quick-btn, .quest-btn {
+    border-radius: 999px !important;
+    box-shadow: 0 4px 0 rgba(21,23,28,0.14) !important;
+    transition: transform 0.1s ease !important;
+  }
+  .inv-check-btn:active, .prep-act-btn:active, .prep-bulk-btn:active, .inv-qty-btn:active, .big-btn:active {
+    transform: translateY(2px) !important;
+  }
+  .numpad-key {
+    border-radius: 22px !important;
+    box-shadow: 0 4px 0 #D6C4A8 !important;
+  }
+  .numpad-confirm-btn {
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 5px 0 #7F1D1D, 0 8px 18px rgba(184,29,36,0.28) !important;
+  }
+
+  /* Settings & Team Big Buttons -> Protruding Kuma Logo Stadium Crests */
+  .big-btn {
+    position: relative !important;
+    border-radius: 999px !important;
+    padding: 10px 16px 10px 48px !important;
+    min-height: 56px !important;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FFF3E0 100%) !important;
+    border: 2px solid #DFCBB0 !important;
+    box-shadow: 0 4px 0 #CBB08D !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    overflow: visible !important;
+  }
+  .big-btn img.kuma-btn-ico {
+    position: absolute !important; left: -3px !important; top: 50% !important;
+    transform: translateY(-54%) !important; width: 42px !important; height: 42px !important;
+    filter: drop-shadow(0 3px 6px rgba(153,27,27,0.3));
+  }
+
+  /* Hero Flame-Crest Submit Availability CTA (Protruding Kuma Bear Emblem!) */
+  .avail-submit-box {
+    margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed #E2CDB1;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .avail-note-input {
+    width: 100%; min-height: 46px; padding: 0 16px; border-radius: 999px;
+    border: 2px solid #D6C4A8; background: #FFFDF9; font-size: 14.5px; font-weight: 700; color: var(--kuma-ink);
+  }
+  .kuma-hero-submit-btn {
+    position: relative; width: 100%; min-height: 58px; padding: 10px 20px 10px 62px;
+    border-radius: 999px; border: 2.5px solid #F59E0B;
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    color: #FFFFFF; font-size: 16px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 5px 0 #7F1D1D, 0 8px 20px rgba(184,29,36,0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    overflow: visible; text-align: left;
+  }
+  .kuma-hero-submit-btn.is-submitted {
+    background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+    border-color: #86EFAC;
+    box-shadow: 0 5px 0 #14532D, 0 8px 18px rgba(22,163,74,0.28);
+  }
+  .kuma-hero-submit-btn.is-dirty {
+    background: linear-gradient(135deg, #EA580C 0%, #B91C1C 100%);
+    border-color: #FDE047;
+    box-shadow: 0 5px 0 #7C2D12, 0 8px 18px rgba(234,88,12,0.32);
+  }
+  .kuma-hero-submit-btn:active { transform: translateY(3px); }
+  .kuma-hero-submit-btn .kuma-submit-seal {
+    position: absolute; left: -4px; top: 50%; transform: translateY(-54%);
+    width: 54px; height: 54px; object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+  }
+  .avail-crew-chip.is-submitted { border-color: #22C55E; background: #F0FDF4; color: #166534; }
+  .avail-crew-chip.active { background: linear-gradient(135deg, #DC2626, #991B1B); border-color: #F59E0B; color: #FFFFFF; }
+
+  /* Available-Only Weekly Table inside Availability Tab */
+  .avail-only-pill {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px 6px; border-radius: 99px;
+    background: #F0FDF4; border: 1.5px solid #86EFAC; color: #14532D;
+    font-size: 12px; font-weight: 900; line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .avail-only-pill.submitted { background: #16A34A; border-color: #15803D; color: #FFFFFF; }
+  .avail-only-pill .ao-no { font-size: 10.5px; opacity: 0.85; font-weight: 900; }
+  .avail-filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .avail-filter-pill {
+    min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #D6C4A8;
+    background: #FAF6F0; color: var(--kuma-ink); font-size: 13.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 0 #D6C4A8;
+  }
+  .avail-filter-pill.active { background: #1E2026; border-color: #F59E0B; color: #FDE68A; box-shadow: 0 3px 0 #0F1116; }
+
+  /* Protruding Kuma Crest Tabs & Sculpted Action Badges */
+  .app { overflow-x: hidden !important; }
+  .sched-v9-tabs { gap: 12px !important; padding-left: 6px; }
+  .sched-v9-tab {
+    position: relative !important;
+    padding: 10px 16px 10px 44px !important;
+    min-height: 54px !important;
+    overflow: visible !important;
+    justify-content: center !important;
+  }
+  .sched-v9-tab .kuma-sched-ico {
+    position: absolute !important; left: -5px !important; top: 50% !important;
+    transform: translateY(-54%) !important; width: 42px !important; height: 42px !important;
+    filter: drop-shadow(0 3px 6px rgba(153,27,27,0.32));
+  }
+  .sched-v9-tab.active .kuma-sched-ico {
+    filter: drop-shadow(0 0 8px rgba(245,158,11,0.75)) drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+  }
+  .team-quick-btn {
+    border-radius: 24px !important;
+    border-width: 2px !important;
+    box-shadow: 0 4px 0 rgba(21,23,28,0.16) !important;
+    padding: 12px 14px !important;
+  }
+  .team-quick-btn.urgent {
+    border-color: #F59E0B !important;
+    box-shadow: 0 4px 0 #7F1D1D !important;
+  }
+  .cover-assign-cta, .sched-add-btn, .inv-copy-btn {
+    border-radius: 999px !important;
+    border: 2px solid #F59E0B !important;
+    box-shadow: 0 3px 0 #7F1D1D !important;
+  }
+  .quad-link-btn .kuma-sched-ico, .prep-tape-btn .kuma-sched-ico {
+    width: 24px !important; height: 24px !important;
+    filter: drop-shadow(0 2px 3px rgba(153,27,27,0.28));
+  }
+
 </style>
 </head>
 <body>
@@ -3717,11 +4132,11 @@
       <div class="sub-card">
         <h3><span data-ko="근무표 · 프렙 · 빠른 작업" data-en="Schedule · Prep · Quick Actions">근무표 · 프렙 · 빠른 작업</span></h3>
         <div class="big-btn-grid">
-          <button type="button" class="big-btn" onclick="openTabById('team')" data-ko="📢 팀원 호출 · 구역" data-en="📢 Team Call &amp; Zones">📢 팀원 호출 · 구역</button>
-          <button type="button" class="big-btn" onclick="openTabById('recipes')" data-ko="🍗 메뉴 · 레시피 도감" data-en="🍗 Menu &amp; Recipes">🍗 메뉴 · 레시피 도감</button>
-          <button type="button" class="big-btn" onclick="openTabById('schedule')" data-ko="📅 매장 스케줄표" data-en="📅 Store Schedule">📅 매장 스케줄표</button>
-          <button type="button" class="big-btn" onclick="openPrepZone('all')" data-ko="🥣 주방 · 홀 프렙" data-en="🥣 Kitchen · Hall Prep">🥣 주방 · 홀 프렙</button>
-          <button type="button" class="big-btn" onclick="openTabById('photos')" data-ko="📸 마감 사진 체크" data-en="📸 Closing Photo Check">📸 마감 사진 체크</button>
+          <button type="button" class="big-btn" onclick="openTabById('team')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="팀원 호출 · 구역" data-en="Team Call &amp; Zones">팀원 호출 · 구역</span></button>
+          <button type="button" class="big-btn" onclick="openTabById('recipes')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="메뉴 · 레시피 도감" data-en="Menu &amp; Recipes">메뉴 · 레시피 도감</span></button>
+          <button type="button" class="big-btn" onclick="openTabById('schedule')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="매장 스케줄표" data-en="Store Schedule">매장 스케줄표</span></button>
+          <button type="button" class="big-btn" onclick="openPrepZone('all')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="주방 · 홀 프렙" data-en="Kitchen · Hall Prep">주방 · 홀 프렙</span></button>
+          <button type="button" class="big-btn" onclick="openTabById('photos')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="마감 사진 체크" data-en="Closing Photo Check">마감 사진 체크</span></button>
         </div>
       </div>
     </section>
@@ -3882,7 +4297,7 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="./kuma-data.js?v=3"></script>
+<script src="./kuma-data.js?v=4"></script>
 <script>
   let isEn = false;
   let isOwner = true;
@@ -5265,13 +5680,24 @@
   const DAY_NAMES_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const KUMA_LOGO_ICO = '<img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-sched-ico" />';
 
-  const CREW_PRESETS = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE)
-    ? window.KUMA_DATA.CREW_ACTIVE.map(c => c.name)
+  const CREW_LIST = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE)
+    ? window.KUMA_DATA.CREW_ACTIVE
+    : [];
+  const CREW_PRESETS = CREW_LIST.length
+    ? CREW_LIST.map(c => c.name)
     : ['TK', 'Woong', 'Maddy', 'Ellie', 'Nate', 'David', 'Camille', 'Spencer', 'Cady', 'Kyung', 'Samuel', 'Ale', 'Zach', 'Jinu Kim', 'Akemi', 'Aiden Martin', 'Jay', '노박사', '오박사', '강건', '장경진'];
   const VIP_FRIEND_PRESETS = [];
 
+  function getCrewCode(name) {
+    const lower = String(name || '').trim().toLowerCase();
+    const idx = CREW_LIST.findIndex(c => c.name.toLowerCase() === lower);
+    if (idx >= 0) return CREW_LIST[idx].code || ('#' + String(idx + 1).padStart(2, '0'));
+    const pIdx = CREW_PRESETS.findIndex(n => n.toLowerCase() === lower);
+    return pIdx >= 0 ? ('#' + String(pIdx + 1).padStart(2, '0')) : '#--';
+  }
+
   function getCrewDefaultZone(name) {
-    const act = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE || []).find(c => c.name.toLowerCase() === String(name || '').toLowerCase());
+    const act = CREW_LIST.find(c => c.name.toLowerCase() === String(name || '').toLowerCase());
     return (act && act.zone === 'hall') ? 'hall' : 'kitchen';
   }
 
@@ -5362,14 +5788,27 @@
     return map;
   }
 
+  const AVAIL_SUBMIT_STORAGE_KEY = 'flaming_kuma_avail_submit_v1';
   let scheduleShifts = [];
   let availabilityMap = {};
+  let availSubmitMap = {}; // { [name]: { submitted: bool, dirty: bool, submittedAt: number, note: string, amCount: number, pmCount: number } }
+  let availTableOnlySubmitted = false;
+  let slotShowUnavailable = false;
   let schedWeekOffset = 0;
   let schedViewMode = 'table'; // 'table' | 'avail'
   let availSelectedCrew = CREW_PRESETS[2] || CREW_PRESETS[0] || 'Maddy';
   let slotAssignCtx = { day: 0, slot: 'am', zone: 'kitchen' };
   let activeShiftModalId = null;
   let shiftModalSubView = 'actions'; // 'actions' | 'cover' | 'edit'
+
+  function defaultAvailSubmitMap() {
+    const now = Date.now();
+    const out = {};
+    ['Maddy', 'Ellie', 'Nate', 'David', 'Cady'].forEach((n, i) => {
+      out[n] = { submitted: true, dirty: false, submittedAt: now - (i + 1) * 900000, note: '' };
+    });
+    return out;
+  }
 
   function loadScheduleState() {
     try {
@@ -5399,11 +5838,76 @@
     try { localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(scheduleShifts)); } catch (e) {}
   }
 
+  function loadAvailSubmitState() {
+    const defSub = defaultAvailSubmitMap();
+    try {
+      const raw = localStorage.getItem(AVAIL_SUBMIT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') { availSubmitMap = parsed; return; }
+      }
+    } catch (e) {}
+    availSubmitMap = defSub;
+  }
+
   function saveAvailabilityState() {
     try { localStorage.setItem(AVAIL_STORAGE_KEY, JSON.stringify(availabilityMap)); } catch (e) {}
   }
 
+  function saveAvailSubmitState() {
+    try { localStorage.setItem(AVAIL_SUBMIT_STORAGE_KEY, JSON.stringify(availSubmitMap)); } catch (e) {}
+  }
+
+  function getCrewSubmitInfo(name) {
+    return availSubmitMap[name] || { submitted: false, dirty: false, submittedAt: 0, note: '' };
+  }
+
+  function getSubmittedCrewCount() {
+    return CREW_PRESETS.filter(n => availSubmitMap[n] && availSubmitMap[n].submitted).length;
+  }
+
+  function countCrewAvailSlots(name) {
+    let am = 0, pm = 0;
+    for (let d = 0; d < 7; d++) {
+      if (isCrewAvailable(name, d, 'am')) am++;
+      if (isCrewAvailable(name, d, 'pm')) pm++;
+    }
+    return { am, pm, total: am + pm };
+  }
+
+  function submitCrewAvailability(crewName) {
+    const noteEl = document.getElementById('availNoteInput');
+    const note = noteEl ? String(noteEl.value || '').trim() : (getCrewSubmitInfo(crewName).note || '');
+    const cnt = countCrewAvailSlots(crewName);
+    availSubmitMap[crewName] = {
+      submitted: true,
+      dirty: false,
+      submittedAt: Date.now(),
+      note,
+      amCount: cnt.am,
+      pmCount: cnt.pm,
+    };
+    saveAvailabilityState();
+    saveAvailSubmitState();
+    renderSchedulePanel();
+    const code = getCrewCode(crewName);
+    showToast(isEn
+      ? `${code} ${crewName} submitted availability (AM ${cnt.am} · PM ${cnt.pm})`
+      : `${code} ${crewName} 가능시간 제출 완료! (오전 ${cnt.am} · 오후 ${cnt.pm})`);
+  }
+
+  function setAvailTableFilter(onlySub) {
+    availTableOnlySubmitted = !!onlySub;
+    renderSchedulePanel();
+  }
+
+  function toggleSlotShowUnavailable() {
+    slotShowUnavailable = !slotShowUnavailable;
+    renderSlotAssignModal();
+  }
+
   loadScheduleState();
+  loadAvailSubmitState();
 
   function isCrewAvailable(crewName, dayIdx, slot) {
     return Boolean(availabilityMap[crewName] && availabilityMap[crewName][`${dayIdx}_${slot}`]);
@@ -5418,6 +5922,10 @@
     if (!availabilityMap[crewName]) availabilityMap[crewName] = {};
     const key = `${dayIdx}_${slot}`;
     availabilityMap[crewName][key] = !availabilityMap[crewName][key];
+    if (availSubmitMap[crewName] && availSubmitMap[crewName].submitted) {
+      availSubmitMap[crewName].dirty = true;
+      saveAvailSubmitState();
+    }
     saveAvailabilityState();
     renderSchedulePanel();
   }
@@ -5428,9 +5936,13 @@
       availabilityMap[crewName][`${d}_am`] = (mode === 'all' || mode === 'am');
       availabilityMap[crewName][`${d}_pm`] = (mode === 'all' || mode === 'pm');
     }
+    if (availSubmitMap[crewName] && availSubmitMap[crewName].submitted) {
+      availSubmitMap[crewName].dirty = true;
+      saveAvailSubmitState();
+    }
     saveAvailabilityState();
     renderSchedulePanel();
-    showToast(isEn ? `Updated availability for ${crewName}` : `${crewName} 가능시간 저장 완료`);
+    showToast(isEn ? `Updated ${getCrewCode(crewName)} ${crewName} — tap Submit` : `${getCrewCode(crewName)} ${crewName} 선택 반영 · 아래 제출 버튼을 눌러주세요`);
   }
 
   function getAvailableCrewForSlot(dayIdx, slot) {
@@ -5482,6 +5994,7 @@
 
   /* ── 1-Tap Slot Touch Assignment Modal (#scheduleModal) ── */
   function openSlotAssignModal(dayIdx, slot, zoneOpt) {
+    slotShowUnavailable = false;
     slotAssignCtx = {
       day: typeof dayIdx === 'number' ? dayIdx : getTodayDowMon0(),
       slot: slot === 'pm' ? 'pm' : 'am',
@@ -5564,7 +6077,7 @@
                   ${KUMA_LOGO_ICO}
                   <span>
                     <span class="slot-chip-name">
-                      <span>${escHtml(s.name)}</span>
+                      <span><span class="emp-code-inline">${getCrewCode(s.name)}</span>${escHtml(s.name)}</span>
                       <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
                     </span>
                     <span class="slot-chip-time">${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</span>
@@ -5580,11 +6093,13 @@
 
     const renderBtn = (name, isAv) => {
       const assigned = assignedNames.has(name);
+      const subInfo = getCrewSubmitInfo(name);
+      const code = getCrewCode(name);
       const safe = name.replace(/'/g, "\\'");
       return `
         <button type="button" class="assign-crew-btn ${assigned ? 'is-assigned' : (isAv ? 'is-avail' : '')}" onclick="toggleCrewInSlot('${safe}')">
-          <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(name)}</span></span>
-          <span class="k-tag ${assigned ? 'working' : (isAv ? 'hall' : 'done')}">${assigned ? (isEn ? 'Assigned' : '배정됨') : (isAv ? (isEn ? 'Avail' : '가능') : '+')}</span>
+          <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span><span class="emp-code-inline ${assigned ? 'light' : ''}">${code}</span>${escHtml(name)}</span></span>
+          <span class="k-tag ${assigned ? 'working' : (subInfo.submitted ? 'hall' : 'done')}">${assigned ? (isEn ? 'Assigned' : '배정됨') : (subInfo.submitted ? (isEn ? 'Submitted' : '제출·가능') : (isAv ? (isEn ? 'Avail' : '가능') : '+'))}</span>
         </button>
       `;
     };
@@ -5601,15 +6116,19 @@
         </button>
       </div>
 
-      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availList.length}) — Tap to Toggle` : `가능 크루 (${availList.length}명) — 터치하면 즉시 배정/해제`}</div>
+      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew Only (${availList.length}) — Tap to Assign` : `근무 가능자 (${availList.length}명) — 터치하면 즉시 배정`}</div>
       <div class="assign-crew-grid">
-        ${availList.length ? availList.map(n => renderBtn(n, true)).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available.' : '가능으로 체크된 크루가 없습니다.'}</div>`}
+        ${availList.length ? availList.map(n => renderBtn(n, true)).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available for this slot.' : '이 시간에 근무 가능한 직원이 없습니다.'}</div>`}
       </div>
 
-      <div style="font-size:14px;font-weight:900;color:#57534E;margin-top:14px;">${isEn ? `Other Crew (${otherList.length})` : `기타 크루 (${otherList.length}명)`}</div>
-      <div class="assign-crew-grid">
-        ${otherList.map(n => renderBtn(n, false)).join('')}
-      </div>
+      ${otherList.length ? `
+        <div style="margin-top:12px;">
+          <button type="button" class="avail-filter-pill" onclick="toggleSlotShowUnavailable()">
+            ${slotShowUnavailable ? (isEn ? 'Hide Unavailable Staff' : '근무 불가 직원 숨기기') : (isEn ? `Show Unavailable (${otherList.length})` : `근무 불가 직원 보기 (${otherList.length}명)`)}
+          </button>
+          ${slotShowUnavailable ? `<div class="assign-crew-grid">${otherList.map(n => renderBtn(n, false)).join('')}</div>` : ''}
+        </div>
+      ` : ''}
 
       <div style="margin-top:16px;">
         <button type="button" class="numpad-confirm-btn" onclick="closeScheduleModal()">${isEn ? 'Done' : '완료'}</button>
@@ -5668,6 +6187,7 @@
       <div style="background:${s.status === 'cover' ? '#FEF2F2' : '#FAF6F0'};border:1.5px solid ${s.status === 'cover' ? '#EF4444' : '#E5D9C7'};border-radius:14px;padding:12px;margin-bottom:12px;">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           ${KUMA_LOGO_ICO}
+          <span class="emp-code-inline">${getCrewCode(s.name)}</span>
           <strong style="font-size:17px;">${escHtml(s.name)}</strong>
           <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
           ${s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On Shift' : '출근중'}</span>` : ''}
@@ -5686,7 +6206,7 @@
         <div class="assign-crew-grid">
           ${availCrew.length ? availCrew.map(n => `
             <button type="button" class="assign-crew-btn is-avail" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
-              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(n)}</span></span>
+              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span><span class="emp-code-inline">${getCrewCode(n)}</span>${escHtml(n)}</span></span>
               <span class="k-tag hall">${isEn ? 'Assign' : '배정'}</span>
             </button>
           `).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available.' : '가능으로 체크된 크루가 없습니다.'}</div>`}
@@ -5695,7 +6215,7 @@
         <div class="assign-crew-grid">
           ${otherCrew.map(n => `
             <button type="button" class="assign-crew-btn" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
-              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(n)}</span></span>
+              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span><span class="emp-code-inline">${getCrewCode(n)}</span>${escHtml(n)}</span></span>
               <span class="k-tag done">${isEn ? 'Assign' : '배정'}</span>
             </button>
           `).join('')}
@@ -5920,7 +6440,7 @@
           return `
             <div class="cover-alert-row">
               <div class="cover-alert-info">
-                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${escHtml(s.name)} (${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')})</strong>
+                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${getCrewCode(s.name)} ${escHtml(s.name)} (${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')})</strong>
                 <span>${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)} · ${isEn ? `${availCnt} available` : `가능 크루 ${availCnt}명`}</span>
               </div>
               <button type="button" class="cover-assign-cta" onclick="openCoverAssignModal('${s.id}')">${isEn ? 'Assign Cover' : '대타 배정'}</button>
@@ -5935,21 +6455,57 @@
     if (schedViewMode === 'avail') {
       if (!CREW_PRESETS.includes(availSelectedCrew)) availSelectedCrew = CREW_PRESETS[0] || 'Maddy';
       const safeSel = availSelectedCrew.replace(/'/g, "\\'");
+      const selCode = getCrewCode(availSelectedCrew);
+      const selSub = getCrewSubmitInfo(availSelectedCrew);
+      const selCnt = countCrewAvailSlots(availSelectedCrew);
+      const totalSubmitted = getSubmittedCrewCount();
+
+      const submitBtnCls = selSub.submitted ? (selSub.dirty ? 'is-dirty' : 'is-submitted') : '';
+      const submitTitle = selSub.submitted
+        ? (selSub.dirty
+          ? (isEn ? `${selCode} ${availSelectedCrew} · Re-submit Changes` : `${selCode} ${availSelectedCrew} · 변경사항 다시 제출`)
+          : (isEn ? `${selCode} ${availSelectedCrew} · Submitted (${formatTimestampAMPM(selSub.submittedAt)})` : `${selCode} ${availSelectedCrew} · 제출 완료 (${formatTimestampAMPM(selSub.submittedAt)})`))
+        : (isEn ? `${selCode} ${availSelectedCrew} · Submit Availability` : `${selCode} ${availSelectedCrew} 가능시간 제출하기`);
+      const submitBadge = isEn ? `AM ${selCnt.am} · PM ${selCnt.pm}` : `오전 ${selCnt.am} · 오후 ${selCnt.pm}`;
+
+      const renderAvailOnlyCell = (dayIdx, slot) => {
+        const avNames = getAvailableCrewForSlot(dayIdx, slot).filter(n => !availTableOnlySubmitted || getCrewSubmitInfo(n).submitted);
+        const isTodayCol = schedWeekOffset === 0 && dayIdx === todayMon0;
+        const pills = avNames.map(n => {
+          const info = getCrewSubmitInfo(n);
+          const isSub = info.submitted;
+          const tip = info.note ? `${getCrewCode(n)} ${n} · ${info.note}` : `${getCrewCode(n)} ${n}`;
+          return `<span class="avail-only-pill ${isSub ? 'submitted' : ''}" title="${escHtml(tip)}"><span class="ao-no">${getCrewCode(n)}</span>${escHtml(n)}</span>`;
+        }).join('');
+        return `
+          <td>
+            <button type="button" class="sched-matrix-cell ${isTodayCol ? 'is-today' : ''}" onclick="openSlotAssignModal(${dayIdx}, '${slot}')">
+              ${pills || `<span style="font-size:12px;color:#A8A29E;text-align:center;margin:auto 0;">—</span>`}
+              <span class="sm-add-hint">${isEn ? `${avNames.length} Avail` : `가능 ${avNames.length}명`}</span>
+            </button>
+          </td>
+        `;
+      };
+
       mainContentHtml = `
         <div class="avail-card">
           <div class="avail-head">
             <div>
-              <div class="avail-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? 'AM / PM Availability' : '오전 / 오후 가능시간 체크'}</span></div>
-              <div class="avail-sub">${isEn ? 'Pick a name and tap AM or PM cells.' : '이름을 고른 뒤 요일별 오전/오후 칸을 터치하세요.'}</div>
+              <div class="avail-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Submit My Availability (AM / PM)' : '내 가능시간 체크 · 제출하기'}</span></div>
+              <div class="avail-sub">${isEn ? 'Select your staff number, tap AM/PM slots, then press Submit.' : '내 번호·이름을 고르고 오전/오후 가능 칸을 터치한 뒤 제출하세요.'}</div>
             </div>
-            <span class="k-tag hall" style="font-size:13.5px;padding:5px 12px;">${escHtml(availSelectedCrew)}</span>
+            <span class="k-tag hall" style="font-size:13.5px;padding:5px 12px;">${isEn ? `Submitted ${totalSubmitted}/${CREW_PRESETS.length}` : `제출 완료 ${totalSubmitted}/${CREW_PRESETS.length}명`}</span>
           </div>
           <div class="avail-crew-strip">
-            ${CREW_PRESETS.map(n => `
-              <button type="button" class="avail-crew-chip ${availSelectedCrew === n ? 'active' : ''}" onclick="selectAvailCrew('${n.replace(/'/g, "\\'")}')">
-                ${escHtml(n)}
-              </button>
-            `).join('')}
+            ${CREW_PRESETS.map(n => {
+              const info = getCrewSubmitInfo(n);
+              const code = getCrewCode(n);
+              return `
+                <button type="button" class="avail-crew-chip ${availSelectedCrew === n ? 'active' : ''} ${info.submitted ? 'is-submitted' : ''}" onclick="selectAvailCrew('${n.replace(/'/g, "\\'")}')">
+                  ${code} ${escHtml(n)}${info.submitted ? ' ✓' : ''}
+                </button>
+              `;
+            }).join('')}
           </div>
           <table class="avail-table">
             <thead>
@@ -5977,9 +6533,60 @@
           </table>
           <div class="avail-quick-row">
             <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'all')">${isEn ? 'All Open' : '전체 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'am')">${isEn ? 'AM Only' : '오전만 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'pm')">${isEn ? 'PM Only' : '오후만 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'am')">${isEn ? 'AM Only' : '오전만'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'pm')">${isEn ? 'PM Only' : '오후만'}</button>
             <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'none')">${isEn ? 'Clear' : '초기화'}</button>
+          </div>
+          <div class="avail-submit-box">
+            <input type="text" id="availNoteInput" class="avail-note-input" value="${escHtml(selSub.note || '')}" placeholder="${isEn ? 'Optional note (e.g. Exam Thu PM, open for cover)...' : '메모 (선택 · 예: 목요일 오후 시험, 대타 가능)...'}" />
+            <button type="button" class="kuma-hero-submit-btn ${submitBtnCls}" onclick="submitCrewAvailability('${safeSel}')">
+              <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-submit-seal" />
+              <span>${submitTitle}</span>
+              <span class="k-tag" style="background:rgba(255,255,255,0.22);color:#FFFFFF;">${submitBadge}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sched-matrix-card">
+          <div class="avail-head">
+            <div>
+              <div class="avail-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Available Staff Only (Mon – Sun)' : '주간 근무 가능자 전용 표 (가능한 직원만 표시)'}</span></div>
+              <div class="avail-sub">${isEn ? 'Shows only staff who can work each slot · Tap any cell to assign.' : '근무 가능한 직원만 일련번호와 함께 표시됩니다 · 칸 터치 시 바로 배정'}</div>
+            </div>
+          </div>
+          <div class="avail-filter-row">
+            <button type="button" class="avail-filter-pill ${!availTableOnlySubmitted ? 'active' : ''}" onclick="setAvailTableFilter(false)">${isEn ? 'All Available Staff' : '전체 근무 가능자'}</button>
+            <button type="button" class="avail-filter-pill ${availTableOnlySubmitted ? 'active' : ''}" onclick="setAvailTableFilter(true)">${isEn ? `Submitted Only (${totalSubmitted})` : `제출 완료자만 (${totalSubmitted}명)`}</button>
+          </div>
+          <div class="sched-matrix-wrap">
+            <table class="sched-matrix-table">
+              <thead>
+                <tr>
+                  <th class="slot-lbl">${isEn ? 'Slot' : '시간'}</th>
+                  ${dates.map((dt, idx) => {
+                    const isTodayCol = schedWeekOffset === 0 && idx === todayMon0;
+                    return `<th class="${isTodayCol ? 'is-today' : ''}">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}<br/><small style="font-weight:700;color:${isTodayCol ? '#B45309' : '#9CA3AF'};">${dt.getMonth() + 1}/${dt.getDate()}</small></th>`;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="slot-lbl"><span class="k-tag am">${isEn ? 'AM' : '오전'}</span><br/><small>10–4</small></th>
+                  ${dates.map((_, idx) => renderAvailOnlyCell(idx, 'am')).join('')}
+                </tr>
+                <tr>
+                  <th class="slot-lbl"><span class="k-tag pm">${isEn ? 'PM' : '오후'}</span><br/><small>4–10</small></th>
+                  ${dates.map((_, idx) => renderAvailOnlyCell(idx, 'pm')).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sm-legend-row">
+            <div class="sm-legend-items">
+              <span class="k-tag working">${isEn ? 'Dark Green = Submitted' : '진한 초록 = 제출 완료'}</span>
+              <span class="k-tag hall">${isEn ? 'Light Green = Available' : '연한 초록 = 가능 체크'}</span>
+            </div>
+            <span>${isEn ? 'Unavailable staff hidden' : '근무 불가 직원은 표시 안 함'}</span>
           </div>
         </div>
       `;
@@ -5994,7 +6601,7 @@
         const isTodayCol = schedWeekOffset === 0 && dayIdx === todayMon0;
         const pillsHtml = list.map(s => {
           const stCls = s.status === 'cover' ? 'cover' : (s.status === 'working' ? 'working' : (s.status === 'done' ? 'done' : ''));
-          return `<span class="sm-pill ${s.zone} ${stCls}">${escHtml(s.name)}</span>`;
+          return `<span class="sm-pill ${s.zone} ${stCls}"><small style="opacity:0.78;margin-right:2px;">${getCrewCode(s.name)}</small>${escHtml(s.name)}</span>`;
         }).join('');
         return `
           <td>
@@ -6780,19 +7387,20 @@
     const chips = workingFirst.map(m => {
       const stCls = m.status === 'break' ? 'st-break' : (m.status === 'off' ? 'st-off' : '');
       const dispName = isEn ? (m.nameEn || m.name) : m.name;
+      const code = getCrewCode(m.name);
       return `
         <button type="button" class="quad-crew-chip ${stCls}" onclick="openTeamCallModal('member','${m.id}')" title="${escHtml(isEn ? (m.taskEn || m.taskKo) : m.taskKo)}">
           <span class="crew-dot"></span>
-          <span>${escHtml(dispName)}</span>
-          <span class="crew-bell">🔔</span>
+          <span><strong style="opacity:0.75;margin-right:2px;">${code}</strong>${escHtml(dispName)}</span>
+          <img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico sm" style="width:16px;height:16px;" />
         </button>
       `;
     }).join('');
     return `
       <div class="quad-crew-strip">
-        <span class="quad-crew-label">${isEn ? 'CREW' : '배정'}</span>
-        ${chips || `<button type="button" class="quad-crew-add-btn" onclick="openTeamMemberModal(null,'${zoneId}')">+ ${isEn ? 'Assign' : '팀원 배정'}</button>`}
-        <button type="button" class="quad-zone-call-mini" onclick="openTeamCallModal('zone','${zoneId}')" title="${isEn ? 'Page this zone' : '이 구역 호출'}">🔔</button>
+        <span class="quad-crew-label">${isEn ? 'STAFF' : '배정'}</span>
+        ${chips || `<button type="button" class="quad-crew-add-btn" onclick="openTeamMemberModal(null,'${zoneId}')">+ ${isEn ? 'Assign' : '배정'}</button>`}
+        <button type="button" class="quad-zone-call-mini" onclick="openTeamCallModal('zone','${zoneId}')" title="${isEn ? 'Page this zone' : '이 구역 호출'}"><img src="./kumamainlogo2-transparent.png" alt="Call" /></button>
       </div>
     `;
   }
@@ -6906,7 +7514,7 @@
                 ${zCrew.length > 0 ? zCrew.map(m => `
                   <span class="quad-crew-chip ${m.status === 'break' ? 'st-break' : (m.status === 'off' ? 'st-off' : '')}" onclick="event.stopPropagation();openTeamCallModal('member','${m.id}')">
                     <span class="crew-dot"></span>
-                    <span>${escHtml(isEn ? (m.nameEn || m.name) : m.name)}</span>
+                    <span><strong style="opacity:0.75;margin-right:2px;">${getCrewCode(m.name)}</strong>${escHtml(isEn ? (m.nameEn || m.name) : m.name)}</span>
                   </span>
                 `).join('') : `<span class="tz-empty">${isEn ? 'No crew assigned' : '배정된 팀원 없음'}</span>`}
               </div>
@@ -6938,12 +7546,13 @@
             <div class="crew-card zone-${m.zone}">
               <div class="crew-card-top">
                 <div class="crew-id-wrap">
-                  <div class="crew-avatar">
-                    ${escHtml(dispName.slice(0, 1))}
+                  <div class="crew-avatar" style="background:#FAF6F0;padding:2px;">
+                    <img src="./kumamainlogo2-transparent.png" alt="" style="width:100%;height:100%;object-fit:contain;" />
                     <span class="crew-status-dot ${m.status}"></span>
                   </div>
                   <div>
                     <div class="crew-name-row">
+                      <span class="emp-code-inline">${getCrewCode(m.name)}</span>
                       <span class="crew-name">${escHtml(dispName)}</span>
                       <span class="crew-role-pill">${escHtml(dispRole)}</span>
                     </div>
@@ -7335,7 +7944,7 @@
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openPrepZone('hall')">
-            <span>${isEn ? `🏪 Hall Prep (${hPrep.ready}/${hPrep.total})` : `🏪 홀·음료바 프렙 (${hPrep.ready}/${hPrep.total})`}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}${isEn ? `Hall Prep (${hPrep.ready}/${hPrep.total})` : `홀·음료바 프렙 (${hPrep.ready}/${hPrep.total})`}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -7379,7 +7988,7 @@
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openPrepZone('kitchen')">
-            <span>${isEn ? `🔥 Kitchen Prep (${kPrep.ready}/${kPrep.total})` : `🔥 주방 조리 프렙 (${kPrep.ready}/${kPrep.total})`}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}${isEn ? `Kitchen Prep (${kPrep.ready}/${kPrep.total})` : `주방 조리 프렙 (${kPrep.ready}/${kPrep.total})`}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -7432,7 +8041,7 @@
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openTabById('photos')">
-            <span>${isEn ? '4-Zone Photo Check' : '4구역 마감 사진 점검'}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}${isEn ? '4-Zone Photo Check' : '4구역 마감 사진 점검'}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -7475,26 +8084,26 @@
           </div>
           <div class="prep-tape-grid">
             <button type="button" class="prep-tape-btn ${kPrep.low > 0 ? 'p-low' : (kPrep.ready === kPrep.total ? 'p-ready' : '')}" onclick="openPrepZone('kitchen')">
-              <span class="prep-tape-name">🔥 ${isEn ? 'Kitchen Prep' : '주방 프렙'}</span>
+              <span class="prep-tape-name" style="display:inline-flex;align-items:center;gap:5px;">${KUMA_LOGO_ICO}${isEn ? 'Kitchen Prep' : '주방 프렙'}</span>
               <span class="prep-tape-state">${kPrep.low > 0 ? (isEn ? `! ${kPrep.low} Refill` : `! 보충 ${kPrep.low}건`) : `${kPrep.ready}/${kPrep.total} ${isEn ? 'Ready' : '완료'}`}</span>
             </button>
             <button type="button" class="prep-tape-btn ${hPrep.low > 0 ? 'p-low' : (hPrep.ready === hPrep.total ? 'p-ready' : '')}" onclick="openPrepZone('hall')">
-              <span class="prep-tape-name">🏪 ${isEn ? 'Hall·Bar Prep' : '홀 프렙'}</span>
+              <span class="prep-tape-name" style="display:inline-flex;align-items:center;gap:5px;">${KUMA_LOGO_ICO}${isEn ? 'Hall Prep' : '홀 프렙'}</span>
               <span class="prep-tape-state">${hPrep.low > 0 ? (isEn ? `! ${hPrep.low} Refill` : `! 보충 ${hPrep.low}건`) : `${hPrep.ready}/${hPrep.total} ${isEn ? 'Ready' : '완료'}`}</span>
             </button>
             <button type="button" class="prep-tape-btn ${kInv.low > 0 ? 'p-low' : (kInv.checked > 0 ? 'p-ready' : '')}" onclick="openInventoryZone('kitchen')">
-              <span class="prep-tape-name">🔥 ${isEn ? 'Kitchen Stock' : '주방 재고'}</span>
+              <span class="prep-tape-name" style="display:inline-flex;align-items:center;gap:5px;">${KUMA_LOGO_ICO}${isEn ? 'Kitchen Stock' : '주방 재고'}</span>
               <span class="prep-tape-state">${kInv.low > 0 ? (isEn ? `⚠️ ${kInv.low} Low` : `⚠️ 부족 ${kInv.low}`) : `${kInv.checked}/${kInv.total} ${isEn ? 'Chk' : '확인'}`}</span>
             </button>
             <button type="button" class="prep-tape-btn ${hInv.low > 0 ? 'p-low' : (hInv.checked > 0 ? 'p-ready' : '')}" onclick="openInventoryZone('hall')">
-              <span class="prep-tape-name">🏪 ${isEn ? 'Hall Stock' : '홀 재고'}</span>
+              <span class="prep-tape-name" style="display:inline-flex;align-items:center;gap:5px;">${KUMA_LOGO_ICO}${isEn ? 'Hall Stock' : '홀 재고'}</span>
               <span class="prep-tape-state">${hInv.low > 0 ? (isEn ? `⚠️ ${hInv.low} Low` : `⚠️ 부족 ${hInv.low}`) : `${hInv.checked}/${hInv.total} ${isEn ? 'Chk' : '확인'}`}</span>
             </button>
           </div>
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openPrepZone('all')">
-            <span>${isEn ? 'Detailed Prep Checklist ›' : '주방·홀 프렙 상세보기'}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}${isEn ? 'Detailed Prep Checklist' : '주방·홀 프렙 상세보기'}</span>
             <span class="quad-link-arrow">›</span>
           </button>
         </div>
@@ -7548,14 +8157,12 @@
         <div class="home-quick3-grid">
           ${quick3.map(t => `
             <button type="button" class="home-quick3-btn ${t.alert ? 'alert' : ''}" onclick="openTabById('${t.tab}')">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-btn-ico" style="width:28px;height:28px;" />
-                <div>
-                  <div class="home-quick3-title">${t.title}</div>
-                  <div class="home-quick3-sub">${t.sub}</div>
-                </div>
+              <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-crest-seal" />
+              <div style="min-width:0;">
+                <div class="home-quick3-title">${t.title}</div>
+                <div class="home-quick3-sub">${t.sub}</div>
               </div>
-              <span style="font-size:20px;font-weight:900;color:var(--kuma-muted);">›</span>
+              <span style="font-size:20px;font-weight:900;color:var(--kuma-crimson);">›</span>
             </button>
           `).join('')}
         </div>
@@ -8509,8 +9116,8 @@
     });
   }
 </script>
-<script src="./kuma-features.js?v=3"></script>
+<script src="./kuma-features.js?v=4"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=4"></script>
+<script src="./role-mode.js?v=5"></script>
 </body>
 </html>

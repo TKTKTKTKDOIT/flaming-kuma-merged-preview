@@ -472,7 +472,7 @@
       '</div>';
   };
 
-  /* ── 4. Reusable Unified Store Crew (21) Gallery ── */
+  /* ── 4. Reusable Unified Store Crew (21) Gallery with Permanent Serial Numbers (#01~#21) ── */
   window.buildCrewAndVipHtml = function (allowAssignBtn) {
     var data = D();
     var e = en();
@@ -480,22 +480,26 @@
     var active = data.CREW_ACTIVE || [];
     var canAssign = allowAssignBtn && owner();
 
-    var crewCards = active.map(function (c) {
+    var crewCards = active.map(function (c, idx) {
       var av = (chars[c.avatar] && chars[c.avatar].src) || './kumamainlogo2-transparent.png';
       var zoneKey = c.zone === 'hall' ? 'hall' : 'kitchen';
+      var code = c.code || ('#' + String(idx + 1).padStart(2, '0'));
       return '<div class="crew-card zone-' + esc(c.zone) + '">' +
-        '<img src="' + esc(av) + '" alt="' + esc(c.name) + '" class="crew-avatar" loading="lazy" />' +
+        '<div class="crew-avatar-wrap">' +
+          '<img src="' + esc(av) + '" alt="' + esc(c.name) + '" class="crew-avatar" loading="lazy" />' +
+          '<span class="emp-serial-badge">' + esc(code) + '</span>' +
+        '</div>' +
         '<div class="crew-info">' +
-          '<div class="crew-name">' + esc(c.name) + '</div>' +
+          '<div class="crew-name"><span class="emp-code-inline">' + esc(code) + '</span> ' + esc(c.name) + '</div>' +
           '<div class="crew-role">' + esc(e ? c.roleEn : c.roleKo) + (c.tag ? ' · ' + esc(c.tag) : '') + '</div>' +
         '</div>' +
-        (canAssign ? '<button type="button" class="crew-add-btn" onclick="quickAddShiftForCrew(\'' + esc(c.name).replace(/'/g, "\\'") + '\', \'' + zoneKey + '\')">+</button>' : '') +
+        (canAssign ? '<button type="button" class="kuma-round-act" onclick="quickAddShiftForCrew(\'' + esc(c.name).replace(/'/g, "\\'") + '\', \'' + zoneKey + '\')" title="' + (e ? 'Assign shift' : '근무 배정') + '">+</button>' : '') +
       '</div>';
     }).join('');
 
     return (
       '<div class="crew-section-block">' +
-        '<div class="rec-sec-title"><img src="./kumamainlogo2-transparent.png" alt="Kuma" class="k-inline-ico" /> ' + (e ? 'Store #342 Crew (' + active.length + ')' : '플래밍 쿠마 크루 (' + active.length + '명)') + '</div>' +
+        '<div class="rec-sec-title"><img src="./kumamainlogo2-transparent.png" alt="Kuma" class="k-inline-ico" /> ' + (e ? 'Store #342 Crew (' + active.length + ' · #01–#21)' : '플래밍 쿠마 직원 카드 (' + active.length + '명 · #01~#21)') + '</div>' +
         '<div class="crew-grid">' + crewCards + '</div>' +
       '</div>'
     );
