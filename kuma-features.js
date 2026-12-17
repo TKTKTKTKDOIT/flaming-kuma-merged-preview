@@ -472,17 +472,16 @@
       '</div>';
   };
 
-  /* ── 4. Reusable Real Crew (15) + VIP Friend Characters (6) Gallery ── */
+  /* ── 4. Reusable Unified Store Crew (21) Gallery ── */
   window.buildCrewAndVipHtml = function (allowAssignBtn) {
     var data = D();
     var e = en();
     var chars = data.CHARACTERS || {};
     var active = data.CREW_ACTIVE || [];
-    var vips = data.CREW_VIP || [];
     var canAssign = allowAssignBtn && owner();
 
-    var activeCards = active.map(function (c) {
-      var av = (chars[c.avatar] && chars[c.avatar].src) || './assets/characters/kuma-chef.webp';
+    var crewCards = active.map(function (c) {
+      var av = (chars[c.avatar] && chars[c.avatar].src) || './kumamainlogo2-transparent.png';
       var zoneKey = c.zone === 'hall' ? 'hall' : 'kitchen';
       return '<div class="crew-card zone-' + esc(c.zone) + '">' +
         '<img src="' + esc(av) + '" alt="' + esc(c.name) + '" class="crew-avatar" loading="lazy" />' +
@@ -494,25 +493,10 @@
       '</div>';
     }).join('');
 
-    var vipCards = vips.map(function (v) {
-      var av = (chars[v.avatar] && chars[v.avatar].src) || './assets/characters/kuma-vip.webp';
-      return '<div class="crew-card vip">' +
-        '<img src="' + esc(av) + '" alt="' + esc(v.name) + '" class="crew-avatar" loading="lazy" />' +
-        '<div class="crew-info">' +
-          '<div class="crew-name">' + esc(v.name) + '</div>' +
-          '<div class="crew-vip-badge">' + esc(v.badge) + '</div>' +
-          (v.note ? '<div class="crew-role">' + esc(v.note) + '</div>' : '') +
-        '</div>' +
-        (canAssign ? '<button type="button" class="crew-add-btn" onclick="quickAddShiftForCrew(\'' + esc(v.name).replace(/'/g, "\\'") + '\', \'hall\')">+</button>' : '') +
-      '</div>';
-    }).join('');
-
     return (
       '<div class="crew-section-block">' +
-        '<div class="rec-sec-title">👥 ' + (e ? 'Active Store #342 Crew (' + active.length + ')' : '실제 재직 근무자 (' + active.length + '명)') + '</div>' +
-        '<div class="crew-grid">' + activeCards + '</div>' +
-        '<div class="rec-sec-title" style="margin-top:18px;">⭐ ' + (e ? 'Friends & VIP Characters (' + vips.length + ')' : '지인 · VIP 캐릭터 (' + vips.length + '명)') + '</div>' +
-        '<div class="crew-grid">' + vipCards + '</div>' +
+        '<div class="rec-sec-title"><img src="./kumamainlogo2-transparent.png" alt="Kuma" class="k-inline-ico" /> ' + (e ? 'Store #342 Crew (' + active.length + ')' : '플래밍 쿠마 크루 (' + active.length + '명)') + '</div>' +
+        '<div class="crew-grid">' + crewCards + '</div>' +
       '</div>'
     );
   };

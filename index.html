@@ -3193,6 +3193,106 @@
   .crew-act-btn { min-height: 48px !important; font-size: 14.5px !important; }
   .crew-actions.single-act { grid-template-columns: 1fr auto !important; }
 
+
+  /* ── v9 Touch-Assignment Schedule Table & Official Kuma Logo Icons (Zero OS Emojis in Schedule) ── */
+  .kuma-sched-ico {
+    width: 22px; height: 22px; object-fit: contain; vertical-align: -4px; display: inline-block; flex-shrink: 0;
+  }
+  .kuma-sched-ico.lg { width: 28px; height: 28px; vertical-align: -6px; }
+  .sched-v9-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  .sched-v9-tab {
+    min-height: 54px; padding: 10px 8px; border-radius: 14px; border: 2px solid #D6C4A8;
+    background: #FFFFFF; color: var(--kuma-ink); font-size: 15.5px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .sched-v9-tab.active { background: var(--kuma-charcoal); color: #FFFFFF; border-color: var(--kuma-crimson); }
+
+  .sched-tbl-wrap {
+    overflow-x: auto; border-radius: 18px; border: 2px solid #DFCBB0; background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(21,23,28,0.06); margin-bottom: 14px;
+  }
+  .sched-v9-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  .sched-v9-table th {
+    background: #1E2026; color: #FFFFFF; font-size: 14.5px; font-weight: 900;
+    padding: 12px 10px; text-align: left;
+  }
+  .sched-v9-table th .slot-sub { display: block; font-size: 12px; font-weight: 700; color: #CBD5E1; margin-top: 2px; }
+  .sched-v9-table td {
+    padding: 10px; border-top: 1.5px solid #EFE5D6; border-left: 1px solid #F3ECE0; vertical-align: top;
+  }
+  .sched-v9-table td:first-child { border-left: none; width: 84px; background: #FAF6F0; }
+  .sched-v9-table tr.today-row td { background: #FFFDF2; }
+  .sched-v9-table tr.today-row td:first-child { background: #FEF3C7; }
+
+  .sched-day-lbl { font-size: 16px; font-weight: 900; color: var(--kuma-ink); display: flex; align-items: center; gap: 4px; }
+  .sched-today-tag {
+    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 99px;
+    background: var(--kuma-crimson); color: #FFFFFF; font-size: 11px; font-weight: 900;
+  }
+  .sched-day-date { font-size: 13px; font-weight: 800; color: #78716C; margin-top: 2px; }
+
+  .slot-cell-stack { display: flex; flex-direction: column; gap: 7px; }
+  .slot-shift-chip {
+    width: 100%; min-height: 50px; padding: 8px 10px; border-radius: 13px;
+    border: 2px solid #E5D9C7; background: #FFFFFF; color: var(--kuma-ink);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer; text-align: left; transition: transform 0.1s ease;
+  }
+  .slot-shift-chip:active { transform: scale(0.98); }
+  .slot-shift-chip.zone-kitchen { border-left: 5px solid var(--kuma-crimson); }
+  .slot-shift-chip.zone-hall { border-left: 5px solid var(--kuma-moss); }
+  .slot-shift-chip.st-working { background: #F0FDF4; border-color: #86EFAC; border-left-color: #16A34A; }
+  .slot-shift-chip.st-done { opacity: 0.72; background: #F8FAFC; }
+  .slot-shift-chip.st-cover { background: #FEF2F2; border-color: #EF4444; border-left-color: #DC2626; }
+
+  .slot-chip-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .slot-chip-name { font-size: 15.5px; font-weight: 900; color: var(--kuma-ink); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .slot-chip-time { font-size: 12.5px; font-weight: 700; color: #57534E; margin-top: 2px; }
+
+  .k-tag {
+    display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 99px;
+    font-size: 11.5px; font-weight: 900; white-space: nowrap;
+  }
+  .k-tag.kitchen { background: #FEE2E2; color: #991B1B; }
+  .k-tag.hall { background: #DCFCE7; color: #166534; }
+  .k-tag.working { background: #16A34A; color: #FFFFFF; }
+  .k-tag.cover { background: #DC2626; color: #FFFFFF; }
+  .k-tag.done { background: #E2E8F0; color: #475569; }
+  .k-tag.am { background: #FEF3C7; color: #92400E; }
+  .k-tag.pm { background: #E2E8F0; color: #1E293B; }
+
+  .slot-add-btn {
+    width: 100%; min-height: 46px; padding: 8px 10px; border-radius: 12px;
+    border: 2px dashed #D6C4A8; background: #FAF6F0; color: #57534E;
+    font-size: 14px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .slot-add-btn:hover { border-color: var(--kuma-crimson); background: #FFF7ED; color: var(--kuma-crimson); }
+  .slot-add-btn .avail-cnt-tag {
+    padding: 2px 8px; border-radius: 99px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 900;
+  }
+
+  /* Touch Assign Sheet & Shift Action Sheet */
+  .assign-crew-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  @media (max-width: 440px) { .assign-crew-grid { grid-template-columns: 1fr; } }
+  .assign-crew-btn {
+    min-height: 54px; padding: 8px 11px; border-radius: 14px; border: 2px solid #D6C4A8;
+    background: #FFFFFF; color: var(--kuma-ink); font-size: 15px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+  }
+  .assign-crew-btn.is-avail { background: #F0FDF4; border-color: #22C55E; color: #166534; }
+  .assign-crew-btn.is-assigned { background: #1E2026; border-color: var(--kuma-crimson); color: #FFFFFF; }
+  .assign-crew-btn-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .assign-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  .assign-action-btn {
+    min-height: 54px; padding: 10px; border-radius: 14px; border: 2px solid #D6C4A8;
+    background: #FAF5EC; color: var(--kuma-ink); font-size: 15px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .assign-action-btn.primary { background: #16A34A; border-color: #15803D; color: #FFFFFF; }
+  .assign-action-btn.cover { background: #DC2626; border-color: #991B1B; color: #FFFFFF; }
+  .assign-action-btn.danger { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+
 </style>
 </head>
 <body>
@@ -3276,7 +3376,7 @@
           </div>
           <div class="store-info-pills">
             <a href="tel:7657700167" class="store-phone-pill">📞 (765) 770-0167</a>
-            <button type="button" class="store-live-pill" id="homeLiveShiftPill" onclick="openTabById('schedule')">📅 오늘 근무</button>
+            <button type="button" class="store-live-pill" id="homeLiveShiftPill" onclick="openTabById('schedule')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-sched-ico" /> 오늘 근무</button>
           </div>
         </div>
         <div class="facade-v8-info">
@@ -3314,11 +3414,14 @@
     <!-- TAB: INTERACTIVE STORE SCHEDULE TABLE (Accessible to Owner & Staff) -->
     <section class="tab-panel" id="panel-schedule">
       <div class="inv-header">
-        <div>
-          <h2 id="schedHeaderTitle">📅 매장 근무 스케줄표</h2>
-          <div class="inv-header-sub" id="schedHeaderSub">주방 · 홀 요일별 근무표 확인, 출근 상태 체크 및 시프트 배정</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-sched-ico lg" />
+          <div>
+            <h2 id="schedHeaderTitle">근무 스케줄표</h2>
+            <div class="inv-header-sub" id="schedHeaderSub">테이블 칸을 터치해 바로 배정 · 오전/오후 가능시간 체크</div>
+          </div>
         </div>
-        <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="schedBackBtn">← 가게현황판</button>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="schedBackBtn">← 매장으로</button>
       </div>
       <div id="schedulePanelBody"></div>
     </section>
@@ -3458,7 +3561,7 @@
     <!-- TAB: MVP, STORE CREW & VIP FRIEND CHARACTERS -->
     <section class="tab-panel" id="panel-mvp">
       <div class="skeleton-header">
-        <h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-mvp.webp" alt="MVP Kuma" class="kuma-char-xs" /><span data-ko="🏆 MVP · 쿠마 크루 &amp; 지인" data-en="🏆 MVP · Crew &amp; VIP Friends">🏆 MVP · 쿠마 크루 &amp; 지인</span></h2>
+        <h2 style="display:flex;align-items:center;gap:8px;"><img src="./assets/characters/kuma-mvp.webp" alt="MVP Kuma" class="kuma-char-xs" /><span data-ko="🏆 MVP · 플래밍 쿠마 크루 (21)" data-en="🏆 MVP · Flaming Kuma Crew (21)">🏆 MVP · 플래밍 쿠마 크루 (21)</span></h2>
         <button type="button" class="back-pill-btn" onclick="openTabById('store')" data-ko="← 홈으로" data-en="← Home">← 홈으로</button>
       </div>
       <div class="sub-card">
@@ -3528,7 +3631,7 @@
 
 <div class="inv-modal-backdrop" id="scheduleModal" onclick="if(event.target===this)closeScheduleModal()">
   <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="schedModalTitle">
-    <h3 id="schedModalTitle">📅 근무 시프트 추가</h3>
+    <h3 id="schedModalTitle" style="display:flex;align-items:center;gap:8px;font-size:18px;"><img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-sched-ico" /><span>근무 배정</span></h3>
     <div id="schedModalBody"></div>
   </div>
 </div>
@@ -3595,14 +3698,14 @@
 
 <div class="inv-modal-backdrop" id="coverAssignModal" onclick="if(event.target===this)closeCoverAssignModal()">
   <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="coverModalTitle">
-    <h3 id="coverModalTitle" style="font-size:18px;">🚨 대타 배정 · 가능 크루 선택</h3>
+    <h3 id="coverModalTitle" style="display:flex;align-items:center;gap:8px;font-size:18px;"><img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-sched-ico" /><span>근무 관리 · 대타 배정</span></h3>
     <div id="coverModalBody"></div>
   </div>
 </div>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="./kuma-data.js?v=2"></script>
+<script src="./kuma-data.js?v=3"></script>
 <script>
   let isEn = false;
   let isOwner = true;
@@ -3610,7 +3713,7 @@
 
   const OWNER_TABS = [
     { id: 'store',    ico: '🏪', ko: '매장',   en: 'Store' },
-    { id: 'schedule', ico: '📅', ko: '시간표', en: 'Schedule' },
+    { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
     { id: 'prep',     ico: '🥣', ko: '프렙',   en: 'Prep' },
     { id: 'orders',   ico: '📦', ko: '재고',   en: 'Stock' },
     { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
@@ -3618,7 +3721,7 @@
 
   const STAFF_TABS = [
     { id: 'store',    ico: '🏪', ko: '매장',   en: 'Store' },
-    { id: 'schedule', ico: '📅', ko: '시간표', en: 'Schedule' },
+    { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
     { id: 'prep',     ico: '🥣', ko: '프렙',   en: 'Prep' },
     { id: 'orders',   ico: '📦', ko: '재고',   en: 'Stock' },
     { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
@@ -4978,28 +5081,25 @@
     }
   }
 
-  /* ── v8 Super-Simple AM/PM Store Schedule + Touch Availability Table + Cover (대타) Board ── */
+  /* ── v9 Touch-Assignment Schedule Table + Availability + Unified 21 Crew (Zero OS Emojis, Official Kuma Logo Only) ── */
   const SCHEDULE_STORAGE_KEY = 'flaming_kuma_schedule_v3';
   const AVAIL_STORAGE_KEY    = 'flaming_kuma_availability_v1';
   const DAY_NAMES_KO = ['월', '화', '수', '목', '금', '토', '일'];
   const DAY_NAMES_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const KUMA_LOGO_ICO = '<img src="./kumamainlogo2-transparent.png" alt="Kuma" class="kuma-sched-ico" />';
+
   const CREW_PRESETS = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE)
     ? window.KUMA_DATA.CREW_ACTIVE.map(c => c.name)
-    : ['TK', 'Woong', 'Maddy', 'Ellie', 'Nate', 'David', 'Camille', 'Spencer', 'Cady', 'Kyung', 'Samuel', 'Ale', 'Zach', 'Jinu Kim', 'Akemi'];
-  const VIP_FRIEND_PRESETS = (window.KUMA_DATA && window.KUMA_DATA.CREW_VIP)
-    ? window.KUMA_DATA.CREW_VIP
-    : [];
+    : ['TK', 'Woong', 'Maddy', 'Ellie', 'Nate', 'David', 'Camille', 'Spencer', 'Cady', 'Kyung', 'Samuel', 'Ale', 'Zach', 'Jinu Kim', 'Akemi', 'Aiden Martin', 'Jay', '노박사', '오박사', '강건', '장경진'];
+  const VIP_FRIEND_PRESETS = [];
+
+  function getCrewDefaultZone(name) {
+    const act = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE || []).find(c => c.name.toLowerCase() === String(name || '').toLowerCase());
+    return (act && act.zone === 'hall') ? 'hall' : 'kitchen';
+  }
 
   function getCrewAvatarSrc(name, zone) {
-    const chars = (window.KUMA_DATA && window.KUMA_DATA.CHARACTERS) || {};
-    const lower = String(name || '').trim().toLowerCase();
-    const vipHit = VIP_FRIEND_PRESETS.find(v => v.name.toLowerCase() === lower || v.id.toLowerCase() === lower);
-    if (vipHit) return (chars.vip && chars.vip.src) || './assets/characters/kuma-vip.webp';
-    const actHit = (window.KUMA_DATA && window.KUMA_DATA.CREW_ACTIVE || []).find(c => c.name.toLowerCase() === lower);
-    if (actHit && chars[actHit.avatar]) return chars[actHit.avatar].src;
-    return zone === 'hall'
-      ? ((chars.barista && chars.barista.src) || './assets/characters/kuma-barista.webp')
-      : ((chars.chef && chars.chef.src) || './assets/characters/kuma-chef.webp');
+    return './kumamainlogo2-transparent.png';
   }
 
   function getTodayDowMon0() {
@@ -5009,65 +5109,69 @@
 
   function defaultScheduleShifts() {
     return [
-      // Monday (0)
-      { id: 'sh-mon-1', day: 0, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 반죽 & 튀김기', stationEn: 'Open · Corndog Batter & Fryers', status: 'scheduled' },
-      { id: 'sh-mon-2', day: 0, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 삶기 & 키오스크', stationEn: 'Open · Boba Bar & Kiosk', status: 'scheduled' },
-      { id: 'sh-mon-3', day: 0, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 튀김기 필터링', stationEn: 'Close · Hot Chicken & Filter', status: 'scheduled' },
-      { id: 'sh-mon-4', day: 0, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 마감', stationEn: 'Close · Drink Bar & Dining Close', status: 'scheduled' },
-      // Tuesday (1)
-      { id: 'sh-tue-1', day: 1, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 화요 특가 콘도그 프렙', stationEn: 'Open · Tuesday Bulk Prep', status: 'scheduled' },
-      { id: 'sh-tue-2', day: 1, name: 'Kyung',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 브루잉 & 포션컵', stationEn: 'Open · Tea Brew & Sauce Cups', status: 'scheduled' },
-      { id: 'sh-tue-3', day: 1, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일 점검', stationEn: 'Close · Kitchen & Oil Check', status: 'scheduled' },
-      { id: 'sh-tue-4', day: 1, name: 'Akemi',   zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 홀 정리', stationEn: 'Close · Boba & Dining Close', status: 'scheduled' },
-      // Wednesday (2)
-      { id: 'sh-wed-1', day: 2, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryer Line', status: 'working' },
-      { id: 'sh-wed-2', day: 2, name: 'Ale',     zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/음료바 & 키오스크', stationEn: 'Open · Boba Bar & Kiosk', status: 'working' },
-      { id: 'sh-wed-3', day: 2, name: 'Camille', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감', stationEn: 'Close · Hot Chicken & Close', status: 'scheduled' },
-      { id: 'sh-wed-4', day: 2, name: 'Zach',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블', stationEn: 'Close · Pickup & Dining Tables', status: 'scheduled' },
-      // Thursday (3)
-      { id: 'sh-thu-1', day: 3, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽/파우더 & 튀김라인', stationEn: 'Open · Batter & Fryer Line', status: 'working' },
-      { id: 'sh-thu-2', day: 3, name: 'Jinu Kim',zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 포장', stationEn: 'Open · Boba Bar & To-Go', status: 'working' },
-      { id: 'sh-thu-3', day: 3, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨/콘도그 & 재고', stationEn: 'Close · Fry Line & Stock', status: 'scheduled' },
-      { id: 'sh-thu-4', day: 3, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 마감 사진', stationEn: 'Close · Bar Close & Photos', status: 'cover' },
-      // Friday (4)
-      { id: 'sh-fri-1', day: 4, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 대량 꼬치프렙 & Fryer #1', stationEn: 'Open · Bulk Skewers & Fryer #1', status: 'scheduled' },
-      { id: 'sh-fri-2', day: 4, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Double Boba & Kiosk', status: 'scheduled' },
-      { id: 'sh-fri-3', day: 4, name: 'Camille', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미들 · 핫치킨 & 프라이 전담', stationEn: 'Mid · Hot Chicken & Fries', status: 'scheduled' },
-      { id: 'sh-fri-4', day: 4, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 오일 필터', stationEn: 'Close · Kitchen Lead & Filter', status: 'scheduled' },
-      { id: 'sh-fri-5', day: 4, name: 'Kyung',   zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 회전', stationEn: 'Close · Drink Bar & Floor', status: 'scheduled' },
-      // Saturday (5)
-      { id: 'sh-sat-1', day: 5, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그/치킨 프렙', stationEn: 'Open · Kitchen Prep & Line', status: 'scheduled' },
-      { id: 'sh-sat-2', day: 5, name: 'Akemi',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 바 & 홀 오픈', stationEn: 'Open · Boba & Floor Open', status: 'scheduled' },
-      { id: 'sh-sat-3', day: 5, name: 'Ale',     zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미들 · 픽업/포장 & 테이블', stationEn: 'Mid · Pickup & Dining Floor', status: 'scheduled' },
-      { id: 'sh-sat-4', day: 5, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 핫치킨/콘도그 마감', stationEn: 'Close · Fryers & Kitchen Close', status: 'scheduled' },
-      { id: 'sh-sat-5', day: 5, name: 'Jinu Kim',zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감 사진', stationEn: 'Close · Drink Bar & Photos', status: 'scheduled' },
-      // Sunday (6)
+      { id: 'sh-mon-1', day: 0, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 & 튀김기', stationEn: 'Open · Corndog & Fryers', status: 'scheduled' },
+      { id: 'sh-mon-2', day: 0, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-mon-3', day: 0, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 필터링', stationEn: 'Close · Hot Chicken & Filter', status: 'scheduled' },
+      { id: 'sh-mon-4', day: 0, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 마감', stationEn: 'Close · Bar & Dining Close', status: 'scheduled' },
+
+      { id: 'sh-tue-1', day: 1, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 화요 콘도그 프렙', stationEn: 'Open · Tuesday Prep', status: 'scheduled' },
+      { id: 'sh-tue-2', day: 1, name: 'Kyung',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 & 포션컵', stationEn: 'Open · Tea & Sauce Cups', status: 'scheduled' },
+      { id: 'sh-tue-3', day: 1, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일', stationEn: 'Close · Kitchen & Oil', status: 'scheduled' },
+      { id: 'sh-tue-4', day: 1, name: 'Akemi',   zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 홀 정리', stationEn: 'Close · Boba & Dining', status: 'scheduled' },
+
+      { id: 'sh-wed-1', day: 2, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryers', status: 'working' },
+      { id: 'sh-wed-2', day: 2, name: 'Ale',     zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 음료바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'working' },
+      { id: 'sh-wed-3', day: 2, name: 'Camille', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감', stationEn: 'Close · Hot Chicken', status: 'scheduled' },
+      { id: 'sh-wed-4', day: 2, name: 'Zach',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블', stationEn: 'Close · Pickup & Tables', status: 'scheduled' },
+
+      { id: 'sh-thu-1', day: 3, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽 & 튀김라인', stationEn: 'Open · Batter & Fryers', status: 'working' },
+      { id: 'sh-thu-2', day: 3, name: 'Jinu Kim',zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 포장', stationEn: 'Open · Boba & To-Go', status: 'working' },
+      { id: 'sh-thu-3', day: 3, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 재고체크', stationEn: 'Close · Fry Line & Stock', status: 'scheduled' },
+      { id: 'sh-thu-4', day: 3, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 마감 사진', stationEn: 'Close · Bar & Photos', status: 'cover' },
+
+      { id: 'sh-fri-1', day: 4, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치프렙 & Fryer #1', stationEn: 'Open · Skewers & Fryer #1', status: 'scheduled' },
+      { id: 'sh-fri-2', day: 4, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-fri-3', day: 4, name: 'Camille', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미들 · 핫치킨 & 프라이', stationEn: 'Mid · Hot Chicken & Fries', status: 'scheduled' },
+      { id: 'sh-fri-4', day: 4, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 필터', stationEn: 'Close · Kitchen Lead', status: 'scheduled' },
+      { id: 'sh-fri-5', day: 4, name: 'Kyung',   zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 회전', stationEn: 'Close · Bar & Floor', status: 'scheduled' },
+
+      { id: 'sh-sat-1', day: 5, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 주방 프렙 & 조리', stationEn: 'Open · Kitchen Prep', status: 'scheduled' },
+      { id: 'sh-sat-2', day: 5, name: 'Akemi',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 홀 오픈', stationEn: 'Open · Boba & Floor', status: 'scheduled' },
+      { id: 'sh-sat-3', day: 5, name: 'Ale',     zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미들 · 픽업 & 테이블', stationEn: 'Mid · Pickup & Tables', status: 'scheduled' },
+      { id: 'sh-sat-4', day: 5, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 튀김기 & 주방마감', stationEn: 'Close · Fryers & Close', status: 'scheduled' },
+      { id: 'sh-sat-5', day: 5, name: 'Jinu Kim',zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감사진', stationEn: 'Close · Bar & Photos', status: 'scheduled' },
+
       { id: 'sh-sun-1', day: 6, name: 'Maddy',   zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨', stationEn: 'Open · Corndog & Chicken', status: 'scheduled' },
-      { id: 'sh-sun-2', day: 6, name: 'Zach',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 픽업', stationEn: 'Open · Boba/Tea & Pickup', status: 'scheduled' },
-      { id: 'sh-sun-3', day: 6, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 발주체크', stationEn: 'Close · Kitchen & Stock', status: 'scheduled' },
-      { id: 'sh-sun-4', day: 6, name: 'Cady',    zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 정리', stationEn: 'Close · Bar & Dining Clean', status: 'scheduled' },
+      { id: 'sh-sun-2', day: 6, name: 'Zach',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 픽업', stationEn: 'Open · Boba & Pickup', status: 'scheduled' },
+      { id: 'sh-sun-3', day: 6, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 발주', stationEn: 'Close · Kitchen & Stock', status: 'scheduled' },
+      { id: 'sh-sun-4', day: 6, name: 'Cady',    zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 정리', stationEn: 'Close · Bar & Clean', status: 'scheduled' },
     ];
   }
 
-  /* Touch AM/PM Availability State: { [crewName]: { "0_am": true, "0_pm": false, ... } } */
   function defaultAvailabilityMap() {
     const map = {};
     const patterns = {
-      'Maddy':    { am: [0,2,3,4,6], pm: [1,4,5] },
-      'David':    { am: [1,4,5],     pm: [0,2,3,5,6] },
-      'Cady':     { am: [1,2,5],     pm: [0,3,4,6] },
-      'Ellie':    { am: [0,1,3,4,5], pm: [2,3,5] },
-      'Nate':     { am: [0,2,4,6],   pm: [1,3,4,5] },
-      'Kyung':    { am: [1,3,5,6],   pm: [0,2,3,4,6] },
-      'Camille':  { am: [2,4,5],     pm: [1,2,3,4,5] },
-      'Spencer':  { am: [0,3,5],     pm: [1,3,4,6] },
-      'Samuel':   { am: [0,2,4,5],   pm: [2,3,5,6] },
-      'Ale':      { am: [1,2,5,6],   pm: [0,3,4,5] },
-      'Zach':     { am: [0,3,5,6],   pm: [2,3,4,6] },
-      'Jinu Kim': { am: [1,3,4,6],   pm: [0,2,5] },
-      'Akemi':    { am: [0,2,5,6],   pm: [1,3,4] },
-      'Woong':    { am: [0,1,2,3,4], pm: [0,1,2,3,4] },
-      'TK':       { am: [0,1,2,3,4,5,6], pm: [0,1,2,3,4,5,6] },
+      'Maddy':        { am: [0,2,3,4,6], pm: [1,4,5] },
+      'David':        { am: [1,4,5],     pm: [0,2,3,5,6] },
+      'Cady':         { am: [1,2,5],     pm: [0,3,4,6] },
+      'Ellie':        { am: [0,1,3,4,5], pm: [2,3,5] },
+      'Nate':         { am: [0,2,4,6],   pm: [1,3,4,5] },
+      'Kyung':        { am: [1,3,5,6],   pm: [0,2,3,4,6] },
+      'Camille':      { am: [2,4,5],     pm: [1,2,3,4,5] },
+      'Spencer':      { am: [0,3,5],     pm: [1,3,4,6] },
+      'Samuel':       { am: [0,2,4,5],   pm: [2,3,5,6] },
+      'Ale':          { am: [1,2,5,6],   pm: [0,3,4,5] },
+      'Zach':         { am: [0,3,5,6],   pm: [2,3,4,6] },
+      'Jinu Kim':     { am: [1,3,4,6],   pm: [0,2,5] },
+      'Akemi':        { am: [0,2,5,6],   pm: [1,3,4] },
+      'Woong':        { am: [0,1,2,3,4], pm: [0,1,2,3,4] },
+      'TK':           { am: [0,1,2,3,4,5,6], pm: [0,1,2,3,4,5,6] },
+      'Aiden Martin': { am: [1,3,5],     pm: [2,4,5] },
+      'Jay':          { am: [0,2,5],     pm: [1,3,6] },
+      '노박사':        { am: [2,4,6],     pm: [0,3,5] },
+      '오박사':        { am: [1,4,5],     pm: [2,5,6] },
+      '강건':          { am: [0,3,6],     pm: [1,4,6] },
+      '장경진':        { am: [2,5,6],     pm: [0,4,5] },
     };
     CREW_PRESETS.forEach(name => {
       const p = patterns[name] || { am: [0,2,4,5], pm: [1,3,5,6] };
@@ -5078,34 +5182,24 @@
       }
       map[name] = rec;
     });
-    VIP_FRIEND_PRESETS.forEach(v => {
-      const rec = {};
-      for (let d = 0; d < 7; d++) {
-        rec[`${d}_am`] = (d === 5 || d === 6);
-        rec[`${d}_pm`] = (d === 4 || d === 5);
-      }
-      map[v.name] = rec;
-    });
     return map;
   }
 
   let scheduleShifts = [];
   let availabilityMap = {};
-  let schedSelectedDay = getTodayDowMon0();
   let schedWeekOffset = 0;
-  let schedZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
-  let schedViewMode = 'daily'; // 'daily' | 'weekly' | 'crew'
+  let schedViewMode = 'table'; // 'table' | 'avail'
   let availSelectedCrew = CREW_PRESETS[2] || CREW_PRESETS[0] || 'Maddy';
-  let schedEditingId = null;
+  let slotAssignCtx = { day: 0, slot: 'am', zone: 'kitchen' };
+  let activeShiftModalId = null;
+  let shiftModalSubView = 'actions'; // 'actions' | 'cover' | 'edit'
 
   function loadScheduleState() {
     try {
       const raw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          scheduleShifts = parsed;
-        }
+        if (Array.isArray(parsed) && parsed.length > 0) scheduleShifts = parsed;
       }
     } catch (e) {}
     if (!scheduleShifts.length) scheduleShifts = defaultScheduleShifts();
@@ -5159,12 +5253,11 @@
     }
     saveAvailabilityState();
     renderSchedulePanel();
-    showToast(isEn ? `✅ Updated availability for ${crewName}` : `✅ ${crewName} 가능시간이 저장되었습니다`);
+    showToast(isEn ? `Updated availability for ${crewName}` : `${crewName} 가능시간 저장 완료`);
   }
 
   function getAvailableCrewForSlot(dayIdx, slot) {
-    const allNames = CREW_PRESETS.concat(VIP_FRIEND_PRESETS.map(v => v.name));
-    return allNames.filter(n => isCrewAvailable(n, dayIdx, slot));
+    return CREW_PRESETS.filter(n => isCrewAvailable(n, dayIdx, slot));
   }
 
   function getShiftSlot(startHHMM) {
@@ -5196,44 +5289,294 @@
     return diff > 0 ? Math.round((diff / 60) * 10) / 10 : 0;
   }
 
-  function selectScheduleDay(dayIdx) {
-    schedSelectedDay = dayIdx;
-    schedViewMode = 'daily';
-    renderSchedulePanel();
-  }
-
   function shiftScheduleWeek(delta) {
-    if (delta === 0) {
-      schedWeekOffset = 0;
-      schedSelectedDay = getTodayDowMon0();
-    } else {
-      schedWeekOffset += delta;
-    }
-    renderSchedulePanel();
-  }
-
-  function setSchedZoneFilter(z) {
-    schedZoneFilter = z || 'all';
+    schedWeekOffset = delta === 0 ? 0 : schedWeekOffset + delta;
     renderSchedulePanel();
   }
 
   function setSchedViewMode(m) {
-    schedViewMode = (m === 'weekly' || m === 'crew') ? m : 'daily';
+    schedViewMode = m === 'avail' ? 'avail' : 'table';
     renderSchedulePanel();
   }
 
-  function quickAddShiftForCrew(name, zone, dayOpt, slotOpt) {
-    openScheduleModal(null);
-    const inp = document.getElementById('schedFormName');
-    if (inp) inp.value = name || '';
-    if (zone) pickSchedModalZone(zone);
-    if (typeof dayOpt === 'number') {
-      document.querySelectorAll('input[name="schedDayPick"]').forEach(el => {
-        el.checked = (Number(el.value) === dayOpt);
+  function quickAddShiftForCrew(name, zone) {
+    openSlotAssignModal(getTodayDowMon0(), 'am', zone || getCrewDefaultZone(name));
+  }
+
+  /* ── 1-Tap Slot Touch Assignment Modal (#scheduleModal) ── */
+  function openSlotAssignModal(dayIdx, slot, zoneOpt) {
+    slotAssignCtx = {
+      day: typeof dayIdx === 'number' ? dayIdx : getTodayDowMon0(),
+      slot: slot === 'pm' ? 'pm' : 'am',
+      zone: zoneOpt === 'hall' ? 'hall' : 'kitchen',
+    };
+    renderSlotAssignModal();
+    const modal = document.getElementById('scheduleModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function setSlotAssignZone(z) {
+    slotAssignCtx.zone = z === 'hall' ? 'hall' : 'kitchen';
+    renderSlotAssignModal();
+  }
+
+  function toggleCrewInSlot(crewName) {
+    const { day, slot, zone } = slotAssignCtx;
+    const idx = scheduleShifts.findIndex(s => s.day === day && getShiftSlot(s.start) === slot && s.name === crewName);
+    if (idx >= 0) {
+      scheduleShifts.splice(idx, 1);
+      showToast(isEn ? `Removed ${crewName}` : `${crewName} 배정 해제`);
+    } else {
+      const start = slot === 'am' ? '10:00' : '16:00';
+      const end   = slot === 'am' ? '16:30' : '22:00';
+      scheduleShifts.push({
+        id: 'sh-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        day,
+        name: crewName,
+        zone,
+        start,
+        end,
+        stationKo: zone === 'kitchen' ? (slot === 'am' ? '오픈 · 주방 라인' : '마감 · 주방 라인') : (slot === 'am' ? '오픈 · 홀/음료바' : '마감 · 홀/음료바'),
+        stationEn: zone === 'kitchen' ? (slot === 'am' ? 'Open · Kitchen' : 'Close · Kitchen') : (slot === 'am' ? 'Open · Hall/Bar' : 'Close · Hall/Bar'),
+        status: 'scheduled',
       });
+      showToast(isEn ? `Assigned ${crewName}` : `${crewName} 배정 완료`);
     }
-    if (slotOpt === 'am') setSchedModalTime('10:00', '16:30');
-    if (slotOpt === 'pm') setSchedModalTime('16:00', '22:00');
+    saveScheduleState();
+    renderSlotAssignModal();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    renderNavAndDock();
+  }
+
+  function renderSlotAssignModal() {
+    const titleEl = document.getElementById('schedModalTitle');
+    const bodyEl = document.getElementById('schedModalBody');
+    if (!bodyEl) return;
+
+    const { day, slot, zone } = slotAssignCtx;
+    const dates = getWeekDates(schedWeekOffset);
+    const dLbl = isEn ? DAY_NAMES_EN[day] : `${DAY_NAMES_KO[day]}요일`;
+    const slotLbl = slot === 'am'
+      ? (isEn ? 'AM (10:00 AM – 4:30 PM)' : '오전 (오전 10:00 – 오후 4:30)')
+      : (isEn ? 'PM (4:00 PM – 10:00 PM)' : '오후 (오후 4:00 – 오후 10:00)');
+    const assignedNames = new Set(
+      scheduleShifts.filter(s => s.day === day && getShiftSlot(s.start) === slot).map(s => s.name)
+    );
+    const availList = getAvailableCrewForSlot(day, slot);
+    const otherList = CREW_PRESETS.filter(n => !availList.includes(n));
+
+    if (titleEl) {
+      titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${dLbl} (${dates[day].getMonth() + 1}/${dates[day].getDate()}) · ${slot === 'am' ? (isEn ? 'AM' : '오전') : (isEn ? 'PM' : '오후')} ${isEn ? 'Assign' : '배정'}</span>`;
+    }
+
+    const renderBtn = (name, isAv) => {
+      const assigned = assignedNames.has(name);
+      const safe = name.replace(/'/g, "\\'");
+      return `
+        <button type="button" class="assign-crew-btn ${assigned ? 'is-assigned' : (isAv ? 'is-avail' : '')}" onclick="toggleCrewInSlot('${safe}')">
+          <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(name)}</span></span>
+          <span class="k-tag ${assigned ? 'working' : (isAv ? 'hall' : 'done')}">${assigned ? (isEn ? 'Assigned' : '배정됨') : (isAv ? (isEn ? 'Avail' : '가능') : '+')}</span>
+        </button>
+      `;
+    };
+
+    bodyEl.innerHTML = `
+      <div style="font-size:14.5px;font-weight:800;color:#57534E;margin-bottom:10px;">${slotLbl}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+        <button type="button" class="zone-tab-btn kitchen ${zone === 'kitchen' ? 'active' : ''}" onclick="setSlotAssignZone('kitchen')">
+          <span>${isEn ? 'Kitchen' : '주방 배정'}</span>
+        </button>
+        <button type="button" class="zone-tab-btn hall ${zone === 'hall' ? 'active' : ''}" onclick="setSlotAssignZone('hall')">
+          <span>${isEn ? 'Hall · Bar' : '홀 배정'}</span>
+        </button>
+      </div>
+
+      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availList.length}) — Tap to Assign` : `가능 크루 (${availList.length}명) — 터치하면 즉시 배정`}</div>
+      <div class="assign-crew-grid">
+        ${availList.length ? availList.map(n => renderBtn(n, true)).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available.' : '가능으로 체크된 크루가 없습니다.'}</div>`}
+      </div>
+
+      <div style="font-size:14px;font-weight:900;color:#57534E;margin-top:14px;">${isEn ? `Other Crew (${otherList.length})` : `기타 크루 (${otherList.length}명)`}</div>
+      <div class="assign-crew-grid">
+        ${otherList.map(n => renderBtn(n, false)).join('')}
+      </div>
+
+      <div style="margin-top:16px;">
+        <button type="button" class="numpad-confirm-btn" onclick="closeScheduleModal()">${isEn ? 'Done' : '배정 완료'}</button>
+      </div>
+    `;
+  }
+
+  function closeScheduleModal() {
+    const modal = document.getElementById('scheduleModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  /* ── Quick Shift Action Sheet + Cover Assign + Time Edit (#coverAssignModal) ── */
+  function openShiftActionModal(shiftId, initialSubView) {
+    activeShiftModalId = shiftId;
+    shiftModalSubView = initialSubView || 'actions';
+    renderShiftActionModal();
+    const modal = document.getElementById('coverAssignModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function openCoverAssignModal(shiftId) {
+    openShiftActionModal(shiftId, 'cover');
+  }
+
+  function setShiftModalSubView(v) {
+    shiftModalSubView = v || 'actions';
+    renderShiftActionModal();
+  }
+
+  function closeCoverAssignModal() {
+    const modal = document.getElementById('coverAssignModal');
+    if (modal) modal.classList.remove('open');
+    activeShiftModalId = null;
+  }
+
+  function renderShiftActionModal() {
+    const s = scheduleShifts.find(x => x.id === activeShiftModalId);
+    const titleEl = document.getElementById('coverModalTitle');
+    const bodyEl = document.getElementById('coverModalBody');
+    if (!s || !bodyEl) return;
+
+    const dates = getWeekDates(schedWeekOffset);
+    const dLbl = isEn ? DAY_NAMES_EN[s.day] : `${DAY_NAMES_KO[s.day]}요일`;
+    const slot = getShiftSlot(s.start);
+    const slotTxt = slot === 'am' ? (isEn ? 'AM' : '오전') : (isEn ? 'PM' : '오후');
+
+    if (titleEl) {
+      const headLbl = shiftModalSubView === 'cover'
+        ? (isEn ? `Assign Cover · ${dLbl} ${slotTxt}` : `대타 배정 · ${dLbl} ${slotTxt}`)
+        : (shiftModalSubView === 'edit' ? (isEn ? 'Edit Time & Zone' : '시간 · 파트 수정') : `${escHtml(s.name)} · ${dLbl} ${slotTxt}`);
+      titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${headLbl}</span>`;
+    }
+
+    const summaryCard = `
+      <div style="background:${s.status === 'cover' ? '#FEF2F2' : '#FAF6F0'};border:1.5px solid ${s.status === 'cover' ? '#EF4444' : '#E5D9C7'};border-radius:14px;padding:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${KUMA_LOGO_ICO}
+          <strong style="font-size:17px;">${escHtml(s.name)}</strong>
+          <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
+          ${s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On Shift' : '출근중'}</span>` : ''}
+          ${s.status === 'cover' ? `<span class="k-tag cover">${isEn ? 'Cover Needed' : '대타필요'}</span>` : ''}
+        </div>
+        <div style="font-size:15.5px;font-weight:900;color:#9A3412;margin-top:5px;">${dLbl} (${dates[s.day].getMonth() + 1}/${dates[s.day].getDate()}) · ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</div>
+      </div>
+    `;
+
+    if (shiftModalSubView === 'cover') {
+      const availCrew = getAvailableCrewForSlot(s.day, slot).filter(n => n !== s.name);
+      const otherCrew = CREW_PRESETS.filter(n => n !== s.name && !availCrew.includes(n));
+      bodyEl.innerHTML = `
+        ${summaryCard}
+        <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availCrew.length}) — Tap to Assign Cover` : `가능 크루 (${availCrew.length}명) — 터치하면 즉시 대타 배정`}</div>
+        <div class="assign-crew-grid">
+          ${availCrew.length ? availCrew.map(n => `
+            <button type="button" class="assign-crew-btn is-avail" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
+              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(n)}</span></span>
+              <span class="k-tag hall">${isEn ? 'Assign' : '배정'}</span>
+            </button>
+          `).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available.' : '가능으로 체크된 크루가 없습니다.'}</div>`}
+        </div>
+        <div style="font-size:14px;font-weight:900;color:#57534E;margin-top:14px;">${isEn ? 'Other Crew' : '기타 크루'}</div>
+        <div class="assign-crew-grid">
+          ${otherCrew.map(n => `
+            <button type="button" class="assign-crew-btn" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
+              <span class="assign-crew-btn-left">${KUMA_LOGO_ICO}<span>${escHtml(n)}</span></span>
+              <span class="k-tag done">${isEn ? 'Assign' : '배정'}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="assign-action-grid" style="margin-top:14px;">
+          <button type="button" class="assign-action-btn" onclick="${s.status === 'cover' ? `cancelCoverRequest('${s.id}')` : `markShiftCoverOpen('${s.id}')`}">
+            ${s.status === 'cover' ? (isEn ? 'Clear Cover Alert' : '대타 요청 해제') : (isEn ? 'Post Cover Alert' : '대타 구함 등록')}
+          </button>
+          <button type="button" class="assign-action-btn" onclick="closeCoverAssignModal()">${isEn ? 'Close' : '닫기'}</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (shiftModalSubView === 'edit') {
+      bodyEl.innerHTML = `
+        ${summaryCard}
+        <div class="sched-field">
+          <label style="font-size:14.5px;">${isEn ? 'Zone' : '근무 파트'}</label>
+          <input type="hidden" id="editShiftZone" value="${s.zone}" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" id="editZoneK" class="zone-tab-btn kitchen ${s.zone === 'kitchen' ? 'active' : ''}" onclick="pickEditShiftZone('kitchen')"><span>${isEn ? 'Kitchen' : '주방'}</span></button>
+            <button type="button" id="editZoneH" class="zone-tab-btn hall ${s.zone === 'hall' ? 'active' : ''}" onclick="pickEditShiftZone('hall')"><span>${isEn ? 'Hall' : '홀'}</span></button>
+          </div>
+        </div>
+        <div class="sched-field">
+          <label style="font-size:14.5px;">${isEn ? 'Quick Time Presets (AM / PM)' : '원탭 시간 선택 (오전 / 오후)'}</label>
+          <div class="sched-chip-wrap" style="margin-bottom:8px;">
+            <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setEditShiftTime('10:00','16:30')">${isEn ? 'Open 10:00 AM–4:30 PM' : '오픈 (오전 10시–오후 4:30)'}</button>
+            <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setEditShiftTime('12:00','18:00')">${isEn ? 'Mid 12:00 PM–6:00 PM' : '미들 (오후 12시–오후 6시)'}</button>
+            <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setEditShiftTime('16:00','22:00')">${isEn ? 'Close 4:00 PM–10:00 PM' : '마감 (오후 4시–오후 10시)'}</button>
+          </div>
+          <div class="sched-time-grid">
+            <input type="time" id="editShiftStart" class="sched-input" style="min-height:46px;font-size:15px;" value="${s.start}" />
+            <input type="time" id="editShiftEnd" class="sched-input" style="min-height:46px;font-size:15px;" value="${s.end}" />
+          </div>
+        </div>
+        <div class="assign-action-grid">
+          <button type="button" class="assign-action-btn" onclick="setShiftModalSubView('actions')">${isEn ? 'Back' : '뒤로'}</button>
+          <button type="button" class="assign-action-btn primary" onclick="saveEditShift('${s.id}')">${isEn ? 'Save' : '저장하기'}</button>
+        </div>
+      `;
+      return;
+    }
+
+    // Default: 4 Big Quick Action Buttons
+    const nextStatusLbl = s.status === 'working'
+      ? (isEn ? 'Mark Done' : '퇴근완료 처리')
+      : (s.status === 'done' ? (isEn ? 'Back to Scheduled' : '예정으로 되돌리기') : (isEn ? 'Check In (On Shift)' : '출근중으로 전환'));
+    bodyEl.innerHTML = `
+      ${summaryCard}
+      <div class="assign-action-grid">
+        <button type="button" class="assign-action-btn primary" onclick="cycleShiftAttendance('${s.id}')">${nextStatusLbl}</button>
+        <button type="button" class="assign-action-btn cover" onclick="setShiftModalSubView('cover')">${s.status === 'cover' ? (isEn ? 'Assign Cover' : '대타 배정하기') : (isEn ? 'Request / Swap Cover' : '대타 요청 · 교체')}</button>
+        <button type="button" class="assign-action-btn" onclick="setShiftModalSubView('edit')">${isEn ? 'Edit Time / Zone' : '시간 · 파트 수정'}</button>
+        <button type="button" class="assign-action-btn danger" onclick="deleteScheduleShift('${s.id}')">${isEn ? 'Remove Shift' : '배정 해제 (삭제)'}</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="inv-modal-btn" style="width:100%;min-height:48px;" onclick="closeCoverAssignModal()">${isEn ? 'Close' : '닫기'}</button>
+      </div>
+    `;
+  }
+
+  function pickEditShiftZone(z) {
+    const inp = document.getElementById('editShiftZone');
+    if (inp) inp.value = z;
+    const kb = document.getElementById('editZoneK');
+    const hb = document.getElementById('editZoneH');
+    if (kb) kb.classList.toggle('active', z === 'kitchen');
+    if (hb) hb.classList.toggle('active', z === 'hall');
+  }
+
+  function setEditShiftTime(st, en) {
+    const si = document.getElementById('editShiftStart');
+    const ei = document.getElementById('editShiftEnd');
+    if (si) si.value = st;
+    if (ei) ei.value = en;
+  }
+
+  function saveEditShift(shiftId) {
+    const target = scheduleShifts.find(s => s.id === shiftId);
+    if (!target) return;
+    target.zone = (document.getElementById('editShiftZone')?.value === 'hall') ? 'hall' : 'kitchen';
+    target.start = document.getElementById('editShiftStart')?.value || target.start;
+    target.end = document.getElementById('editShiftEnd')?.value || target.end;
+    saveScheduleState();
+    closeCoverAssignModal();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    showToast(isEn ? 'Shift updated' : '근무 시간·파트를 저장했습니다');
   }
 
   function cycleShiftAttendance(shiftId) {
@@ -5243,77 +5586,22 @@
     const cur = target.status === 'cover' ? 'scheduled' : (target.status || 'scheduled');
     target.status = order[(order.indexOf(cur) + 1) % order.length];
     saveScheduleState();
+    closeCoverAssignModal();
     renderSchedulePanel();
     syncHomeScheduleAndZones();
     renderNavAndDock();
   }
 
-  function toggleCoverRequest(shiftId) {
+  function markShiftCoverOpen(shiftId) {
     const target = scheduleShifts.find(s => s.id === shiftId);
     if (!target) return;
-    if (target.status !== 'cover') {
-      target.status = 'cover';
-      saveScheduleState();
-      renderSchedulePanel();
-      syncHomeScheduleAndZones();
-      renderNavAndDock();
-    }
-    openCoverAssignModal(shiftId);
-  }
-
-  function openCoverAssignModal(shiftId) {
-    const s = scheduleShifts.find(x => x.id === shiftId);
-    const modal = document.getElementById('coverAssignModal');
-    const titleEl = document.getElementById('coverModalTitle');
-    const bodyEl = document.getElementById('coverModalBody');
-    if (!s || !modal || !bodyEl) return;
-
-    const slot = getShiftSlot(s.start);
-    const dLabel = isEn ? DAY_NAMES_EN[s.day] : `${DAY_NAMES_KO[s.day]}요일`;
-    const slotTxt = slot === 'am' ? (isEn ? '🌅 AM (Morning)' : '🌅 오전') : (isEn ? '🌙 PM (Afternoon)' : '🌙 오후');
-    const availCrew = getAvailableCrewForSlot(s.day, slot).filter(n => n !== s.name);
-    const otherCrew = CREW_PRESETS.concat(VIP_FRIEND_PRESETS.map(v => v.name)).filter(n => n !== s.name && !availCrew.includes(n));
-
-    if (titleEl) titleEl.textContent = isEn ? `🚨 Assign Cover · ${dLabel} ${slotTxt}` : `🚨 대타 배정 · ${dLabel} ${slotTxt}`;
-    bodyEl.innerHTML = `
-      <div style="background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:14px;padding:12px;margin-bottom:12px;">
-        <div style="font-size:16px;font-weight:900;color:#991B1B;">${escHtml(s.name)} · ${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall' : '🏪 홀')}</div>
-        <div style="font-size:15px;font-weight:800;color:#18181B;margin-top:3px;">🕒 ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</div>
-      </div>
-
-      <div style="font-size:14.5px;font-weight:900;color:#166534;">✅ ${isEn ? `Available Crew for ${dLabel} ${slotTxt} (${availCrew.length})` : `${dLabel} ${slotTxt} 가능(Available) 크루 (${availCrew.length}명)`}</div>
-      ${availCrew.length ? `
-        <div class="cover-pick-list">
-          ${availCrew.map(n => `
-            <button type="button" class="cover-pick-btn avail" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
-              <img src="${getCrewAvatarSrc(n, s.zone)}" alt="" />
-              <span>${escHtml(n)}<br/><small style="font-size:12px;font-weight:700;">✓ ${isEn ? 'Available' : '가능 · 1탭 배정'}</small></span>
-            </button>
-          `).join('')}
-        </div>
-      ` : `<div style="font-size:14px;color:var(--kuma-muted);margin:8px 0;">${isEn ? 'No crew marked available for this slot.' : '이 시간에 가능으로 체크된 크루가 없습니다.'}</div>`}
-
-      <div style="font-size:14px;font-weight:900;color:#57534E;margin-top:14px;">👥 ${isEn ? 'Other Crew & VIPs' : '기타 크루 · 지인 캐릭터'}</div>
-      <div class="cover-pick-list">
-        ${otherCrew.slice(0, 10).map(n => `
-          <button type="button" class="cover-pick-btn" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
-            <img src="${getCrewAvatarSrc(n, s.zone)}" alt="" />
-            <span>${escHtml(n)}</span>
-          </button>
-        `).join('')}
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
-        <button type="button" class="inv-modal-btn" style="min-height:48px;" onclick="cancelCoverRequest('${s.id}')">${isEn ? 'Cancel Cover' : '대타 요청 해제'}</button>
-        <button type="button" class="inv-modal-btn danger" style="min-height:48px;" onclick="closeCoverAssignModal()">${isEn ? 'Keep Open' : '대타 대기 유지'}</button>
-      </div>
-    `;
-    modal.classList.add('open');
-  }
-
-  function closeCoverAssignModal() {
-    const modal = document.getElementById('coverAssignModal');
-    if (modal) modal.classList.remove('open');
+    target.status = 'cover';
+    saveScheduleState();
+    closeCoverAssignModal();
+    renderSchedulePanel();
+    syncHomeScheduleAndZones();
+    renderNavAndDock();
+    showToast(isEn ? 'Cover alert posted' : '대타 구함 알림이 등록되었습니다');
   }
 
   function assignCoverCrew(shiftId, newName) {
@@ -5328,7 +5616,7 @@
     renderSchedulePanel();
     syncHomeScheduleAndZones();
     renderNavAndDock();
-    showToast(isEn ? `✅ ${newName} assigned to cover ${prevName}!` : `✅ ${prevName} 대타로 ${newName} 배정 완료!`);
+    showToast(isEn ? `${newName} assigned to cover ${prevName}` : `${prevName} 대타로 ${newName} 배정 완료`);
   }
 
   function cancelCoverRequest(shiftId) {
@@ -5340,17 +5628,17 @@
     renderSchedulePanel();
     syncHomeScheduleAndZones();
     renderNavAndDock();
-    showToast(isEn ? 'Cover request cleared' : '대타 요청을 해제했습니다');
+    showToast(isEn ? 'Cover alert cleared' : '대타 요청을 해제했습니다');
   }
 
   function deleteScheduleShift(shiftId) {
     scheduleShifts = scheduleShifts.filter(s => s.id !== shiftId);
     saveScheduleState();
-    closeScheduleModal();
+    closeCoverAssignModal();
     renderSchedulePanel();
     syncHomeScheduleAndZones();
     renderNavAndDock();
-    showToast(isEn ? '🗑️ Shift removed' : '🗑️ 근무를 삭제했습니다');
+    showToast(isEn ? 'Shift removed' : '근무 배정을 해제했습니다');
   }
 
   function resetDefaultSchedule() {
@@ -5359,218 +5647,37 @@
     renderSchedulePanel();
     syncHomeScheduleAndZones();
     renderNavAndDock();
-    showToast(isEn ? '🔄 Default schedule restored' : '🔄 기본 시간표를 복원했습니다');
+    showToast(isEn ? 'Default schedule restored' : '기본 시간표를 복원했습니다');
   }
 
   function copyScheduleText() {
     const dates = getWeekDates(schedWeekOffset);
     const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
-    const lines = [];
-    lines.push(`[Flaming Kuma #342 (${fmt(dates[0])} ~ ${fmt(dates[6])})]`);
-    lines.push('📍 342 E State St, West Lafayette, IN 47906 · 📞 (765) 770-0167');
-    const daysToCopy = schedViewMode === 'weekly' ? [0,1,2,3,4,5,6] : [schedSelectedDay];
-    daysToCopy.forEach(d => {
-      const dayShifts = scheduleShifts
-        .filter(s => s.day === d && (schedZoneFilter === 'all' || s.zone === schedZoneFilter))
-        .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    const lines = [
+      `[Flaming Kuma #342 (${fmt(dates[0])} ~ ${fmt(dates[6])})]`,
+      '342 E State St, West Lafayette, IN 47906 · (765) 770-0167'
+    ];
+    for (let d = 0; d < 7; d++) {
+      const dayShifts = scheduleShifts.filter(s => s.day === d).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
       const dName = isEn ? DAY_NAMES_EN[d] : `${DAY_NAMES_KO[d]}요일`;
-      lines.push(`\n■ ${dName} (${fmt(dates[d])})`);
+      lines.push(`\n[${dName} ${fmt(dates[d])}]`);
       if (!dayShifts.length) {
-        lines.push(isEn ? '  - No shifts' : '  - 배정 없음');
+        lines.push(isEn ? '  - None' : '  - 배정 없음');
       } else {
         dayShifts.forEach(s => {
-          const z = s.zone === 'kitchen' ? (isEn ? '[Kitchen]' : '[주방]') : (isEn ? '[Hall]' : '[홀]');
-          const cov = s.status === 'cover' ? (isEn ? ' [🚨 COVER NEEDED]' : ' [🚨 대타필요]') : '';
-          lines.push(`  - ${z} ${s.name}: ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}${cov}`);
+          const z = s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀');
+          const cov = s.status === 'cover' ? (isEn ? ' [COVER NEEDED]' : ' [대타필요]') : '';
+          lines.push(`  - [${z}] ${s.name}: ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}${cov}`);
         });
       }
-    });
+    }
     const text = lines.join('\n');
-    const done = () => showToast(isEn ? '📋 AM/PM Schedule copied!' : '📋 오전/오후 시간표가 복사되었습니다!');
+    const done = () => showToast(isEn ? 'AM/PM Schedule copied' : '오전/오후 시간표가 복사되었습니다');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     } else {
       fallbackCopy(text, done);
     }
-  }
-
-  function updateModalTimePreview() {
-    const si = document.getElementById('schedFormStart');
-    const ei = document.getElementById('schedFormEnd');
-    const pv = document.getElementById('schedModalTimePreview');
-    if (pv && si && ei) {
-      const hrs = calcShiftHours(si.value, ei.value);
-      pv.textContent = `🕒 ${formatTimeAMPM(si.value)} – ${formatTimeAMPM(ei.value)}${hrs ? ` (${hrs}${isEn ? 'h' : '시간'})` : ''}`;
-    }
-  }
-
-  function openScheduleModal(editId) {
-    schedEditingId = editId || null;
-    const existing = editId ? scheduleShifts.find(s => s.id === editId) : null;
-    const modal = document.getElementById('scheduleModal');
-    const titleEl = document.getElementById('schedModalTitle');
-    const bodyEl = document.getElementById('schedModalBody');
-    if (!modal || !bodyEl) return;
-
-    titleEl.textContent = existing
-      ? (isEn ? '✏️ Edit Shift' : '✏️ 근무 수정')
-      : (isEn ? '📅 Add Shift' : '📅 새 근무 추가');
-
-    const initName = existing ? existing.name : '';
-    const initZone = existing ? existing.zone : (schedZoneFilter === 'hall' ? 'hall' : 'kitchen');
-    const initStart = existing ? existing.start : '10:00';
-    const initEnd = existing ? existing.end : '16:30';
-    const initStation = existing ? (isEn ? (existing.stationEn || existing.stationKo) : existing.stationKo) : '';
-    const initDay = existing ? existing.day : schedSelectedDay;
-
-    const dayChecksHtml = DAY_NAMES_KO.map((ko, idx) => {
-      const lbl = isEn ? DAY_NAMES_EN[idx] : ko;
-      const checked = idx === initDay ? 'checked' : '';
-      return `
-        <label style="display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px;border-radius:11px;border:1.5px solid #D6C4A8;background:#FAF5EC;font-size:14.5px;font-weight:900;cursor:pointer;">
-          <input type="${existing ? 'radio' : 'checkbox'}" name="schedDayPick" value="${idx}" ${checked} />
-          <span>${lbl}</span>
-        </label>
-      `;
-    }).join('');
-
-    bodyEl.innerHTML = `
-      <div class="sched-field">
-        <label style="font-size:14.5px;">${isEn ? '1. Crew Name (15 Active + 6 VIP)' : '1. 근무자 선택 (실제 15명 · ⭐ 지인 6명)'}</label>
-        <input type="text" id="schedFormName" class="sched-input" style="min-height:48px;font-size:16px;" placeholder="${isEn ? 'Enter name (e.g. Maddy)' : '이름 입력 (예: Maddy)'}" value="${initName.replace(/"/g, '&quot;')}" />
-        <div class="sched-chip-wrap">
-          ${CREW_PRESETS.map(c => {
-            const safe = c.replace(/'/g, "\\'");
-            return `<button type="button" class="sched-preset-chip" style="min-height:38px;font-size:13.5px;" onclick="document.getElementById('schedFormName').value='${safe}'">${c}</button>`;
-          }).join('')}
-          ${VIP_FRIEND_PRESETS.map(v => {
-            const safe = v.name.replace(/'/g, "\\'");
-            return `<button type="button" class="sched-preset-chip" style="min-height:38px;font-size:13.5px;background:#FFFBEB;border-color:#F59E0B;color:#78350F;" onclick="document.getElementById('schedFormName').value='${safe}'">⭐ ${v.name}</button>`;
-          }).join('')}
-        </div>
-      </div>
-
-      <div class="sched-field">
-        <label style="font-size:14.5px;">${isEn ? '2. Zone (Kitchen / Hall)' : '2. 근무 파트'}</label>
-        <input type="hidden" id="schedFormZone" value="${initZone}" />
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" id="schedZonePickK" class="zone-tab-btn kitchen ${initZone === 'kitchen' ? 'active' : ''}" onclick="pickSchedModalZone('kitchen')">
-            <span>🔥 ${isEn ? 'Kitchen' : '주방'}</span>
-          </button>
-          <button type="button" id="schedZonePickH" class="zone-tab-btn hall ${initZone === 'hall' ? 'active' : ''}" onclick="pickSchedModalZone('hall')">
-            <span>🏪 ${isEn ? 'Hall · Bar' : '홀 · 음료바'}</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="sched-field">
-        <label style="font-size:14.5px;">${isEn ? '3. Day of Week' : '3. 근무 요일'}</label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">${dayChecksHtml}</div>
-      </div>
-
-      <div class="sched-field">
-        <label style="font-size:14.5px;">${isEn ? '4. Shift Time (AM / PM)' : '4. 근무 시간 (오전 / 오후 원탭 선택)'}</label>
-        <div id="schedModalTimePreview" style="font-size:16px;font-weight:900;color:#9A3412;background:#FFF7ED;padding:8px 12px;border-radius:11px;margin-bottom:8px;">🕒 ${formatTimeAMPM(initStart)} – ${formatTimeAMPM(initEnd)}</div>
-        <div class="sched-chip-wrap" style="margin-bottom:8px;">
-          <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setSchedModalTime('10:00','16:30')">🌅 ${isEn ? 'Open 10:00 AM–4:30 PM' : '오픈 (오전 10시–오후 4:30)'}</button>
-          <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setSchedModalTime('12:00','18:00')">☀️ ${isEn ? 'Mid 12:00 PM–6:00 PM' : '미들 (오후 12시–오후 6시)'}</button>
-          <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setSchedModalTime('16:00','22:00')">🌙 ${isEn ? 'Close 4:00 PM–10:00 PM' : '마감 (오후 4시–오후 10시)'}</button>
-        </div>
-        <div class="sched-time-grid">
-          <input type="time" id="schedFormStart" class="sched-input" style="min-height:46px;font-size:15px;" value="${initStart}" onchange="updateModalTimePreview()" />
-          <input type="time" id="schedFormEnd" class="sched-input" style="min-height:46px;font-size:15px;" value="${initEnd}" onchange="updateModalTimePreview()" />
-        </div>
-      </div>
-
-      <div class="sched-field">
-        <label style="font-size:14.5px;">${isEn ? '5. Station / Memo' : '5. 담당 포지션'}</label>
-        <input type="text" id="schedFormStation" class="sched-input" style="min-height:46px;font-size:15px;" placeholder="${isEn ? 'e.g. Corndog & Fryer #1 / Boba Bar' : '예: 콘도그·튀김기 / 버블티·키오스크'}" value="${initStation.replace(/"/g, '&quot;')}" />
-      </div>
-
-      <div class="inv-modal-actions" style="margin-top:14px;">
-        <button type="button" class="inv-modal-btn" style="min-height:50px;" onclick="closeScheduleModal()">${isEn ? 'Cancel' : '취소'}</button>
-        <button type="button" class="inv-modal-btn danger" style="min-height:50px;" onclick="saveScheduleModal()">${isEn ? 'Save' : '저장하기'}</button>
-      </div>
-      ${existing ? `
-        <div style="margin-top:10px;text-align:center;">
-          <button type="button" class="sched-icon-btn del" style="min-height:44px;padding:0 16px;font-size:14px;" onclick="deleteScheduleShift('${existing.id}')">🗑️ ${isEn ? 'Delete This Shift' : '이 근무 삭제'}</button>
-        </div>
-      ` : ''}
-    `;
-    modal.classList.add('open');
-  }
-
-  function pickSchedModalZone(zone) {
-    const inp = document.getElementById('schedFormZone');
-    if (inp) inp.value = zone;
-    const kBtn = document.getElementById('schedZonePickK');
-    const hBtn = document.getElementById('schedZonePickH');
-    if (kBtn) kBtn.classList.toggle('active', zone === 'kitchen');
-    if (hBtn) hBtn.classList.toggle('active', zone === 'hall');
-  }
-
-  function setSchedModalTime(s, e) {
-    const si = document.getElementById('schedFormStart');
-    const ei = document.getElementById('schedFormEnd');
-    if (si) si.value = s;
-    if (ei) ei.value = e;
-    updateModalTimePreview();
-  }
-
-  function closeScheduleModal() {
-    const modal = document.getElementById('scheduleModal');
-    if (modal) modal.classList.remove('open');
-    schedEditingId = null;
-  }
-
-  function saveScheduleModal() {
-    const name = (document.getElementById('schedFormName').value || '').trim();
-    const zone = document.getElementById('schedFormZone').value === 'hall' ? 'hall' : 'kitchen';
-    const start = document.getElementById('schedFormStart').value || '10:00';
-    const end = document.getElementById('schedFormEnd').value || '16:30';
-    const stationVal = (document.getElementById('schedFormStation').value || '').trim()
-      || (zone === 'kitchen' ? (isEn ? 'Kitchen Line' : '주방 조리·프렙') : (isEn ? 'Hall & Drink Bar' : '홀 · 음료바'));
-    const pickedDays = Array.from(document.querySelectorAll('input[name="schedDayPick"]:checked')).map(el => Number(el.value));
-
-    if (!name) {
-      showToast(isEn ? 'Please enter a crew name' : '근무자 이름을 입력해 주세요');
-      document.getElementById('schedFormName').focus();
-      return;
-    }
-    if (pickedDays.length === 0) {
-      showToast(isEn ? 'Select at least one day' : '요일을 하나 이상 선택해 주세요');
-      return;
-    }
-
-    if (schedEditingId) {
-      const target = scheduleShifts.find(s => s.id === schedEditingId);
-      if (target) {
-        target.name = name;
-        target.zone = zone;
-        target.day = pickedDays[0];
-        target.start = start;
-        target.end = end;
-        target.stationKo = stationVal;
-        target.stationEn = stationVal;
-        schedSelectedDay = target.day;
-      }
-    } else {
-      pickedDays.forEach((dIdx, i) => {
-        scheduleShifts.push({
-          id: 'sh-' + Date.now() + '-' + dIdx + '-' + i,
-          day: dIdx, name, zone, start, end,
-          stationKo: stationVal, stationEn: stationVal, status: 'scheduled',
-        });
-      });
-      schedSelectedDay = pickedDays[0];
-    }
-
-    saveScheduleState();
-    closeScheduleModal();
-    renderSchedulePanel();
-    syncHomeScheduleAndZones();
-    renderNavAndDock();
-    showToast(isEn ? '✅ Shift saved!' : '✅ 시간표에 저장되었습니다!');
   }
 
   function renderSchedulePanel() {
@@ -5580,10 +5687,10 @@
     const titleEl = document.getElementById('schedHeaderTitle');
     const subEl = document.getElementById('schedHeaderSub');
     const backEl = document.getElementById('schedBackBtn');
-    if (titleEl) titleEl.textContent = isEn ? '📅 Store Schedule & Availability' : '📅 매장 시간표 · 가능시간 & 대타';
+    if (titleEl) titleEl.textContent = isEn ? 'Work Schedule Table' : '근무 스케줄표';
     if (subEl) subEl.textContent = isEn
-      ? 'Simple AM/PM shifts · Touch Availability table · 1-Tap Cover Board'
-      : '오전/오후 시간표 · 터치 가능시간(Availability) 표 · 1탭 대타 배정';
+      ? 'Tap any cell to assign crew · AM/PM Availability · 21 Store Crew'
+      : '표 칸을 터치해 바로 배정 · 오전/오후 가능시간 체크 · 크루 21명';
     if (backEl) backEl.textContent = isEn ? '← Store' : '← 매장으로';
 
     const dates = getWeekDates(schedWeekOffset);
@@ -5592,12 +5699,11 @@
     const weekTitle = `${fmtDate(dates[0])} (${isEn ? DAY_NAMES_EN[0] : DAY_NAMES_KO[0]}) – ${fmtDate(dates[6])} (${isEn ? DAY_NAMES_EN[6] : DAY_NAMES_KO[6]})`;
     const coverList = getCoverNeededShifts();
 
-    // Cover Alert Board (Visible whenever any shift needs cover!)
     const coverBannerHtml = coverList.length > 0 ? `
       <div class="cover-alert-board">
         <div class="cover-alert-head">
-          <span class="cover-alert-title">🚨 ${isEn ? `Cover Needed (${coverList.length})` : `대타 구함 · 즉시 배정 (${coverList.length}건)`}</span>
-          <span class="pill warn">${isEn ? 'Tap to Assign' : '가능 크루 자동추천'}</span>
+          <span class="cover-alert-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? `Cover Needed (${coverList.length})` : `대타 필요 (${coverList.length}건)`}</span></span>
+          <span class="k-tag cover">${isEn ? '1-Tap Assign' : '1탭 교체'}</span>
         </div>
         ${coverList.map(s => {
           const dLbl = isEn ? DAY_NAMES_EN[s.day] : `${DAY_NAMES_KO[s.day]}요일`;
@@ -5605,10 +5711,10 @@
           return `
             <div class="cover-alert-row">
               <div class="cover-alert-info">
-                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${escHtml(s.name)} (${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall' : '🏪 홀')})</strong>
-                <span>🕒 ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)} · ${isEn ? `${availCnt} crew available` : `가능 크루 ${availCnt}명`}</span>
+                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${escHtml(s.name)} (${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')})</strong>
+                <span>${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)} · ${isEn ? `${availCnt} available` : `가능 크루 ${availCnt}명`}</span>
               </div>
-              <button type="button" class="cover-assign-cta" onclick="openCoverAssignModal('${s.id}')">🙋 ${isEn ? 'Assign Cover' : '대타 배정'}</button>
+              <button type="button" class="cover-assign-cta" onclick="openCoverAssignModal('${s.id}')">${isEn ? 'Assign Cover' : '대타 배정'}</button>
             </div>
           `;
         }).join('')}
@@ -5617,208 +5723,132 @@
 
     let mainContentHtml = '';
 
-    if (schedViewMode === 'weekly') {
-      // 1) Interactive Touch AM/PM Availability Table
-      const allAvailCrew = CREW_PRESETS.concat(VIP_FRIEND_PRESETS.map(v => v.name));
-      if (!allAvailCrew.includes(availSelectedCrew)) availSelectedCrew = CREW_PRESETS[0] || 'Maddy';
-
-      const availGridHtml = `
+    if (schedViewMode === 'avail') {
+      if (!CREW_PRESETS.includes(availSelectedCrew)) availSelectedCrew = CREW_PRESETS[0] || 'Maddy';
+      const safeSel = availSelectedCrew.replace(/'/g, "\\'");
+      mainContentHtml = `
         <div class="avail-card">
           <div class="avail-head">
             <div>
-              <div class="avail-title">✅ ${isEn ? 'Touch Availability (AM / PM)' : '가능시간 (Availability) 터치 표'}</div>
-              <div class="avail-sub">${isEn ? 'Select a crew member and tap Morning (AM) or Afternoon (PM) cells.' : '근무자를 고른 뒤 요일별 오전/오후 칸을 터치해 가능 여부를 체크하세요.'}</div>
+              <div class="avail-title" style="display:flex;align-items:center;gap:7px;">${KUMA_LOGO_ICO}<span>${isEn ? 'AM / PM Availability' : '오전 / 오후 가능시간 체크'}</span></div>
+              <div class="avail-sub">${isEn ? 'Pick a name and tap AM or PM cells.' : '이름을 고른 뒤 요일별 오전/오후 칸을 터치하세요.'}</div>
             </div>
-            <span class="pill ok">${escHtml(availSelectedCrew)}</span>
+            <span class="k-tag hall" style="font-size:13.5px;padding:5px 12px;">${escHtml(availSelectedCrew)}</span>
           </div>
           <div class="avail-crew-strip">
-            ${allAvailCrew.map(n => `
+            ${CREW_PRESETS.map(n => `
               <button type="button" class="avail-crew-chip ${availSelectedCrew === n ? 'active' : ''}" onclick="selectAvailCrew('${n.replace(/'/g, "\\'")}')">
-                ${VIP_FRIEND_PRESETS.some(v => v.name === n) ? '⭐ ' : ''}${escHtml(n)}
+                ${escHtml(n)}
               </button>
             `).join('')}
           </div>
           <table class="avail-table">
             <thead>
               <tr>
-                <th class="slot-lbl">${isEn ? 'Slot' : '시간대'}</th>
+                <th class="slot-lbl">${isEn ? 'Slot' : '시간'}</th>
                 ${dates.map((dt, idx) => `<th>${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}<br/><small style="font-weight:700;color:#9CA3AF;">${dt.getDate()}</small></th>`).join('')}
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th class="slot-lbl">🌅 ${isEn ? 'AM<br/><small>10a–4p</small>' : '오전<br/><small>10시~4시</small>'}</th>
+                <th class="slot-lbl"><span class="k-tag am">${isEn ? 'AM' : '오전'}</span><br/><small>10–4</small></th>
                 ${dates.map((_, idx) => {
                   const on = isCrewAvailable(availSelectedCrew, idx, 'am');
-                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\\'")}', ${idx}, 'am')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
+                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${safeSel}', ${idx}, 'am')"><span>${on ? 'O' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
                 }).join('')}
               </tr>
               <tr>
-                <th class="slot-lbl">🌙 ${isEn ? 'PM<br/><small>4p–10p</small>' : '오후<br/><small>4시~10시</small>'}</th>
+                <th class="slot-lbl"><span class="k-tag pm">${isEn ? 'PM' : '오후'}</span><br/><small>4–10</small></th>
                 ${dates.map((_, idx) => {
                   const on = isCrewAvailable(availSelectedCrew, idx, 'pm');
-                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\\'")}', ${idx}, 'pm')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
+                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${safeSel}', ${idx}, 'pm')"><span>${on ? 'O' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
                 }).join('')}
               </tr>
             </tbody>
           </table>
           <div class="avail-quick-row">
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'all')">✓ ${isEn ? 'All Open' : '전체 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'am')">🌅 ${isEn ? 'AM Only' : '오전만 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'pm')">🌙 ${isEn ? 'PM Only' : '오후만 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'none')">✕ ${isEn ? 'Clear' : '초기화'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'all')">${isEn ? 'All Open' : '전체 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'am')">${isEn ? 'AM Only' : '오전만 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'pm')">${isEn ? 'PM Only' : '오후만 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${safeSel}', 'none')">${isEn ? 'Clear' : '초기화'}</button>
           </div>
         </div>
       `;
+    } else {
+      // Main View: Interactive Touch-Assignment Schedule Table (Mon–Sun × AM / PM)
+      const renderSlotCell = (dayIdx, slot) => {
+        const list = scheduleShifts
+          .filter(s => s.day === dayIdx && getShiftSlot(s.start) === slot)
+          .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+        const availCnt = getAvailableCrewForSlot(dayIdx, slot).length;
+        const chipsHtml = list.map(s => {
+          const stCls = s.status === 'working' ? 'st-working' : (s.status === 'cover' ? 'st-cover' : (s.status === 'done' ? 'st-done' : ''));
+          const statusTag = s.status === 'cover'
+            ? `<span class="k-tag cover">${isEn ? 'Cover' : '대타필요'}</span>`
+            : (s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On' : '출근중'}</span>`
+              : (s.status === 'done' ? `<span class="k-tag done">${isEn ? 'Done' : '퇴근'}</span>` : ''));
+          return `
+            <button type="button" class="slot-shift-chip zone-${s.zone} ${stCls}" onclick="openShiftActionModal('${s.id}', 'actions')">
+              <span class="slot-chip-left">
+                ${KUMA_LOGO_ICO}
+                <span>
+                  <span class="slot-chip-name">
+                    <span>${escHtml(s.name)}</span>
+                    <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
+                  </span>
+                  <span class="slot-chip-time">${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</span>
+                </span>
+              </span>
+              ${statusTag}
+            </button>
+          `;
+        }).join('');
 
-      // 2) Weekly AM / PM Schedule Table
-      const weeklyTableHtml = `
-        <div class="rec-sec-title">📊 ${isEn ? 'Weekly Shift Table (AM / PM)' : '주간 근무 시간표 (오전 / 오후)'}</div>
-        <div class="week-tbl-wrap">
-          <table class="week-v8-table">
+        return `
+          <div class="slot-cell-stack">
+            ${chipsHtml}
+            <button type="button" class="slot-add-btn" onclick="openSlotAssignModal(${dayIdx}, '${slot}')">
+              <span>+ ${isEn ? 'Assign' : '배정'}</span>
+              <span class="avail-cnt-tag">${isEn ? `Avail ${availCnt}` : `가능 ${availCnt}`}</span>
+            </button>
+          </div>
+        `;
+      };
+
+      mainContentHtml = `
+        <div class="sched-tbl-wrap">
+          <table class="sched-v9-table">
             <thead>
               <tr>
-                <th style="width:82px;">${isEn ? 'Day' : '요일'}</th>
-                <th>🌅 ${isEn ? 'Morning (AM)' : '오전 근무 (AM)'}</th>
-                <th>🌙 ${isEn ? 'Afternoon / Close (PM)' : '오후 · 마감 근무 (PM)'}</th>
+                <th>${isEn ? 'Day' : '요일'}</th>
+                <th>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Morning (AM)' : '오전 근무'}</span></span>
+                  <span class="slot-sub">${isEn ? '10:00 AM – 4:30 PM' : '오전 10:00 – 오후 4:30'}</span>
+                </th>
+                <th>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Afternoon / Close (PM)' : '오후 · 마감 근무'}</span></span>
+                  <span class="slot-sub">${isEn ? '4:00 PM – 10:00 PM' : '오후 4:00 – 오후 10:00'}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               ${dates.map((dt, idx) => {
                 const isTodayRow = schedWeekOffset === 0 && idx === todayMon0;
-                const amList = scheduleShifts.filter(s => s.day === idx && getShiftSlot(s.start) === 'am').sort((a,b) => a.start.localeCompare(b.start));
-                const pmList = scheduleShifts.filter(s => s.day === idx && getShiftSlot(s.start) === 'pm').sort((a,b) => a.start.localeCompare(b.start));
-                const renderChip = s => `<span class="week-chip ${s.status === 'cover' ? 'cover' : s.zone}">${s.status === 'cover' ? '🚨 ' : (s.zone === 'kitchen' ? '🔥 ' : '🏪 ')}${escHtml(s.name)} · ${formatTimeAMPM(s.start)}–${formatTimeAMPM(s.end)}</span>`;
                 return `
-                  <tr class="${isTodayRow ? 'today-row' : ''}" onclick="selectScheduleDay(${idx})" style="cursor:pointer;">
+                  <tr class="${isTodayRow ? 'today-row' : ''}">
                     <td>
-                      <strong style="font-size:15px;">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}${isTodayRow ? (isEn ? ' ★' : '·오늘') : ''}</strong>
-                      <div style="font-size:12.5px;color:#78716C;font-weight:800;">${fmtDate(dt)}</div>
+                      <div class="sched-day-lbl">${isEn ? DAY_NAMES_EN[idx] : `${DAY_NAMES_KO[idx]}요일`}</div>
+                      <div class="sched-day-date">${fmtDate(dt)}</div>
+                      ${isTodayRow ? `<span class="sched-today-tag">${isEn ? 'TODAY' : '오늘'}</span>` : ''}
                     </td>
-                    <td>${amList.length ? amList.map(renderChip).join('') : '<span style="color:#A8A29E;">—</span>'}</td>
-                    <td>${pmList.length ? pmList.map(renderChip).join('') : '<span style="color:#A8A29E;">—</span>'}</td>
+                    <td>${renderSlotCell(idx, 'am')}</td>
+                    <td>${renderSlotCell(idx, 'pm')}</td>
                   </tr>
                 `;
               }).join('')}
             </tbody>
           </table>
         </div>
-      `;
-
-      // 3) Weekly Available Crew Summary Table (1-Tap Assign!)
-      const availSummaryHtml = `
-        <div class="rec-sec-title">🙋 ${isEn ? 'Who Is Available? (Tap Name to Assign)' : '요일별 가능 인원표 (이름 탭 → 바로 배정)'}</div>
-        <div class="week-tbl-wrap">
-          <table class="week-v8-table">
-            <thead>
-              <tr>
-                <th style="width:82px;">${isEn ? 'Day' : '요일'}</th>
-                <th>🌅 ${isEn ? 'Available AM' : '오전 가능 크루'}</th>
-                <th>🌙 ${isEn ? 'Available PM' : '오후 가능 크루'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${dates.map((dt, idx) => {
-                const amAv = getAvailableCrewForSlot(idx, 'am');
-                const pmAv = getAvailableCrewForSlot(idx, 'pm');
-                return `
-                  <tr>
-                    <td><strong>${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}</strong><div style="font-size:12px;color:#78716C;">${fmtDate(dt)}</div></td>
-                    <td>${amAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\\'")}', null, ${idx}, 'am')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
-                    <td>${pmAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\\'")}', null, ${idx}, 'pm')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-
-      mainContentHtml = availGridHtml + weeklyTableHtml + availSummaryHtml;
-    } else if (schedViewMode === 'crew') {
-      mainContentHtml = (typeof window.buildCrewAndVipHtml === 'function')
-        ? window.buildCrewAndVipHtml(true)
-        : '';
-    } else {
-      // Daily Super-Simple View: 7 Big Days + Clean AM/PM Shift Cards
-      const dayShiftsAll = scheduleShifts
-        .filter(s => s.day === schedSelectedDay)
-        .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
-      const dayKitchenCnt = dayShiftsAll.filter(s => s.zone === 'kitchen').length;
-      const dayHallCnt = dayShiftsAll.filter(s => s.zone === 'hall').length;
-      const dayShiftsFiltered = dayShiftsAll.filter(s => schedZoneFilter === 'all' || s.zone === schedZoneFilter);
-
-      const statusMeta = (st) => {
-        if (st === 'working') return { cls: 'working', cardCls: 'st-working', txt: isEn ? '🟢 On Shift' : '🟢 출근중' };
-        if (st === 'done') return { cls: 'done', cardCls: '', txt: isEn ? '✅ Done' : '✅ 퇴근완료' };
-        if (st === 'cover') return { cls: '', cardCls: 'st-cover', txt: isEn ? '🕒 Scheduled' : '🕒 근무예정' };
-        return { cls: '', cardCls: '', txt: isEn ? '🕒 Scheduled' : '🕒 근무예정' };
-      };
-
-      mainContentHtml = `
-        <div class="sched-days-grid">
-          ${dates.map((dt, idx) => {
-            const dShifts = scheduleShifts.filter(s => s.day === idx);
-            const hasCov = dShifts.some(s => s.status === 'cover');
-            const isToday = schedWeekOffset === 0 && idx === todayMon0;
-            const isAct = idx === schedSelectedDay;
-            return `
-              <button type="button" class="sched-day-btn ${isToday ? 'is-today' : ''} ${isAct ? 'active' : ''}" onclick="selectScheduleDay(${idx})">
-                <span class="d-name">${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}</span>
-                <span class="d-date">${dt.getMonth() + 1}/${dt.getDate()}</span>
-                <span class="d-cnt">${hasCov ? '🚨 ' : ''}${dShifts.length}${isEn ? '' : '명'}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <div class="zone-tab-bar" style="margin-bottom:12px;">
-          <button type="button" class="zone-tab-btn ${schedZoneFilter === 'all' ? 'active' : ''}" onclick="setSchedZoneFilter('all')">
-            <span>📋 ${isEn ? `All (${dayShiftsAll.length})` : `전체 (${dayShiftsAll.length}명)`}</span>
-          </button>
-          <button type="button" class="zone-tab-btn kitchen ${schedZoneFilter === 'kitchen' ? 'active' : ''}" onclick="setSchedZoneFilter('kitchen')">
-            <span>🔥 ${isEn ? `Kitchen (${dayKitchenCnt})` : `주방 (${dayKitchenCnt}명)`}</span>
-          </button>
-          <button type="button" class="zone-tab-btn hall ${schedZoneFilter === 'hall' ? 'active' : ''}" onclick="setSchedZoneFilter('hall')">
-            <span>🏪 ${isEn ? `Hall (${dayHallCnt})` : `홀 (${dayHallCnt}명)`}</span>
-          </button>
-        </div>
-
-        ${dayShiftsFiltered.length === 0 ? `
-          <div class="inv-empty-state" style="font-size:15px;">
-            ${isEn ? 'No shifts for this day. Tap "+ Add" above.' : '배정된 근무가 없습니다. 상단 "+ 추가" 버튼으로 등록하세요.'}
-          </div>
-        ` : dayShiftsFiltered.map(s => {
-          const sm = statusMeta(s.status);
-          const hrs = calcShiftHours(s.start, s.end);
-          const avSrc = getCrewAvatarSrc(s.name, s.zone);
-          const isCov = s.status === 'cover';
-          return `
-            <div class="sched-v8-card zone-${s.zone} ${sm.cardCls}">
-              <div class="sched-v8-card-top">
-                <div class="sched-v8-who">
-                  <img src="${avSrc}" alt="${escHtml(s.name)}" class="sched-who-avatar" loading="lazy" />
-                  <div>
-                    <div class="sched-v8-name">
-                      <span>${escHtml(s.name)}</span>
-                      <span class="sched-role-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? '🔥 Kitchen' : '🔥 주방') : (isEn ? '🏪 Hall' : '🏪 홀')}</span>
-                      ${s.coveredFrom ? `<span class="pill ok">🔄 ${escHtml(s.coveredFrom)} ${isEn ? 'Cover' : '대타'}</span>` : ''}
-                    </div>
-                    <div class="sched-v8-time">🕒 ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}${hrs ? ` (${hrs}${isEn ? 'h' : '시간'})` : ''}</div>
-                    <div class="sched-v8-station">📌 ${escHtml(isEn ? (s.stationEn || s.stationKo) : s.stationKo)}</div>
-                  </div>
-                </div>
-                ${isOwner ? `<button type="button" class="sched-v8-edit-btn" onclick="openScheduleModal('${s.id}')" title="${isEn ? 'Edit shift' : '근무 수정/삭제'}">✏️</button>` : ''}
-              </div>
-              <div class="sched-v8-actions">
-                <button type="button" class="sched-v8-big-btn ${sm.cls}" onclick="cycleShiftAttendance('${s.id}')">${sm.txt}</button>
-                <button type="button" class="sched-v8-big-btn ${isCov ? 'cover-urgent' : 'cover'}" onclick="toggleCoverRequest('${s.id}')">
-                  ${isCov ? (isEn ? '🚨 Assign Cover' : '🚨 대타 배정하기') : (isEn ? '🔄 Request Cover' : '🔄 대타 요청')}
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('')}
       `;
     }
 
@@ -5826,24 +5856,20 @@
       <div class="sched-v8-top">
         <div class="sched-v8-week">
           <button type="button" class="sched-v8-week-btn" onclick="shiftScheduleWeek(-1)" aria-label="Prev week">◀</button>
-          <span class="sched-v8-week-lbl" onclick="shiftScheduleWeek(0)" title="${isEn ? 'Tap for this week' : '탭하면 이번 주로 이동'}">${weekTitle}</span>
+          <span class="sched-v8-week-lbl" onclick="shiftScheduleWeek(0)" title="${isEn ? 'Back to this week' : '이번 주로 이동'}">${weekTitle}</span>
           <button type="button" class="sched-v8-week-btn" onclick="shiftScheduleWeek(1)" aria-label="Next week">▶</button>
         </div>
         <div class="sched-v8-top-acts">
-          ${isOwner ? `<button type="button" class="sched-big-add-btn" onclick="openScheduleModal(null)">+ ${isEn ? 'Add' : '추가'}</button>` : ''}
-          <button type="button" class="sched-mini-util-btn" onclick="copyScheduleText()">📋 ${isEn ? 'Copy' : '복사'}</button>
+          <button type="button" class="sched-mini-util-btn" style="display:inline-flex;align-items:center;gap:6px;" onclick="copyScheduleText()">${KUMA_LOGO_ICO}<span>${isEn ? 'Copy' : '시간표 복사'}</span></button>
         </div>
       </div>
 
-      <div class="sched-v8-tabs">
-        <button type="button" class="sched-v8-tab ${schedViewMode === 'daily' ? 'active' : ''}" onclick="setSchedViewMode('daily')">
-          📅 ${isEn ? 'Shifts' : '근무·대타'}${coverList.length ? ` (${coverList.length})` : ''}
+      <div class="sched-v9-tabs">
+        <button type="button" class="sched-v9-tab ${schedViewMode === 'table' ? 'active' : ''}" onclick="setSchedViewMode('table')">
+          ${KUMA_LOGO_ICO}<span>${isEn ? 'Schedule Table' : '근무 스케줄표'}${coverList.length ? ` (${coverList.length})` : ''}</span>
         </button>
-        <button type="button" class="sched-v8-tab ${schedViewMode === 'weekly' ? 'active' : ''}" onclick="setSchedViewMode('weekly')">
-          📊 ${isEn ? 'Table·Avail' : '주간표·가능'}
-        </button>
-        <button type="button" class="sched-v8-tab ${schedViewMode === 'crew' ? 'active' : ''}" onclick="setSchedViewMode('crew')">
-          👥 ${isEn ? `Crew (${CREW_PRESETS.length + VIP_FRIEND_PRESETS.length})` : `크루 (${CREW_PRESETS.length + VIP_FRIEND_PRESETS.length})`}
+        <button type="button" class="sched-v9-tab ${schedViewMode === 'avail' ? 'active' : ''}" onclick="setSchedViewMode('avail')">
+          ${KUMA_LOGO_ICO}<span>${isEn ? 'Availability' : '가능시간 체크'}</span>
         </button>
       </div>
 
@@ -6799,10 +6825,10 @@
     if (pill) {
       if (covCnt > 0) {
         pill.classList.add('has-cover');
-        pill.textContent = isEn ? `🚨 ${covCnt} Cover Needed` : `🚨 대타 필요 ${covCnt}건`;
+        pill.innerHTML = `${KUMA_LOGO_ICO}<span>${isEn ? `Cover Needed (${covCnt})` : `대타 필요 ${covCnt}건`}</span>`;
       } else {
         pill.classList.remove('has-cover');
-        pill.textContent = isEn ? `📅 Today ${todayShifts.length} Crew` : `📅 오늘 근무 ${todayShifts.length}명`;
+        pill.innerHTML = `${KUMA_LOGO_ICO}<span>${isEn ? `Today ${todayShifts.length} Crew` : `오늘 근무 ${todayShifts.length}명`}</span>`;
       }
     }
   }
@@ -7303,11 +7329,11 @@
       const quick3 = isOwner ? [
         { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', sub: isEn ? 'Cooler · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
         { title: isEn ? '🔥 3 Fryers · Oil' : '🔥 튀김기 3대 · 오일', sub: anyOilWarn ? (isEn ? 'Oil change needed!' : '오일교체 필요!') : (isEn ? '3-day oil cycle' : '3일 주기 오일관리'), alert: anyOilWarn, tab: 'fryer' },
-        { title: isEn ? '🏆 MVP · VIP Crew' : '🏆 MVP · 레벨/지인', sub: `LV.${progressState.level} · ${progressState.points}P · 21명`, alert: false, tab: 'mvp' },
+        { title: isEn ? '🏆 MVP · Crew (21)' : '🏆 MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ] : [
         { title: isEn ? '📸 4-Zone Photos' : '📸 4구역 마감사진', sub: isEn ? 'Closing photo check' : '마감 사진 점검 (+25P)', alert: false, tab: 'photos' },
         { title: isEn ? '⚔️ Daily Quests' : '⚔️ 오늘의 퀘스트', sub: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
-        { title: isEn ? '🏆 MVP · VIP Crew' : '🏆 MVP · 레벨/지인', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
+        { title: isEn ? '🏆 MVP · Crew (21)' : '🏆 MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ];
       hub.innerHTML = `
         <div class="home-quick3-grid">
@@ -8271,7 +8297,7 @@
     });
   }
 </script>
-<script src="./kuma-features.js?v=2"></script>
+<script src="./kuma-features.js?v=3"></script>
 <script src="./barcode-scanner.js?v=2"></script>
 <script src="./role-mode.js?v=3"></script>
 </body>

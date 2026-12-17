@@ -2514,52 +2514,63 @@ window.KUMA_DATA = {
       "roleEn": "Hall",
       "tag": "",
       "avatar": "barista"
-    }
-  ],
-  "CREW_VIP": [
+    },
     {
       "id": "Aiden",
       "name": "Aiden Martin",
-      "badge": "✈️ Air Force",
-      "note": "Air Force VIP",
-      "avatar": "vip"
+      "roleKo": "크루 · 홀/주방",
+      "roleEn": "Crew · Hall/Kitchen",
+      "zone": "hall",
+      "avatar": "barista",
+      "tag": ""
     },
     {
       "id": "Jay",
       "name": "Jay",
-      "badge": "🏆 Legendary",
-      "note": "Legendary Friend",
-      "avatar": "vip"
+      "roleKo": "크루 · 주방",
+      "roleEn": "Crew · Kitchen",
+      "zone": "kitchen",
+      "avatar": "chef",
+      "tag": ""
     },
     {
       "id": "Jobdori",
       "name": "노박사",
-      "badge": "🍚 한식맨",
-      "note": "꼰대... · 한식맨",
-      "avatar": "vip"
+      "roleKo": "크루 · 주방",
+      "roleEn": "Crew · Kitchen",
+      "zone": "kitchen",
+      "avatar": "chef",
+      "tag": ""
     },
     {
       "id": "Phd OH ㅅF",
       "name": "오박사",
-      "badge": "🍻 오박사",
-      "note": "술주정뱅이",
-      "avatar": "vip"
+      "roleKo": "크루 · 홀",
+      "roleEn": "Crew · Hall",
+      "zone": "hall",
+      "avatar": "barista",
+      "tag": ""
     },
     {
       "id": "Gun",
       "name": "강건",
-      "badge": "🧇 Belgium Waffle",
-      "note": "과테말라Dank",
-      "avatar": "vip"
+      "roleKo": "크루 · 주방",
+      "roleEn": "Crew · Kitchen",
+      "zone": "kitchen",
+      "avatar": "stock",
+      "tag": ""
     },
     {
       "id": "꼰대킹",
       "name": "장경진",
-      "badge": "👑 Father of 꼰대",
-      "note": "낮술 VIP",
-      "avatar": "vip"
+      "roleKo": "크루 · 홀",
+      "roleEn": "Crew · Hall",
+      "zone": "hall",
+      "avatar": "welcome",
+      "tag": ""
     }
   ],
+  "CREW_VIP": [],
   "STORE_INFO": {
     "name": "Flaming Kuma #342",
     "address": "342 E State St, West Lafayette, IN 47906",
