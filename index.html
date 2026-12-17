@@ -1875,6 +1875,569 @@
     .user-chip { padding: 0 4px; }
     .logout-btn { padding: 0 8px; font-size: 11px; }
   }
+  /* ── On-Site Team Comms (Call / Text / Page) & 4-Zone Crew Assignment ── */
+  .topbar-call-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1.5px solid rgba(245, 158, 11, 0.72);
+    background: linear-gradient(180deg, rgba(234, 88, 12, 0.34), rgba(184, 52, 57, 0.42));
+    color: #FEF3C7;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .topbar-call-btn:hover { background: linear-gradient(180deg, rgba(234, 88, 12, 0.56), rgba(184, 52, 57, 0.65)); color: #FFFFFF; }
+  .topbar-call-btn:active { transform: scale(0.96); }
+  .topbar-call-btn.has-alert {
+    border-color: #FCA5A5;
+    background: linear-gradient(180deg, #DC2626, #991B1B);
+    color: #FFFFFF;
+    animation: callPulse 1.3s ease-in-out infinite;
+  }
+  .call-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 99px;
+    background: #FDE047;
+    color: #1A1C21;
+    font-size: 10.5px;
+    font-weight: 900;
+  }
+  @keyframes callPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  }
+
+  /* Live Incoming / Active Floor Call Banner */
+  .live-call-banner {
+    display: none;
+    background: linear-gradient(90deg, #7F1D1D 0%, #B83439 50%, #C2410C 100%);
+    color: #FFFFFF;
+    padding: 10px 14px;
+    border-bottom: 2px solid #FDE047;
+    box-shadow: 0 4px 16px rgba(127, 29, 29, 0.32);
+    z-index: 19;
+    flex-shrink: 0;
+  }
+  .live-call-banner.show { display: block; }
+  .live-call-banner.urgent {
+    background: linear-gradient(90deg, #991B1B 0%, #DC2626 50%, #EA580C 100%);
+    animation: bannerFlash 1.4s ease-in-out infinite;
+  }
+  @keyframes bannerFlash {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.12); }
+  }
+  .live-call-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .live-call-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .live-call-ico {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 19px; flex-shrink: 0;
+  }
+  .live-call-txt { min-width: 0; }
+  .live-call-meta { font-size: 11px; font-weight: 800; color: #FEF08A; letter-spacing: 0.2px; }
+  .live-call-msg { font-size: 13.5px; font-weight: 900; color: #FFFFFF; line-height: 1.25; margin-top: 1px; }
+  .live-call-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .live-call-ack-btn {
+    border: none;
+    border-radius: 99px;
+    background: #FEF08A;
+    color: #1A1C21;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  .live-call-ack-btn:hover { background: #FFFFFF; }
+  .live-call-view-btn {
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 99px;
+    background: rgba(0,0,0,0.2);
+    color: #FFFFFF;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Crew Assignment Strip inside each 4-Split Virtual Store Quad Card */
+  .quad-crew-strip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    background: rgba(26, 28, 33, 0.05);
+    border-bottom: 1px dashed rgba(122, 79, 30, 0.22);
+    min-height: 34px;
+  }
+  .quad-crew-label {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--kuma-muted);
+    letter-spacing: 0.2px;
+    margin-right: 2px;
+  }
+  .quad-crew-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px solid #D6C4A8;
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .quad-crew-chip:hover { border-color: var(--kuma-crimson); background: #FFF7ED; transform: translateY(-1px); }
+  .quad-crew-chip .crew-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #16A34A; flex-shrink: 0;
+  }
+  .quad-crew-chip.st-break .crew-dot { background: #F59E0B; }
+  .quad-crew-chip.st-off .crew-dot { background: #9CA3AF; }
+  .quad-crew-chip .crew-bell { font-size: 10px; opacity: 0.8; }
+  .quad-crew-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px dashed #B98643;
+    background: rgba(255,255,255,0.65);
+    color: var(--kuma-wood-dark);
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .quad-crew-add-btn:hover { background: #FEF3C7; border-color: var(--kuma-crimson); color: var(--kuma-crimson-deep); }
+  .quad-zone-call-mini {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px solid rgba(184, 52, 57, 0.35);
+    background: #FEF2F2;
+    color: #991B1B;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .quad-zone-call-mini:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+
+  /* Home Screen Team Comms & Zone Quick Bar */
+  .home-team-bar {
+    width: 100%;
+    border-radius: 18px;
+    border: 2.5px solid var(--kuma-crimson-deep);
+    background: linear-gradient(135deg, #2D181B 0%, #3E1C21 55%, #1E2026 100%);
+    color: #FFFFFF;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 0 #1A0E10, 0 8px 20px rgba(141, 33, 38, 0.18);
+  }
+  .home-team-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .home-team-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .home-team-ico {
+    width: 44px; height: 44px; border-radius: 13px;
+    background: linear-gradient(180deg, #EF4444 0%, #B83439 100%);
+    color: #FFFFFF; font-size: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .home-team-title { font-size: 17px; font-weight: 900; color: #FFFFFF; line-height: 1.15; }
+  .home-team-sub { font-size: 12px; font-weight: 800; color: #FECACA; margin-top: 2px; }
+  .home-team-btns { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .home-team-call-cta {
+    border: none;
+    border-radius: 99px;
+    background: #FDE047;
+    color: #1A1C21;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .home-team-call-cta:hover { background: #FFFFFF; }
+  .home-team-open-cta {
+    border: 1.5px solid rgba(255,255,255,0.38);
+    border-radius: 99px;
+    background: rgba(255,255,255,0.1);
+    color: #FFFFFF;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .home-team-open-cta:hover { background: rgba(255,255,255,0.22); }
+  .home-team-zones-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) {
+    .home-team-zones-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .home-team-zone-pill {
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    color: #F8FAFC;
+    padding: 6px 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .home-team-zone-pill:hover { background: rgba(255,255,255,0.16); border-color: #FDE047; }
+  .home-team-zone-pill .zt-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 900; color: #FDE68A; }
+  .home-team-zone-pill .zt-names { font-size: 11.5px; font-weight: 800; color: #FFFFFF; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── Team Comms & Zone Assignment Screen (#panel-team) ── */
+  #panel-team { padding-bottom: 44px; }
+  .team-broadcast-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 640px) {
+    .team-broadcast-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .team-quick-btn {
+    border: 1.5px solid var(--kuma-tile-grout);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    padding: 10px 10px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    box-shadow: 0 2px 6px rgba(21,23,28,0.06);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+  .team-quick-btn:hover { border-color: var(--kuma-crimson); transform: translateY(-1px); }
+  .team-quick-btn.urgent {
+    background: linear-gradient(135deg, #B83439, #DC2626);
+    border-color: #991B1B;
+    color: #FFFFFF;
+  }
+  .team-quick-btn.urgent .tq-sub { color: #FEF08A; }
+  .tq-sub { font-size: 10.5px; font-weight: 700; color: var(--kuma-muted); }
+
+  /* 4-Zone Floor Assignment Board inside Team Panel */
+  .team-zone-map {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .team-zone-box {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 2px solid var(--kuma-tile-grout);
+    padding: 10px 11px;
+    box-shadow: 0 2px 8px rgba(21,23,28,0.05);
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+  }
+  .team-zone-box.active { border-color: var(--kuma-charcoal); box-shadow: 0 0 0 2px rgba(184, 52, 57, 0.28); }
+  .team-zone-box.zone-hall { border-top: 4px solid var(--kuma-moss-mid); }
+  .team-zone-box.zone-kitchen { border-top: 4px solid var(--kuma-flame); }
+  .team-zone-box.zone-tables { border-top: 4px solid var(--kuma-wood); }
+  .team-zone-box.zone-prep { border-top: 4px solid var(--kuma-tape-edge); }
+  .tz-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  .tz-title { font-size: 13px; font-weight: 900; color: var(--kuma-ink); }
+  .tz-cnt {
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px;
+    background: var(--kuma-tile); color: var(--kuma-charcoal);
+  }
+  .tz-crew-list { display: flex; flex-wrap: wrap; gap: 4px; min-height: 24px; margin-bottom: 7px; }
+  .tz-empty { font-size: 11px; font-weight: 700; color: #9CA3AF; }
+  .tz-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .tz-call-btn {
+    border: 1px solid rgba(184, 52, 57, 0.35);
+    border-radius: 8px;
+    background: #FEF2F2;
+    color: #991B1B;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .tz-call-btn:hover { background: #DC2626; color: #FFFFFF; }
+
+  /* Crew Member Directory Cards */
+  .crew-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0 8px;
+    flex-wrap: wrap;
+  }
+  .crew-section-title { font-size: 15px; font-weight: 900; color: var(--kuma-charcoal); }
+  .crew-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 720px) {
+    .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .crew-card {
+    background: #FFFFFF;
+    border-radius: 15px;
+    border: 1.5px solid var(--kuma-tile-grout);
+    border-left: 5px solid var(--kuma-steel);
+    padding: 12px;
+    box-shadow: 0 3px 10px rgba(21,23,28,0.06);
+  }
+  .crew-card.zone-hall { border-left-color: var(--kuma-moss-mid); }
+  .crew-card.zone-kitchen { border-left-color: var(--kuma-flame); }
+  .crew-card.zone-tables { border-left-color: var(--kuma-wood); }
+  .crew-card.zone-prep { border-left-color: var(--kuma-tape-edge); }
+  .crew-card.zone-break { border-left-color: #94A3B8; opacity: 0.92; }
+  .crew-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .crew-id-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .crew-avatar {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--kuma-charcoal); color: #FDE68A;
+    font-size: 16px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative;
+  }
+  .crew-status-dot {
+    position: absolute; bottom: -2px; right: -2px;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid #FFFFFF; background: #16A34A;
+  }
+  .crew-status-dot.break { background: #F59E0B; }
+  .crew-status-dot.off { background: #9CA3AF; }
+  .crew-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .crew-name { font-size: 15px; font-weight: 900; color: var(--kuma-ink); }
+  .crew-role-pill {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    background: var(--kuma-tile); color: var(--kuma-muted);
+  }
+  .crew-phone-txt { font-size: 11.5px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .crew-status-btn {
+    border: 1.5px solid #D6C4A8;
+    border-radius: 99px;
+    background: #FAF5EC;
+    color: var(--kuma-ink);
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .crew-status-btn.working { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+  .crew-status-btn.break { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+  .crew-status-btn.off { background: #F3F4F6; border-color: #D1D5DB; color: #6B7280; }
+
+  .crew-zone-row {
+    margin-top: 9px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: #FAF5EC;
+    border: 1px solid #E5D9C3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .crew-zone-info { min-width: 0; flex: 1; }
+  .crew-zone-badge { font-size: 12.5px; font-weight: 900; color: var(--kuma-charcoal); }
+  .crew-task-txt { font-size: 11.5px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
+  .crew-zone-select {
+    border: 1.5px solid #C8B698;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .crew-actions {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr auto;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .crew-act-btn {
+    border: 1.5px solid #D6C4A8;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.1s ease, background 0.14s ease;
+  }
+  .crew-act-btn:active { transform: scale(0.97); }
+  .crew-act-btn.page {
+    background: linear-gradient(180deg, #DC2626, #B83439);
+    border-color: #991B1B;
+    color: #FFFFFF;
+  }
+  .crew-act-btn.call { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+  .crew-act-btn.sms { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+  .crew-act-btn.edit { padding: 8px 10px; background: #FAF5EC; }
+
+  /* Call / Page Feed Log */
+  .call-log-card {
+    background: #FFFFFF;
+    border-radius: 15px;
+    border: 1.5px solid var(--kuma-tile-grout);
+    padding: 12px 13px;
+    box-shadow: 0 2px 8px rgba(21,23,28,0.05);
+  }
+  .call-log-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; gap: 8px;
+  }
+  .call-log-head h3 { font-size: 14px; font-weight: 900; color: var(--kuma-charcoal); }
+  .call-log-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: #FAF5EC;
+    border: 1px solid #E5D9C3;
+    margin-bottom: 7px;
+  }
+  .call-log-item:last-child { margin-bottom: 0; }
+  .call-log-item.unread { background: #FEF2F2; border-color: #FCA5A5; }
+  .call-log-meta { font-size: 11px; font-weight: 800; color: var(--kuma-muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .call-log-msg { font-size: 13px; font-weight: 800; color: var(--kuma-ink); margin-top: 3px; line-height: 1.35; }
+  .call-log-tag {
+    font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+    background: #E2E8F0; color: #334155;
+  }
+  .call-log-tag.urgent { background: #DC2626; color: #FFFFFF; }
+  .call-log-tag.call { background: #DCFCE7; color: #166534; }
+  .call-log-tag.sms { background: #DBEAFE; color: #1D4ED8; }
+  .call-log-ack {
+    flex-shrink: 0;
+    border: 1.5px solid #D6C4A8;
+    border-radius: 99px;
+    background: #FFFFFF;
+    color: var(--kuma-ink);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .call-log-ack.done { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+
+  /* Schedule card inline contact buttons */
+  .sched-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed #E5D9C3;
+  }
+  .sched-contact-btn {
+    border: 1px solid #D6C4A8;
+    border-radius: 8px;
+    background: #FAF5EC;
+    color: var(--kuma-ink);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .sched-contact-btn.page { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+  .sched-contact-btn.call { background: #ECFDF5; border-color: #86EFAC; color: #166534; }
+  .sched-contact-btn.sms { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+
+  /* Modal presets for team call */
+  .call-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .call-preset-btn {
+    border: 1.5px solid #D6C4A8;
+    border-radius: 10px;
+    background: #FAF5EC;
+    color: var(--kuma-ink);
+    padding: 7px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .call-preset-btn:hover { border-color: var(--kuma-crimson); background: #FFF7ED; }
+  .call-direct-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 560px) {
+    .topbar-call-btn span#topbarCallLbl { display: none; }
+    .topbar-call-btn { padding: 0 9px; }
+  }
 </style>
 </head>
 <body>
@@ -1931,6 +2494,11 @@
       </span>
     </button>
     <div class="topbar-right">
+      <button type="button" class="topbar-call-btn" id="topbarCallBtn" onclick="openTabById('team')" title="팀원 호출 · 구역 현황">
+        <span>🔔</span>
+        <span id="topbarCallLbl">호출</span>
+        <span class="call-badge" id="topbarCallBadge" style="display:none;">0</span>
+      </button>
       <button type="button" class="sync-pill offline" id="syncStatusBtn" onclick="manualSyncNow()" title="Sync status">
         <span class="sync-dot" id="syncStatusDot"></span>
         <span id="syncStatusLabel">오프라인</span>
@@ -1951,6 +2519,7 @@
       </div>
     </div>
   </header>
+  <div class="live-call-banner" id="liveCallBanner" role="alert" aria-live="assertive"></div>
 
   <main class="main-scroll">
     <!-- TAB 0: RE-INTERIORED VIRTUAL STORE #342 (4-SPLIT LIVE STATUS BOARD) -->
@@ -1996,6 +2565,9 @@
 
       <div class="quad-board" id="virtualStoreBoard"></div>
 
+      <!-- LIVE FLOOR TEAM ZONE & QUICK CALL BAR -->
+      <div class="home-team-bar" id="homeTeamBar"></div>
+
       <!-- BIG & SIMPLE SCHEDULE TABLE BUTTON ON STORE STATUS BOARD -->
       <button type="button" class="home-schedule-btn" id="homeScheduleBtn" onclick="openTabById('schedule')">
         <div class="home-schedule-left">
@@ -2022,6 +2594,18 @@
 
       <div class="keycap-dock" id="quickDock"></div>
       <div class="ops-hub" id="homeOpsHub"></div>
+    </section>
+
+    <!-- TAB: ON-SITE TEAM COMMS (CALL / TEXT / PAGE) & 4-ZONE CREW ASSIGNMENT -->
+    <section class="tab-panel" id="panel-team">
+      <div class="inv-header">
+        <div>
+          <h2 id="teamHeaderTitle">📢 현장 팀원 · 구역 배정 &amp; 호출</h2>
+          <div class="inv-header-sub" id="teamHeaderSub">구역별 배치 현황 확인, 원터치 호출·전화·문자 및 팀원 구역 배정</div>
+        </div>
+        <button type="button" class="back-pill-btn" onclick="openTabById('store')" id="teamBackBtn">← 가게현황판</button>
+      </div>
+      <div id="teamPanelBody"></div>
     </section>
 
     <!-- TAB: INTERACTIVE STORE SCHEDULE TABLE (Accessible to Owner & Staff) -->
@@ -2159,6 +2743,7 @@
       <div class="sub-card">
         <h3><span data-ko="근무표 · 프렙 · 빠른 작업" data-en="Schedule · Prep · Quick Actions">근무표 · 프렙 · 빠른 작업</span></h3>
         <div class="big-btn-grid">
+          <button type="button" class="big-btn" onclick="openTabById('team')" data-ko="📢 팀원 호출 · 구역" data-en="📢 Team Call &amp; Zones">📢 팀원 호출 · 구역</button>
           <button type="button" class="big-btn" onclick="openTabById('schedule')" data-ko="📅 매장 스케줄표" data-en="📅 Store Schedule">📅 매장 스케줄표</button>
           <button type="button" class="big-btn" onclick="openPrepZone('all')" data-ko="🥣 주방 · 홀 프렙" data-en="🥣 Kitchen · Hall Prep">🥣 주방 · 홀 프렙</button>
           <button type="button" class="big-btn" onclick="openTabById('photos')" data-ko="📸 마감 사진 체크" data-en="📸 Closing Photo Check">📸 마감 사진 체크</button>
@@ -2225,6 +2810,20 @@
   </div>
 </div>
 
+<div class="inv-modal-backdrop" id="teamCallModal" onclick="if(event.target===this)closeTeamCallModal()">
+  <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="teamCallModalTitle">
+    <h3 id="teamCallModalTitle">🔔 현장 팀원 호출 · 연락</h3>
+    <div id="teamCallModalBody"></div>
+  </div>
+</div>
+
+<div class="inv-modal-backdrop" id="teamMemberModal" onclick="if(event.target===this)closeTeamMemberModal()">
+  <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="teamMemberModalTitle">
+    <h3 id="teamMemberModalTitle">👤 팀원 구역 배정 · 정보 수정</h3>
+    <div id="teamMemberModalBody"></div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
   let isEn = false;
@@ -2233,14 +2832,15 @@
 
   const OWNER_TABS = [
     { id: 'store',    ico: '🏪', ko: '가상매장', en: 'Store' },
+    { id: 'team',     ico: '📢', ko: '팀·호출', en: 'Team' },
     { id: 'schedule', ico: '📅', ko: '스케줄표', en: 'Schedule' },
     { id: 'prep',     ico: '🥣', ko: '프렙관리', en: 'Prep' },
     { id: 'orders',   ico: '📦', ko: '인벤토리', en: 'Inventory' },
-    { id: 'fryer',    ico: '🔥', ko: '튀김기/매출', en: 'Fryer/Sales' },
   ];
 
   const STAFF_TABS = [
     { id: 'store',    ico: '🏪', ko: '가상매장', en: 'Store' },
+    { id: 'team',     ico: '📢', ko: '팀·호출', en: 'Team' },
     { id: 'schedule', ico: '📅', ko: '스케줄표', en: 'Schedule' },
     { id: 'prep',     ico: '🥣', ko: '프렙체크', en: 'Prep' },
     { id: 'orders',   ico: '📦', ko: '인벤토리', en: 'Inventory' },
@@ -3708,6 +4308,19 @@
                   </div>
                 ` : ''}
               </div>
+              ${(() => {
+                const cm = findCrewMemberByName(s.name);
+                if (!cm) return '';
+                const zMeta = getFloorZoneMeta(cm.zone);
+                return `
+                  <div class="sched-contact-row">
+                    <span class="crew-role-pill" style="background:#FFF7ED;color:#9A3412;">${zMeta.ico} ${isEn ? zMeta.shortEn : zMeta.shortKo}</span>
+                    <button type="button" class="sched-contact-btn page" onclick="openTeamCallModal('member','${cm.id}')">🔔 ${isEn ? 'Page' : '호출'}</button>
+                    <button type="button" class="sched-contact-btn call" onclick="triggerDirectPhone('${cm.id}')">📞 ${isEn ? 'Call' : '전화'}</button>
+                    <button type="button" class="sched-contact-btn sms" onclick="triggerDirectSms('${cm.id}')">💬 ${isEn ? 'Text' : '문자'}</button>
+                  </div>
+                `;
+              })()}
             </div>
           `;
         }).join('')}
@@ -3759,6 +4372,948 @@
       </div>
 
       ${mainContentHtml}
+    `;
+  }
+
+  /* ── On-Site Team Comms (Call / Text / Page) & 4-Zone Crew Assignment System ── */
+  const TEAM_STORAGE_KEY = 'flaming_kuma_team_v1';
+  const CALL_LOG_STORAGE_KEY = 'flaming_kuma_call_log_v1';
+
+  const FLOOR_ZONES = [
+    { id: 'hall',    ico: '🏪', ko: '홀 · 카운터/픽업바', en: 'Hall · Counter/Bar',  shortKo: '홀·바',   shortEn: 'Hall' },
+    { id: 'kitchen', ico: '🔥', ko: '주방 · 튀김기 라인', en: 'Kitchen · Fryers',    shortKo: '주방',    shortEn: 'Kitchen' },
+    { id: 'tables',  ico: '🪑', ko: '가게테이블 · 다이닝', en: 'Dining Tables',      shortKo: '테이블',  shortEn: 'Tables' },
+    { id: 'prep',    ico: '🥣', ko: '프렙 · 냉장/재고실', en: 'Prep & Storage',      shortKo: '프렙실',  shortEn: 'Prep' },
+    { id: 'break',   ico: '☕', ko: '휴식 · 대기',        en: 'Break / Standby',     shortKo: '휴식·대기', shortEn: 'Break' },
+  ];
+
+  const CALL_PRESETS = [
+    { ko: '🔥 주방 지원 부탁해요!',          en: '🔥 Need backup in Kitchen!' },
+    { ko: '🏪 카운터·픽업 손님 몰렸어요!',   en: '🏪 Rush at Counter / Pickup!' },
+    { ko: '🪑 홀 테이블 정리 부탁해요',      en: '🪑 Dining tables need wiping' },
+    { ko: '🥣 보바·반죽·소스 보충 필요해요', en: '🥣 Need Boba / Batter / Sauce refill' },
+    { ko: '📦 배달·픽업 주문 확인해주세요',  en: '📦 Please check pickup/delivery order' },
+    { ko: '👋 잠시 카운터로 와주세요',       en: '👋 Please come to the counter' },
+  ];
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getFloorZoneMeta(zoneId) {
+    return FLOOR_ZONES.find(z => z.id === zoneId) || FLOOR_ZONES[4];
+  }
+
+  function defaultTeamMembers() {
+    return [
+      { id: 'tm-minjun',  name: '민준', nameEn: 'Minjun',  roleKo: '주방 리드', roleEn: 'Kitchen Lead', phone: '010-2341-0342', zone: 'kitchen', taskKo: 'Fryer #1 콘도그 · 반죽 라인', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
+      { id: 'tm-seoyeon', name: '서연', nameEn: 'Seoyeon', roleKo: '홀 · 음료바', roleEn: 'Hall · Boba Bar', phone: '010-3812-0342', zone: 'hall',    taskKo: '키오스크 · 보바/음료 픽업바', taskEn: 'Kiosk · Boba & Pickup Bar', status: 'working' },
+      { id: 'tm-doyun',   name: '도윤', nameEn: 'Doyun',   roleKo: '주방 조리', roleEn: 'Kitchen Fry',  phone: '010-5591-0342', zone: 'kitchen', taskKo: 'Fryer #2 핫치킨 텐더 · 감자', taskEn: 'Fryer #2 Hot Chicken & Fries', status: 'working' },
+      { id: 'tm-haeun',   name: '하은', nameEn: 'Haeun',   roleKo: '홀 · 다이닝', roleEn: 'Dining Floor', phone: '010-4920-0342', zone: 'tables',  taskKo: 'T1~W2 테이블 정리 · 손님 응대', taskEn: 'Tables T1-W2 & Guest Care', status: 'working' },
+      { id: 'tm-jihun',   name: '지훈', nameEn: 'Jihun',   roleKo: '프렙 · 재고', roleEn: 'Prep & Stock', phone: '010-6104-0342', zone: 'prep',    taskKo: '워크인 냉장 · 소스/꼬치 프렙', taskEn: 'Walk-in Cooler · Sauce & Skewers', status: 'working' },
+      { id: 'tm-subin',   name: '수빈', nameEn: 'Subin',   roleKo: '홀 스태프', roleEn: 'Hall Staff',   phone: '010-7748-0342', zone: 'break',   taskKo: '오후 16:00 마감 시프트 대기', taskEn: 'Standby for 16:00 Close Shift', status: 'break' },
+    ];
+  }
+
+  let teamMembers = [];
+  let teamCallLogs = [];
+  let teamZoneFilter = 'all'; // 'all' | 'hall' | 'kitchen' | 'tables' | 'prep' | 'break'
+  let teamCallDraft = { targetType: 'all', targetId: 'all', urgent: false };
+  let teamMemberEditingId = null;
+  let teamBroadcastChan = null;
+
+  function loadTeamState() {
+    try {
+      const raw = localStorage.getItem(TEAM_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) teamMembers = parsed;
+      }
+    } catch (e) {}
+    if (!teamMembers.length) teamMembers = defaultTeamMembers();
+
+    try {
+      const rawLogs = localStorage.getItem(CALL_LOG_STORAGE_KEY);
+      if (rawLogs) {
+        const parsedLogs = JSON.parse(rawLogs);
+        if (Array.isArray(parsedLogs)) teamCallLogs = parsedLogs.slice(0, 30);
+      }
+    } catch (e) {}
+  }
+
+  function saveTeamState() {
+    try { localStorage.setItem(TEAM_STORAGE_KEY, JSON.stringify(teamMembers)); } catch (e) {}
+  }
+
+  function saveCallLogs() {
+    try { localStorage.setItem(CALL_LOG_STORAGE_KEY, JSON.stringify(teamCallLogs.slice(0, 30))); } catch (e) {}
+  }
+
+  loadTeamState();
+
+  function getCurrentSenderName() {
+    try {
+      if (typeof authMember !== 'undefined' && authMember && authMember.display_name) return authMember.display_name;
+      if (typeof authSession !== 'undefined' && authSession && authSession.user) {
+        const n = getDisplayNameFromUser(authSession.user);
+        if (n) return n;
+      }
+    } catch (e) {}
+    return isOwner ? (isEn ? 'Manager' : '관리자') : (isEn ? 'Crew' : '팀원');
+  }
+
+  function findCrewMemberByName(name) {
+    if (!name) return null;
+    const clean = String(name).trim().toLowerCase();
+    return teamMembers.find(m =>
+      m.name.toLowerCase() === clean ||
+      (m.nameEn && m.nameEn.toLowerCase() === clean)
+    ) || null;
+  }
+
+  function getZoneMembers(zoneId, activeOnly) {
+    return teamMembers.filter(m => m.zone === zoneId && (!activeOnly || m.status === 'working'));
+  }
+
+  function getUnreadCalls() {
+    return teamCallLogs.filter(c => c.type === 'page' && !c.acked);
+  }
+
+  function playCallChime(urgent) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const now = ctx.currentTime;
+      const notes = urgent ? [880, 880, 1046.5] : [659.25, 783.99];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = urgent ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.16);
+        gain.gain.setValueAtTime(0.001, now + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(urgent ? 0.22 : 0.15, now + i * 0.16 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.16);
+        osc.stop(now + i * 0.16 + 0.15);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 800);
+    } catch (e) {}
+    try {
+      if (navigator.vibrate) navigator.vibrate(urgent ? [200, 90, 200, 90, 280] : [130, 70, 130]);
+    } catch (e) {}
+  }
+
+  function broadcastTeamEvent(eventName, payload) {
+    try {
+      if (teamBroadcastChan) teamBroadcastChan.postMessage({ event: eventName, payload });
+    } catch (e) {}
+    try {
+      if (typeof sbChannel !== 'undefined' && sbChannel && typeof realtimeSubscribed !== 'undefined' && realtimeSubscribed) {
+        sbChannel.send({ type: 'broadcast', event: eventName, payload });
+      }
+    } catch (e) {}
+  }
+
+  function handleIncomingTeamCall(entry) {
+    if (!entry || !entry.id) return;
+    if (teamCallLogs.some(c => c.id === entry.id)) return;
+    teamCallLogs.unshift(entry);
+    teamCallLogs = teamCallLogs.slice(0, 30);
+    saveCallLogs();
+    if (entry.type === 'page') playCallChime(!!entry.urgent);
+    renderLiveCallBanner();
+    renderTeamPanel();
+    syncHomeTeamBar();
+    renderNavAndDock();
+  }
+
+  function handleIncomingTeamAck(data) {
+    if (!data || !data.id) return;
+    const item = teamCallLogs.find(c => c.id === data.id);
+    if (item) {
+      item.acked = true;
+      item.ackedBy = data.ackedBy || '';
+      item.ackedAt = data.ackedAt || Date.now();
+      saveCallLogs();
+      renderLiveCallBanner();
+      renderTeamPanel();
+      syncHomeTeamBar();
+      renderNavAndDock();
+    }
+  }
+
+  function handleIncomingTeamRoster(members) {
+    if (!Array.isArray(members) || members.length === 0) return;
+    teamMembers = members;
+    saveTeamState();
+    renderTeamPanel();
+    renderVirtualStoreBoard();
+    syncHomeTeamBar();
+  }
+
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      teamBroadcastChan = new BroadcastChannel('flaming-kuma-team-comms');
+      teamBroadcastChan.onmessage = (ev) => {
+        const d = ev && ev.data;
+        if (!d) return;
+        if (d.event === 'team_call') handleIncomingTeamCall(d.payload);
+        if (d.event === 'team_ack') handleIncomingTeamAck(d.payload);
+        if (d.event === 'team_roster') handleIncomingTeamRoster(d.payload);
+      };
+    }
+  } catch (e) {}
+
+  function formatCallTime(ts) {
+    const d = new Date(ts || Date.now());
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm}`;
+  }
+
+  function renderLiveCallBanner() {
+    const banner = document.getElementById('liveCallBanner');
+    const topBtn = document.getElementById('topbarCallBtn');
+    const topBadge = document.getElementById('topbarCallBadge');
+    const topLbl = document.getElementById('topbarCallLbl');
+    const unread = getUnreadCalls();
+
+    if (topLbl) topLbl.textContent = isEn ? 'Page' : '호출';
+    if (topBadge) {
+      if (unread.length > 0) {
+        topBadge.textContent = String(unread.length);
+        topBadge.style.display = 'inline-flex';
+      } else {
+        topBadge.style.display = 'none';
+      }
+    }
+    if (topBtn) topBtn.classList.toggle('has-alert', unread.length > 0);
+
+    if (!banner) return;
+    if (unread.length === 0) {
+      banner.classList.remove('show', 'urgent');
+      banner.innerHTML = '';
+      return;
+    }
+
+    const latest = unread[0];
+    const targetTxt = isEn ? (latest.targetLabelEn || latest.targetLabelKo) : latest.targetLabelKo;
+    banner.classList.add('show');
+    banner.classList.toggle('urgent', !!latest.urgent);
+    banner.innerHTML = `
+      <div class="live-call-inner">
+        <div class="live-call-left">
+          <span class="live-call-ico">${latest.urgent ? '🚨' : '🔔'}</span>
+          <div class="live-call-txt">
+            <div class="live-call-meta">
+              ${latest.urgent ? (isEn ? 'URGENT FLOOR CALL' : '긴급 현장 호출') : (isEn ? 'FLOOR PAGE' : '현장 호출')}
+              · ${escHtml(latest.fromName)} → ${escHtml(targetTxt)} · ${formatCallTime(latest.ts)}
+              ${unread.length > 1 ? ` (+${unread.length - 1})` : ''}
+            </div>
+            <div class="live-call-msg">${escHtml(latest.message)}</div>
+          </div>
+        </div>
+        <div class="live-call-actions">
+          <button type="button" class="live-call-ack-btn" onclick="acknowledgeTeamCall('${latest.id}')">✅ ${isEn ? 'On my way!' : '확인 · 가는중!'}</button>
+          <button type="button" class="live-call-view-btn" onclick="openTabById('team')">${isEn ? 'Open' : '보기'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function acknowledgeTeamCall(callId) {
+    const item = teamCallLogs.find(c => c.id === callId);
+    if (!item) return;
+    item.acked = true;
+    item.ackedBy = getCurrentSenderName();
+    item.ackedAt = Date.now();
+    saveCallLogs();
+    broadcastTeamEvent('team_ack', { id: callId, ackedBy: item.ackedBy, ackedAt: item.ackedAt });
+    renderLiveCallBanner();
+    renderTeamPanel();
+    syncHomeTeamBar();
+    renderNavAndDock();
+    showToast(isEn ? '✅ Call acknowledged!' : '✅ 호출을 확인했습니다!');
+  }
+
+  function openTeamCallModal(targetType, targetId, presetUrgent) {
+    teamCallDraft = {
+      targetType: targetType || 'all',
+      targetId: targetId || 'all',
+      urgent: !!presetUrgent,
+    };
+    const modal = document.getElementById('teamCallModal');
+    const titleEl = document.getElementById('teamCallModalTitle');
+    const bodyEl = document.getElementById('teamCallModalBody');
+    if (!modal || !bodyEl) return;
+
+    let targetMember = null;
+    let targetDisplay = isEn ? '📢 All On-Site Crew' : '📢 매장 전체 팀원';
+    if (teamCallDraft.targetType === 'member') {
+      targetMember = teamMembers.find(m => m.id === targetId);
+      if (targetMember) {
+        const zm = getFloorZoneMeta(targetMember.zone);
+        targetDisplay = `${targetMember.name} (${zm.ico} ${isEn ? zm.shortEn : zm.shortKo})`;
+      }
+    } else if (teamCallDraft.targetType === 'zone') {
+      const zm = getFloorZoneMeta(targetId);
+      targetDisplay = `${zm.ico} ${isEn ? zm.ko : zm.ko} ${isEn ? 'Crew' : '전체'}`;
+      if (isEn) targetDisplay = `${zm.ico} ${zm.en} Crew`;
+    }
+
+    titleEl.textContent = isEn ? `🔔 Call / Page · ${targetDisplay}` : `🔔 현장 호출 · ${targetDisplay}`;
+
+    const targetOptions = [
+      `<option value="all::all" ${teamCallDraft.targetType === 'all' ? 'selected' : ''}>📢 ${isEn ? 'All Crew (Storewide)' : '매장 전체 팀원 호출'}</option>`,
+      ...FLOOR_ZONES.slice(0, 4).map(z => {
+        const sel = teamCallDraft.targetType === 'zone' && teamCallDraft.targetId === z.id ? 'selected' : '';
+        return `<option value="zone::${z.id}" ${sel}>${z.ico} ${isEn ? z.en + ' (Zone)' : z.ko + ' (구역 전체)'}</option>`;
+      }),
+      ...teamMembers.map(m => {
+        const zm = getFloorZoneMeta(m.zone);
+        const sel = teamCallDraft.targetType === 'member' && teamCallDraft.targetId === m.id ? 'selected' : '';
+        return `<option value="member::${m.id}" ${sel}>👤 ${escHtml(m.name)} · ${zm.ico} ${isEn ? zm.shortEn : zm.shortKo}</option>`;
+      })
+    ].join('');
+
+    bodyEl.innerHTML = `
+      <div class="sched-field">
+        <label>${isEn ? '1. Target (Crew / Zone / All)' : '1. 호출 대상 (팀원 · 구역 · 전체)'}</label>
+        <select id="teamCallTargetSel" class="sched-input" onchange="onTeamCallTargetChange(this.value)">
+          ${targetOptions}
+        </select>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? '2. Alert Priority' : '2. 호출 강도'}</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" id="callPrioNormal" class="zone-tab-btn hall ${!teamCallDraft.urgent ? 'active' : ''}" onclick="setTeamCallUrgent(false)">
+            <span>🔔 ${isEn ? 'Normal Page' : '일반 호출'}</span>
+          </button>
+          <button type="button" id="callPrioUrgent" class="zone-tab-btn kitchen ${teamCallDraft.urgent ? 'active' : ''}" onclick="setTeamCallUrgent(true)">
+            <span>🚨 ${isEn ? 'Urgent Backup' : '긴급 지원 호출'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sched-field">
+        <label>${isEn ? '3. Quick Floor Message' : '3. 현장 빠른 메시지 (탭해서 입력)'}</label>
+        <input type="text" id="teamCallMsgInput" class="sched-input" placeholder="${isEn ? 'Enter message or tap a preset below...' : '호출 메시지를 입력하거나 아래 버튼을 탭하세요...'}" />
+        <div class="call-preset-grid">
+          ${CALL_PRESETS.map(p => {
+            const txt = isEn ? p.en : p.ko;
+            return `<button type="button" class="call-preset-btn" onclick="document.getElementById('teamCallMsgInput').value='${txt.replace(/'/g, "\\'")}'">${txt}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div id="teamCallDirectWrap">
+        ${targetMember ? renderDirectCallSmsButtons(targetMember) : ''}
+      </div>
+
+      <div class="inv-modal-actions" style="margin-top:14px;">
+        <button type="button" class="inv-modal-btn" onclick="closeTeamCallModal()">${isEn ? 'Cancel' : '취소'}</button>
+        <button type="button" class="inv-modal-btn danger" onclick="sendTeamPage()">🔔 ${isEn ? 'Send Call Alert' : '호출 알림 보내기'}</button>
+      </div>
+    `;
+    modal.classList.add('open');
+  }
+
+  function renderDirectCallSmsButtons(member) {
+    if (!member) return '';
+    const phoneTxt = member.phone ? escHtml(member.phone) : (isEn ? 'No phone saved' : '번호 미등록');
+    return `
+      <div class="sched-field" style="margin-top:8px;">
+        <label>${isEn ? `Direct Phone / Text (${phoneTxt})` : `직접 전화 · 문자 연결 (${phoneTxt})`}</label>
+        <div class="call-direct-row">
+          <button type="button" class="crew-act-btn call" onclick="triggerDirectPhone('${member.id}')">📞 ${isEn ? 'Call Phone' : '바로 전화걸기'}</button>
+          <button type="button" class="crew-act-btn sms" onclick="triggerDirectSms('${member.id}', document.getElementById('teamCallMsgInput')?.value || '')">💬 ${isEn ? 'Send SMS' : '문자 보내기'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function onTeamCallTargetChange(val) {
+    const [tType, tId] = String(val || 'all::all').split('::');
+    teamCallDraft.targetType = tType || 'all';
+    teamCallDraft.targetId = tId || 'all';
+    const wrap = document.getElementById('teamCallDirectWrap');
+    if (wrap) {
+      const m = tType === 'member' ? teamMembers.find(x => x.id === tId) : null;
+      wrap.innerHTML = m ? renderDirectCallSmsButtons(m) : '';
+    }
+  }
+
+  function setTeamCallUrgent(flag) {
+    teamCallDraft.urgent = !!flag;
+    const nBtn = document.getElementById('callPrioNormal');
+    const uBtn = document.getElementById('callPrioUrgent');
+    if (nBtn) nBtn.classList.toggle('active', !teamCallDraft.urgent);
+    if (uBtn) uBtn.classList.toggle('active', teamCallDraft.urgent);
+  }
+
+  function closeTeamCallModal() {
+    const modal = document.getElementById('teamCallModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function sendTeamPage(quickOpts) {
+    const tType = quickOpts ? quickOpts.targetType : teamCallDraft.targetType;
+    const tId = quickOpts ? quickOpts.targetId : teamCallDraft.targetId;
+    const urgent = quickOpts ? !!quickOpts.urgent : !!teamCallDraft.urgent;
+    let msg = quickOpts ? quickOpts.message : ((document.getElementById('teamCallMsgInput')?.value || '').trim());
+
+    let targetLabelKo = '매장 전체';
+    let targetLabelEn = 'All Crew';
+    if (tType === 'member') {
+      const m = teamMembers.find(x => x.id === tId);
+      if (m) {
+        const zm = getFloorZoneMeta(m.zone);
+        targetLabelKo = `${m.name} (${zm.shortKo})`;
+        targetLabelEn = `${m.nameEn || m.name} (${zm.shortEn})`;
+      }
+    } else if (tType === 'zone') {
+      const zm = getFloorZoneMeta(tId);
+      targetLabelKo = `${zm.ico} ${zm.ko}`;
+      targetLabelEn = `${zm.ico} ${zm.en}`;
+    }
+
+    if (!msg) {
+      msg = urgent
+        ? (isEn ? '🚨 Urgent floor backup needed right now!' : '🚨 지금 바로 현장 지원 부탁드립니다!')
+        : (isEn ? '🔔 Please check in on the floor!' : '🔔 현장 호출! 확인 부탁드립니다.');
+    }
+
+    const entry = {
+      id: 'call-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      type: 'page',
+      urgent,
+      fromName: getCurrentSenderName(),
+      targetType: tType,
+      targetId: tId,
+      targetLabelKo,
+      targetLabelEn,
+      message: msg,
+      ts: Date.now(),
+      acked: false,
+      ackedBy: '',
+      ackedAt: null,
+    };
+
+    teamCallLogs.unshift(entry);
+    teamCallLogs = teamCallLogs.slice(0, 30);
+    saveCallLogs();
+    playCallChime(urgent);
+    broadcastTeamEvent('team_call', entry);
+    if (!quickOpts) closeTeamCallModal();
+    renderLiveCallBanner();
+    renderTeamPanel();
+    syncHomeTeamBar();
+    renderNavAndDock();
+    showToast(isEn ? `🔔 Alert sent to ${targetLabelEn}` : `🔔 ${targetLabelKo}에게 호출을 보냈습니다!`);
+  }
+
+  function triggerDirectPhone(memberId) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const cleanPhone = String(m.phone || '').replace(/[^0-9+*#]/g, '');
+    if (!cleanPhone) {
+      showToast(isEn ? 'No phone number set — edit crew profile to add one' : '전화번호가 없습니다. 팀원 수정에서 번호를 등록해 주세요');
+      openTeamMemberModal(m.id);
+      return;
+    }
+    const zm = getFloorZoneMeta(m.zone);
+    const entry = {
+      id: 'tel-' + Date.now(),
+      type: 'call',
+      urgent: false,
+      fromName: getCurrentSenderName(),
+      targetType: 'member',
+      targetId: m.id,
+      targetLabelKo: `${m.name} (${zm.shortKo})`,
+      targetLabelEn: `${m.nameEn || m.name} (${zm.shortEn})`,
+      message: isEn ? `📞 Phone call placed (${m.phone})` : `📞 전화 발신 (${m.phone})`,
+      ts: Date.now(),
+      acked: true,
+      ackedBy: '',
+      ackedAt: Date.now(),
+    };
+    teamCallLogs.unshift(entry);
+    teamCallLogs = teamCallLogs.slice(0, 30);
+    saveCallLogs();
+    renderTeamPanel();
+    showToast(isEn ? `📞 Calling ${m.name} (${m.phone})...` : `📞 ${m.name}에게 전화 연결 중 (${m.phone})`);
+    try { window.location.href = 'tel:' + cleanPhone; } catch (e) {}
+  }
+
+  function triggerDirectSms(memberId, presetMsg) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const cleanPhone = String(m.phone || '').replace(/[^0-9+*#]/g, '');
+    if (!cleanPhone) {
+      showToast(isEn ? 'No phone number set — edit crew profile to add one' : '전화번호가 없습니다. 팀원 수정에서 번호를 등록해 주세요');
+      openTeamMemberModal(m.id);
+      return;
+    }
+    const zm = getFloorZoneMeta(m.zone);
+    const bodyText = (presetMsg || '').trim() || (isEn
+      ? `[Flaming Kuma #342] Hi ${m.nameEn || m.name} (${zm.shortEn}), please check in on the floor!`
+      : `[Flaming Kuma #342] ${m.name}님(${zm.shortKo}), 현장 확인 부탁드려요!`);
+    const entry = {
+      id: 'sms-' + Date.now(),
+      type: 'sms',
+      urgent: false,
+      fromName: getCurrentSenderName(),
+      targetType: 'member',
+      targetId: m.id,
+      targetLabelKo: `${m.name} (${zm.shortKo})`,
+      targetLabelEn: `${m.nameEn || m.name} (${zm.shortEn})`,
+      message: isEn ? `💬 Text opened: "${bodyText}"` : `💬 문자 발신: "${bodyText}"`,
+      ts: Date.now(),
+      acked: true,
+      ackedBy: '',
+      ackedAt: Date.now(),
+    };
+    teamCallLogs.unshift(entry);
+    teamCallLogs = teamCallLogs.slice(0, 30);
+    saveCallLogs();
+    renderTeamPanel();
+    showToast(isEn ? `💬 Opening SMS to ${m.name}...` : `💬 ${m.name}에게 문자 앱 연결 중...`);
+    const sep = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') ? '&' : '?';
+    try { window.location.href = `sms:${cleanPhone}${sep}body=${encodeURIComponent(bodyText)}`; } catch (e) {}
+  }
+
+  function quickAssignMemberZone(memberId, newZone) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    m.zone = newZone;
+    if (newZone === 'break') {
+      m.status = 'break';
+    } else if (m.status !== 'working') {
+      m.status = 'working';
+    }
+    saveTeamState();
+    broadcastTeamEvent('team_roster', teamMembers);
+    renderTeamPanel();
+    renderVirtualStoreBoard();
+    syncHomeTeamBar();
+    renderSchedulePanel();
+    const zm = getFloorZoneMeta(newZone);
+    showToast(isEn
+      ? `📍 ${m.nameEn || m.name} assigned to ${zm.ico} ${zm.en}`
+      : `📍 ${m.name}님이 ${zm.ico} ${zm.ko} 구역에 배정되었습니다`);
+  }
+
+  function cycleMemberDutyStatus(memberId) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const order = ['working', 'break', 'off'];
+    const cur = m.status || 'working';
+    m.status = order[(order.indexOf(cur) + 1) % order.length];
+    if (m.status === 'break' && m.zone !== 'break') {
+      // keep zone remembered, or show break indicator
+    }
+    saveTeamState();
+    broadcastTeamEvent('team_roster', teamMembers);
+    renderTeamPanel();
+    renderVirtualStoreBoard();
+    syncHomeTeamBar();
+  }
+
+  function setTeamZoneFilter(z) {
+    teamZoneFilter = z || 'all';
+    renderTeamPanel();
+  }
+
+  function openTeamZoneView(z) {
+    teamZoneFilter = z || 'all';
+    openTabById('team');
+  }
+
+  function openTeamMemberModal(memberId, presetZone) {
+    teamMemberEditingId = memberId || null;
+    const existing = memberId ? teamMembers.find(m => m.id === memberId) : null;
+    const modal = document.getElementById('teamMemberModal');
+    const titleEl = document.getElementById('teamMemberModalTitle');
+    const bodyEl = document.getElementById('teamMemberModalBody');
+    if (!modal || !bodyEl) return;
+
+    titleEl.textContent = existing
+      ? (isEn ? `✏️ Edit Crew & Zone · ${existing.name}` : `✏️ 팀원 구역 배정 · 정보 수정`)
+      : (isEn ? '➕ Add Crew Member' : '➕ 새 팀원 등록 · 구역 배정');
+
+    const initName = existing ? existing.name : '';
+    const initRole = existing ? (isEn ? (existing.roleEn || existing.roleKo) : existing.roleKo) : '';
+    const initPhone = existing ? (existing.phone || '') : '';
+    const initZone = existing ? existing.zone : (presetZone || 'hall');
+    const initTask = existing ? (isEn ? (existing.taskEn || existing.taskKo) : existing.taskKo) : '';
+    const initStatus = existing ? (existing.status || 'working') : 'working';
+
+    bodyEl.innerHTML = `
+      <div class="sched-field">
+        <label>${isEn ? '1. Crew Name' : '1. 팀원 이름'}</label>
+        <input type="text" id="tmFormName" class="sched-input" placeholder="${isEn ? 'e.g. Minjun' : '예: 민준'}" value="${escHtml(initName)}" />
+      </div>
+      <div class="sched-field">
+        <label>${isEn ? '2. Role / Position' : '2. 직책 · 담당 역할'}</label>
+        <input type="text" id="tmFormRole" class="sched-input" placeholder="${isEn ? 'e.g. Kitchen Lead / Hall Bar' : '예: 주방 리드 / 홀 음료바'}" value="${escHtml(initRole)}" />
+      </div>
+      <div class="sched-field">
+        <label>${isEn ? '3. Phone Number (for Call / SMS)' : '3. 연락처 (전화 · 문자 연결용)'}</label>
+        <input type="tel" id="tmFormPhone" class="sched-input" placeholder="010-0000-0000" value="${escHtml(initPhone)}" />
+      </div>
+      <div class="sched-field">
+        <label>${isEn ? '4. Assigned Floor Zone' : '4. 배정 근무 구역'}</label>
+        <select id="tmFormZone" class="sched-input">
+          ${FLOOR_ZONES.map(z => `<option value="${z.id}" ${z.id === initZone ? 'selected' : ''}>${z.ico} ${isEn ? z.en : z.ko}</option>`).join('')}
+        </select>
+      </div>
+      <div class="sched-field">
+        <label>${isEn ? '5. Specific Station / Task' : '5. 세부 담당 업무'}</label>
+        <input type="text" id="tmFormTask" class="sched-input" placeholder="${isEn ? 'e.g. Fryer #1 Corndog / Boba Bar' : '예: Fryer #1 콘도그 / 보바·픽업바'}" value="${escHtml(initTask)}" />
+      </div>
+      <div class="sched-field">
+        <label>${isEn ? '6. Current Duty Status' : '6. 현재 근무 상태'}</label>
+        <select id="tmFormStatus" class="sched-input">
+          <option value="working" ${initStatus === 'working' ? 'selected' : ''}>🟢 ${isEn ? 'On Duty (Working)' : '근무중'}</option>
+          <option value="break" ${initStatus === 'break' ? 'selected' : ''}>☕ ${isEn ? 'On Break / Standby' : '휴식 · 대기'}</option>
+          <option value="off" ${initStatus === 'off' ? 'selected' : ''}>⚪ ${isEn ? 'Off Duty' : '퇴근 · 오프'}</option>
+        </select>
+      </div>
+      <div class="inv-modal-actions" style="margin-top:14px;">
+        <button type="button" class="inv-modal-btn" onclick="closeTeamMemberModal()">${isEn ? 'Cancel' : '취소'}</button>
+        <button type="button" class="inv-modal-btn danger" onclick="saveTeamMemberModal()">${isEn ? 'Save' : '저장하기'}</button>
+      </div>
+      ${existing ? `
+        <div style="margin-top:10px;text-align:center;">
+          <button type="button" class="sched-icon-btn del" onclick="deleteTeamMember('${existing.id}')">🗑️ ${isEn ? 'Remove Crew Member' : '이 팀원 삭제'}</button>
+        </div>
+      ` : ''}
+    `;
+    modal.classList.add('open');
+  }
+
+  function closeTeamMemberModal() {
+    const modal = document.getElementById('teamMemberModal');
+    if (modal) modal.classList.remove('open');
+    teamMemberEditingId = null;
+  }
+
+  function saveTeamMemberModal() {
+    const name = (document.getElementById('tmFormName')?.value || '').trim();
+    const role = (document.getElementById('tmFormRole')?.value || '').trim() || (isEn ? 'Crew' : '스태프');
+    const phone = (document.getElementById('tmFormPhone')?.value || '').trim();
+    const zone = document.getElementById('tmFormZone')?.value || 'hall';
+    const task = (document.getElementById('tmFormTask')?.value || '').trim() || (isEn ? getFloorZoneMeta(zone).en : getFloorZoneMeta(zone).ko);
+    const status = document.getElementById('tmFormStatus')?.value || 'working';
+
+    if (!name) {
+      showToast(isEn ? 'Please enter a name' : '팀원 이름을 입력해 주세요');
+      document.getElementById('tmFormName')?.focus();
+      return;
+    }
+
+    if (teamMemberEditingId) {
+      const target = teamMembers.find(m => m.id === teamMemberEditingId);
+      if (target) {
+        target.name = name;
+        target.roleKo = role;
+        target.roleEn = role;
+        target.phone = phone;
+        target.zone = zone;
+        target.taskKo = task;
+        target.taskEn = task;
+        target.status = status;
+      }
+    } else {
+      teamMembers.push({
+        id: 'tm-' + Date.now(),
+        name,
+        nameEn: name,
+        roleKo: role,
+        roleEn: role,
+        phone,
+        zone,
+        taskKo: task,
+        taskEn: task,
+        status,
+      });
+    }
+
+    saveTeamState();
+    broadcastTeamEvent('team_roster', teamMembers);
+    closeTeamMemberModal();
+    renderTeamPanel();
+    renderVirtualStoreBoard();
+    syncHomeTeamBar();
+    renderSchedulePanel();
+    showToast(isEn ? '✅ Crew assignment saved!' : '✅ 팀원 구역 배정 및 정보가 저장되었습니다!');
+  }
+
+  function deleteTeamMember(memberId) {
+    teamMembers = teamMembers.filter(m => m.id !== memberId);
+    saveTeamState();
+    broadcastTeamEvent('team_roster', teamMembers);
+    closeTeamMemberModal();
+    renderTeamPanel();
+    renderVirtualStoreBoard();
+    syncHomeTeamBar();
+    showToast(isEn ? '🗑️ Crew member removed' : '🗑️ 팀원이 삭제되었습니다');
+  }
+
+  function clearCallLogs() {
+    teamCallLogs = [];
+    saveCallLogs();
+    renderLiveCallBanner();
+    renderTeamPanel();
+    syncHomeTeamBar();
+    renderNavAndDock();
+    showToast(isEn ? 'Call log cleared' : '호출 기록을 비웠습니다');
+  }
+
+  function renderQuadCrewStrip(zoneId) {
+    const members = getZoneMembers(zoneId, false);
+    const workingFirst = [...members].sort((a, b) => (a.status === 'working' ? 0 : 1) - (b.status === 'working' ? 0 : 1));
+    const chips = workingFirst.map(m => {
+      const stCls = m.status === 'break' ? 'st-break' : (m.status === 'off' ? 'st-off' : '');
+      const dispName = isEn ? (m.nameEn || m.name) : m.name;
+      return `
+        <button type="button" class="quad-crew-chip ${stCls}" onclick="openTeamCallModal('member','${m.id}')" title="${escHtml(isEn ? (m.taskEn || m.taskKo) : m.taskKo)}">
+          <span class="crew-dot"></span>
+          <span>${escHtml(dispName)}</span>
+          <span class="crew-bell">🔔</span>
+        </button>
+      `;
+    }).join('');
+    return `
+      <div class="quad-crew-strip">
+        <span class="quad-crew-label">${isEn ? 'CREW' : '배정'}</span>
+        ${chips || `<button type="button" class="quad-crew-add-btn" onclick="openTeamMemberModal(null,'${zoneId}')">+ ${isEn ? 'Assign' : '팀원 배정'}</button>`}
+        <button type="button" class="quad-zone-call-mini" onclick="openTeamCallModal('zone','${zoneId}')" title="${isEn ? 'Page this zone' : '이 구역 호출'}">🔔</button>
+      </div>
+    `;
+  }
+
+  function syncHomeTeamBar() {
+    const bar = document.getElementById('homeTeamBar');
+    if (!bar) return;
+    const workingCnt = teamMembers.filter(m => m.status === 'working').length;
+    const unreadCnt = getUnreadCalls().length;
+    const zones4 = FLOOR_ZONES.slice(0, 4);
+
+    bar.innerHTML = `
+      <div class="home-team-top">
+        <div class="home-team-left">
+          <span class="home-team-ico">📢</span>
+          <div>
+            <div class="home-team-title">${isEn ? 'Floor Crew · Zone & Call' : '현장 팀원 · 구역 배정 & 호출'}</div>
+            <div class="home-team-sub">
+              ${isEn
+                ? `🟢 ${workingCnt} Working / ${teamMembers.length} Crew${unreadCnt > 0 ? ` · 🔔 ${unreadCnt} Active Alert` : ' · Tap zone or call'}`
+                : `🟢 근무중 ${workingCnt}명 / 전체 ${teamMembers.length}명${unreadCnt > 0 ? ` · 🔔 미확인 호출 ${unreadCnt}건` : ' · 구역별 배치 확인 및 원터치 호출'}`}
+            </div>
+          </div>
+        </div>
+        <div class="home-team-btns">
+          <button type="button" class="home-team-call-cta" onclick="openTeamCallModal('all','all',false)">🔔 ${isEn ? 'Call' : '호출하기'}</button>
+          <button type="button" class="home-team-open-cta" onclick="openTabById('team')">${isEn ? 'Zones ›' : '팀·구역 ›'}</button>
+        </div>
+      </div>
+      <div class="home-team-zones-row">
+        ${zones4.map(z => {
+          const zCrew = getZoneMembers(z.id, true);
+          const namesTxt = zCrew.length > 0
+            ? zCrew.map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ')
+            : (isEn ? 'Unassigned' : '배정 없음');
+          return `
+            <button type="button" class="home-team-zone-pill" onclick="openTeamZoneView('${z.id}')">
+              <div class="zt-head">
+                <span>${z.ico} ${isEn ? z.shortEn : z.shortKo}</span>
+                <span>${zCrew.length}${isEn ? '' : '명'}</span>
+              </div>
+              <div class="zt-names">${escHtml(namesTxt)}</div>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderTeamPanel() {
+    const bodyEl = document.getElementById('teamPanelBody');
+    if (!bodyEl) return;
+
+    const titleEl = document.getElementById('teamHeaderTitle');
+    const subEl = document.getElementById('teamHeaderSub');
+    const backEl = document.getElementById('teamBackBtn');
+    if (titleEl) titleEl.textContent = isEn ? '📢 On-Site Crew · Zones & Call' : '📢 현장 팀원 · 구역 배정 & 호출';
+    if (subEl) subEl.textContent = isEn
+      ? 'See who is assigned to each store zone, reassign positions, and call/text/page instantly'
+      : '각 팀원의 배정 구역과 업무를 한눈에 보고 원터치 호출·전화·문자 및 구역 배정을 관리하세요';
+    if (backEl) backEl.textContent = isEn ? '← Store Board' : '← 가게현황판';
+
+    const zones4 = FLOOR_ZONES.slice(0, 4);
+    const filteredCrew = teamZoneFilter === 'all'
+      ? teamMembers
+      : teamMembers.filter(m => m.zone === teamZoneFilter);
+
+    const statusBadge = (st) => {
+      if (st === 'working') return { cls: 'working', txt: isEn ? '🟢 Working' : '🟢 근무중' };
+      if (st === 'break') return { cls: 'break', txt: isEn ? '☕ Break' : '☕ 휴식·대기' };
+      return { cls: 'off', txt: isEn ? '⚪ Off' : '⚪ 오프' };
+    };
+
+    bodyEl.innerHTML = `
+      <!-- 1) ONE-TAP FLOOR BROADCAST BAR -->
+      <div class="team-broadcast-bar">
+        <button type="button" class="team-quick-btn urgent" onclick="openTeamCallModal('all','all',true)">
+          <span>🚨 ${isEn ? 'Urgent All-Call' : '전체 긴급 호출'}</span>
+          <span class="tq-sub">${isEn ? 'Alert every floor crew' : '매장 전체 팀원 즉시 알림'}</span>
+        </button>
+        <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','kitchen',false)">
+          <span>🔥 ${isEn ? 'Page Kitchen' : '주방 구역 호출'}</span>
+          <span class="tq-sub">${getZoneMembers('kitchen', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
+        </button>
+        <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','hall',false)">
+          <span>🏪 ${isEn ? 'Page Hall · Bar' : '홀·음료바 호출'}</span>
+          <span class="tq-sub">${getZoneMembers('hall', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
+        </button>
+        <button type="button" class="team-quick-btn" onclick="openTeamCallModal('all','all',false)">
+          <span>🔔 ${isEn ? 'Custom Page' : '메시지 호출'}</span>
+          <span class="tq-sub">${isEn ? 'Pick crew / preset' : '대상 · 메시지 직접 선택'}</span>
+        </button>
+      </div>
+
+      <!-- 2) 4-ZONE LIVE ASSIGNMENT BOARD -->
+      <div class="crew-section-head">
+        <span class="crew-section-title">🗺️ ${isEn ? '4-Zone Live Crew Assignment' : '구역별 팀원 배치 현황 (탭해서 필터)'}</span>
+        ${teamZoneFilter !== 'all' ? `<button type="button" class="table-clear-btn" onclick="setTeamZoneFilter('all')">${isEn ? 'Show All Zones' : '전체 구역 보기'}</button>` : ''}
+      </div>
+      <div class="team-zone-map">
+        ${zones4.map(z => {
+          const zCrew = getZoneMembers(z.id, false);
+          const activeCnt = zCrew.filter(m => m.status === 'working').length;
+          return `
+            <div class="team-zone-box zone-${z.id} ${teamZoneFilter === z.id ? 'active' : ''}" onclick="setTeamZoneFilter('${teamZoneFilter === z.id ? 'all' : z.id}')">
+              <div class="tz-head">
+                <span class="tz-title">${z.ico} ${isEn ? z.shortEn : z.shortKo}</span>
+                <span class="tz-cnt">${isEn ? `${activeCnt} on` : `${activeCnt}명 근무`}</span>
+              </div>
+              <div class="tz-crew-list">
+                ${zCrew.length > 0 ? zCrew.map(m => `
+                  <span class="quad-crew-chip ${m.status === 'break' ? 'st-break' : (m.status === 'off' ? 'st-off' : '')}" onclick="event.stopPropagation();openTeamCallModal('member','${m.id}')">
+                    <span class="crew-dot"></span>
+                    <span>${escHtml(isEn ? (m.nameEn || m.name) : m.name)}</span>
+                  </span>
+                `).join('') : `<span class="tz-empty">${isEn ? 'No crew assigned' : '배정된 팀원 없음'}</span>`}
+              </div>
+              <div class="tz-foot">
+                <button type="button" class="quad-crew-add-btn" onclick="event.stopPropagation();openTeamMemberModal(null,'${z.id}')">+ ${isEn ? 'Add' : '배정'}</button>
+                <button type="button" class="tz-call-btn" onclick="event.stopPropagation();openTeamCallModal('zone','${z.id}')">🔔 ${isEn ? 'Page Zone' : '구역 호출'}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- 3) CREW DIRECTORY: ZONE REASSIGN + PAGE / CALL / SMS -->
+      <div class="crew-section-head">
+        <span class="crew-section-title">👥 ${isEn ? `Team Directory (${filteredCrew.length})` : `팀원별 배정 구역 · 바로 연락 (${filteredCrew.length}명)`}</span>
+        <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, '${teamZoneFilter === 'all' ? 'hall' : teamZoneFilter}')">+ ${isEn ? 'Add Crew' : '팀원 추가'}</button>
+      </div>
+
+      <div class="crew-grid">
+        ${filteredCrew.length === 0 ? `
+          <div class="inv-empty-state">${isEn ? 'No crew assigned to this zone yet.' : '이 구역에 배정된 팀원이 없습니다. "+ 팀원 추가" 또는 다른 팀원의 구역을 변경해 배정하세요.'}</div>
+        ` : filteredCrew.map(m => {
+          const zm = getFloorZoneMeta(m.zone);
+          const sb = statusBadge(m.status);
+          const dispName = isEn ? (m.nameEn || m.name) : m.name;
+          const dispRole = isEn ? (m.roleEn || m.roleKo) : m.roleKo;
+          const dispTask = isEn ? (m.taskEn || m.taskKo) : m.taskKo;
+          return `
+            <div class="crew-card zone-${m.zone}">
+              <div class="crew-card-top">
+                <div class="crew-id-wrap">
+                  <div class="crew-avatar">
+                    ${escHtml(dispName.slice(0, 1))}
+                    <span class="crew-status-dot ${m.status}"></span>
+                  </div>
+                  <div>
+                    <div class="crew-name-row">
+                      <span class="crew-name">${escHtml(dispName)}</span>
+                      <span class="crew-role-pill">${escHtml(dispRole)}</span>
+                    </div>
+                    <div class="crew-phone-txt">📱 ${m.phone ? escHtml(m.phone) : (isEn ? 'No phone' : '번호 미등록')}</div>
+                  </div>
+                </div>
+                <button type="button" class="crew-status-btn ${sb.cls}" onclick="cycleMemberDutyStatus('${m.id}')" title="${isEn ? 'Tap to toggle status' : '탭해서 근무상태 전환'}">${sb.txt}</button>
+              </div>
+
+              <div class="crew-zone-row">
+                <div class="crew-zone-info">
+                  <div class="crew-zone-badge">${zm.ico} ${isEn ? zm.en : zm.ko}</div>
+                  <div class="crew-task-txt">📌 ${escHtml(dispTask)}</div>
+                </div>
+                <select class="crew-zone-select" aria-label="${isEn ? 'Change zone' : '배정 구역 변경'}" onchange="quickAssignMemberZone('${m.id}', this.value)">
+                  ${FLOOR_ZONES.map(z => `<option value="${z.id}" ${z.id === m.zone ? 'selected' : ''}>${z.ico} ${isEn ? z.shortEn : z.shortKo}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="crew-actions">
+                <button type="button" class="crew-act-btn page" onclick="openTeamCallModal('member','${m.id}')">🔔 ${isEn ? 'Page' : '호출'}</button>
+                <button type="button" class="crew-act-btn call" onclick="triggerDirectPhone('${m.id}')">📞 ${isEn ? 'Call' : '전화'}</button>
+                <button type="button" class="crew-act-btn sms" onclick="triggerDirectSms('${m.id}')">💬 ${isEn ? 'Text' : '문자'}</button>
+                <button type="button" class="crew-act-btn edit" onclick="openTeamMemberModal('${m.id}')" title="${isEn ? 'Edit member' : '정보·구역 수정'}">✏️</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <!-- 4) RECENT FLOOR CALL / TEXT / PAGE LOG -->
+      <div class="call-log-card">
+        <div class="call-log-head">
+          <h3>📻 ${isEn ? 'Live Call & Page Log' : '실시간 현장 호출 · 연락 기록'}</h3>
+          ${teamCallLogs.length > 0 ? `<button type="button" class="table-clear-btn" onclick="clearCallLogs()">${isEn ? 'Clear' : '기록 비우기'}</button>` : ''}
+        </div>
+        ${teamCallLogs.length === 0 ? `
+          <div class="honest-empty" style="margin:0;">
+            ${isEn ? 'No calls or pages yet. Tap 🔔 Page, 📞 Call, or 💬 Text on any crew member or zone.' : '아직 호출·연락 기록이 없습니다. 위 팀원이나 구역의 🔔 호출 · 📞 전화 · 💬 문자 버튼을 눌러 바로 연락해 보세요.'}
+          </div>
+        ` : teamCallLogs.slice(0, 12).map(c => {
+          const tLabel = isEn ? (c.targetLabelEn || c.targetLabelKo) : c.targetLabelKo;
+          const tagCls = c.type === 'call' ? 'call' : (c.type === 'sms' ? 'sms' : (c.urgent ? 'urgent' : ''));
+          const tagTxt = c.type === 'call'
+            ? (isEn ? '📞 CALL' : '📞 전화')
+            : (c.type === 'sms' ? (isEn ? '💬 SMS' : '💬 문자') : (c.urgent ? (isEn ? '🚨 URGENT' : '🚨 긴급호출') : (isEn ? '🔔 PAGE' : '🔔 호출')));
+          return `
+            <div class="call-log-item ${c.type === 'page' && !c.acked ? 'unread' : ''}">
+              <div style="min-width:0;flex:1;">
+                <div class="call-log-meta">
+                  <span class="call-log-tag ${tagCls}">${tagTxt}</span>
+                  <span>${escHtml(c.fromName)} → ${escHtml(tLabel)}</span>
+                  <span>· ${formatCallTime(c.ts)}</span>
+                </div>
+                <div class="call-log-msg">${escHtml(c.message)}</div>
+              </div>
+              ${c.type === 'page' ? (
+                c.acked
+                  ? `<span class="call-log-ack done">✓ ${isEn ? 'Acked' : '확인됨'}</span>`
+                  : `<button type="button" class="call-log-ack" onclick="acknowledgeTeamCall('${c.id}')">✅ ${isEn ? 'Ack' : '확인'}</button>`
+              ) : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
     `;
   }
 
@@ -4099,6 +5654,7 @@
           <span class="quad-status ${hallStatusCls}">${hallStatusTxt}</span>
         </div>
         <div class="hall-boxwood-strip" aria-hidden="true"></div>
+        ${renderQuadCrewStrip('hall')}
         <div class="quad-body">
           <button type="button" class="zone-row-btn ${floorState.hall.kiosk === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleHallStation('kiosk')">
             <div class="zone-row-left">
@@ -4139,6 +5695,7 @@
           </div>
           <span class="quad-status ${kitchenStatusCls}">${kitchenStatusTxt}</span>
         </div>
+        ${renderQuadCrewStrip('kitchen')}
         <div class="quad-body">
           <button type="button" class="zone-row-btn ${f1m.cls}" onclick="cycleKitchenStation('fryer1')">
             <div class="zone-row-left">
@@ -4179,6 +5736,7 @@
           </div>
           <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
         </div>
+        ${renderQuadCrewStrip('tables')}
         <div class="quad-body">
           <div class="table-floor-grid">
             ${tableDefs.map(t => {
@@ -4217,6 +5775,7 @@
           </div>
           <span class="quad-status ${prepStatusCls}">${prepStatusTxt}</span>
         </div>
+        ${renderQuadCrewStrip('prep')}
         <div class="quad-body">
           <div class="prep-stock-strip ${allPrep.low > 0 ? 'has-low' : ''}">
             <div class="prep-stock-top">
@@ -4254,6 +5813,8 @@
         </div>
       </article>
     `;
+    syncHomeTeamBar();
+    renderLiveCallBanner();
   }
 
   function renderNavAndDock() {
@@ -4262,11 +5823,14 @@
 
     const stats = getInvStats('all');
     const prepStats = getPrepStats('all');
+    const unreadCallCnt = getUnreadCalls().length;
     const nav = document.getElementById('bottomNav');
     nav.innerHTML = tabs.map(t => {
       const badgeVal = t.id === 'orders'
         ? (stats.low > 0 ? stats.low : null)
-        : (t.id === 'prep' ? (prepStats.low > 0 ? prepStats.low : null) : null);
+        : (t.id === 'prep'
+          ? (prepStats.low > 0 ? prepStats.low : null)
+          : (t.id === 'team' ? (unreadCallCnt > 0 ? unreadCallCnt : null) : null));
       return `
         <button class="nav-item ${t.id === activeTabId ? 'active' : ''}" id="nav-${t.id}" onclick="openTabById('${t.id}')">
           <span class="nav-ico">${t.ico}${badgeVal ? `<span class="nav-badge">${badgeVal}</span>` : ''}</span>
@@ -4279,13 +5843,13 @@
     const dock = document.getElementById('quickDock');
     if (isOwner) {
       dock.innerHTML = `
-        <button type="button" class="keycap primary" onclick="openPrepZone('all')"><span>🥣 ${isEn ? 'Prep List' : '주방·홀 프렙'}</span></button>
-        <button type="button" class="keycap" onclick="openInventoryZone('all')"><span>📦 ${isEn ? 'Inventory' : '주방·홀 재고'}</span></button>
+        <button type="button" class="keycap primary" onclick="openTabById('team')"><span>📢 ${isEn ? 'Team · Call' : '팀원 · 호출'}</span></button>
+        <button type="button" class="keycap" onclick="openPrepZone('all')"><span>🥣 ${isEn ? 'Prep List' : '주방·홀 프렙'}</span></button>
         <button type="button" class="keycap accent" onclick="openTabById('mvp')"><span>🏆 ${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
       `;
     } else {
       dock.innerHTML = `
-        <button type="button" class="keycap primary" onclick="openPrepZone('all')"><span>🥣 ${isEn ? 'Prep Check' : '프렙 체크'}</span></button>
+        <button type="button" class="keycap primary" onclick="openTabById('team')"><span>📢 ${isEn ? 'Team · Call' : '팀원 · 호출'}</span></button>
         <button type="button" class="keycap ${clockInDone ? 'done' : 'accent'}" id="clockInDockBtn" onclick="claimDailyQuest('clockin')"><span>${clockInDone ? (isEn ? '✅ Clocked In' : '✅ 오늘 출근 완료') : (isEn ? '✅ Clock In (+5P)' : '✅ 출근 체크 (+5P)')}</span></button>
         <button type="button" class="keycap" onclick="openTabById('mvp')"><span>🏆 ${isEn ? 'MVP · Shop' : 'MVP · 상점'}</span></button>
       `;
@@ -4335,6 +5899,7 @@
     if (!document.getElementById('panel-' + resolvedId)) return;
     activeTabId = resolvedId;
     renderNavAndDock();
+    if (resolvedId === 'team') renderTeamPanel();
     if (resolvedId === 'orders') renderInventory();
     if (resolvedId === 'prep') renderPrepPanel();
     if (resolvedId === 'schedule') renderSchedulePanel();
@@ -4359,6 +5924,7 @@
     renderInventory();
     renderPrepPanel();
     renderSchedulePanel();
+    renderTeamPanel();
     renderProgressUI();
     syncHomeInventoryBadges();
     renderNavAndDock();
@@ -4376,6 +5942,7 @@
     renderProgressUI();
     renderPrepPanel();
     renderSchedulePanel();
+    renderTeamPanel();
     renderNavAndDock();
     syncHomeInventoryBadges();
     showToast(isOwner ? (isEn ? 'Owner Mode' : '오너 모드') : (isEn ? 'Staff Mode' : '스태프 모드'));
@@ -5112,6 +6679,15 @@
           { event: '*', schema: 'public', table: 'store_progress', filter: `store_id=eq.${STORE_ID}` },
           handleRemoteProgressPayload
         )
+        .on('broadcast', { event: 'team_call' }, (msg) => {
+          if (msg && msg.payload) handleIncomingTeamCall(msg.payload);
+        })
+        .on('broadcast', { event: 'team_ack' }, (msg) => {
+          if (msg && msg.payload) handleIncomingTeamAck(msg.payload);
+        })
+        .on('broadcast', { event: 'team_roster' }, (msg) => {
+          if (msg && msg.payload) handleIncomingTeamRoster(msg.payload);
+        })
         .subscribe((status) => {
           realtimeSubscribed = (status === 'SUBSCRIBED');
           if (status === 'SUBSCRIBED' && authAuthorized && navigator.onLine && dirtyInvIds.size === 0 && !dirtyProgress) {
@@ -5218,9 +6794,12 @@
     renderProgressUI();
     renderPrepPanel();
     renderSchedulePanel();
+    renderTeamPanel();
     renderInventory();
     syncHomeInventoryBadges();
     renderNavAndDock();
+    syncHomeTeamBar();
+    renderLiveCallBanner();
     setSyncStatus('offline');
     renderAuthGate();
   }
