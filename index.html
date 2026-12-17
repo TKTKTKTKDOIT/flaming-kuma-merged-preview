@@ -4,7 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
 <meta name="description" content="Flaming Kuma #342 — 매장 운영 · 4분할 가상매장 현황판 · 재고 및 발주 관리" />
+<meta name="theme-color" content="#1E2026" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Flaming Kuma" />
 <link rel="icon" type="image/png" href="./kumamainlogo2-transparent.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="manifest" id="pwaManifestLink" href="./manifest.json" />
 <title>Flaming Kuma #342 — Store &amp; Stock Ops</title>
 <style>
   :root {
@@ -3827,12 +3834,20 @@
   }
 
   if (new URLSearchParams(window.location.search).get('test_owner') === '1') {
+    const mf = document.getElementById('pwaManifestLink');
+    if (mf) mf.setAttribute('href', './manifest-test.json');
     initTestOwnerPreview();
   } else {
     initAuthAndSync();
   }
+
+  if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol) && !isAndroidAppWrapper()) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
 </script>
-</body>
-</html>
 <script src="./barcode-scanner.js?v=2"></script>
 <script src="./role-mode.js?v=1"></script>
+</body>
+</html>
