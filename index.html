@@ -3396,11 +3396,11 @@
   .sm-legend-items { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 
-  /* ── v11 Exact Muse.ai Hall Table Floor Plan (T6 Orange, T4 Green, T2 Blue + Kuma Logo & Status Icons) ── */
+  /* ── v14 Proportional Muse.ai Hall Table Floor Plan (T6 > T4 > T2 Exact Seat-Count Sizing + Kuma Logo & Status Icons) ── */
   .kuma-floor-canvas {
     position: relative;
     width: 100%;
-    height: 256px;
+    height: 274px;
     border-radius: 15px;
     background: #FFFDF8;
     border: 2.5px solid #6B4F35;
@@ -3409,8 +3409,8 @@
   }
   .kuma-floor-watermark {
     position: absolute;
-    left: 38%;
-    top: 43%;
+    left: 42%;
+    top: 47%;
     transform: translate(-50%, -50%);
     display: flex;
     flex-direction: column;
@@ -3427,7 +3427,7 @@
     position: absolute;
     border-radius: 11px;
     border: 2px solid #5A422B;
-    padding: 3px 2px;
+    padding: 2px 2px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -3438,9 +3438,9 @@
     transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
   .kuma-tbl-node:active { transform: scale(0.95); }
-  .kuma-tbl-node.sz-6 { background: #FFB864; color: #3D1F00; border-color: #B45309; }
-  .kuma-tbl-node.sz-4 { background: #B8DFB3; color: #123819; border-color: #15803D; }
-  .kuma-tbl-node.sz-2 { background: #B9D2F2; color: #0F294A; border-color: #1D4ED8; }
+  .kuma-tbl-node.sz-6 { background: #FFB864; color: #3D1F00; border-color: #B45309; border-radius: 14px; border-width: 2.5px; box-shadow: 0 3px 9px rgba(180,83,9,0.2); }
+  .kuma-tbl-node.sz-4 { background: #B8DFB3; color: #123819; border-color: #15803D; border-radius: 12px; }
+  .kuma-tbl-node.sz-2 { background: #B9D2F2; color: #0F294A; border-color: #1D4ED8; border-radius: 9px; }
 
   .kuma-tbl-node.t-occupied {
     background: #DC2626 !important;
@@ -3460,16 +3460,26 @@
   .tbl-id-txt { font-size: 13px; font-weight: 900; line-height: 1.05; }
   .tbl-st-txt { font-size: 10px; font-weight: 900; line-height: 1.1; opacity: 0.92; white-space: nowrap; }
 
+  .kuma-tbl-node.sz-6 .tbl-kuma-ico { width: 22px; height: 22px; }
+  .kuma-tbl-node.sz-6 .tbl-id-txt { font-size: 16px; }
+  .kuma-tbl-node.sz-6 .tbl-st-txt { font-size: 11px; }
+  .kuma-tbl-node.sz-4 .tbl-kuma-ico { width: 18px; height: 18px; }
+  .kuma-tbl-node.sz-4 .tbl-id-txt { font-size: 14px; }
+  .kuma-tbl-node.sz-4 .tbl-st-txt { font-size: 10.5px; }
+  .kuma-tbl-node.sz-2 .tbl-kuma-ico { width: 13px; height: 13px; }
+  .kuma-tbl-node.sz-2 .tbl-id-txt { font-size: 11.5px; }
+  .kuma-tbl-node.sz-2 .tbl-st-txt { font-size: 9px; }
+
   .tbl-legend-chips {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   }
   .tbl-dot-chip {
     display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; color: #3F3F46;
   }
-  .tbl-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
-  .tbl-dot.sz-6 { background: #FFB864; }
-  .tbl-dot.sz-4 { background: #B8DFB3; }
-  .tbl-dot.sz-2 { background: #B9D2F2; }
+  .tbl-dot { border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
+  .tbl-dot.sz-6 { width: 14px; height: 14px; background: #FFB864; }
+  .tbl-dot.sz-4 { width: 11px; height: 11px; background: #B8DFB3; }
+  .tbl-dot.sz-2 { width: 8px; height: 8px; background: #B9D2F2; }
 
 
   /* ── v12 PROFESSIONAL LOGO-SHAPED KUMA BUTTON UI/UX, STAFF SERIAL BADGES (#01~#21) & AVAILABILITY SUBMIT ── */
@@ -4134,7 +4144,7 @@
         <h3><span data-ko="근무표 · 프렙 · 빠른 작업" data-en="Schedule · Prep · Quick Actions">근무표 · 프렙 · 빠른 작업</span></h3>
         <div class="big-btn-grid">
           <button type="button" class="big-btn" onclick="openTabById('team')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="팀원 호출 · 구역" data-en="Team Call &amp; Zones">팀원 호출 · 구역</span></button>
-          <button type="button" class="big-btn" onclick="openTabById('recipes')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="메뉴 · 레시피 도감" data-en="Menu &amp; Recipes">메뉴 · 레시피 도감</span></button>
+          <button type="button" class="big-btn" style="display:none;" onclick="openTabById('recipes')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="메뉴 · 레시피 도감" data-en="Menu &amp; Recipes">메뉴 · 레시피 도감</span></button>
           <button type="button" class="big-btn" onclick="openTabById('schedule')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="매장 스케줄표" data-en="Store Schedule">매장 스케줄표</span></button>
           <button type="button" class="big-btn" onclick="openPrepZone('all')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="주방 · 홀 프렙" data-en="Kitchen · Hall Prep">주방 · 홀 프렙</span></button>
           <button type="button" class="big-btn" onclick="openTabById('photos')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico" /><span data-ko="마감 사진 체크" data-en="Closing Photo Check">마감 사진 체크</span></button>
@@ -4309,7 +4319,8 @@
     { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
     { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
     { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
-    { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
+    // Temporarily hidden per user request (all #panel-recipes data/photos preserved):
+    // { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
 
   const STAFF_TABS = [
@@ -4317,7 +4328,8 @@
     { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
     { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
     { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
-    { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
+    // Temporarily hidden per user request (all #panel-recipes data/photos preserved):
+    // { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
 
   /* ── Shared AM/PM Time Formatters & Korean Corn Dog Icon Helper ── */
@@ -7872,18 +7884,21 @@
     const f2m = fryerMeta(floorState.kitchen.fryer2);
     const f3m = fryerMeta(floorState.kitchen.fryer3);
 
-    // 3. TABLES (Muse.ai 홀 테이블 배치도 기준: T6×2 오렌지, T4×2 초록, T2×6 파랑 = 총 10테이블 / 32석)
+    // 3. TABLES (인원수별 비례 재배열: T6 6인 최대 > T4 4인 중간 > T2 2인 최소·균일 = 총 10테이블 / 32석)
     const tableDefs = [
-      { id: 'T6_L', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:3%;top:6%;width:15%;height:35%;' },
-      { id: 'T4_L', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:3%;top:50%;width:14%;height:31%;' },
-      { id: 'T2_1', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:24%;top:6%;width:14%;height:19%;' },
-      { id: 'T2_2', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:43%;top:6%;width:14%;height:19%;' },
-      { id: 'T2_3', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:68%;top:6%;width:16%;height:19%;' },
-      { id: 'T2_4', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:63%;top:35%;width:13%;height:20%;' },
-      { id: 'T2_5', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:81%;top:27%;width:14%;height:20%;' },
-      { id: 'T2_6', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:81%;top:51%;width:14%;height:20%;' },
-      { id: 'T4_B', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:24%;top:69%;width:20%;height:23%;' },
-      { id: 'T6_B', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:48%;top:69%;width:20%;height:23%;' },
+      // T6 (6인용 · 가장 큼, 면적 ~680%² · 3배 비율)
+      { id: 'T6_L', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:3%;top:5.5%;width:17.5%;height:39%;' },
+      { id: 'T6_B', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:50%;top:70.5%;width:30%;height:22.5%;' },
+      // T4 (4인용 · 중간 크기, 면적 ~420%² · 2배 비율)
+      { id: 'T4_L', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:3%;top:56%;width:15.5%;height:27%;' },
+      { id: 'T4_B', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:24%;top:72%;width:21%;height:20%;' },
+      // T2 (2인용 · 가장 작고 6개 모두 동일 규격, 면적 ~228%² · 1배 비율)
+      { id: 'T2_1', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:26%;top:6%;width:13%;height:17.5%;' },
+      { id: 'T2_2', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:44%;top:6%;width:13%;height:17.5%;' },
+      { id: 'T2_3', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:68%;top:6%;width:13%;height:17.5%;' },
+      { id: 'T2_4', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:64%;top:34%;width:13%;height:17.5%;' },
+      { id: 'T2_5', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:83%;top:28%;width:13%;height:17.5%;' },
+      { id: 'T2_6', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:83%;top:51%;width:13%;height:17.5%;' },
     ];
     let occCount = 0, dirtyCount = 0, openCount = 0;
     tableDefs.forEach(t => {
