@@ -3394,6 +3394,82 @@
   }
   .sm-legend-items { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+
+  /* ── v11 Exact Muse.ai Hall Table Floor Plan (T6 Orange, T4 Green, T2 Blue + Kuma Logo & Status Icons) ── */
+  .kuma-floor-canvas {
+    position: relative;
+    width: 100%;
+    height: 256px;
+    border-radius: 15px;
+    background: #FFFDF8;
+    border: 2.5px solid #6B4F35;
+    box-shadow: inset 0 2px 10px rgba(107, 79, 53, 0.08);
+    overflow: hidden;
+  }
+  .kuma-floor-watermark {
+    position: absolute;
+    left: 38%;
+    top: 43%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    opacity: 0.2;
+    pointer-events: none;
+    user-select: none;
+  }
+  .kuma-floor-watermark img.wm-bear { width: 38px; height: 38px; object-fit: contain; }
+  .kuma-floor-watermark img.wm-word { height: 22px; width: auto; object-fit: contain; }
+
+  .kuma-tbl-node {
+    position: absolute;
+    border-radius: 11px;
+    border: 2px solid #5A422B;
+    padding: 3px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    box-shadow: 0 2px 6px rgba(21,23,28,0.1);
+    transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .kuma-tbl-node:active { transform: scale(0.95); }
+  .kuma-tbl-node.sz-6 { background: #FFB864; color: #3D1F00; border-color: #B45309; }
+  .kuma-tbl-node.sz-4 { background: #B8DFB3; color: #123819; border-color: #15803D; }
+  .kuma-tbl-node.sz-2 { background: #B9D2F2; color: #0F294A; border-color: #1D4ED8; }
+
+  .kuma-tbl-node.t-occupied {
+    background: #DC2626 !important;
+    border-color: #7F1D1D !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(220,38,38,0.34);
+  }
+  .kuma-tbl-node.t-dirty {
+    background: #FEF08A !important;
+    border-color: #CA8A04 !important;
+    color: #713F12 !important;
+    box-shadow: 0 3px 10px rgba(202,138,4,0.28);
+  }
+
+  .tbl-ico-row { display: flex; align-items: center; justify-content: center; gap: 3px; line-height: 1; }
+  .tbl-kuma-ico { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+  .tbl-id-txt { font-size: 13px; font-weight: 900; line-height: 1.05; }
+  .tbl-st-txt { font-size: 10px; font-weight: 900; line-height: 1.1; opacity: 0.92; white-space: nowrap; }
+
+  .tbl-legend-chips {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .tbl-dot-chip {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 900; color: #3F3F46;
+  }
+  .tbl-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
+  .tbl-dot.sz-6 { background: #FFB864; }
+  .tbl-dot.sz-4 { background: #B8DFB3; }
+  .tbl-dot.sz-2 { background: #B9D2F2; }
+
 </style>
 </head>
 <body>
@@ -7186,18 +7262,18 @@
     const f2m = fryerMeta(floorState.kitchen.fryer2);
     const f3m = fryerMeta(floorState.kitchen.fryer3);
 
-    // 3. TABLES (실제 매장 테이블 배치도 — tables.jpeg: T6×2, T4×2, T2×6 = 총 10테이블)
+    // 3. TABLES (Muse.ai 홀 테이블 배치도 기준: T6×2 오렌지, T4×2 초록, T2×6 파랑 = 총 10테이블 / 32석)
     const tableDefs = [
-      { id: 'T6_L', label: 'T6', capKo: '6인', capEn: '6P', posCls: 'ft-t6-l' },
-      { id: 'T4_L', label: 'T4', capKo: '4인', capEn: '4P', posCls: 'ft-t4-l' },
-      { id: 'T2_1', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-1' },
-      { id: 'T2_2', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-2' },
-      { id: 'T2_3', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-3' },
-      { id: 'T2_4', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-4' },
-      { id: 'T2_5', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-5' },
-      { id: 'T2_6', label: 'T2', capKo: '2인', capEn: '2P', posCls: 'ft-t2-6' },
-      { id: 'T4_B', label: 'T4', capKo: '4인', capEn: '4P', posCls: 'ft-t4-b' },
-      { id: 'T6_B', label: 'T6', capKo: '6인', capEn: '6P', posCls: 'ft-t6-b' },
+      { id: 'T6_L', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:3%;top:6%;width:15%;height:35%;' },
+      { id: 'T4_L', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:3%;top:50%;width:14%;height:31%;' },
+      { id: 'T2_1', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:24%;top:6%;width:14%;height:19%;' },
+      { id: 'T2_2', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:43%;top:6%;width:14%;height:19%;' },
+      { id: 'T2_3', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:68%;top:6%;width:16%;height:19%;' },
+      { id: 'T2_4', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:63%;top:35%;width:13%;height:20%;' },
+      { id: 'T2_5', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:81%;top:27%;width:14%;height:20%;' },
+      { id: 'T2_6', label: 'T2', sz: 2, capKo: '2인', capEn: '2P', style: 'left:81%;top:51%;width:14%;height:20%;' },
+      { id: 'T4_B', label: 'T4', sz: 4, capKo: '4인', capEn: '4P', style: 'left:24%;top:69%;width:20%;height:23%;' },
+      { id: 'T6_B', label: 'T6', sz: 6, capKo: '6인', capEn: '6P', style: 'left:48%;top:69%;width:20%;height:23%;' },
     ];
     let occCount = 0, dirtyCount = 0, openCount = 0;
     tableDefs.forEach(t => {
@@ -7322,25 +7398,36 @@
           <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
         </div>
         <div class="quad-body">
-          <div class="kuma-floor-map" aria-label="Flaming Kuma Dining Table Floor Plan">
+          <div class="kuma-floor-canvas" aria-label="Flaming Kuma Hall Table Layout">
+            <div class="kuma-floor-watermark" aria-hidden="true">
+              <img src="./kumamainlogo2-transparent.png" alt="" class="wm-bear" />
+              <img src="./assets/brand/wordmark.webp" alt="" class="wm-word" />
+            </div>
             ${tableDefs.map(t => {
               const st = floorState.tables[t.id] || 'open';
               const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
+              const stIcon = st === 'occupied'
+                ? '<img src="./assets/icons/k-corndog-classic.webp" alt="" class="tbl-kuma-ico" />'
+                : (st === 'dirty' ? '<span style="font-size:13px;">🧹</span>' : '<img src="./kumamainlogo2-transparent.png" alt="" class="tbl-kuma-ico" />');
               const stLabel = st === 'occupied'
-                ? (isEn ? 'Seated' : '식사중')
-                : (st === 'dirty' ? (isEn ? 'Wipe' : '정리') : (isEn ? 'Open' : '빈자리'));
+                ? (isEn ? '🍽️ Seated' : '🍽️ 식사중')
+                : (st === 'dirty' ? (isEn ? '✨ Wipe' : '✨ 정리') : (isEn ? 'Open' : '빈자리'));
               return `
-                <button type="button" class="wood-table-btn ${t.posCls} ${cls}" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
-                  <span class="wood-table-id">${t.label}</span>
-                  <span class="wood-table-cap">${isEn ? t.capEn : t.capKo}</span>
-                  <span class="wood-table-st">${stLabel}</span>
+                <button type="button" class="kuma-tbl-node sz-${t.sz} ${cls}" style="${t.style}" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
+                  <span class="tbl-ico-row">${stIcon}<span class="tbl-id-txt">${t.label}</span></span>
+                  <span class="tbl-st-txt">${stLabel}</span>
                 </button>
               `;
             }).join('')}
           </div>
           <div class="table-legend-bar">
-            <span>${isEn ? `Open ${openCount} · Wipe ${dirtyCount}` : `빈자리 ${openCount} · 정리 ${dirtyCount}`}</span>
-            <button type="button" class="table-clear-btn" onclick="resetAllTables()">${isEn ? 'Clear All' : '전체 정리'}</button>
+            <div class="tbl-legend-chips">
+              <span class="tbl-dot-chip"><span class="tbl-dot sz-6"></span>T6×2</span>
+              <span class="tbl-dot-chip"><span class="tbl-dot sz-4"></span>T4×2</span>
+              <span class="tbl-dot-chip"><span class="tbl-dot sz-2"></span>T2×6</span>
+              <span style="font-size:12px;font-weight:800;color:#78716C;">· ${isEn ? '32 seats' : '32석'}</span>
+            </div>
+            <button type="button" class="table-clear-btn" onclick="resetAllTables()">✨ ${isEn ? 'Clear All' : '전체 정리'}</button>
           </div>
         </div>
         <div class="quad-foot">
