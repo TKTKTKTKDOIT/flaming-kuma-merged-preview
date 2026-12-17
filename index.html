@@ -4700,9 +4700,6 @@
 
   function formatPrepCheckTime(ts) {
     return formatTimestampAMPM(ts);
-  } catch (e) {
-      return '';
-    }
   }
 
   function getPrepCheckerActorName() {
@@ -5288,7 +5285,7 @@
       ${availCrew.length ? `
         <div class="cover-pick-list">
           ${availCrew.map(n => `
-            <button type="button" class="cover-pick-btn avail" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\'")}')">
+            <button type="button" class="cover-pick-btn avail" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
               <img src="${getCrewAvatarSrc(n, s.zone)}" alt="" />
               <span>${escHtml(n)}<br/><small style="font-size:12px;font-weight:700;">✓ ${isEn ? 'Available' : '가능 · 1탭 배정'}</small></span>
             </button>
@@ -5299,7 +5296,7 @@
       <div style="font-size:14px;font-weight:900;color:#57534E;margin-top:14px;">👥 ${isEn ? 'Other Crew & VIPs' : '기타 크루 · 지인 캐릭터'}</div>
       <div class="cover-pick-list">
         ${otherCrew.slice(0, 10).map(n => `
-          <button type="button" class="cover-pick-btn" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\'")}')">
+          <button type="button" class="cover-pick-btn" onclick="assignCoverCrew('${s.id}', '${n.replace(/'/g, "\\'")}')">
             <img src="${getCrewAvatarSrc(n, s.zone)}" alt="" />
             <span>${escHtml(n)}</span>
           </button>
@@ -5377,8 +5374,7 @@
         .filter(s => s.day === d && (schedZoneFilter === 'all' || s.zone === schedZoneFilter))
         .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
       const dName = isEn ? DAY_NAMES_EN[d] : `${DAY_NAMES_KO[d]}요일`;
-      lines.push(`
-■ ${dName} (${fmt(dates[d])})`);
+      lines.push(`\n■ ${dName} (${fmt(dates[d])})`);
       if (!dayShifts.length) {
         lines.push(isEn ? '  - No shifts' : '  - 배정 없음');
       } else {
@@ -5389,8 +5385,7 @@
         });
       }
     });
-    const text = lines.join('
-');
+    const text = lines.join('\n');
     const done = () => showToast(isEn ? '📋 AM/PM Schedule copied!' : '📋 오전/오후 시간표가 복사되었습니다!');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -5445,11 +5440,11 @@
         <input type="text" id="schedFormName" class="sched-input" style="min-height:48px;font-size:16px;" placeholder="${isEn ? 'Enter name (e.g. Maddy)' : '이름 입력 (예: Maddy)'}" value="${initName.replace(/"/g, '&quot;')}" />
         <div class="sched-chip-wrap">
           ${CREW_PRESETS.map(c => {
-            const safe = c.replace(/'/g, "\'");
+            const safe = c.replace(/'/g, "\\'");
             return `<button type="button" class="sched-preset-chip" style="min-height:38px;font-size:13.5px;" onclick="document.getElementById('schedFormName').value='${safe}'">${c}</button>`;
           }).join('')}
           ${VIP_FRIEND_PRESETS.map(v => {
-            const safe = v.name.replace(/'/g, "\'");
+            const safe = v.name.replace(/'/g, "\\'");
             return `<button type="button" class="sched-preset-chip" style="min-height:38px;font-size:13.5px;background:#FFFBEB;border-color:#F59E0B;color:#78350F;" onclick="document.getElementById('schedFormName').value='${safe}'">⭐ ${v.name}</button>`;
           }).join('')}
         </div>
@@ -5638,7 +5633,7 @@
           </div>
           <div class="avail-crew-strip">
             ${allAvailCrew.map(n => `
-              <button type="button" class="avail-crew-chip ${availSelectedCrew === n ? 'active' : ''}" onclick="selectAvailCrew('${n.replace(/'/g, "\'")}')">
+              <button type="button" class="avail-crew-chip ${availSelectedCrew === n ? 'active' : ''}" onclick="selectAvailCrew('${n.replace(/'/g, "\\'")}')">
                 ${VIP_FRIEND_PRESETS.some(v => v.name === n) ? '⭐ ' : ''}${escHtml(n)}
               </button>
             `).join('')}
@@ -5655,23 +5650,23 @@
                 <th class="slot-lbl">🌅 ${isEn ? 'AM<br/><small>10a–4p</small>' : '오전<br/><small>10시~4시</small>'}</th>
                 ${dates.map((_, idx) => {
                   const on = isCrewAvailable(availSelectedCrew, idx, 'am');
-                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\'")}', ${idx}, 'am')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
+                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\\'")}', ${idx}, 'am')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
                 }).join('')}
               </tr>
               <tr>
                 <th class="slot-lbl">🌙 ${isEn ? 'PM<br/><small>4p–10p</small>' : '오후<br/><small>4시~10시</small>'}</th>
                 ${dates.map((_, idx) => {
                   const on = isCrewAvailable(availSelectedCrew, idx, 'pm');
-                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\'")}', ${idx}, 'pm')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
+                  return `<td><button type="button" class="avail-cell-btn ${on ? 'on' : ''}" onclick="toggleCrewAvailability('${availSelectedCrew.replace(/'/g, "\\'")}', ${idx}, 'pm')"><span>${on ? '✓' : '—'}</span><small>${on ? (isEn ? 'OK' : '가능') : (isEn ? 'Off' : '불가')}</small></button></td>`;
                 }).join('')}
               </tr>
             </tbody>
           </table>
           <div class="avail-quick-row">
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\'")}', 'all')">✓ ${isEn ? 'All Open' : '전체 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\'")}', 'am')">🌅 ${isEn ? 'AM Only' : '오전만 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\'")}', 'pm')">🌙 ${isEn ? 'PM Only' : '오후만 가능'}</button>
-            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\'")}', 'none')">✕ ${isEn ? 'Clear' : '초기화'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'all')">✓ ${isEn ? 'All Open' : '전체 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'am')">🌅 ${isEn ? 'AM Only' : '오전만 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'pm')">🌙 ${isEn ? 'PM Only' : '오후만 가능'}</button>
+            <button type="button" class="avail-quick-btn" onclick="setCrewAvailabilityPreset('${availSelectedCrew.replace(/'/g, "\\'")}', 'none')">✕ ${isEn ? 'Clear' : '초기화'}</button>
           </div>
         </div>
       `;
@@ -5729,8 +5724,8 @@
                 return `
                   <tr>
                     <td><strong>${isEn ? DAY_NAMES_EN[idx] : DAY_NAMES_KO[idx]}</strong><div style="font-size:12px;color:#78716C;">${fmtDate(dt)}</div></td>
-                    <td>${amAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\'")}', null, ${idx}, 'am')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
-                    <td>${pmAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\'")}', null, ${idx}, 'pm')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
+                    <td>${amAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\\'")}', null, ${idx}, 'am')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
+                    <td>${pmAv.map(n => `<button type="button" class="week-chip avail" onclick="quickAddShiftForCrew('${n.replace(/'/g, "\\'")}', null, ${idx}, 'pm')">+ ${escHtml(n)}</button>`).join('') || '—'}</td>
                   </tr>
                 `;
               }).join('')}
@@ -7552,11 +7547,6 @@
     if (syncStatus === 'synced') {
       lbl.textContent = isEn ? 'Synced' : '동기화됨';
     } else if (syncStatus === 'saving') {
-      lbl.textContent = isEn ? 'Saving' : '저장 중';
-    } else {
-      lbl.textContent = isEn ? 'Offline' : '오프라인';
-    }
-  } else if (syncStatus === 'saving') {
       lbl.textContent = isEn ? 'Saving' : '저장 중';
     } else {
       lbl.textContent = isEn ? 'Offline' : '오프라인';
