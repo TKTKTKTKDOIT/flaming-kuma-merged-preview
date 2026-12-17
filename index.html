@@ -3,15 +3,49 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="description" content="Flaming Kuma #342 — 매장 운영 · 4분할 가상매장 현황판 · 재고 및 발주 관리" />
 <link rel="icon" type="image/png" href="./kumamainlogo2-transparent.png" />
-<title>Flaming Kuma — Store &amp; Stock Ops</title>
+<title>Flaming Kuma #342 — Store &amp; Stock Ops</title>
 <style>
+  :root {
+    /* Authentic Flaming Kuma #342 Interior Palette (from IMG_1865.MOV) */
+    --kuma-charcoal: #1E2026;
+    --kuma-charcoal-deep: #15171C;
+    --kuma-charcoal-soft: #2B2E36;
+    --kuma-crimson: #B83439;
+    --kuma-crimson-bright: #CF4449;
+    --kuma-crimson-deep: #8D2126;
+    --kuma-flame: #EA580C;
+    --kuma-amber: #F59E0B;
+    --kuma-tile: #F3ECE0;
+    --kuma-tile-warm: #E9DEC9;
+    --kuma-tile-grout: #D6C4A8;
+    --kuma-wood: #B98643;
+    --kuma-wood-dark: #7A4F1E;
+    --kuma-wood-soft: #FAF1E1;
+    --kuma-sofa: #C69D63;
+    --kuma-moss: #28492B;
+    --kuma-moss-mid: #38633C;
+    --kuma-moss-soft: #E8F3E8;
+    --kuma-steel: #64748B;
+    --kuma-steel-dark: #334155;
+    --kuma-steel-bg: #EEF2F5;
+    --kuma-steel-border: #CBD5E1;
+    --kuma-tape: #FEF08A;
+    --kuma-tape-edge: #EAB308;
+    --kuma-tape-ink: #6B3B08;
+    --kuma-ink: #1A1C21;
+    --kuma-muted: #5C5852;
+    --kuma-surface: #FFFFFF;
+    --font-display: "DIN Condensed", "Arial Narrow", "Roboto Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-    background: #FAF6F0;
-    color: #18181B;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    background: var(--kuma-tile);
+    color: var(--kuma-ink);
     overflow: hidden;
   }
   .app {
@@ -20,29 +54,30 @@
     height: 100vh;
     width: 100%;
     background:
-      radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.08), transparent 48%),
-      #FAF6F0;
+      radial-gradient(ellipse at 50% -10%, rgba(184, 52, 57, 0.10), transparent 52%),
+      radial-gradient(circle at 85% 95%, rgba(185, 134, 67, 0.12), transparent 45%),
+      var(--kuma-tile);
   }
 
-  /* Clean Light Header (No Red Bar) */
+  /* ── Storefront #342 Charcoal Header with Counter Flame-LED Trim ── */
   .topbar {
-    height: 62px;
-    background: #FFFFFF;
-    color: #18181B;
+    height: 56px;
+    background: linear-gradient(180deg, #252830 0%, var(--kuma-charcoal) 100%);
+    color: #F8FAFC;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding: 0 14px;
-    border-bottom: 1.5px solid #EAE0D2;
-    box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+    border-bottom: 3px solid var(--kuma-crimson);
+    box-shadow: 0 3px 14px rgba(21, 23, 28, 0.24), inset 0 -1px 0 rgba(245, 158, 11, 0.45);
     flex-shrink: 0;
     z-index: 20;
   }
   .brand-wrap {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -56,25 +91,27 @@
     object-fit: contain;
     display: block;
     flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(207, 68, 73, 0.45));
   }
   .brand-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.1;
+    line-height: 1.08;
     min-width: 0;
   }
   .brand-name {
     font-size: 16.5px;
     font-weight: 900;
-    color: #18181B;
+    color: #FFFFFF;
     letter-spacing: -0.3px;
     white-space: nowrap;
   }
   .brand-sub {
-    font-size: 10.5px;
+    font-family: var(--font-display);
+    font-size: 11.5px;
     font-weight: 800;
-    color: #C2410C;
-    letter-spacing: 0.6px;
+    color: #FDBA74;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
     margin-top: 2px;
   }
@@ -86,113 +123,160 @@
     min-height: 36px;
     padding: 0 10px;
     border-radius: 99px;
-    border: 1.5px solid #DFD3C3;
-    background: #F5EFE6;
-    color: #57534E;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: #E2E8F0;
     font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
-  .sync-pill.synced { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
-  .sync-pill.saving { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
-  .sync-pill.offline { background: #F4F4F5; border-color: #D4D4D8; color: #52525B; }
+  .sync-pill.synced { background: rgba(34, 197, 94, 0.18); border-color: rgba(134, 239, 172, 0.55); color: #DCFCE7; }
+  .sync-pill.saving { background: rgba(245, 158, 11, 0.2); border-color: rgba(252, 211, 77, 0.6); color: #FEF3C7; }
+  .sync-pill.offline { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #CBD5E1; }
   .sync-dot {
     width: 7px; height: 7px; border-radius: 50%;
-    background: #71717A; display: inline-block; flex-shrink: 0;
+    background: #94A3B8; display: inline-block; flex-shrink: 0;
   }
-  .sync-pill.synced .sync-dot { background: #16A34A; }
-  .sync-pill.saving .sync-dot { background: #D97706; animation: syncPulse 1s infinite; }
-  .sync-pill.offline .sync-dot { background: #71717A; }
+  .sync-pill.synced .sync-dot { background: #4ADE80; }
+  .sync-pill.saving .sync-dot { background: #FBBF24; animation: syncPulse 1s infinite; }
+  .sync-pill.offline .sync-dot { background: #94A3B8; }
   @keyframes syncPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
   @media (max-width: 440px) {
-    .topbar { padding: 0 10px; gap: 6px; }
-    .brand-name { font-size: 14.5px; }
-    .brand-sub { font-size: 9.5px; }
-    .sync-pill { padding: 0 8px; font-size: 11px; min-height: 34px; }
-    .role-btn { padding: 0 9px; font-size: 12px; min-height: 36px; }
-    .lang-toggle { min-height: 36px; }
-    .lang-toggle span { padding: 5px 8px; font-size: 11.5px; }
+    .topbar { padding: 0 9px; gap: 5px; }
+    .brand-name { font-size: 14px; }
+    .brand-sub { font-size: 10px; }
+    .sync-pill { padding: 0 7px; font-size: 10.5px; min-height: 32px; }
+    .role-btn { padding: 0 8px; font-size: 11.5px; min-height: 34px; }
+    .lang-toggle { min-height: 34px; }
+    .lang-toggle span { padding: 5px 7px; font-size: 11px; }
   }
   .role-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 40px;
-    background: #F5EFE6;
-    color: #18181B;
-    border: 1.5px solid #DFD3C3;
+    gap: 5px;
+    min-height: 38px;
+    background: rgba(184, 52, 57, 0.24);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(207, 68, 73, 0.65);
     border-radius: 99px;
-    padding: 0 13px;
-    font-size: 13px;
+    padding: 0 12px;
+    font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
     transition: background 0.15s ease, border-color 0.15s ease;
   }
-  .role-btn:hover { border-color: #EA580C; background: #FFF7ED; }
+  .role-btn:hover { border-color: #FDBA74; background: rgba(184, 52, 57, 0.42); }
   .role-dot {
     width: 8px; height: 8px; border-radius: 50%;
-    background: #EA580C; display: inline-block; flex-shrink: 0;
+    background: #FB923C; display: inline-block; flex-shrink: 0;
   }
-  .role-dot.staff { background: #16A34A; }
+  .role-dot.staff { background: #4ADE80; }
   .lang-toggle {
     display: inline-flex;
     align-items: center;
-    background: #F5EFE6;
-    border: 1.5px solid #DFD3C3;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 11px;
     padding: 2px;
     cursor: pointer;
-    min-height: 40px;
+    min-height: 38px;
   }
   .lang-toggle span {
-    padding: 6px 10px;
-    font-size: 12.5px;
+    padding: 5px 9px;
+    font-size: 12px;
     font-weight: 900;
-    color: #57534E;
-    border-radius: 9px;
+    color: #CBD5E1;
+    border-radius: 8px;
     line-height: 1;
   }
-  .lang-toggle span.active { background: #18181B; color: #FFFFFF; }
+  .lang-toggle span.active { background: var(--kuma-crimson); color: #FFFFFF; }
 
   /* Main Scrollable Body */
   .main-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 14px 14px 28px;
+    padding: 8px 12px 20px;
   }
-  .tab-panel { display: none; max-width: 760px; margin: 0 auto; }
+  .tab-panel { display: none; max-width: 780px; margin: 0 auto; }
   .tab-panel.active { display: block; }
+  #panel-store { max-width: 960px; }
 
-  /* ── Logo-Centered Home Screen ── */
-  .home-hero {
-    background: #FFFFFF;
-    border: 1.5px solid #EAE0D2;
-    border-radius: 22px;
-    padding: 22px 18px 18px;
-    box-shadow: 0 6px 24px rgba(24, 24, 27, 0.05);
-    margin-bottom: 12px;
-    text-align: center;
+  /* ── Storefront #342 Compact Mural Banner (Top of Virtual Store) ── */
+  .store-facade {
+    position: relative;
+    background:
+      radial-gradient(circle at 12% 40%, rgba(245, 158, 11, 0.22), transparent 36%),
+      linear-gradient(125deg, var(--kuma-crimson-deep) 0%, var(--kuma-crimson) 42%, var(--kuma-charcoal) 42.3%, #252831 100%);
+    border: 1.5px solid #353844;
+    border-radius: 15px;
+    padding: 8px 12px;
+    margin-bottom: 7px;
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(21, 23, 28, 0.16);
+    overflow: hidden;
   }
-  .home-logo-wrap {
+  .store-facade::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #F59E0B 0%, #EA580C 38%, var(--kuma-crimson-bright) 72%, var(--kuma-moss-mid) 100%);
+  }
+  .facade-top {
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin-bottom: 10px;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .facade-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .facade-logo-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 45%, rgba(254, 243, 199, 0.34), rgba(21, 23, 28, 0.45));
+    border: 1.5px solid rgba(253, 186, 116, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.24);
   }
   .home-logo-img {
-    width: 112px;
-    height: 124px;
+    width: 36px;
+    height: 39px;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 6px 14px rgba(153, 27, 27, 0.14));
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+  }
+  .facade-info { min-width: 0; }
+  .facade-kicker {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    color: #FDE68A;
+    text-transform: uppercase;
   }
   .home-title {
-    font-size: 22px;
+    font-size: 17px;
     font-weight: 900;
-    color: #18181B;
-    letter-spacing: -0.4px;
+    color: #FFFFFF;
+    letter-spacing: -0.35px;
+    line-height: 1.12;
+  }
+  .home-subtitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 1px;
   }
   .home-flame-bar {
     width: 38px;
@@ -201,80 +285,551 @@
     background: linear-gradient(90deg, #F59E0B 0%, #EA580C 100%);
     margin: 8px auto 8px;
   }
-  .home-subtitle {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #57534E;
-    margin-bottom: 16px;
-  }
 
-  /* Preserved Store Level & Points Strip */
+  /* Compact Store Level & Points Strip inside Facade */
+  .facade-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 220px;
+  }
   .level-strip {
-    background: #FAF6F0;
-    border: 1.5px solid #E7DCCB;
-    border-radius: 15px;
-    padding: 12px 14px;
+    background: rgba(15, 17, 22, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 6px 10px;
     text-align: left;
+    min-width: 215px;
+    flex: 1;
+    max-width: 330px;
+    backdrop-filter: blur(4px);
   }
   .level-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 4px;
   }
-  .level-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .level-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .lv-badge {
-    background: #18181B;
+    background: var(--kuma-crimson);
     color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 900;
-    padding: 3px 9px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
     border-radius: 99px;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.6px;
   }
-  .stage-name { font-size: 14px; font-weight: 900; color: #18181B; }
+  .stage-name { font-size: 12px; font-weight: 800; color: #F8FAFC; }
   .points-pill {
-    background: #FFF7ED;
-    color: #C2410C;
-    border: 1.5px solid #FDBA74;
-    font-size: 12.5px;
+    background: rgba(245, 158, 11, 0.2);
+    color: #FDE68A;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    font-size: 11px;
     font-weight: 900;
-    padding: 3px 10px;
+    padding: 1px 7px;
     border-radius: 99px;
   }
-  .exp-row { display: flex; align-items: center; gap: 10px; }
+  .exp-row { display: flex; align-items: center; gap: 8px; }
   .exp-bar {
-    flex: 1; height: 9px; background: #E7E0D5;
+    flex: 1; height: 6px; background: rgba(255, 255, 255, 0.14);
     border-radius: 99px; overflow: hidden;
   }
   .exp-fill {
     width: 62%; height: 100%;
-    background: linear-gradient(90deg, #F59E0B 0%, #EA580C 100%);
+    background: linear-gradient(90deg, #F59E0B 0%, #EA580C 60%, #EF4444 100%);
     border-radius: 99px;
   }
-  .exp-text { font-size: 12px; font-weight: 800; color: #57534E; white-space: nowrap; }
+  .exp-text { font-size: 10.5px; font-weight: 800; color: #CBD5E1; white-space: nowrap; }
 
-  /* Live Inventory Status Card on Home */
-  .home-stock-card {
-    width: 100%;
-    min-height: 76px;
-    background: #FFFFFF;
-    border: 2px solid #E5D9C8;
-    border-radius: 18px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+  /* ── 4-SPLIT VIRTUAL STORE LIVE STATUS BOARD (홀 · 주방 · 가게테이블 · 프렙상태) ── */
+  .vstore-board-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
+    margin: 0 2px 6px;
+  }
+  .vstore-board-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--kuma-charcoal);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.2px;
+  }
+  .vstore-unit-tag {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--kuma-charcoal);
+    color: #FDE68A;
+  }
+  .vstore-board-hint {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--kuma-muted);
+  }
+
+  .quad-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .quad-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 204px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--kuma-tile-grout);
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.08);
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .quad-card:hover {
+    box-shadow: 0 7px 20px rgba(24, 24, 27, 0.12);
+  }
+
+  /* Material-authentic top architectural fascia per real store zone */
+  .quad-head {
+    padding: 7px 11px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    position: relative;
+  }
+  .quad-title-wrap { min-width: 0; }
+  .quad-code {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    opacity: 0.88;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .quad-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .quad-status {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+  .quad-status.ok { background: #DCFCE7; color: #166534; }
+  .quad-status.warn { background: #FEF3C7; color: #92400E; }
+  .quad-status.alert { background: #DC2626; color: #FFFFFF; }
+  .quad-status.neutral { background: rgba(255, 255, 255, 0.18); color: #F8FAFC; }
+
+  /* Q1: 홀 (HALL) — Charcoal counter + Crimson LED strip + Boxwood greenery */
+  .quad-card.zone-hall {
+    border-color: #363A46;
+    background: linear-gradient(180deg, #FCFAF7 0%, #F7F3EC 100%);
+  }
+  .quad-card.zone-hall .quad-head {
+    background: linear-gradient(135deg, #1E2027 0%, #2C2F3A 68%, #28492B 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--kuma-crimson);
+    box-shadow: inset 0 -1px 0 rgba(251, 146, 60, 0.55);
+  }
+  .quad-card.zone-hall .quad-code { color: #FDBA74; }
+  .hall-boxwood-strip {
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      #234226 0px, #234226 6px,
+      #345E37 6px, #345E37 12px,
+      #2A4F2D 12px, #2A4F2D 18px
+    );
+    border-bottom: 1px solid rgba(35, 66, 38, 0.35);
+  }
+
+  /* Q2: 주방 (KITCHEN) — Commercial Brushed Stainless Steel + Hood Baffles + Ember Accent */
+  .quad-card.zone-kitchen {
+    border-color: #B8C4D0;
+    background: linear-gradient(180deg, #F8FAFC 0%, #EFF3F7 100%);
+  }
+  .quad-card.zone-kitchen .quad-head {
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 8px, transparent 8px, transparent 16px),
+      linear-gradient(135deg, #334155 0%, #475569 58%, #3B4657 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--kuma-flame);
+  }
+  .quad-card.zone-kitchen .quad-code { color: #FED7AA; }
+
+  /* Q3: 가게테이블 (TABLES) — Crimson 4-Spotlight Merch Shelf + Warm Sand Ceramic Floor + Honey Oak Tables */
+  .quad-card.zone-tables {
+    border-color: #D2B892;
+    background:
+      linear-gradient(90deg, rgba(180, 152, 114, 0.14) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(180, 152, 114, 0.14) 1px, transparent 1px),
+      #F7EFE0;
+    background-size: 38px 38px;
+  }
+  .quad-card.zone-tables .quad-head {
+    background:
+      radial-gradient(circle at 22% 0%, rgba(254, 215, 170, 0.38), transparent 32%),
+      radial-gradient(circle at 50% 0%, rgba(254, 215, 170, 0.34), transparent 32%),
+      radial-gradient(circle at 78% 0%, rgba(254, 215, 170, 0.38), transparent 32%),
+      linear-gradient(180deg, var(--kuma-crimson-bright) 0%, var(--kuma-crimson) 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--kuma-wood-dark);
+  }
+  .quad-card.zone-tables .quad-code { color: #FEF08A; }
+
+  /* Q4: 프렙상태 (PREP) — Stainless Cold Well + Handwritten Yellow Prep Tape Labels */
+  .quad-card.zone-prep {
+    border-color: #C7CFD9;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F6F8 100%);
+  }
+  .quad-card.zone-prep .quad-head {
+    background: linear-gradient(135deg, #273240 0%, #3F4E60 65%, #526173 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--kuma-tape-edge);
+  }
+  .quad-card.zone-prep .quad-code { color: var(--kuma-tape); }
+
+  .quad-body {
+    flex: 1;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Interactive Station Rows (Hall & Kitchen) */
+  .zone-row-btn {
+    width: 100%;
+    border: 1.5px solid #E2D9CB;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 5px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+  }
+  .zone-row-btn:hover { border-color: var(--kuma-crimson); }
+  .zone-row-btn:active { transform: scale(0.985); }
+  .zone-row-btn.st-ok { border-color: #86EFAC; background: #F0FDF4; }
+  .zone-row-btn.st-active { border-color: #FB923C; background: #FFF7ED; }
+  .zone-row-btn.st-warn { border-color: #F59E0B; background: #FFFBEB; }
+  .zone-row-btn.st-alert { border-color: #EF4444; background: #FEF2F2; }
+
+  .zone-row-left { min-width: 0; }
+  .zone-row-name {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--kuma-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zone-row-meta {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--kuma-muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zone-chip {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: #F1F5F9;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .zone-row-btn.st-ok .zone-chip { background: #16A34A; color: #FFFFFF; }
+  .zone-row-btn.st-active .zone-chip { background: #EA580C; color: #FFFFFF; }
+  .zone-row-btn.st-warn .zone-chip { background: #D97706; color: #FFFFFF; }
+  .zone-row-btn.st-alert .zone-chip { background: #DC2626; color: #FFFFFF; }
+
+  /* Reclaimed Honey-Wood Dining Table Mini Floor Map (Quadrant 3) */
+  .table-floor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+  }
+  .wood-table-btn {
+    position: relative;
+    border-radius: 9px;
+    padding: 5px 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: 2px solid var(--kuma-wood-dark);
+    background:
+      repeating-linear-gradient(90deg, rgba(122, 79, 30, 0.12) 0px, rgba(122, 79, 30, 0.12) 2px, transparent 2px, transparent 14px),
+      linear-gradient(155deg, #D5A965 0%, #BE8B45 55%, #A67330 100%);
+    color: #2A1906;
+    box-shadow: 0 2px 0 rgba(122, 79, 30, 0.55), inset 0 1px 0 rgba(255, 245, 225, 0.5);
+    transition: transform 0.09s ease, filter 0.14s ease;
+    min-height: 46px;
+  }
+  .wood-table-btn:active { transform: translateY(1px); }
+  .wood-table-btn.sofa {
+    border-color: #8C6434;
+    background: linear-gradient(180deg, #DEC08B 0%, #C69D63 100%);
+    border-radius: 12px 12px 7px 7px;
+  }
+  .wood-table-btn.t-occupied {
+    border-color: var(--kuma-crimson-deep);
+    background: linear-gradient(155deg, #CF4449 0%, #B83439 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 0 rgba(141, 33, 38, 0.7);
+  }
+  .wood-table-btn.t-dirty {
+    border-color: #B45309;
+    background: linear-gradient(155deg, #FDE047 0%, #F59E0B 100%);
+    color: #451A03;
+    box-shadow: 0 2px 0 rgba(180, 83, 9, 0.6);
+  }
+  .wood-table-id {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1;
+  }
+  .wood-table-st {
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #1F2937;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .wood-table-btn.t-occupied .wood-table-st {
+    background: rgba(21, 23, 28, 0.45);
+    color: #FEF08A;
+  }
+  .wood-table-btn.t-dirty .wood-table-st {
+    background: #78350F;
+    color: #FEF9C3;
+  }
+  .table-legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--kuma-wood-dark);
+    padding: 1px 2px 0;
+  }
+  .table-clear-btn {
+    border: 1px solid #C6A97D;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--kuma-wood-dark);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .table-clear-btn:hover { background: #FFFFFF; border-color: var(--kuma-crimson); color: var(--kuma-crimson); }
+
+  /* Prep Status Quadrant: Yellow Masking-Tape Labels + Live Stock Progress (Quadrant 4) */
+  .prep-stock-strip {
+    background: var(--kuma-steel-bg);
+    border: 1.5px solid var(--kuma-steel-border);
+    border-radius: 9px;
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .prep-stock-strip.has-low {
+    background: #FEF2F2;
+    border-color: #FCA5A5;
+  }
+  .prep-stock-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--kuma-steel-dark);
+  }
+  .prep-stock-strip.has-low .prep-stock-top { color: #B91C1C; }
+  .prep-bar-track {
+    height: 5px;
+    border-radius: 99px;
+    background: #DCE3EB;
+    overflow: hidden;
+  }
+  .prep-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #16A34A 0%, #22C55E 100%);
+    transition: width 0.2s ease;
+  }
+  .prep-stock-strip.has-low .prep-bar-fill {
+    background: linear-gradient(90deg, #DC2626 0%, #F97316 100%);
+  }
+
+  .prep-tape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    flex: 1;
+  }
+  .prep-tape-btn {
+    border: 1.5px solid #D9C359;
+    background: linear-gradient(180deg, #FEF9C3 0%, #FEF08A 100%);
+    color: var(--kuma-tape-ink);
+    border-radius: 8px;
+    padding: 5px 7px;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(24, 24, 27, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
+    box-shadow: 0 2px 4px rgba(107, 59, 8, 0.08);
+    transition: transform 0.08s ease;
+  }
+  .prep-tape-btn:active { transform: scale(0.97); }
+  .prep-tape-btn.p-ready {
+    border-color: #4ADE80;
+    background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%);
+    color: #14532D;
+  }
+  .prep-tape-btn.p-low {
+    border-color: #EF4444;
+    background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%);
+    color: #991B1B;
+  }
+  .prep-tape-name {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prep-tape-state {
+    font-size: 9.5px;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  /* Quadrant Footer CTA */
+  .quad-foot {
+    padding: 5px 10px;
+    border-top: 1px solid rgba(24, 24, 27, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .quad-link-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--kuma-charcoal);
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px;
+  }
+  .quad-link-btn:hover { color: var(--kuma-crimson); }
+  .quad-link-arrow { color: var(--kuma-crimson); font-size: 14px; font-weight: 900; }
+
+  @media (max-width: 560px) {
+    .main-scroll { padding: 8px 8px 20px; }
+    .store-facade { padding: 10px 11px; border-radius: 15px; }
+    .facade-logo-ring { width: 42px; height: 42px; border-radius: 11px; }
+    .home-logo-img { width: 34px; height: 38px; }
+    .home-title { font-size: 16px; }
+    .facade-meta { min-width: 100%; justify-content: stretch; }
+    .level-strip { max-width: none; min-width: 0; padding: 6px 9px; }
+    .quad-board { gap: 7px; }
+    .quad-card { border-radius: 14px; min-height: 214px; }
+    .quad-head { padding: 8px 8px 7px; gap: 4px; }
+    .quad-code { font-size: 9.5px; }
+    .quad-title { font-size: 13px; gap: 3px; }
+    .quad-status { font-size: 9.5px; padding: 2px 6px; }
+    .quad-body { padding: 7px 7px; gap: 5px; }
+    .zone-row-btn { padding: 6px 6px; border-radius: 9px; }
+    .zone-row-name { font-size: 11px; }
+    .zone-row-meta { font-size: 9.5px; }
+    .zone-chip { font-size: 9.5px; padding: 2px 5px; }
+    .table-floor-grid { gap: 4px; }
+    .wood-table-btn { min-height: 46px; padding: 5px 2px; border-radius: 8px; }
+    .wood-table-id { font-size: 12px; }
+    .wood-table-st { font-size: 8.5px; padding: 1px 4px; }
+    .prep-tape-grid { gap: 4px; }
+    .prep-tape-btn { padding: 5px 5px; }
+    .prep-tape-name { font-size: 10.5px; }
+    .prep-tape-state { font-size: 9px; }
+    .quad-foot { padding: 6px 7px; }
+    .quad-link-btn { font-size: 10.5px; }
+    .vstore-board-hint { display: none; }
+  }
+
+  /* Live Inventory Status Strip below 4-Split Board */
+  .home-stock-card {
+    width: 100%;
+    min-height: 62px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--kuma-tile-grout);
+    border-left: 5px solid var(--kuma-crimson);
+    border-radius: 15px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(24, 24, 27, 0.05);
     transition: border-color 0.15s ease, transform 0.1s ease;
   }
-  .home-stock-card:hover { border-color: #EA580C; }
+  .home-stock-card:hover { border-color: var(--kuma-crimson); }
   .home-stock-card:active { transform: scale(0.99); }
   .home-stock-card.has-low {
     border-color: #DC2626;
@@ -282,21 +837,22 @@
   }
   .home-stock-main { flex: 1; min-width: 0; }
   .home-stock-kicker {
-    font-size: 11.5px;
-    font-weight: 900;
-    color: #C2410C;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--kuma-crimson);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-bottom: 3px;
+    letter-spacing: 0.7px;
+    margin-bottom: 2px;
   }
   .home-stock-card.has-low .home-stock-kicker { color: #B91C1C; }
-  .home-stock-title { font-size: 16.5px; font-weight: 900; color: #18181B; }
-  .home-stock-sub { font-size: 13px; font-weight: 700; color: #57534E; margin-top: 2px; }
+  .home-stock-title { font-size: 15px; font-weight: 900; color: var(--kuma-ink); }
+  .home-stock-sub { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 1px; }
   .home-stock-pill {
     flex-shrink: 0;
-    padding: 7px 13px;
+    padding: 6px 11px;
     border-radius: 99px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
     background: #FEF3C7;
     color: #92400E;
@@ -316,26 +872,26 @@
   /* Quick Action Dock & Ops Hub */
   .ops-hub {
     background: #FFFFFF;
-    border: 1.5px solid #EAE0D2;
-    border-radius: 18px;
-    padding: 14px;
+    border: 1.5px solid var(--kuma-tile-grout);
+    border-radius: 16px;
+    padding: 12px 13px;
     box-shadow: 0 3px 10px rgba(24, 24, 27, 0.04);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .ops-hub-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;
   }
-  .ops-hub-title { font-size: 13px; font-weight: 900; color: #18181B; letter-spacing: 0.2px; }
-  .ops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ops-hub-title { font-size: 12.5px; font-weight: 900; color: var(--kuma-charcoal); letter-spacing: 0.2px; }
+  .ops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   @media (max-width: 420px) {
     .ops-grid { grid-template-columns: 1fr; }
   }
   .ops-tile {
-    min-height: 64px;
-    padding: 12px 13px;
-    border-radius: 14px;
-    border: 1.5px solid #E5D9C8;
-    background: #FAF6F0;
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    border: 1.5px solid #E3D6C1;
+    background: #FAF5EC;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -344,69 +900,76 @@
     text-align: left;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .ops-tile:hover { border-color: #EA580C; background: #FFF7ED; }
+  .ops-tile:hover { border-color: var(--kuma-crimson); background: #FFF7ED; }
   .ops-tile.alert {
     border-color: #DC2626;
     background: #FEF2F2;
   }
-  .ops-tile-title { font-size: 14px; font-weight: 900; color: #18181B; }
-  .ops-tile-badge { font-size: 12px; font-weight: 800; color: #57534E; margin-top: 3px; }
+  .ops-tile-title { font-size: 13.5px; font-weight: 900; color: var(--kuma-ink); }
+  .ops-tile-badge { font-size: 11.5px; font-weight: 800; color: var(--kuma-muted); margin-top: 2px; }
   .ops-tile.alert .ops-tile-badge { color: #B91C1C; }
-  .ops-tile-arrow { font-size: 16px; font-weight: 900; color: #C2410C; flex-shrink: 0; }
+  .ops-tile-arrow { font-size: 16px; font-weight: 900; color: var(--kuma-crimson); flex-shrink: 0; }
   .ops-tile.alert .ops-tile-arrow { color: #DC2626; }
 
-  .keycap-dock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .keycap-dock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
   .keycap {
-    min-height: 52px;
-    border-radius: 14px;
-    padding: 10px 8px;
-    font-size: 13.5px;
+    min-height: 46px;
+    border-radius: 13px;
+    padding: 8px 8px;
+    font-size: 13px;
     font-weight: 900;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    border: 1.5px solid #DFD3C3;
+    gap: 5px;
+    border: 1.5px solid var(--kuma-tile-grout);
     background: #FFFFFF;
-    color: #18181B;
-    box-shadow: 0 2px 0 #DFD3C3;
+    color: var(--kuma-ink);
+    box-shadow: 0 2px 0 var(--kuma-tile-grout);
   }
   .keycap.primary {
-    background: #18181B;
+    background: var(--kuma-charcoal);
     color: #FFFFFF;
-    border-color: #18181B;
+    border-color: var(--kuma-charcoal-deep);
     box-shadow: 0 2px 0 #09090B;
   }
   .keycap.accent {
-    background: #FFF7ED;
-    color: #C2410C;
-    border-color: #FDBA74;
-    box-shadow: 0 2px 0 #FDBA74;
+    background: linear-gradient(180deg, #CF4449 0%, var(--kuma-crimson) 100%);
+    color: #FFFFFF;
+    border-color: var(--kuma-crimson-deep);
+    box-shadow: 0 2px 0 var(--kuma-crimson-deep);
   }
 
   /* Other Tab Cards */
   .skeleton-header {
     display: flex; align-items: center; justify-content: space-between;
-    background: #FFFFFF;
-    border: 1.5px solid #EAE0D2; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+    background: var(--kuma-charcoal);
+    color: #FFFFFF;
+    border: 1.5px solid #2E323D;
+    border-left: 5px solid var(--kuma-crimson);
+    border-radius: 15px; padding: 12px 14px; margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(21, 23, 28, 0.12);
   }
-  .skeleton-header h2 { font-size: 16px; font-weight: 900; color: #18181B; }
+  .skeleton-header h2 { font-size: 15.5px; font-weight: 900; color: #FFFFFF; }
   .design-tag {
     font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 99px;
-    background: #F5EFE6; color: #57534E; border: 1px solid #DFD3C3;
+    background: #F5EFE6; color: var(--kuma-charcoal); border: 1px solid var(--kuma-tile-grout);
+  }
+  .skeleton-header .design-tag {
+    background: rgba(255, 255, 255, 0.14); color: #FDE68A; border-color: rgba(253, 230, 138, 0.35);
   }
   .sub-card {
-    background: #FFFFFF; border: 1.5px solid #EAE0D2; border-radius: 16px;
-    padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+    background: #FFFFFF; border: 1.5px solid var(--kuma-tile-grout); border-radius: 16px;
+    padding: 14px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(24, 24, 27, 0.05);
   }
   .sub-card h3 {
-    font-size: 14.5px; font-weight: 900; color: #18181B; margin-bottom: 8px;
+    font-size: 14.5px; font-weight: 900; color: var(--kuma-ink); margin-bottom: 8px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .list-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0; border-bottom: 1px dashed #E5E7EB; font-size: 13.5px;
+    padding: 10px 0; border-bottom: 1px dashed #E5DDD0; font-size: 13.5px;
   }
   .list-row:last-child { border-bottom: none; }
   .pill { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: #FEF3C7; color: #92400E; }
@@ -414,34 +977,45 @@
   .pill.warn { background: #FEE2E2; color: #B91C1C; }
   .big-btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
   .big-btn {
-    min-height: 52px; border-radius: 14px; border: 1.5px solid #DFD3C3;
-    background: #FAF6F0; color: #18181B; font-size: 13.5px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 2px 0 #DFD3C3;
+    min-height: 50px; border-radius: 13px; border: 1.5px solid var(--kuma-tile-grout);
+    background: #FAF5EC; color: var(--kuma-ink); font-size: 13.5px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 0 var(--kuma-tile-grout);
+    transition: border-color 0.14s ease, background 0.14s ease;
   }
+  .big-btn:hover { border-color: var(--kuma-crimson); background: #FFF7ED; }
 
-  /* Bottom Navigation Bar */
+  /* Bottom Navigation Bar (Warm Tile + Crimson Active Pill) */
   .bottom-nav {
-    height: 66px; background: #FFFFFF; border-top: 1.5px solid #EAE0D2;
+    height: 58px; background: var(--kuma-charcoal); border-top: 2px solid var(--kuma-crimson);
     display: flex; align-items: center; justify-content: space-around;
-    padding: 5px 6px; flex-shrink: 0; box-shadow: 0 -2px 10px rgba(24, 24, 27, 0.04);
+    padding: 4px 6px; flex-shrink: 0; box-shadow: 0 -3px 14px rgba(21, 23, 28, 0.18);
   }
   .nav-item {
-    flex: 1; border: none; background: transparent; border-radius: 12px;
-    padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; cursor: pointer; color: #71717A; font-size: 11.5px; font-weight: 800;
-    min-height: 52px;
+    flex: 1; border: none; background: transparent; border-radius: 10px;
+    padding: 4px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; cursor: pointer; color: #A1A8B8; font-size: 10.5px; font-weight: 800;
+    min-height: 46px;
+    transition: background 0.14s ease, color 0.14s ease;
   }
-  .nav-item.active { background: #FFF7ED; color: #C2410C; }
-  .nav-ico { font-size: 20px; line-height: 1; position: relative; }
+  .nav-item:hover { color: #FFFFFF; }
+  .nav-item.active {
+    background: rgba(184, 52, 57, 0.28);
+    color: #FDE68A;
+    box-shadow: inset 0 0 0 1px rgba(207, 68, 73, 0.55);
+  }
+  .nav-ico { font-size: 19px; line-height: 1; position: relative; }
   .nav-badge {
     position: absolute; top: -4px; right: -10px; background: #DC2626; color: #FFFFFF;
-    border: 1.5px solid #FFFFFF; font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 99px;
+    border: 1.5px solid var(--kuma-charcoal); font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 99px;
   }
 
   .toast {
-    position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #18181B; color: #FFFFFF; padding: 10px 18px; border-radius: 99px;
-    font-size: 13.5px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 50;
+    position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--kuma-charcoal-deep); color: #FFFFFF;
+    border: 1.5px solid var(--kuma-crimson);
+    padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 50;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @keyframes bounceBear { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -451,17 +1025,22 @@
   #panel-orders { padding-bottom: 44px; }
   .inv-header {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    background: #FFFFFF;
-    border: 1.5px solid #EAE0D2; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+    background: var(--kuma-charcoal);
+    color: #FFFFFF;
+    border: 1.5px solid #2E323D;
+    border-left: 5px solid var(--kuma-crimson);
+    border-radius: 15px; padding: 12px 14px; margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(21, 23, 28, 0.12);
   }
-  .inv-header h2 { font-size: 17px; font-weight: 900; color: #18181B; }
-  .inv-header-sub { font-size: 12px; font-weight: 700; color: #57534E; margin-top: 2px; }
+  .inv-header h2 { font-size: 16.5px; font-weight: 900; color: #FFFFFF; }
+  .inv-header-sub { font-size: 12px; font-weight: 700; color: #CBD5E1; margin-top: 2px; }
   .inv-reset-btn {
-    min-height: 44px; padding: 0 14px; border-radius: 12px;
-    border: 2px solid #DC2626; background: #FFF5F5; color: #B91C1C;
-    font-size: 13px; font-weight: 900; cursor: pointer;
+    min-height: 42px; padding: 0 13px; border-radius: 11px;
+    border: 1.5px solid rgba(248, 113, 113, 0.55); background: rgba(184, 52, 57, 0.25); color: #FECACA;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
     display: inline-flex; align-items: center; gap: 6px;
   }
+  .inv-reset-btn:hover { background: var(--kuma-crimson); color: #FFFFFF; }
   .inv-reset-btn:active { transform: scale(0.97); }
 
   .inv-summary-grid {
@@ -479,14 +1058,14 @@
   .inv-stat-btn.low { border-color: #EF4444; background: #FEF2F2; color: #B91C1C; }
   .inv-stat-btn.unchecked { border-color: #F59E0B; background: #FFFBEB; color: #92400E; }
   .inv-stat-btn.checked { border-color: #16A34A; background: #F0FDF4; color: #166534; }
-  .inv-stat-btn.active-ring { box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.28), 0 3px 0 rgba(0,0,0,0.1); }
+  .inv-stat-btn.active-ring { box-shadow: 0 0 0 3px rgba(184, 52, 57, 0.28), 0 3px 0 rgba(0,0,0,0.1); }
 
   .inv-sticky-bar {
     position: sticky; top: -10px; z-index: 15;
-    background: rgba(250, 246, 240, 0.97);
+    background: rgba(243, 236, 224, 0.97);
     backdrop-filter: blur(6px);
     padding: 8px 0 10px; margin: 0 -2px 10px;
-    border-bottom: 2px solid #E5D5B5;
+    border-bottom: 2px solid var(--kuma-tile-grout);
   }
   .inv-search-wrap {
     position: relative; display: flex; align-items: center; margin-bottom: 8px;
@@ -496,11 +1075,11 @@
   }
   .inv-search-input {
     width: 100%; min-height: 50px; padding: 10px 46px 10px 44px;
-    border-radius: 14px; border: 2.5px solid #D97706; background: #FFFFFF;
-    font-size: 16px; font-weight: 700; color: #1F2937; outline: none;
-    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.1);
+    border-radius: 14px; border: 2px solid var(--kuma-wood); background: #FFFFFF;
+    font-size: 16px; font-weight: 700; color: var(--kuma-ink); outline: none;
+    box-shadow: 0 2px 6px rgba(122, 79, 30, 0.1);
   }
-  .inv-search-input:focus { border-color: #B91C1C; box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16); }
+  .inv-search-input:focus { border-color: var(--kuma-crimson); box-shadow: 0 0 0 3px rgba(184, 52, 57, 0.18); }
   .inv-search-clear {
     position: absolute; right: 8px; width: 38px; height: 38px; border-radius: 10px;
     border: none; background: #F3F4F6; color: #4B5563; font-size: 16px; font-weight: 900;
@@ -516,21 +1095,21 @@
   .inv-chip-row + .inv-chip-row { margin-top: 6px; }
   .inv-chip {
     flex-shrink: 0; min-height: 44px; padding: 8px 14px; border-radius: 99px;
-    border: 2px solid #D6C3A0; background: #FFFFFF; color: #374151;
+    border: 2px solid var(--kuma-tile-grout); background: #FFFFFF; color: #374151;
     font-size: 13.5px; font-weight: 800; cursor: pointer;
     display: inline-flex; align-items: center; gap: 5px;
     white-space: nowrap;
   }
   .inv-chip.active {
-    background: #18181B; border-color: #09090B; color: #FFFFFF;
+    background: var(--kuma-charcoal); border-color: var(--kuma-charcoal-deep); color: #FFFFFF;
     box-shadow: 0 2px 0 #09090B;
   }
   .inv-chip.low-chip.active {
     background: #DC2626; border-color: #991B1B; color: #FFFFFF;
   }
   .inv-chip.cat-chip.active {
-    background: #D97706; border-color: #92400E; color: #FFFFFF;
-    box-shadow: 0 2px 0 #92400E;
+    background: var(--kuma-crimson); border-color: var(--kuma-crimson-deep); color: #FFFFFF;
+    box-shadow: 0 2px 0 var(--kuma-crimson-deep);
   }
   .inv-chip-cnt {
     font-size: 11.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
@@ -540,35 +1119,35 @@
 
   /* Smart Order Sheet Card */
   .inv-order-box {
-    background: #FFFFFF; border: 2.5px solid #EA580C; border-radius: 16px;
-    padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 0 #C2410C;
+    background: #FFFFFF; border: 2.5px solid var(--kuma-crimson); border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 0 var(--kuma-crimson-deep);
   }
-  .inv-order-box.empty { border-color: #D6C3A0; box-shadow: 0 3px 0 #D6C3A0; }
+  .inv-order-box.empty { border-color: var(--kuma-tile-grout); box-shadow: 0 3px 0 var(--kuma-tile-grout); }
   .inv-order-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     margin-bottom: 10px;
   }
-  .inv-order-title { font-size: 15.5px; font-weight: 900; color: #9A3412; }
+  .inv-order-title { font-size: 15.5px; font-weight: 900; color: var(--kuma-crimson-deep); }
   .inv-order-box.empty .inv-order-title { color: #374151; }
   .inv-copy-btn {
     min-height: 44px; padding: 8px 14px; border-radius: 12px;
-    border: 2px solid #9A3412; background: linear-gradient(180deg, #FFF7ED 0%, #FED7AA 100%);
-    color: #9A3412; font-size: 13px; font-weight: 900; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 0 #9A3412;
+    border: 2px solid var(--kuma-crimson-deep); background: linear-gradient(180deg, #FFF5F5 0%, #FECACA 100%);
+    color: var(--kuma-crimson-deep); font-size: 13px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 0 var(--kuma-crimson-deep);
   }
   .inv-copy-btn:active { transform: translateY(1px); }
   .inv-copy-btn.sm { min-height: 38px; padding: 5px 11px; font-size: 12px; }
   .inv-order-vendor {
-    background: #FFF7ED; border: 1.5px solid #FDBA74; border-radius: 12px;
+    background: #FAF5EC; border: 1.5px solid #E3D2B6; border-radius: 12px;
     padding: 10px 12px; margin-top: 8px;
   }
   .inv-order-vhead {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
   }
-  .inv-order-vname { font-size: 13.5px; font-weight: 900; color: #9A3412; }
+  .inv-order-vname { font-size: 13.5px; font-weight: 900; color: var(--kuma-crimson-deep); }
   .inv-order-line {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 5px 0; border-top: 1px dashed #FED7AA; font-size: 13px; font-weight: 700; color: #1F2937;
+    padding: 5px 0; border-top: 1px dashed #DFCEB2; font-size: 13px; font-weight: 700; color: #1F2937;
   }
   .inv-order-qty { color: #DC2626; font-weight: 900; white-space: nowrap; }
   .inv-order-empty-msg { font-size: 13.5px; font-weight: 700; color: #6B7280; line-height: 1.5; }
@@ -577,7 +1156,9 @@
   .inv-vendor-section { margin-bottom: 16px; }
   .inv-vendor-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #1F2937; color: #FFFDF7; padding: 10px 14px; border-radius: 13px;
+    background: var(--kuma-charcoal); color: #FFFDF7;
+    border-left: 4px solid var(--kuma-crimson);
+    padding: 10px 14px; border-radius: 13px;
     margin-bottom: 8px;
   }
   .inv-vendor-title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
@@ -676,22 +1257,23 @@
 
   /* Interactive Quests, MVP Real Balance & Sub-screen Back Pill */
   .back-pill-btn {
-    min-height: 40px; padding: 0 13px; border-radius: 99px;
-    border: 1.5px solid #DFD3C3; background: #FAF6F0; color: #18181B;
-    font-size: 13px; font-weight: 900; cursor: pointer;
+    min-height: 36px; padding: 0 12px; border-radius: 99px;
+    border: 1.5px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
     display: inline-flex; align-items: center; gap: 5px;
   }
+  .back-pill-btn:hover { background: rgba(255, 255, 255, 0.2); }
   .quest-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 12px 0; border-bottom: 1px dashed #E5E7EB;
+    padding: 12px 0; border-bottom: 1px dashed #E5DDD0;
   }
   .quest-row:last-child { border-bottom: none; }
   .quest-info { flex: 1; min-width: 0; }
-  .quest-title { font-size: 14.5px; font-weight: 900; color: #18181B; }
-  .quest-sub { font-size: 12px; font-weight: 700; color: #57534E; margin-top: 2px; }
+  .quest-title { font-size: 14.5px; font-weight: 900; color: var(--kuma-ink); }
+  .quest-sub { font-size: 12px; font-weight: 700; color: var(--kuma-muted); margin-top: 2px; }
   .quest-btn {
     min-height: 46px; min-width: 112px; padding: 0 14px; border-radius: 12px;
-    border: 2px solid #EA580C; background: #FFF7ED; color: #C2410C;
+    border: 2px solid var(--kuma-crimson); background: #FFF5F5; color: var(--kuma-crimson-deep);
     font-size: 13.5px; font-weight: 900; cursor: pointer; flex-shrink: 0;
   }
   .quest-btn.done {
@@ -701,36 +1283,36 @@
     background: #DCFCE7; color: #166534; border-color: #86EFAC; box-shadow: 0 2px 0 #86EFAC;
   }
   .mvp-balance-card {
-    background: #FAF6F0; border: 1.5px solid #E7DCCB; border-radius: 15px;
+    background: #FAF5EC; border: 1.5px solid var(--kuma-tile-grout); border-radius: 15px;
     padding: 14px; margin-bottom: 10px;
   }
   .mvp-balance-top {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     margin-bottom: 10px;
   }
-  .mvp-points-big { font-size: 26px; font-weight: 900; color: #C2410C; }
+  .mvp-points-big { font-size: 26px; font-weight: 900; color: var(--kuma-crimson); }
   .honest-empty {
-    padding: 18px 12px; text-align: center; color: #57534E;
+    padding: 18px 12px; text-align: center; color: var(--kuma-muted);
     font-size: 14px; font-weight: 700; line-height: 1.55;
   }
 
   .inv-empty-state {
-    background: #FFFFFF; border: 2px dashed #D6C3A0; border-radius: 16px;
+    background: #FFFFFF; border: 2px dashed var(--kuma-tile-grout); border-radius: 16px;
     padding: 28px 16px; text-align: center; color: #6B7280; font-size: 15px; font-weight: 800;
   }
 
   /* Confirmation Modal */
   .inv-modal-backdrop {
-    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.6);
+    position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65);
     display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
   }
   .inv-modal-backdrop.open { display: flex; }
   .inv-modal {
     width: 100%; max-width: 360px; background: #FFFDF7;
-    border: 3px solid #DC2626; border-radius: 18px; padding: 18px;
+    border: 3px solid var(--kuma-crimson); border-radius: 18px; padding: 18px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.3);
   }
-  .inv-modal h3 { font-size: 17px; font-weight: 900; color: #991B1B; margin-bottom: 8px; }
+  .inv-modal h3 { font-size: 17px; font-weight: 900; color: var(--kuma-crimson-deep); margin-bottom: 8px; }
   .inv-modal p { font-size: 14px; font-weight: 700; color: #374151; line-height: 1.5; margin-bottom: 16px; }
   .inv-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .inv-modal-btn {
@@ -738,10 +1320,10 @@
     border: 2px solid #D1D5DB; background: #F3F4F6; color: #374151;
   }
   .inv-modal-btn.danger {
-    border-color: #991B1B; background: #DC2626; color: #FFFFFF;
+    border-color: var(--kuma-crimson-deep); background: var(--kuma-crimson); color: #FFFFFF;
   }
 
-  /* ── Google Auth Gate & Header User Controls ── */
+  /* ── Google Auth Gate (Re-interiored: Store #342 Crimson Mural + Charcoal Wall) ── */
   .app.auth-hidden { display: none; }
   .auth-gate {
     position: fixed;
@@ -753,8 +1335,8 @@
     justify-content: center;
     padding: 20px;
     background:
-      radial-gradient(circle at 50% 10%, rgba(251, 146, 60, 0.14), transparent 52%),
-      #FAF6F0;
+      radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.22), transparent 46%),
+      linear-gradient(155deg, var(--kuma-crimson-deep) 0%, var(--kuma-crimson) 42%, var(--kuma-charcoal) 42.4%, var(--kuma-charcoal-deep) 100%);
     overflow-y: auto;
   }
   .auth-gate.hidden { display: none; }
@@ -767,31 +1349,32 @@
   .auth-card {
     width: 100%;
     max-width: 400px;
-    background: #FFFFFF;
-    border: 1.5px solid #EAE0D2;
+    background: #FAF6EE;
+    border: 2px solid rgba(253, 186, 116, 0.45);
+    border-top: 6px solid var(--kuma-crimson);
     border-radius: 24px;
-    padding: 30px 24px 26px;
-    box-shadow: 0 12px 36px rgba(24, 24, 27, 0.08);
+    padding: 28px 24px 24px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
     text-align: center;
   }
   .auth-logo {
-    width: 118px;
-    height: 130px;
+    width: 114px;
+    height: 126px;
     object-fit: contain;
     display: block;
-    margin: 0 auto 12px;
-    filter: drop-shadow(0 8px 16px rgba(153, 27, 27, 0.16));
+    margin: 0 auto 10px;
+    filter: drop-shadow(0 8px 18px rgba(184, 52, 57, 0.28));
   }
   .auth-title {
     font-size: 24px;
     font-weight: 900;
-    color: #18181B;
+    color: var(--kuma-charcoal);
     letter-spacing: -0.4px;
   }
   .auth-sub {
     font-size: 13.5px;
     font-weight: 700;
-    color: #57534E;
+    color: var(--kuma-muted);
     margin-bottom: 22px;
     line-height: 1.5;
   }
@@ -799,8 +1382,8 @@
     width: 100%;
     min-height: 54px;
     border-radius: 15px;
-    border: 2px solid #18181B;
-    background: #18181B;
+    border: 2px solid var(--kuma-charcoal-deep);
+    background: var(--kuma-charcoal);
     color: #FFFFFF;
     font-size: 15.5px;
     font-weight: 900;
@@ -812,7 +1395,7 @@
     box-shadow: 0 3px 0 #09090B;
     transition: transform 0.1s ease, background 0.15s ease;
   }
-  .google-login-btn:hover { background: #27272A; }
+  .google-login-btn:hover { background: var(--kuma-crimson); border-color: var(--kuma-crimson-deep); }
   .google-login-btn:active { transform: translateY(1px); }
   .google-login-btn:disabled { opacity: 0.65; cursor: not-allowed; }
   .google-g-badge {
@@ -905,12 +1488,12 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    min-height: 36px;
-    padding: 0 9px 0 5px;
+    min-height: 34px;
+    padding: 0 9px 0 4px;
     border-radius: 99px;
-    border: 1.5px solid #DFD3C3;
-    background: #FFFFFF;
-    color: #18181B;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
     font-size: 12px;
     font-weight: 800;
     max-width: 118px;
@@ -920,7 +1503,7 @@
     height: 24px;
     border-radius: 50%;
     object-fit: cover;
-    background: #EA580C;
+    background: var(--kuma-crimson);
     color: #FFFFFF;
     font-size: 11px;
     font-weight: 900;
@@ -938,18 +1521,18 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
+    min-height: 34px;
     padding: 0 10px;
     border-radius: 99px;
-    border: 1.5px solid #FCA5A5;
-    background: #FFF5F5;
-    color: #B91C1C;
+    border: 1.5px solid rgba(248, 113, 113, 0.45);
+    background: rgba(184, 52, 57, 0.22);
+    color: #FECACA;
     font-size: 11.5px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
   }
-  .logout-btn:hover { background: #FEE2E2; }
+  .logout-btn:hover { background: rgba(184, 52, 57, 0.45); color: #FFFFFF; }
   @media (max-width: 560px) {
     .user-name-txt { display: none; }
     .user-chip { padding: 0 4px; }
@@ -968,7 +1551,7 @@
   </div>
   <div class="auth-card">
     <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="auth-logo" />
-    <h1 class="auth-title">Flaming Kuma</h1>
+    <h1 class="auth-title">Flaming Kuma #342</h1>
     <div class="home-flame-bar"></div>
     <p class="auth-sub" id="authSubtitle">매장 운영 · 재고 및 발주 관리<br />허용된 매장 멤버만 로그인할 수 있습니다</p>
 
@@ -1007,7 +1590,7 @@
       <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma Logo" class="brand-logo" />
       <span class="brand-text">
         <span class="brand-name">Flaming Kuma</span>
-        <span class="brand-sub" id="brandSub">STORE OPS</span>
+        <span class="brand-sub" id="brandSub">STORE #342 · OPS</span>
       </span>
     </button>
     <div class="topbar-right">
@@ -1033,34 +1616,52 @@
   </header>
 
   <main class="main-scroll">
-    <!-- TAB 0: LOGO-CENTERED HOME -->
+    <!-- TAB 0: RE-INTERIORED VIRTUAL STORE #342 (4-SPLIT LIVE STATUS BOARD) -->
     <section class="tab-panel active" id="panel-store">
-      <div class="home-hero">
-        <div class="home-logo-wrap">
-          <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="home-logo-img" />
-        </div>
-        <h1 class="home-title">Flaming Kuma</h1>
-        <div class="home-flame-bar"></div>
-        <p class="home-subtitle" data-ko="매장 운영 · 재고 및 발주 관리" data-en="Store Operations · Stock &amp; Vendor Orders">매장 운영 · 재고 및 발주 관리</p>
-
-        <div class="level-strip">
-          <div class="level-top">
-            <div class="level-left">
-              <span class="lv-badge" id="homeLvBadge">STORE LV.2</span>
-              <span class="stage-name" data-ko="쿠마 푸드트럭" data-en="Kuma Food Truck">쿠마 푸드트럭</span>
+      <div class="store-facade">
+        <div class="facade-top">
+          <div class="facade-brand">
+            <div class="facade-logo-ring">
+              <img src="./kumamainlogo2-transparent.png" alt="Flaming Kuma" class="home-logo-img" />
             </div>
-            <span class="points-pill" id="homePointsPill">0P</span>
+            <div class="facade-info">
+              <div class="facade-kicker">UNIT 342 · CORNDOGS &amp; HOT CHICKEN</div>
+              <h1 class="home-title">Flaming Kuma</h1>
+              <p class="home-subtitle" data-ko="실시간 4분할 가상매장 현황판" data-en="Live 4-Zone Virtual Store Status Board">실시간 4분할 가상매장 현황판</p>
+            </div>
           </div>
-          <div class="exp-row">
-            <div class="exp-bar"><div class="exp-fill" id="homeExpFill"></div></div>
-            <span class="exp-text" id="homeExpText">310/500 EXP</span>
+
+          <div class="facade-meta">
+            <div class="level-strip">
+              <div class="level-top">
+                <div class="level-left">
+                  <span class="lv-badge" id="homeLvBadge">STORE LV.2</span>
+                  <span class="stage-name" data-ko="쿠마 스토어 #342" data-en="Kuma Store #342">쿠마 스토어 #342</span>
+                </div>
+                <span class="points-pill" id="homePointsPill">0P</span>
+              </div>
+              <div class="exp-row">
+                <div class="exp-bar"><div class="exp-fill" id="homeExpFill"></div></div>
+                <span class="exp-text" id="homeExpText">310/500 EXP</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      <div class="vstore-board-head">
+        <div class="vstore-board-title">
+          <span class="vstore-unit-tag">4-SPLIT FLOOR</span>
+          <span data-ko="홀 · 주방 · 가게테이블 · 프렙상태" data-en="Hall · Kitchen · Tables · Prep">홀 · 주방 · 가게테이블 · 프렙상태</span>
+        </div>
+        <span class="vstore-board-hint" data-ko="각 항목을 탭해 실시간 상태를 변경하세요" data-en="Tap items to toggle live floor status">각 항목을 탭해 실시간 상태를 변경하세요</span>
+      </div>
+
+      <div class="quad-board" id="virtualStoreBoard"></div>
+
       <button type="button" class="home-stock-card" id="homeStockCard" onclick="openTabById('orders')">
         <div class="home-stock-main">
-          <div class="home-stock-kicker" data-ko="실시간 재고 · 발주" data-en="LIVE INVENTORY &amp; ORDERS">실시간 재고 · 발주</div>
+          <div class="home-stock-kicker" data-ko="실시간 재고 · 4개 벤더 발주" data-en="LIVE INVENTORY &amp; VENDOR ORDERS">실시간 재고 · 4개 벤더 발주</div>
           <div class="home-stock-title" id="homeStockTitle">재고 확인 필요</div>
           <div class="home-stock-sub" id="homeStockSub">미확인 39개 · 탭해서 실제 수량을 입력하세요</div>
         </div>
@@ -1130,10 +1731,10 @@
           <span data-ko="구역별 사진 점검" data-en="Zone Photo Review">구역별 사진 점검</span>
           <span class="pill" data-ko="확인 필요" data-en="Needs check">확인 필요</span>
         </h3>
-        <div class="list-row"><span data-ko="🧊 냉장고·창고 (Fridge)" data-en="🧊 Fridge &amp; Storage">🧊 냉장고·창고 (Fridge)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
-        <div class="list-row"><span data-ko="🔥 주방·튀김기 (Fryers)" data-en="🔥 Kitchen &amp; Fryers">🔥 주방·튀김기 (Fryers)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
-        <div class="list-row"><span data-ko="🧋 홀·음료바 (Prep/Bar)" data-en="🧋 Hall &amp; Drink Bar">🧋 홀·음료바 (Prep/Bar)</span><span class="pill warn" data-ko="확인 필요" data-en="Needs check">확인 필요</span></div>
-        <div class="list-row"><span data-ko="📦 건식 창고 (Dry)" data-en="📦 Dry Storage">📦 건식 창고 (Dry)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
+        <div class="list-row"><span data-ko="🏪 홀 · 카운터/픽업바 (Hall)" data-en="🏪 Hall &amp; Pickup Counter">🏪 홀 · 카운터/픽업바 (Hall)</span><span class="pill warn" data-ko="확인 필요" data-en="Needs check">확인 필요</span></div>
+        <div class="list-row"><span data-ko="🔥 주방 · 튀김기 라인 (Kitchen)" data-en="🔥 Kitchen &amp; Fryers">🔥 주방 · 튀김기 라인 (Kitchen)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
+        <div class="list-row"><span data-ko="🪑 가게테이블 · 다이닝 홀 (Tables)" data-en="🪑 Dining Tables &amp; Lounge">🪑 가게테이블 · 다이닝 홀 (Tables)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
+        <div class="list-row"><span data-ko="🥣 프렙라인 · 냉장/건식 (Prep)" data-en="🥣 Prep Line &amp; Storage">🥣 프렙라인 · 냉장/건식 (Prep)</span><span class="pill" data-ko="미확인" data-en="Unchecked">미확인</span></div>
       </div>
     </section>
 
@@ -1145,10 +1746,10 @@
       <div class="sub-card">
         <h3>
           <span data-ko="튀김기 상태 &amp; 정산 로그" data-en="Fryer Status &amp; Logs">튀김기 상태 &amp; 정산 로그</span>
-          <span class="pill" data-ko="미입력" data-en="Not entered">미입력</span>
+          <span class="pill" id="fryerSummaryPill" data-ko="미입력" data-en="Not entered">미입력</span>
         </h3>
-        <div class="list-row"><span>Fryer #1 · Corndog Oil</span><span class="pill" data-ko="미입력" data-en="Not entered">미입력</span></div>
-        <div class="list-row"><span>Fryer #2 · Chicken Oil</span><span class="pill" data-ko="미입력" data-en="Not entered">미입력</span></div>
+        <div class="list-row"><span>Fryer #1 · Corndog Oil</span><button type="button" class="pill" id="fryerTabPill1" onclick="cycleKitchenStation('fryer1')" style="border:none;cursor:pointer;">대기</button></div>
+        <div class="list-row"><span>Fryer #2 · Chicken Oil</span><button type="button" class="pill" id="fryerTabPill2" onclick="cycleKitchenStation('fryer2')" style="border:none;cursor:pointer;">대기</button></div>
         <div class="list-row"><span data-ko="시프트 정산 로그" data-en="Shift Settlement Logs">시프트 정산 로그</span><span class="pill" data-ko="기록 없음" data-en="No records">기록 없음</span></div>
       </div>
     </section>
@@ -1902,6 +2503,367 @@
         existing.remove();
       }
     }
+
+    renderVirtualStoreBoard();
+  }
+
+  /* ── Re-interiored Virtual Store #342 · 4-Split Live Status Board ── */
+  const FLOOR_STORAGE_KEY = 'flaming_kuma_floor_v1';
+
+  function defaultFloorState() {
+    return {
+      hall: { kiosk: 'ok', pickup: 'ok', entrance: 'ok' },
+      kitchen: { fryer1: 'active', fryer2: 'active', hood: 'ok' },
+      tables: { T1: 'open', T2: 'occupied', T3: 'open', W1: 'open', W2: 'dirty', SOFA: 'open' },
+      prep: { batter: 'ready', cold: 'ready', fry: 'low', sauce: 'unchecked' },
+    };
+  }
+
+  let floorState = defaultFloorState();
+
+  function loadFloorState() {
+    const def = defaultFloorState();
+    try {
+      const raw = localStorage.getItem(FLOOR_STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          if (p.hall) Object.assign(def.hall, p.hall);
+          if (p.kitchen) Object.assign(def.kitchen, p.kitchen);
+          if (p.tables) Object.assign(def.tables, p.tables);
+          if (p.prep) Object.assign(def.prep, p.prep);
+        }
+      }
+    } catch (e) {}
+    floorState = def;
+  }
+
+  function saveFloorState() {
+    try { localStorage.setItem(FLOOR_STORAGE_KEY, JSON.stringify(floorState)); } catch (e) {}
+  }
+
+  loadFloorState();
+
+  function cycleHallStation(key) {
+    if (key === 'kiosk') {
+      floorState.hall.kiosk = floorState.hall.kiosk === 'ok' ? 'check' : 'ok';
+    } else if (key === 'pickup') {
+      floorState.hall.pickup = floorState.hall.pickup === 'ok' ? 'refill' : 'ok';
+    } else if (key === 'entrance') {
+      floorState.hall.entrance = floorState.hall.entrance === 'ok' ? 'prep' : 'ok';
+    }
+    saveFloorState();
+    renderVirtualStoreBoard();
+    showToast(isEn ? 'Hall status updated' : '홀 상태가 업데이트되었습니다');
+  }
+
+  function cycleKitchenStation(key) {
+    if (key === 'fryer1' || key === 'fryer2') {
+      const order = ['active', 'oil', 'idle'];
+      const cur = floorState.kitchen[key] || 'idle';
+      floorState.kitchen[key] = order[(order.indexOf(cur) + 1) % order.length];
+    } else if (key === 'hood') {
+      floorState.kitchen.hood = floorState.kitchen.hood === 'ok' ? 'clean' : 'ok';
+    }
+    saveFloorState();
+    renderVirtualStoreBoard();
+    showToast(isEn ? 'Kitchen status updated' : '주방 상태가 업데이트되었습니다');
+  }
+
+  function cycleTableStatus(id) {
+    const order = ['open', 'occupied', 'dirty'];
+    const cur = floorState.tables[id] || 'open';
+    floorState.tables[id] = order[(order.indexOf(cur) + 1) % order.length];
+    saveFloorState();
+    renderVirtualStoreBoard();
+  }
+
+  function resetAllTables() {
+    Object.keys(floorState.tables).forEach(k => { floorState.tables[k] = 'open'; });
+    saveFloorState();
+    renderVirtualStoreBoard();
+    showToast(isEn ? 'All tables marked clean & open' : '모든 테이블을 빈자리(정리완료)로 전환했습니다');
+  }
+
+  function cyclePrepStation(key) {
+    const order = ['ready', 'low', 'unchecked'];
+    const cur = floorState.prep[key] || 'unchecked';
+    floorState.prep[key] = order[(order.indexOf(cur) + 1) % order.length];
+    saveFloorState();
+    renderVirtualStoreBoard();
+    showToast(isEn ? 'Prep station status updated' : '프렙 상태가 업데이트되었습니다');
+  }
+
+  function syncFryerTabPills() {
+    const mapLabel = (st) => {
+      if (st === 'active') return { txt: isEn ? 'Active 350°F' : '가동 350°F', cls: 'pill ok' };
+      if (st === 'oil') return { txt: isEn ? 'Filter / Oil' : '오일교체 필요', cls: 'pill warn' };
+      return { txt: isEn ? 'Standby' : '대기', cls: 'pill' };
+    };
+    const f1 = mapLabel(floorState.kitchen.fryer1);
+    const f2 = mapLabel(floorState.kitchen.fryer2);
+    const p1 = document.getElementById('fryerTabPill1');
+    const p2 = document.getElementById('fryerTabPill2');
+    const sum = document.getElementById('fryerSummaryPill');
+    if (p1) { p1.textContent = f1.txt; p1.className = f1.cls; }
+    if (p2) { p2.textContent = f2.txt; p2.className = f2.cls; }
+    if (sum) {
+      const hasOil = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil';
+      const activeCnt = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0);
+      if (hasOil) {
+        sum.textContent = isEn ? 'Oil check' : '오일 점검';
+        sum.className = 'pill warn';
+      } else if (activeCnt > 0) {
+        sum.textContent = isEn ? `${activeCnt}/2 Active` : `${activeCnt}/2 가동중`;
+        sum.className = 'pill ok';
+      } else {
+        sum.textContent = isEn ? 'Standby' : '대기';
+        sum.className = 'pill';
+      }
+    }
+  }
+
+  function renderVirtualStoreBoard() {
+    const board = document.getElementById('virtualStoreBoard');
+    syncFryerTabPills();
+    if (!board) return;
+
+    const stats = getInvStats();
+    const clockInDone = isQuestClaimedToday('clockin');
+
+    // 1. HALL (홀 · 카운터/픽업/키오스크)
+    const hallIssues = (floorState.hall.kiosk !== 'ok' ? 1 : 0)
+      + (floorState.hall.pickup !== 'ok' ? 1 : 0)
+      + (floorState.hall.entrance !== 'ok' ? 1 : 0);
+    const hallStatusCls = hallIssues > 0 ? 'warn' : 'ok';
+    const hallStatusTxt = hallIssues > 0
+      ? (isEn ? `${hallIssues} Check` : `점검 ${hallIssues}`)
+      : (isEn ? 'Ready' : '정상');
+
+    // 2. KITCHEN (주방 · 튀김기/조리라인)
+    const oilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil';
+    const hoodWarn = floorState.kitchen.hood !== 'ok';
+    const activeFryers = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0);
+    const kitchenStatusCls = oilWarn ? 'alert' : (hoodWarn ? 'warn' : (activeFryers > 0 ? 'ok' : 'neutral'));
+    const kitchenStatusTxt = oilWarn
+      ? (isEn ? 'Oil Alert' : '오일교체')
+      : (hoodWarn ? (isEn ? 'Clean' : '청소필요') : (activeFryers > 0 ? (isEn ? `${activeFryers}/2 Hot` : `${activeFryers}/2 가동`) : (isEn ? 'Standby' : '대기')));
+
+    const fryerMeta = (st) => {
+      if (st === 'active') return { cls: 'st-active', chip: isEn ? '350°F' : '가동중' };
+      if (st === 'oil') return { cls: 'st-alert', chip: isEn ? 'Change Oil' : '교체필요' };
+      return { cls: '', chip: isEn ? 'Standby' : '대기' };
+    };
+    const f1m = fryerMeta(floorState.kitchen.fryer1);
+    const f2m = fryerMeta(floorState.kitchen.fryer2);
+
+    // 3. TABLES (가게테이블 · 다이닝 홀)
+    const tableDefs = [
+      { id: 'T1', label: 'T1', subKo: '4인', subEn: '4P' },
+      { id: 'T2', label: 'T2', subKo: '4인', subEn: '4P' },
+      { id: 'T3', label: 'T3', subKo: '4인', subEn: '4P' },
+      { id: 'W1', label: 'W1', subKo: '창가', subEn: 'Win' },
+      { id: 'W2', label: 'W2', subKo: '창가', subEn: 'Win' },
+      { id: 'SOFA', label: isEn ? 'SOFA' : '소파', subKo: '대기', subEn: 'Wait', isSofa: true },
+    ];
+    let occCount = 0, dirtyCount = 0, openCount = 0;
+    tableDefs.forEach(t => {
+      const s = floorState.tables[t.id] || 'open';
+      if (s === 'occupied') occCount++;
+      else if (s === 'dirty') dirtyCount++;
+      else openCount++;
+    });
+    const tableStatusCls = dirtyCount > 0 ? 'warn' : (occCount > 0 ? 'neutral' : 'ok');
+    const tableStatusTxt = dirtyCount > 0
+      ? (isEn ? `${dirtyCount} Wipe` : `정리 ${dirtyCount}`)
+      : (isEn ? `${occCount}/6 Used` : `사용 ${occCount}/6`);
+
+    // 4. PREP STATUS (프렙상태 · 프렙라인 & 실시간 재고)
+    const prepDefs = [
+      { key: 'batter', ko: '반죽·가루', en: 'Batter·Flour' },
+      { key: 'cold', ko: '치즈·소시지', en: 'Cold Well' },
+      { key: 'fry', ko: '감자·치킨', en: 'Fries·Chicken' },
+      { key: 'sauce', ko: '소스·음료', en: 'Sauce·Drinks' },
+    ];
+    let prepReady = 0, prepLow = 0;
+    prepDefs.forEach(p => {
+      const s = floorState.prep[p.key];
+      if (s === 'ready') prepReady++;
+      if (s === 'low') prepLow++;
+    });
+    const prepAlert = stats.low > 0 || prepLow > 0;
+    const prepStatusCls = prepAlert ? 'alert' : (prepReady === prepDefs.length ? 'ok' : 'warn');
+    const prepStatusTxt = stats.low > 0
+      ? (isEn ? `${stats.low} Low` : `부족 ${stats.low}`)
+      : (prepLow > 0 ? (isEn ? `${prepLow} Refill` : `보충 ${prepLow}`) : (isEn ? `${prepReady}/4 Ready` : `완료 ${prepReady}/4`));
+    const checkedPct = stats.total > 0 ? Math.round((stats.checked / stats.total) * 100) : 0;
+
+    const hallTarget = isOwner ? 'shifts' : 'myshift';
+    const kitchenTarget = isOwner ? 'fryer' : 'recipes';
+
+    board.innerHTML = `
+      <!-- Q1: 홀 (HALL) -->
+      <article class="quad-card zone-hall" id="quad-hall">
+        <div class="quad-head">
+          <div class="quad-title-wrap">
+            <div class="quad-code">01 · HALL &amp; BAR</div>
+            <div class="quad-title"><span>🏪</span><span>${isEn ? 'Hall' : '홀'}</span></div>
+          </div>
+          <span class="quad-status ${hallStatusCls}">${hallStatusTxt}</span>
+        </div>
+        <div class="hall-boxwood-strip" aria-hidden="true"></div>
+        <div class="quad-body">
+          <button type="button" class="zone-row-btn ${floorState.hall.kiosk === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleHallStation('kiosk')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">${isEn ? 'Kiosk · POS' : '키오스크 · POS'}</div>
+              <div class="zone-row-meta">${isEn ? 'Order counter' : '카운터 결제/주문'}</div>
+            </div>
+            <span class="zone-chip">${floorState.hall.kiosk === 'ok' ? (isEn ? 'OK' : '정상') : (isEn ? 'Check' : '점검')}</span>
+          </button>
+          <button type="button" class="zone-row-btn ${floorState.hall.pickup === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleHallStation('pickup')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">${isEn ? 'Pickup · Drinks' : '픽업바 · 음료'}</div>
+              <div class="zone-row-meta">${isEn ? 'Boxwood bar · Cups' : '픽업대 · 컵/빨대'}</div>
+            </div>
+            <span class="zone-chip">${floorState.hall.pickup === 'ok' ? (isEn ? 'OK' : '정상') : (isEn ? 'Refill' : '보충')}</span>
+          </button>
+          <button type="button" class="zone-row-btn ${clockInDone ? 'st-ok' : (floorState.hall.entrance === 'ok' ? '' : 'st-warn')}" onclick="cycleHallStation('entrance')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">${isEn ? 'Hall Open · Crew' : '홀 오픈 · 크루'}</div>
+              <div class="zone-row-meta">${clockInDone ? (isEn ? 'Clocked in today' : '오늘 출근 완료') : (isEn ? 'Door #342 · TV' : '출입구 #342 · TV')}</div>
+            </div>
+            <span class="zone-chip">${floorState.hall.entrance === 'ok' ? (isEn ? 'Open' : '오픈') : (isEn ? 'Prep' : '준비중')}</span>
+          </button>
+        </div>
+        <div class="quad-foot">
+          <button type="button" class="quad-link-btn" onclick="openTabById('${hallTarget}')">
+            <span>${isOwner ? (isEn ? 'Crew Shifts' : '전체 시프트 관리') : (isEn ? 'My Shift' : '내 근무 · 빠른작업')}</span>
+            <span class="quad-link-arrow">›</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q2: 주방 (KITCHEN) -->
+      <article class="quad-card zone-kitchen" id="quad-kitchen">
+        <div class="quad-head">
+          <div class="quad-title-wrap">
+            <div class="quad-code">02 · KITCHEN LINE</div>
+            <div class="quad-title"><span>🔥</span><span>${isEn ? 'Kitchen' : '주방'}</span></div>
+          </div>
+          <span class="quad-status ${kitchenStatusCls}">${kitchenStatusTxt}</span>
+        </div>
+        <div class="quad-body">
+          <button type="button" class="zone-row-btn ${f1m.cls}" onclick="cycleKitchenStation('fryer1')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">Fryer #1 · ${isEn ? 'Corndog' : '콘도그'}</div>
+              <div class="zone-row-meta">${isEn ? 'Tap: Hot / Oil / Off' : '탭: 가동 / 교체 / 대기'}</div>
+            </div>
+            <span class="zone-chip">${f1m.chip}</span>
+          </button>
+          <button type="button" class="zone-row-btn ${f2m.cls}" onclick="cycleKitchenStation('fryer2')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">Fryer #2 · ${isEn ? 'Chicken' : '치킨'}</div>
+              <div class="zone-row-meta">${isEn ? 'Hot tenders line' : '핫치킨 텐더 전용'}</div>
+            </div>
+            <span class="zone-chip">${f2m.chip}</span>
+          </button>
+          <button type="button" class="zone-row-btn ${floorState.kitchen.hood === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleKitchenStation('hood')">
+            <div class="zone-row-left">
+              <div class="zone-row-name">${isEn ? 'Hood · Steel Line' : '후드 · 조리라인'}</div>
+              <div class="zone-row-meta">${isEn ? 'Vent & fryer deck' : '스텐 후드 · 위생'}</div>
+            </div>
+            <span class="zone-chip">${floorState.kitchen.hood === 'ok' ? (isEn ? 'Clean' : '정상') : (isEn ? 'Wipe' : '청소')}</span>
+          </button>
+        </div>
+        <div class="quad-foot">
+          <button type="button" class="quad-link-btn" onclick="openTabById('${kitchenTarget}')">
+            <span>${isOwner ? (isEn ? 'Fryer · Sales' : '튀김기 · 매출 정산') : (isEn ? 'Recipes · Manual' : '레시피 · 매뉴얼')}</span>
+            <span class="quad-link-arrow">›</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q3: 가게테이블 (TABLES) -->
+      <article class="quad-card zone-tables" id="quad-tables">
+        <div class="quad-head">
+          <div class="quad-title-wrap">
+            <div class="quad-code">03 · DINING FLOOR</div>
+            <div class="quad-title"><span>🪑</span><span>${isEn ? 'Store Tables' : '가게테이블'}</span></div>
+          </div>
+          <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
+        </div>
+        <div class="quad-body">
+          <div class="table-floor-grid">
+            ${tableDefs.map(t => {
+              const st = floorState.tables[t.id] || 'open';
+              const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
+              const stLabel = t.isSofa
+                ? (st === 'occupied' ? (isEn ? 'Wait' : '대기') : (st === 'dirty' ? (isEn ? 'Tidy' : '정돈') : (isEn ? 'Open' : '비움')))
+                : (st === 'occupied' ? (isEn ? 'Seated' : '식사중') : (st === 'dirty' ? (isEn ? 'Wipe' : '정리') : (isEn ? 'Open' : '빈자리')));
+              return `
+                <button type="button" class="wood-table-btn ${t.isSofa ? 'sofa' : ''} ${cls}" onclick="cycleTableStatus('${t.id}')" title="${t.label}">
+                  <span class="wood-table-id">${t.label}</span>
+                  <span class="wood-table-st">${stLabel}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="table-legend-bar">
+            <span>${isEn ? `Open ${openCount} · Wipe ${dirtyCount}` : `빈자리 ${openCount} · 정리 ${dirtyCount}`}</span>
+            <button type="button" class="table-clear-btn" onclick="resetAllTables()">${isEn ? 'Clear All' : '전체 정리'}</button>
+          </div>
+        </div>
+        <div class="quad-foot">
+          <button type="button" class="quad-link-btn" onclick="openTabById('photos')">
+            <span>${isEn ? '4-Zone Photo Check' : '홀 · 테이블 사진 점검'}</span>
+            <span class="quad-link-arrow">›</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Q4: 프렙상태 (PREP STATUS) -->
+      <article class="quad-card zone-prep" id="quad-prep">
+        <div class="quad-head">
+          <div class="quad-title-wrap">
+            <div class="quad-code">04 · PREP &amp; STOCK</div>
+            <div class="quad-title"><span>🥣</span><span>${isEn ? 'Prep Status' : '프렙상태'}</span></div>
+          </div>
+          <span class="quad-status ${prepStatusCls}">${prepStatusTxt}</span>
+        </div>
+        <div class="quad-body">
+          <div class="prep-stock-strip ${stats.low > 0 ? 'has-low' : ''}">
+            <div class="prep-stock-top">
+              <span>${isEn ? `Stock ${stats.checked}/${stats.total}` : `재고 확인 ${stats.checked}/${stats.total}`}</span>
+              <span>${stats.low > 0 ? (isEn ? `${stats.low} LOW` : `부족 ${stats.low}건`) : `${checkedPct}%`}</span>
+            </div>
+            <div class="prep-bar-track">
+              <div class="prep-bar-fill" style="width:${stats.low > 0 ? Math.max(24, checkedPct) : checkedPct}%"></div>
+            </div>
+          </div>
+          <div class="prep-tape-grid">
+            ${prepDefs.map(p => {
+              const st = floorState.prep[p.key] || 'unchecked';
+              const cls = st === 'ready' ? 'p-ready' : (st === 'low' ? 'p-low' : '');
+              const stTxt = st === 'ready'
+                ? (isEn ? '✓ Ready' : '✓ 준비완료')
+                : (st === 'low' ? (isEn ? '! Refill' : '! 보충필요') : (isEn ? '• Check' : '• 미확인'));
+              return `
+                <button type="button" class="prep-tape-btn ${cls}" onclick="cyclePrepStation('${p.key}')">
+                  <span class="prep-tape-name">${isEn ? p.en : p.ko}</span>
+                  <span class="prep-tape-state">${stTxt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        <div class="quad-foot">
+          <button type="button" class="quad-link-btn" onclick="openTabById('orders')">
+            <span>${isEn ? 'Stock · 4-Vendor Order' : '재고 · 4벤더 발주/바코드'}</span>
+            <span class="quad-link-arrow">›</span>
+          </button>
+        </div>
+      </article>
+    `;
   }
 
   function renderNavAndDock() {
@@ -1946,7 +2908,7 @@
       { title: isEn ? '4-Vendor Orders' : '재고 · 4개 벤더 발주', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
       { title: isEn ? 'All Shifts' : '전체 시프트', badge: isEn ? 'Coming soon' : '준비 중', alert: false, tab: 'shifts' },
       { title: isEn ? '4-Zone Photos' : '마감 사진 로그', badge: isEn ? 'Needs check' : '확인 필요', alert: false, tab: 'photos' },
-      { title: isEn ? 'Fryer · Sales' : '튀김기 · 매출', badge: isEn ? 'Not entered' : '미입력', alert: false, tab: 'fryer' },
+      { title: isEn ? 'Fryer · Sales' : '튀김기 · 매출', badge: isEn ? 'Live status' : '현황 연동', alert: floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil', tab: 'fryer' },
     ] : [
       { title: isEn ? 'Stock Check' : '재고 · 발주 확인', badge: orderBadgeText, alert: stats.low > 0, tab: 'orders' },
       { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', badge: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
@@ -1970,6 +2932,8 @@
         `).join('')}
       </div>
     `;
+
+    renderVirtualStoreBoard();
 
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     const panel = document.getElementById('panel-' + activeTabId);
@@ -1995,7 +2959,7 @@
     if (authKo) authKo.classList.toggle('active', !isEn);
     if (authEn) authEn.classList.toggle('active', isEn);
     document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
-    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
+    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
     document.querySelectorAll('[data-ko][data-en]').forEach(el => {
       el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ko');
     });
@@ -2012,7 +2976,7 @@
     const dot = document.getElementById('roleDot');
     if (dot) dot.classList.toggle('staff', !isOwner);
     document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
-    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
+    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
     activeTabId = 'store';
     renderProgressUI();
     renderNavAndDock();
@@ -2451,7 +3415,7 @@
       const dot = document.getElementById('roleDot');
       if (dot) dot.classList.toggle('staff', !isOwner);
       document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
-      document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'OWNER OPS' : 'STORE OPS') : 'STAFF HUB';
+      document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
 
       // Start from clean in-memory state and pull authoritative server data first
       // (prevents pre-login localStorage from overwriting server data)
@@ -2853,7 +3817,7 @@
     const roleLbl = document.getElementById('roleLabel');
     if (roleLbl) roleLbl.textContent = isEn ? 'Owner' : '오너';
     const brandSub = document.getElementById('brandSub');
-    if (brandSub) brandSub.textContent = isEn ? 'OWNER OPS' : 'STORE OPS';
+    if (brandSub) brandSub.textContent = isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS';
     renderProgressUI();
     renderInventory();
     syncHomeInventoryBadges();
