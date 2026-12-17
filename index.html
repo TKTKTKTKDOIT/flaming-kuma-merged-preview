@@ -712,6 +712,35 @@
   .prep-stock-strip.has-low .prep-bar-fill {
     background: linear-gradient(90deg, #DC2626 0%, #F97316 100%);
   }
+  .prep-last-checker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 2px;
+    padding-top: 3px;
+    border-top: 1px dashed rgba(51, 65, 85, 0.18);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--kuma-steel-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prep-stock-strip.has-low .prep-last-checker {
+    border-top-color: rgba(185, 28, 28, 0.2);
+    color: #991B1B;
+  }
+  .prep-last-checker strong {
+    color: var(--kuma-ink);
+    font-weight: 900;
+  }
+  .prep-last-checker-time {
+    font-size: 9.5px;
+    font-weight: 700;
+    opacity: 0.78;
+    flex-shrink: 0;
+  }
 
   .prep-tape-grid {
     display: grid;
@@ -1538,6 +1567,60 @@
   }
   .prep-act-btn.low.active {
     border-color: #B91C1C; background: #DC2626; color: #FFFFFF; box-shadow: 0 2px 0 #7F1D1D;
+  }
+  .prep-checker-banner {
+    margin: 0 0 10px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 1.5px solid #F59E0B;
+    color: #78350F;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .prep-checker-banner.is-empty {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    color: #64748B;
+  }
+  .prep-checker-banner .prep-checker-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 900;
+    color: #18181B;
+  }
+  .prep-checker-banner .prep-checker-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #92400E;
+  }
+  .prep-item-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .prep-item-meta-row .prep-item-par {
+    margin-top: 0;
+  }
+  .prep-item-checked-by {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
   }
 
   /* ── Interactive Store Schedule Table Screen (#panel-schedule) ── */
@@ -2643,6 +2726,7 @@
       </div>
       <div class="zone-tab-bar" id="prepZoneTabs"></div>
       <div class="inv-summary-grid" id="prepSummaryGrid"></div>
+      <div class="prep-checker-banner is-empty" id="prepLastCheckerBar"></div>
       <div class="prep-bulk-bar" id="prepBulkBar"></div>
       <div id="prepStationList"></div>
     </section>
@@ -3582,6 +3666,7 @@
 
   /* ── Detailed Kitchen (12) vs Hall (10) Prep Checklist System ── */
   const PREP_STORAGE_KEY = 'flaming_kuma_prep_detail_v1';
+  const PREP_META_STORAGE_KEY = 'flaming_kuma_prep_meta_v1';
 
   const PREP_STATIONS = [
     { id: 'kp_batter',  zone: 'kitchen', ico: '🌭', ko: '주방 1 · 콘도그 반죽 & 꼬치 코팅 라인', en: 'Kitchen 1 · Corndog Batter & Skewers' },
@@ -3627,6 +3712,7 @@
   ];
 
   let prepDetailState = {}; // { [prepItemId]: 'ready' | 'low' | 'unchecked' }
+  let prepMetaState = { lastCheck: null, byZone: {}, byItem: {} };
   let prepZoneFilter = 'all'; // 'all' | 'kitchen' | 'hall'
 
   function loadPrepDetailState() {
@@ -3645,10 +3731,88 @@
       }
     } catch (e) {}
     prepDetailState = fresh;
+
+    const freshMeta = { lastCheck: null, byZone: {}, byItem: {} };
+    try {
+      const rawMeta = localStorage.getItem(PREP_META_STORAGE_KEY);
+      if (rawMeta) {
+        const parsedMeta = JSON.parse(rawMeta);
+        if (parsedMeta && typeof parsedMeta === 'object') {
+          if (parsedMeta.lastCheck && parsedMeta.lastCheck.name) freshMeta.lastCheck = parsedMeta.lastCheck;
+          if (parsedMeta.byZone && typeof parsedMeta.byZone === 'object') freshMeta.byZone = parsedMeta.byZone;
+          if (parsedMeta.byItem && typeof parsedMeta.byItem === 'object') freshMeta.byItem = parsedMeta.byItem;
+        }
+      }
+    } catch (e) {}
+    prepMetaState = freshMeta;
   }
 
   function savePrepDetailState() {
     try { localStorage.setItem(PREP_STORAGE_KEY, JSON.stringify(prepDetailState)); } catch (e) {}
+    try { localStorage.setItem(PREP_META_STORAGE_KEY, JSON.stringify(prepMetaState)); } catch (e) {}
+  }
+
+  function formatPrepCheckTime(ts) {
+    if (!ts) return '';
+    try {
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return '';
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getPrepCheckerActorName() {
+    try {
+      if (typeof getCurrentSenderName === 'function') {
+        const n = getCurrentSenderName();
+        if (n && String(n).trim()) return String(n).trim();
+      }
+    } catch (e) {}
+    return isOwner ? (isEn ? 'Manager' : '관리자') : (isEn ? 'Crew' : '팀원');
+  }
+
+  function recordPrepCheck(opts) {
+    const name = getPrepCheckerActorName();
+    const at = Date.now();
+    const item = opts && opts.itemId ? PREP_ITEMS.find(it => it.id === opts.itemId) : null;
+    const zone = (opts && opts.zone) || (item && item.zone) || 'all';
+    const entry = {
+      name,
+      at,
+      status: (opts && opts.status) || 'ready',
+      zone,
+      itemId: item ? item.id : null,
+      itemKo: item ? item.ko : (opts && opts.bulk ? (zone === 'kitchen' ? '주방 프렙 일괄 완료' : (zone === 'hall' ? '홀·음료바 프렙 일괄 완료' : '전체 프렙 일괄 완료')) : ''),
+      itemEn: item ? item.en : (opts && opts.bulk ? (zone === 'kitchen' ? 'All Kitchen Prep Ready' : (zone === 'hall' ? 'All Hall·Bar Prep Ready' : 'All Prep Ready')) : ''),
+    };
+    prepMetaState.lastCheck = entry;
+    if (zone === 'kitchen' || zone === 'hall') {
+      prepMetaState.byZone[zone] = entry;
+    } else if (zone === 'all') {
+      prepMetaState.byZone.kitchen = entry;
+      prepMetaState.byZone.hall = entry;
+    }
+    if (item) {
+      prepMetaState.byItem[item.id] = { name, at, status: entry.status };
+    } else if (opts && opts.bulk) {
+      PREP_ITEMS.forEach(it => {
+        if (zone === 'all' || it.zone === zone) {
+          prepMetaState.byItem[it.id] = { name, at, status: entry.status };
+        }
+      });
+    }
+  }
+
+  function getLastPrepChecker(zoneFilter) {
+    const zf = zoneFilter || 'all';
+    if (zf === 'kitchen' || zf === 'hall') {
+      return (prepMetaState.byZone && prepMetaState.byZone[zf]) || prepMetaState.lastCheck || null;
+    }
+    return prepMetaState.lastCheck || null;
   }
 
   loadPrepDetailState();
@@ -3678,7 +3842,9 @@
 
   function setPrepItemStatus(id, targetStatus) {
     const cur = prepDetailState[id] || 'unchecked';
-    prepDetailState[id] = (cur === targetStatus) ? 'unchecked' : targetStatus;
+    const nextStatus = (cur === targetStatus) ? 'unchecked' : targetStatus;
+    prepDetailState[id] = nextStatus;
+    recordPrepCheck({ itemId: id, status: nextStatus });
     savePrepDetailState();
     renderPrepPanel();
     renderVirtualStoreBoard();
@@ -3690,6 +3856,7 @@
     PREP_ITEMS.forEach(it => {
       if (zf === 'all' || it.zone === zf) prepDetailState[it.id] = 'ready';
     });
+    recordPrepCheck({ zone: zf, bulk: true, status: 'ready' });
     savePrepDetailState();
     renderPrepPanel();
     renderVirtualStoreBoard();
@@ -3699,6 +3866,7 @@
 
   function resetPrepChecklist() {
     PREP_ITEMS.forEach(it => { prepDetailState[it.id] = 'unchecked'; });
+    prepMetaState = { lastCheck: null, byZone: {}, byItem: {} };
     savePrepDetailState();
     renderPrepPanel();
     renderVirtualStoreBoard();
@@ -3762,6 +3930,26 @@
       `;
     }
 
+    const checkerEl = document.getElementById('prepLastCheckerBar');
+    if (checkerEl) {
+      const last = getLastPrepChecker(prepZoneFilter);
+      if (last && last.name) {
+        const timeStr = formatPrepCheckTime(last.at);
+        const detailTxt = isEn ? (last.itemEn || '') : (last.itemKo || '');
+        checkerEl.classList.remove('is-empty');
+        checkerEl.innerHTML = `
+          <span class="prep-checker-name">👤 ${isEn ? 'Last checked by:' : '마지막 프렙 체크:'} ${escHtml(last.name)}</span>
+          <span class="prep-checker-meta">${timeStr ? `🕒 ${timeStr}` : ''}${detailTxt ? ` · ${escHtml(detailTxt)}` : ''}</span>
+        `;
+      } else {
+        checkerEl.classList.add('is-empty');
+        checkerEl.innerHTML = `
+          <span>👤 ${isEn ? 'Last checked by: No prep check recorded yet' : '마지막 프렙 체크: 아직 체크 기록이 없습니다'}</span>
+          <span style="font-size:11px;opacity:.85;">${isEn ? 'Tap Ready / Refill to record your name' : '준비완료·보충필요 클릭 시 이름이 자동 기록됩니다'}</span>
+        `;
+      }
+    }
+
     const bulkEl = document.getElementById('prepBulkBar');
     if (bulkEl) {
       const zoneWord = prepZoneFilter === 'kitchen'
@@ -3794,12 +3982,19 @@
             ${items.map(it => {
               const s = prepDetailState[it.id] || 'unchecked';
               const rowCls = s === 'ready' ? 'is-ready' : (s === 'low' ? 'is-low' : '');
+              const itemMeta = prepMetaState.byItem && prepMetaState.byItem[it.id];
+              const checkedByHtml = (itemMeta && itemMeta.name)
+                ? `<span class="prep-item-checked-by">👤 ${escHtml(itemMeta.name)}${formatPrepCheckTime(itemMeta.at) ? ` · ${formatPrepCheckTime(itemMeta.at)}` : ''}</span>`
+                : '';
               return `
                 <div class="prep-item-row ${rowCls}">
                   <div class="prep-item-info">
                     <div class="prep-item-name">${isEn ? it.en : it.ko}</div>
                     <div class="prep-item-sub">${isEn ? it.ko : it.en}</div>
-                    <span class="prep-item-par">📌 ${isEn ? it.parEn : it.parKo}</span>
+                    <div class="prep-item-meta-row">
+                      <span class="prep-item-par">📌 ${isEn ? it.parEn : it.parKo}</span>
+                      ${checkedByHtml}
+                    </div>
                   </div>
                   <div class="prep-item-actions">
                     <button type="button" class="prep-act-btn ready ${s === 'ready' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'ready')">
@@ -5784,6 +5979,16 @@
             </div>
             <div class="prep-bar-track">
               <div class="prep-bar-fill" style="width:${allPrep.low > 0 ? Math.max(24, checkedPct) : checkedPct}%"></div>
+            </div>
+            <div class="prep-last-checker">
+              ${(() => {
+                const lc = getLastPrepChecker('all');
+                if (lc && lc.name) {
+                  const t = formatPrepCheckTime(lc.at);
+                  return `<span>👤 ${isEn ? 'Last check:' : '마지막 체크:'} <strong>${escHtml(lc.name)}</strong></span>${t ? `<span class="prep-last-checker-time">${t}</span>` : ''}`;
+                }
+                return `<span>👤 ${isEn ? 'Last check: None yet' : '마지막 체크: 아직 기록 없음'}</span>`;
+              })()}
             </div>
           </div>
           <div class="prep-tape-grid">
