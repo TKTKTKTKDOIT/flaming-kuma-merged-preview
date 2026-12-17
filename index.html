@@ -1557,10 +1557,21 @@
   }
   .prep-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .prep-act-btn {
-    min-height: 44px; padding: 0 12px; border-radius: 12px;
+    min-height: 44px; padding: 5px 11px; border-radius: 12px;
     border: 2px solid #D1D5DB; background: #FFFFFF; color: #374151;
     font-size: 12.5px; font-weight: 900; cursor: pointer;
     box-shadow: 0 2px 0 #D1D5DB;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    line-height: 1.15;
+  }
+  .prep-act-who {
+    font-size: 9.5px;
+    font-weight: 800;
+    opacity: 0.92;
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .prep-act-btn.ready.active {
     border-color: #15803D; background: #16A34A; color: #FFFFFF; box-shadow: 0 2px 0 #14532D;
@@ -1591,10 +1602,22 @@
   .prep-checker-banner .prep-checker-name {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
     font-weight: 900;
     color: #18181B;
   }
+  .prep-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .prep-status-pill.is-ready { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .prep-status-pill.is-low { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .prep-status-pill.is-unchecked { background: #E2E8F0; color: #475569; border: 1px solid #CBD5E1; }
   .prep-checker-banner .prep-checker-meta {
     font-size: 11.5px;
     font-weight: 700;
@@ -1621,6 +1644,16 @@
     background: #EFF6FF;
     color: #1E40AF;
     border: 1px solid #BFDBFE;
+  }
+  .prep-item-checked-by.is-ready {
+    background: #DCFCE7;
+    color: #166534;
+    border-color: #86EFAC;
+  }
+  .prep-item-checked-by.is-low {
+    background: #FEE2E2;
+    color: #991B1B;
+    border-color: #FCA5A5;
   }
 
   /* ── Interactive Store Schedule Table Screen (#panel-schedule) ── */
@@ -3936,16 +3969,23 @@
       if (last && last.name) {
         const timeStr = formatPrepCheckTime(last.at);
         const detailTxt = isEn ? (last.itemEn || '') : (last.itemKo || '');
+        const stCls = last.status === 'ready' ? 'is-ready' : (last.status === 'low' ? 'is-low' : 'is-unchecked');
+        const stLbl = last.status === 'ready'
+          ? (isEn ? '✓ Ready' : '✓ 준비완료')
+          : (last.status === 'low' ? (isEn ? '! Refill' : '! 보충필요') : (isEn ? '• Unchecked' : '• 미확인'));
         checkerEl.classList.remove('is-empty');
         checkerEl.innerHTML = `
-          <span class="prep-checker-name">👤 ${isEn ? 'Last checked by:' : '마지막 프렙 체크:'} ${escHtml(last.name)}</span>
+          <span class="prep-checker-name">
+            <span>👤 ${isEn ? 'Last check:' : '마지막 체크:'} ${escHtml(last.name)}</span>
+            <span class="prep-status-pill ${stCls}">${stLbl}</span>
+          </span>
           <span class="prep-checker-meta">${timeStr ? `🕒 ${timeStr}` : ''}${detailTxt ? ` · ${escHtml(detailTxt)}` : ''}</span>
         `;
       } else {
         checkerEl.classList.add('is-empty');
         checkerEl.innerHTML = `
-          <span>👤 ${isEn ? 'Last checked by: No prep check recorded yet' : '마지막 프렙 체크: 아직 체크 기록이 없습니다'}</span>
-          <span style="font-size:11px;opacity:.85;">${isEn ? 'Tap Ready / Refill to record your name' : '준비완료·보충필요 클릭 시 이름이 자동 기록됩니다'}</span>
+          <span>👤 ${isEn ? 'Last check: No Ready / Refill check recorded yet' : '마지막 체크: 아직 준비완료·보충필요 기록이 없습니다'}</span>
+          <span style="font-size:11px;opacity:.85;">${isEn ? 'Tap Ready / Refill to record your name' : '준비완료·보충필요 클릭 시 버튼과 상단에 이름이 표시됩니다'}</span>
         `;
       }
     }
@@ -3983,8 +4023,20 @@
               const s = prepDetailState[it.id] || 'unchecked';
               const rowCls = s === 'ready' ? 'is-ready' : (s === 'low' ? 'is-low' : '');
               const itemMeta = prepMetaState.byItem && prepMetaState.byItem[it.id];
+              const metaTime = itemMeta ? formatPrepCheckTime(itemMeta.at) : '';
+              const metaSt = itemMeta && itemMeta.status ? itemMeta.status : s;
+              const metaStCls = metaSt === 'ready' ? 'is-ready' : (metaSt === 'low' ? 'is-low' : '');
+              const metaStLbl = metaSt === 'ready'
+                ? (isEn ? '✓ Ready' : '✓ 준비완료')
+                : (metaSt === 'low' ? (isEn ? '! Refill' : '! 보충필요') : (isEn ? '• Cleared' : '• 해제'));
               const checkedByHtml = (itemMeta && itemMeta.name)
-                ? `<span class="prep-item-checked-by">👤 ${escHtml(itemMeta.name)}${formatPrepCheckTime(itemMeta.at) ? ` · ${formatPrepCheckTime(itemMeta.at)}` : ''}</span>`
+                ? `<span class="prep-item-checked-by ${metaStCls}">${metaStLbl} · 👤 ${escHtml(itemMeta.name)}${metaTime ? ` · ${metaTime}` : ''}</span>`
+                : '';
+              const readyWhoHtml = (s === 'ready' && itemMeta && itemMeta.name)
+                ? `<span class="prep-act-who">👤 ${escHtml(itemMeta.name)}${metaTime ? ` · ${metaTime}` : ''}</span>`
+                : '';
+              const lowWhoHtml = (s === 'low' && itemMeta && itemMeta.name)
+                ? `<span class="prep-act-who">👤 ${escHtml(itemMeta.name)}${metaTime ? ` · ${metaTime}` : ''}</span>`
                 : '';
               return `
                 <div class="prep-item-row ${rowCls}">
@@ -3998,10 +4050,12 @@
                   </div>
                   <div class="prep-item-actions">
                     <button type="button" class="prep-act-btn ready ${s === 'ready' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'ready')">
-                      ${isEn ? '✓ Ready' : '✓ 준비완료'}
+                      <span>${isEn ? '✓ Ready' : '✓ 준비완료'}</span>
+                      ${readyWhoHtml}
                     </button>
                     <button type="button" class="prep-act-btn low ${s === 'low' ? 'active' : ''}" onclick="setPrepItemStatus('${it.id}', 'low')">
-                      ${isEn ? '! Refill' : '! 보충필요'}
+                      <span>${isEn ? '! Refill' : '! 보충필요'}</span>
+                      ${lowWhoHtml}
                     </button>
                   </div>
                 </div>
@@ -5985,7 +6039,10 @@
                 const lc = getLastPrepChecker('all');
                 if (lc && lc.name) {
                   const t = formatPrepCheckTime(lc.at);
-                  return `<span>👤 ${isEn ? 'Last check:' : '마지막 체크:'} <strong>${escHtml(lc.name)}</strong></span>${t ? `<span class="prep-last-checker-time">${t}</span>` : ''}`;
+                  const st = lc.status === 'ready'
+                    ? (isEn ? '✓ Ready' : '✓ 준비완료')
+                    : (lc.status === 'low' ? (isEn ? '! Refill' : '! 보충필요') : (isEn ? '• Cleared' : '• 해제'));
+                  return `<span>👤 ${isEn ? 'Last:' : '마지막:'} <strong>${escHtml(lc.name)}</strong> (${st})</span>${t ? `<span class="prep-last-checker-time">${t}</span>` : ''}`;
                 }
                 return `<span>👤 ${isEn ? 'Last check: None yet' : '마지막 체크: 아직 기록 없음'}</span>`;
               })()}
