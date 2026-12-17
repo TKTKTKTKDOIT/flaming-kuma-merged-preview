@@ -3,14 +3,14 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v7';
+const CACHE_NAME = 'flaming-kuma-pwa-v8';
 const APP_SHELL = [
   './',
   './index.html',
-  './kuma-data.js?v=1',
-  './kuma-features.js?v=1',
+  './kuma-data.js?v=2',
+  './kuma-features.js?v=2',
   './barcode-scanner.js?v=2',
-  './role-mode.js?v=2',
+  './role-mode.js?v=3',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
@@ -19,8 +19,16 @@ const APP_SHELL = [
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
+  './assets/icons/k-corndog-classic.webp',
+  './assets/icons/k-corndog-potato.webp',
   './assets/brand/wordmark.webp',
   './assets/brand/cover-spread.webp',
+  './assets/brand/hero-corndogs.webp',
+  './assets/brand/hero-sandwiches.webp',
+  './assets/brand/hero-combos.webp',
+  './assets/brand/hero-tenders-bowls.webp',
+  './assets/brand/hero-drinks.webp',
+  './assets/brand/hero-eggs-sides.webp',
   './assets/characters/kuma-chef.webp',
   './assets/characters/kuma-barista.webp',
   './assets/characters/kuma-stock.webp',
@@ -57,7 +65,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests (including ?test_owner=1 or OAuth redirects): network-first, fallback to cached index.html
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -76,7 +83,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets: network-first with cache fallback
   event.respondWith(
     fetch(req)
       .then((res) => {
