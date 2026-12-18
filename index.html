@@ -3972,6 +3972,227 @@
     border-color: #F59E0B; color: #FFFFFF;
   }
 
+  /* ── v20 COMPACT 1-SLOT FRYER+OIL DOCK, 5 TALL CYLINDRICAL KUMA SAUCE BOTTLES & VIRTUAL 3D STORE ── */
+  .kuma-fryer-oil-dock {
+    background: #FFFBF4; border: 2px solid #E5D5BE; border-radius: 16px;
+    padding: 8px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .kuma-fryer-3row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .kuma-fryer-mini {
+    border-radius: 12px; border: 2px solid #DFCBB0; background: #FFFFFF;
+    padding: 7px 4px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    transition: transform 0.1s ease, border-color 0.12s ease;
+  }
+  .kuma-fryer-mini:active { transform: scale(0.95); }
+  .kuma-fryer-mini.st-ok { background: #F0FDF4; border-color: #4ADE80; }
+  .kuma-fryer-mini.st-alert { background: #FEF2F2; border-color: #EF4444; }
+  .kuma-fryer-mini .kf-name { font-size: 12px; font-weight: 900; color: #18181B; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .kuma-fryer-mini .kf-chip {
+    font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 99px;
+    background: #E5E7EB; color: #374151;
+  }
+  .kuma-fryer-mini.st-ok .kf-chip { background: #16A34A; color: #FFFFFF; }
+  .kuma-fryer-mini.st-alert .kf-chip { background: #DC2626; color: #FFFFFF; }
+
+  .kuma-oil-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 8px; border-radius: 11px; background: #FAF3E8; border: 1.5px solid #E5D5BE;
+    font-size: 12px; font-weight: 900; color: #57534E;
+  }
+  .kuma-oil-strip.st-alert { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+  .kuma-oil-strip.st-ok { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
+  .kuma-oil-log-btn {
+    border-radius: 999px; border: 1.5px solid #F59E0B;
+    background: linear-gradient(135deg, #DC2626, #991B1B); color: #FFFFFF;
+    font-size: 11.5px; font-weight: 900; padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .kuma-oil-log-btn:active { transform: scale(0.95); }
+
+  /* 5 Tall Round Cylindrical Kuma Squeeze Sauce Bottles */
+  .kuma-sauce-rack {
+    margin-top: 8px; background: #FFFDF9; border: 2px solid #E5D5BE; border-radius: 16px;
+    padding: 8px 8px 9px;
+  }
+  .kuma-sauce-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 8px; font-size: 12.5px; font-weight: 900; color: #18181B;
+  }
+  .kuma-sauce-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+  }
+  .kuma-bottle-btn {
+    background: transparent; border: none; padding: 3px 1px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: transform 0.12s ease;
+  }
+  .kuma-bottle-btn:active { transform: scale(0.93); }
+  .kb-shell {
+    display: flex; flex-direction: column; align-items: center; width: 100%;
+  }
+  .kb-nozzle {
+    width: 8px; height: 11px;
+    background: linear-gradient(90deg, #E7E5E4, #FFFFFF 45%, #D6D3D1);
+    clip-path: polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%);
+  }
+  .kb-cap {
+    width: 24px; height: 7px; border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(90deg, #27272A, #52525B 45%, #18181B);
+    border: 1px solid #09090B;
+  }
+  .kb-body {
+    position: relative; width: 34px; height: 74px;
+    border-radius: 12px 12px 10px 10px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.92), rgba(245,240,232,0.85) 55%, rgba(226,218,205,0.92));
+    border: 2px solid #A8A29E;
+    overflow: hidden;
+    box-shadow: inset 3px 0 6px rgba(255,255,255,0.85), inset -3px 0 6px rgba(0,0,0,0.12), 0 4px 8px rgba(21,23,28,0.14);
+  }
+  .kuma-bottle-btn.st-low .kb-body {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 2px rgba(220,38,38,0.28), 0 4px 10px rgba(220,38,38,0.24);
+  }
+  .kuma-bottle-btn.st-half .kb-body { border-color: #D97706; }
+  .kb-fill {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    transition: height 0.25s cubic-bezier(.22,1,.36,1);
+    border-top: 2px solid rgba(255,255,255,0.45);
+  }
+  .kb-gloss {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: 5px;
+    border-radius: 99px; background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.12));
+    pointer-events: none; z-index: 2;
+  }
+  .kb-sticker {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); border: 1px solid rgba(184,29,36,0.35);
+    display: flex; align-items: center; justify-content: center; z-index: 3;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+  }
+  .kb-sticker img { width: 19px; height: 19px; object-fit: contain; }
+  .kb-name {
+    font-size: 10.5px; font-weight: 900; color: #18181B; line-height: 1.15;
+    text-align: center; word-break: keep-all;
+  }
+  .kb-state {
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px;
+    background: #DCFCE7; color: #166534;
+  }
+  .kuma-bottle-btn.st-half .kb-state { background: #FEF3C7; color: #92400E; }
+  .kuma-bottle-btn.st-low .kb-state  { background: #DC2626; color: #FFFFFF; }
+
+  /* ── VIRTUAL 3D ISOMETRIC FLAMING KUMA STORE FLOOR (MODELED ON REAL STORE VIDEO!) ── */
+  .kuma-3d-stage {
+    position: relative; width: 100%; border-radius: 16px;
+    background: linear-gradient(180deg, #1E1F24 0%, #2C2E35 42%, #DFD3C3 42%, #EFE6D8 100%);
+    border: 2.5px solid #4A3828; overflow: hidden;
+    padding: 0 0 8px;
+    box-shadow: inset 0 2px 12px rgba(0,0,0,0.18);
+  }
+  /* Back Architectural Wall: Crimson Canopy + White Wall + Backlit Red Neon FLAMING KUMA + Dark Charcoal Tile Counter */
+  .kuma-3d-backwall {
+    position: relative; width: 100%; padding: 6px 10px 7px;
+    background:
+      linear-gradient(180deg, #991B1B 0%, #B81D24 22%, #F3F4F6 22%, #E7E5E4 66%, #DC2626 66%, #DC2626 72%, #27272A 72%, #18181B 100%);
+    border-bottom: 3px solid #18181B;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .kuma-3d-neon {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 99px;
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid #EF4444;
+    box-shadow: 0 0 12px rgba(239,68,68,0.85), 0 0 4px rgba(220,38,38,0.9);
+  }
+  .kuma-3d-neon img.n-bear { width: 20px; height: 20px; object-fit: contain; }
+  .kuma-3d-neon img.n-word { height: 15px; width: auto; object-fit: contain; }
+  .kuma-3d-props {
+    display: flex; align-items: center; gap: 5px;
+  }
+  .kuma-3d-slush {
+    display: inline-flex; gap: 2px; padding: 2px 4px; border-radius: 6px;
+    background: #27272A; border: 1px solid #52525B;
+  }
+  .kuma-3d-slush i { width: 7px; height: 12px; border-radius: 2px; display: block; }
+  .kuma-3d-open-sign {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.08em;
+    padding: 2px 6px; border-radius: 5px; background: #18181B; color: #FEF08A;
+    border: 1.5px solid #FDE047; box-shadow: 0 0 8px rgba(253,224,71,0.55);
+  }
+  .kuma-3d-view-toggle {
+    font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 99px;
+    border: 1.5px solid #F59E0B; background: #18181B; color: #FDE68A; cursor: pointer;
+  }
+
+  /* 3D Perspective Ceramic Tiled Dining Floor */
+  .kuma-3d-viewport {
+    perspective: 760px;
+    padding: 4px 8px 6px;
+    overflow: hidden;
+  }
+  .kuma-3d-stage.mode-3d .kuma-floor-canvas {
+    transform: rotateX(24deg) scale(0.97);
+    transform-origin: center top;
+    height: 278px !important;
+    border: 3px solid #3F3F46 !important;
+    background-color: #EFE7D8 !important;
+    background-image:
+      linear-gradient(to right, rgba(120,104,84,0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120,104,84,0.16) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+    box-shadow: 0 14px 22px rgba(24,24,27,0.28), inset 0 6px 14px rgba(0,0,0,0.08) !important;
+  }
+  .kuma-3d-stage.mode-2d .kuma-floor-canvas {
+    transform: none;
+    height: 268px !important;
+    background-color: #F4EDE1 !important;
+    background-image:
+      linear-gradient(to right, rgba(120,104,84,0.13) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120,104,84,0.13) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+  }
+  /* Entrance Kuma Mat (from real store video!) */
+  .kuma-3d-mat {
+    position: absolute; right: 2.5%; bottom: 3%;
+    width: 15%; height: 14%; border-radius: 6px;
+    background: #1F2024; border: 1.5px solid #52525B;
+    display: flex; align-items: center; justify-content: center; gap: 2px;
+    opacity: 0.85; pointer-events: none;
+  }
+  .kuma-3d-mat img { width: 16px; height: 16px; object-fit: contain; filter: brightness(1.15); }
+  .kuma-3d-mat span { font-size: 8px; font-weight: 900; color: #E4E4E7; letter-spacing: 0.03em; }
+
+  /* 3D Extruded Wood-Tone Table Nodes (T6 > T4 > T2) */
+  .kuma-3d-stage .kuma-tbl-node {
+    box-shadow: 0 6px 0 #5A422B, 0 10px 14px rgba(24,24,27,0.26) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node.sz-6 {
+    background: linear-gradient(145deg, #FFCB85 0%, #F5A34C 100%);
+    box-shadow: 0 7px 0 #9A4409, 0 12px 16px rgba(24,24,27,0.28) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node.sz-4 {
+    background: linear-gradient(145deg, #CCEAC7 0%, #9FD397 100%);
+    box-shadow: 0 6px 0 #166534, 0 10px 14px rgba(24,24,27,0.24) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node.sz-2 {
+    background: linear-gradient(145deg, #D3E4FA 0%, #A3C4EE 100%);
+    box-shadow: 0 5px 0 #1E40AF, 0 8px 12px rgba(24,24,27,0.22) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node.t-occupied {
+    background: linear-gradient(145deg, #EF4444 0%, #B91C1C 100%) !important;
+    box-shadow: 0 6px 0 #7F1D1D, 0 10px 16px rgba(220,38,38,0.38) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node.t-dirty {
+    background: linear-gradient(145deg, #FEF08A 0%, #FACC15 100%) !important;
+    box-shadow: 0 6px 0 #A16207, 0 10px 14px rgba(202,138,4,0.32) !important;
+  }
+  .kuma-3d-stage .kuma-tbl-node:active {
+    transform: translateY(3px) scale(0.97) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -8143,6 +8364,47 @@
     }
   }
 
+  const SAUCE_PREP_STORAGE_KEY = 'flaming_kuma_sauce_prep_v1';
+  const KUMA_SAUCES = [
+    { id: 'kuma', ko: '쿠마소스', en: 'Kuma', color: '#EA580C', grad: 'linear-gradient(180deg, #FB923C 0%, #EA580C 55%, #C2410C 100%)' },
+    { id: 'spicy_mayo', ko: '스파이시마요', en: 'Spicy Mayo', color: '#FB923C', grad: 'linear-gradient(180deg, #FDBA74 0%, #FB923C 60%, #EA580C 100%)' },
+    { id: 'yogurt', ko: '요거트소스', en: 'Yogurt', color: '#E2E8F0', grad: 'linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 55%, #CBD5E1 100%)' },
+    { id: 'sriracha_aioli', ko: '스리라차 알리올리', en: 'Sriracha Aioli', color: '#EF4444', grad: 'linear-gradient(180deg, #F87171 0%, #EF4444 55%, #B91C1C 100%)' },
+    { id: 'sweet_soy', ko: '스윗간장', en: 'Sweet Soy', color: '#451A03', grad: 'linear-gradient(180deg, #78350F 0%, #451A03 60%, #271002 100%)' }
+  ];
+
+  function loadSaucePrepState() {
+    const fallback = { kuma: 'full', spicy_mayo: 'full', yogurt: 'half', sriracha_aioli: 'full', sweet_soy: 'half' };
+    try {
+      const raw = localStorage.getItem(SAUCE_PREP_STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, fallback, parsed && typeof parsed === 'object' ? parsed : {});
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  let saucePrepState = loadSaucePrepState();
+  let storeTable3DMode = true;
+
+  function cycleSauceBottle(id) {
+    const cur = saucePrepState[id] || 'full';
+    const next = cur === 'full' ? 'half' : (cur === 'half' ? 'low' : 'full');
+    saucePrepState[id] = next;
+    try { localStorage.setItem(SAUCE_PREP_STORAGE_KEY, JSON.stringify(saucePrepState)); } catch (_) {}
+    const meta = KUMA_SAUCES.find(s => s.id === id);
+    const label = meta ? (isEn ? meta.en : meta.ko) : id;
+    const stTxt = next === 'full' ? (isEn ? 'Full 100%' : '가득 100%') : (next === 'half' ? (isEn ? 'Half 50%' : '절반 50%') : (isEn ? 'Refill 15%' : '보충 15%'));
+    if (typeof showToast === 'function') showToast(`${label}: ${stTxt}`);
+    renderVirtualStoreBoard();
+  }
+
+  function toggleStoreTable3D() {
+    storeTable3DMode = !storeTable3DMode;
+    renderVirtualStoreBoard();
+  }
+
   function renderVirtualStoreBoard() {
     const board = document.getElementById('virtualStoreBoard');
     syncFryerTabPills();
@@ -8166,19 +8428,20 @@
       ? (isEn ? `${hallIssues} Check` : `점검 ${hallIssues}`)
       : (isEn ? 'Ready' : '정상');
 
-    // 2. KITCHEN (주방 · 튀김기 3대/조리라인)
+    // 2. KITCHEN (주방 · 튀김기 3대 + 오일 1칸 통합 + 쿠마 소스통 5종)
     const oilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
     const hoodWarn = floorState.kitchen.hood !== 'ok';
+    const lowSauces = KUMA_SAUCES.filter(s => (saucePrepState[s.id] || 'full') === 'low').length;
     const activeFryers = (floorState.kitchen.fryer1 === 'active' ? 1 : 0) + (floorState.kitchen.fryer2 === 'active' ? 1 : 0) + (floorState.kitchen.fryer3 === 'active' ? 1 : 0);
-    const kitchenStatusCls = oilWarn ? 'alert' : (hoodWarn ? 'warn' : (activeFryers > 0 ? 'ok' : 'neutral'));
+    const kitchenStatusCls = oilWarn ? 'alert' : ((lowSauces > 0 || hoodWarn) ? 'warn' : (activeFryers > 0 ? 'ok' : 'neutral'));
     const kitchenStatusTxt = oilWarn
       ? (isEn ? 'Oil Alert' : '오일교체')
-      : (hoodWarn ? (isEn ? 'Clean' : '청소필요') : (activeFryers > 0 ? (isEn ? `${activeFryers}/3 Hot` : `${activeFryers}/3 가동`) : (isEn ? 'Standby' : '대기')));
+      : (lowSauces > 0 ? (isEn ? `Sauce ${lowSauces} Low` : `소스보충 ${lowSauces}`) : (hoodWarn ? (isEn ? 'Clean' : '청소필요') : (activeFryers > 0 ? (isEn ? `${activeFryers}/3 Hot` : `${activeFryers}/3 가동`) : (isEn ? 'Standby' : '대기'))));
 
     const fryerMeta = (st) => {
-      if (st === 'active') return { cls: 'st-active', chip: isEn ? '350°F' : '가동중' };
-      if (st === 'oil') return { cls: 'st-alert', chip: isEn ? 'Change Oil' : '교체필요' };
-      return { cls: '', chip: isEn ? 'Standby' : '대기' };
+      if (st === 'active') return { cls: 'st-ok', chip: isEn ? '350°F' : '가동중' };
+      if (st === 'oil') return { cls: 'st-alert', chip: isEn ? 'Oil!' : '교체필요' };
+      return { cls: '', chip: isEn ? 'Off' : '대기' };
     };
     const f1m = fryerMeta(floorState.kitchen.fryer1);
     const f2m = fryerMeta(floorState.kitchen.fryer2);
@@ -8265,47 +8528,71 @@
         </div>
       </article>
 
-      <!-- Q2: 주방 (KITCHEN · 3 FRYERS) -->
+      <!-- Q2: 주방 (KITCHEN · FRYER+OIL 1-SLOT DOCK + 5 KUMA SQUEEZE SAUCES) -->
       <article class="quad-card zone-kitchen" id="quad-kitchen">
         <div class="quad-head">
           <div class="quad-head-left">
             <img src="./assets/characters/kuma-chef.webp" alt="Chef Kuma" class="quad-mascot" loading="lazy" />
             <div class="quad-title-wrap">
-              <div class="quad-code">02 · KITCHEN 3-FRYER</div>
-              <div class="quad-title"><span>${isEn ? 'Kitchen' : '주방 · 튀김기 3대'}</span></div>
+              <div class="quad-code">02 · KITCHEN · FRYER &amp; SAUCES</div>
+              <div class="quad-title"><span>${isEn ? 'Kitchen · Fryer & Sauces' : '주방 · 튀김기 & 소스'}</span></div>
             </div>
           </div>
           <span class="quad-status ${kitchenStatusCls}">${kitchenStatusTxt}</span>
         </div>
         <div class="quad-body">
-          <button type="button" class="zone-row-btn ${f1m.cls}" onclick="cycleKitchenStation('fryer1')">
-            <div class="zone-row-left">
-              <div class="zone-row-name">${corndogIco('classic')} Fryer #1 · ${isEn ? 'Corn Dog' : '한국식 핫도그'}</div>
-              <div class="zone-row-meta">${isEn ? 'Tap: Hot / Oil / Off' : '탭: 가동 / 교체 / 대기'}</div>
+          <!-- 1-Slot Combined 3 Fryers + 3-Day Oil Management Dock -->
+          <div class="kuma-fryer-oil-dock" id="kumaFryerOilDock">
+            <div class="kuma-fryer-3row">
+              <button type="button" class="kuma-fryer-mini ${f1m.cls}" onclick="cycleKitchenStation('fryer1')" title="Fryer #1">
+                <span class="kf-name">${corndogIco('classic')} #1 ${isEn ? 'Dog' : '핫도그'}</span>
+                <span class="kf-chip">${f1m.chip}</span>
+              </button>
+              <button type="button" class="kuma-fryer-mini ${f2m.cls}" onclick="cycleKitchenStation('fryer2')" title="Fryer #2">
+                <span class="kf-name">🍟 #2 ${isEn ? 'Fries' : '감튀'}</span>
+                <span class="kf-chip">${f2m.chip}</span>
+              </button>
+              <button type="button" class="kuma-fryer-mini ${f3m.cls}" onclick="cycleKitchenStation('fryer3')" title="Fryer #3">
+                <span class="kf-name">🍗 #3 ${isEn ? 'Chkn' : '치킨'}</span>
+                <span class="kf-chip">${f3m.chip}</span>
+              </button>
             </div>
-            <span class="zone-chip">${f1m.chip}</span>
-          </button>
-          <button type="button" class="zone-row-btn ${f2m.cls}" onclick="cycleKitchenStation('fryer2')">
-            <div class="zone-row-left">
-              <div class="zone-row-name">🍟 Fryer #2 · ${isEn ? 'Fries' : '프라이즈'}</div>
-              <div class="zone-row-meta">${isEn ? 'Fries & Tots line' : '감튀 · 타츠 전용'}</div>
+            <div class="kuma-oil-strip ${oilWarn ? 'st-alert' : (floorState.kitchen.oilChangedAt ? 'st-ok' : '')}">
+              <span>🛢️ ${isEn ? 'Oil (3-Day)' : '오일 (3일주기)'} · ${floorState.kitchen.oilChangedAt ? floorState.kitchen.oilChangedAt : (isEn ? 'Not logged' : '미기록')}</span>
+              <button type="button" class="kuma-oil-log-btn" onclick="recordOilChangeNow()">${oilWarn ? (isEn ? 'Log Now' : '오늘 교체') : (floorState.kitchen.oilChangedAt ? (isEn ? 'Logged ✓' : '교체완료') : (isEn ? 'Log Oil' : '교체기록'))}</button>
             </div>
-            <span class="zone-chip">${f2m.chip}</span>
-          </button>
-          <button type="button" class="zone-row-btn ${f3m.cls}" onclick="cycleKitchenStation('fryer3')">
-            <div class="zone-row-left">
-              <div class="zone-row-name">🍗 Fryer #3 · ${isEn ? 'Chicken' : '치킨'}</div>
-              <div class="zone-row-meta">${isEn ? 'Hot tenders line' : '핫치킨 텐더 전용'}</div>
+          </div>
+
+          <!-- 5 Tall Cylindrical Flaming Kuma Squeeze Sauce Bottles -->
+          <div class="kuma-sauce-rack" id="kumaSauceRack">
+            <div class="kuma-sauce-head">
+              <span>🧴 ${isEn ? 'Kuma Sauce Lineup (Tap to update)' : '쿠마 소스통 프렙 (탭해서 잔량 변경)'}</span>
+              <span style="font-size:11px;font-weight:800;color:${lowSauces > 0 ? '#DC2626' : '#16A34A'};">${lowSauces > 0 ? (isEn ? `${lowSauces} Refill!` : `${lowSauces}개 보충!`) : (isEn ? 'All Ready' : '준비완료')}</span>
             </div>
-            <span class="zone-chip">${f3m.chip}</span>
-          </button>
-          <button type="button" class="zone-row-btn ${oilWarn ? 'st-alert' : (floorState.kitchen.oilChangedAt ? 'st-ok' : '')}" onclick="recordOilChangeNow()">
-            <div class="zone-row-left">
-              <div class="zone-row-name">🛢️ ${isEn ? 'Oil Cycle (3-Day)' : '오일 관리 (3일 주기)'}</div>
-              <div class="zone-row-meta">${floorState.kitchen.oilChangedAt ? (isEn ? `Last changed: ${floorState.kitchen.oilChangedAt}` : `최근 교체: ${floorState.kitchen.oilChangedAt}`) : (isEn ? 'Tap to log oil change today' : '탭해서 오늘 오일 교체 기록')}</div>
+            <div class="kuma-sauce-grid">
+              ${KUMA_SAUCES.map(sc => {
+                const lv = saucePrepState[sc.id] || 'full';
+                const fillPct = lv === 'full' ? 92 : (lv === 'half' ? 50 : 16);
+                const stCls = lv === 'full' ? 'st-full' : (lv === 'half' ? 'st-half' : 'st-low');
+                const stLbl = lv === 'full' ? (isEn ? '100%' : '가득') : (lv === 'half' ? (isEn ? '50%' : '절반') : (isEn ? 'Refill' : '보충'));
+                return `
+                  <button type="button" class="kuma-bottle-btn ${stCls}" data-sauce-id="${sc.id}" onclick="cycleSauceBottle('${sc.id}')" title="${isEn ? sc.en : sc.ko}">
+                    <div class="kb-shell">
+                      <span class="kb-nozzle" aria-hidden="true"></span>
+                      <span class="kb-cap" aria-hidden="true"></span>
+                      <div class="kb-body">
+                        <div class="kb-fill" style="height:${fillPct}%;background:${sc.grad};"></div>
+                        <span class="kb-gloss" aria-hidden="true"></span>
+                        <span class="kb-sticker" aria-hidden="true"><img src="./kumamainlogo2-transparent.png" alt="" /></span>
+                      </div>
+                    </div>
+                    <span class="kb-name">${isEn ? sc.en : sc.ko}</span>
+                    <span class="kb-state">${stLbl}</span>
+                  </button>
+                `;
+              }).join('')}
             </div>
-            <span class="zone-chip">${oilWarn ? (isEn ? 'Log Now' : '오늘 교체') : (floorState.kitchen.oilChangedAt ? (isEn ? 'Logged ✓' : '교체완료') : (isEn ? 'Log Oil' : '교체기록'))}</span>
-          </button>
+          </div>
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openPrepZone('kitchen')">
@@ -8315,40 +8602,63 @@
         </div>
       </article>
 
-      <!-- Q3: 가게테이블 (TABLES) -->
+      <!-- Q3: 가게테이블 (VIRTUAL 3D ISOMETRIC FLAMING KUMA STORE FLOOR) -->
       <article class="quad-card zone-tables" id="quad-tables">
         <div class="quad-head">
           <div class="quad-head-left">
             <img src="./assets/characters/kuma-welcome.webp" alt="Dining Kuma" class="quad-mascot" loading="lazy" />
             <div class="quad-title-wrap">
-              <div class="quad-code">03 · DINING FLOOR</div>
-              <div class="quad-title"><span>${isEn ? 'Store Tables' : '가게테이블'}</span></div>
+              <div class="quad-code">03 · VIRTUAL 3D STORE</div>
+              <div class="quad-title"><span>${isEn ? '3D Store Floor' : '가게테이블 · 가상 3D 매장'}</span></div>
             </div>
           </div>
           <span class="quad-status ${tableStatusCls}">${tableStatusTxt}</span>
         </div>
         <div class="quad-body">
-          <div class="kuma-floor-canvas" aria-label="Flaming Kuma Hall Table Layout">
-            <div class="kuma-floor-watermark" aria-hidden="true">
-              <img src="./kumamainlogo2-transparent.png" alt="" class="wm-bear" />
-              <img src="./assets/brand/wordmark.webp" alt="" class="wm-word" />
+          <div class="kuma-3d-stage ${storeTable3DMode ? 'mode-3d' : 'mode-2d'}" id="kuma3DStoreStage">
+            <div class="kuma-3d-backwall">
+              <div class="kuma-3d-neon">
+                <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="n-bear" />
+                <img src="./assets/brand/wordmark.webp" alt="FLAMING KUMA" class="n-word" />
+              </div>
+              <div class="kuma-3d-props">
+                <span class="kuma-3d-slush" title="Slushy Bar" aria-hidden="true">
+                  <i style="background:#EF4444;"></i>
+                  <i style="background:#38BDF8;"></i>
+                  <i style="background:#FACC15;"></i>
+                </span>
+                <span class="kuma-3d-open-sign">OPEN</span>
+                <button type="button" class="kuma-3d-view-toggle" id="kuma3DViewToggle" onclick="toggleStoreTable3D()">${storeTable3DMode ? '3D ▾' : (isEn ? '2D ▾' : '평면 ▾')}</button>
+              </div>
             </div>
-            ${tableDefs.map(t => {
-              const st = floorState.tables[t.id] || 'open';
-              const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
-              const stIcon = st === 'occupied'
-                ? '<img src="./assets/icons/k-corndog-classic.webp" alt="" class="tbl-kuma-ico" />'
-                : (st === 'dirty' ? '<span style="font-size:13px;">🧹</span>' : '<img src="./kumamainlogo2-transparent.png" alt="" class="tbl-kuma-ico" />');
-              const stLabel = st === 'occupied'
-                ? (isEn ? '🍽️ Seated' : '🍽️ 식사중')
-                : (st === 'dirty' ? (isEn ? '✨ Wipe' : '✨ 정리') : (isEn ? 'Open' : '빈자리'));
-              return `
-                <button type="button" class="kuma-tbl-node sz-${t.sz} ${cls}" style="${t.style}" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
-                  <span class="tbl-ico-row">${stIcon}<span class="tbl-id-txt">${t.label}</span></span>
-                  <span class="tbl-st-txt">${stLabel}</span>
-                </button>
-              `;
-            }).join('')}
+            <div class="kuma-3d-viewport">
+              <div class="kuma-floor-canvas" aria-label="Flaming Kuma Virtual 3D Store Floor">
+                <div class="kuma-floor-watermark" aria-hidden="true">
+                  <img src="./kumamainlogo2-transparent.png" alt="" class="wm-bear" />
+                  <img src="./assets/brand/wordmark.webp" alt="" class="wm-word" />
+                </div>
+                <div class="kuma-3d-mat" aria-hidden="true">
+                  <img src="./kumamainlogo2-transparent.png" alt="" />
+                  <span>IN</span>
+                </div>
+                ${tableDefs.map(t => {
+                  const st = floorState.tables[t.id] || 'open';
+                  const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
+                  const stIcon = st === 'occupied'
+                    ? '<img src="./assets/icons/k-corndog-classic.webp" alt="" class="tbl-kuma-ico" />'
+                    : (st === 'dirty' ? '<span style="font-size:13px;">🧹</span>' : '<img src="./kumamainlogo2-transparent.png" alt="" class="tbl-kuma-ico" />');
+                  const stLabel = st === 'occupied'
+                    ? (isEn ? '🍽️ Seated' : '🍽️ 식사중')
+                    : (st === 'dirty' ? (isEn ? '✨ Wipe' : '✨ 정리') : (isEn ? 'Open' : '빈자리'));
+                  return `
+                    <button type="button" class="kuma-tbl-node sz-${t.sz} ${cls}" style="${t.style}" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
+                      <span class="tbl-ico-row">${stIcon}<span class="tbl-id-txt">${t.label}</span></span>
+                      <span class="tbl-st-txt">${stLabel}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
           </div>
           <div class="table-legend-bar">
             <div class="tbl-legend-chips">
