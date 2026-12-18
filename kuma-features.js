@@ -463,7 +463,7 @@
           '</div>';
         }).join('') +
       '</div>' +
-      '<div class="sub-card" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+      '<div class="sub-card" style="margin-top:14px;' + (window.FK_HIDE_MVP_AND_POINTS ? 'display:none;' : 'display:flex;') + 'align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
         '<div><strong style="font-size:16px;">📸 ' + (e ? 'Daily Photo Check Quest (+25P)' : '4구역 마감 사진 점검 미션 (+25P)') + '</strong>' +
         '<div style="font-size:14px;color:var(--kuma-muted);margin-top:4px;">' + (doneCnt === 4 ? (e ? 'All 4 zones verified!' : '4개 구역 점검 완료! 포인트를 받으세요.') : (e ? 'Check zones above then claim points.' : '위 구역 점검 후 바로 포인트를 적립하세요.')) + '</div></div>' +
         '<button type="button" class="quest-btn' + (questDone ? ' done' : '') + '" onclick="claimDailyQuest(\'photo_check\');renderPhotosPanel();">' +

@@ -3929,7 +3929,7 @@
         <span id="googleLoginBtnLabel">Google로 로그인</span>
       </button>
       <div class="auth-error" id="authErrorBox"></div>
-      <p class="auth-note" id="authNote">로그인 후 등록된 매장 멤버 확인이 완료되면 재고·포인트가 동기화됩니다.</p>
+      <p class="auth-note" id="authNote">로그인 후 등록된 매장 멤버 확인이 완료되면 매장 데이터가 동기화됩니다.</p>
     </div>
 
     <div id="authDeniedView" style="display:none;">
@@ -4313,6 +4313,8 @@
   let isEn = false;
   let isOwner = true;
   let activeTabId = 'store';
+  // Non-destructive feature toggle: set to false to restore MVP & Points/Quests UI anytime
+  window.FK_HIDE_MVP_AND_POINTS = true;
 
   const OWNER_TABS = [
     { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
@@ -8211,15 +8213,19 @@
 
     const doneQuests = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
     const hub = document.getElementById('homeOpsHub');
+    const hideMvpPoints = !!window.FK_HIDE_MVP_AND_POINTS;
     if (hub) {
-      const quick3 = isOwner ? [
+      const quick3Raw = isOwner ? [
         { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Cooler · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
         { title: isEn ? 'MVP · Crew (21)' : 'MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ] : [
-        { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Closing photo check' : '마감 사진 점검 (+25P)', alert: false, tab: 'photos' },
+        { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Closing photo check' : (hideMvpPoints ? '마감 사진 점검' : '마감 사진 점검 (+25P)'), alert: false, tab: 'photos' },
         { title: isEn ? 'Daily Quests' : '오늘의 퀘스트', sub: `${doneQuests}/${DAILY_QUESTS.length} · ${progressState.points}P`, alert: false, tab: 'quests' },
         { title: isEn ? 'MVP · Crew (21)' : 'MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ];
+      const quick3 = hideMvpPoints
+        ? quick3Raw.filter(t => t.tab !== 'mvp' && t.tab !== 'quests')
+        : quick3Raw;
       hub.innerHTML = `
         <div class="home-quick3-grid">
           ${quick3.map(t => `
@@ -8245,6 +8251,7 @@
 
   function openTabById(id) {
     const resolvedId = (id === 'shifts') ? 'schedule' : id;
+    if (window.FK_HIDE_MVP_AND_POINTS && (resolvedId === 'mvp' || resolvedId === 'quests')) return;
     if (!document.getElementById('panel-' + resolvedId)) return;
     activeTabId = resolvedId;
     renderNavAndDock();
@@ -8414,8 +8421,8 @@
     if (googleLbl) googleLbl.textContent = isEn ? 'Sign in with Google' : 'Google로 로그인';
     if (noteEl) {
       noteEl.textContent = isEn
-        ? 'Inventory & points sync automatically after verifying your store membership.'
-        : '로그인 후 등록된 매장 멤버 확인이 완료되면 재고·포인트가 동기화됩니다.';
+        ? (window.FK_HIDE_MVP_AND_POINTS ? 'Store data syncs automatically after verifying your store membership.' : 'Inventory & points sync automatically after verifying your store membership.')
+        : (window.FK_HIDE_MVP_AND_POINTS ? '로그인 후 등록된 매장 멤버 확인이 완료되면 매장 데이터가 동기화됩니다.' : '로그인 후 등록된 매장 멤버 확인이 완료되면 재고·포인트가 동기화됩니다.');
     }
     if (deniedTitle) deniedTitle.textContent = isEn ? '⛔ Access Denied' : '⛔ 접근 권한이 없습니다';
     if (deniedDesc) {
@@ -9183,8 +9190,8 @@
     });
   }
 </script>
-<script src="./kuma-features.js?v=4"></script>
+<script src="./kuma-features.js?v=5"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=6"></script>
+<script src="./role-mode.js?v=7"></script>
 </body>
 </html>
