@@ -5296,6 +5296,8 @@
   let activeTabId = 'store';
   // Non-destructive feature toggle: set to false to restore MVP & Points/Quests UI anytime
   window.FK_HIDE_MVP_AND_POINTS = true;
+  // Non-destructive feature toggle: set to false to restore Google login screen anytime
+  window.FK_DISABLE_LOGIN_SCREEN = true;
 
   const OWNER_TABS = [
     { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
@@ -10654,7 +10656,7 @@
     }
     chip.style.display = 'inline-flex';
     logoutBtn.textContent = isEn ? 'Log out' : '로그아웃';
-    logoutBtn.style.display = 'inline-flex';
+    logoutBtn.style.display = window.FK_DISABLE_LOGIN_SCREEN ? 'none' : 'inline-flex';
   }
 
   function renderAuthGate() {
@@ -10892,6 +10894,7 @@
   }
 
   async function signOutUser() {
+    if (window.FK_DISABLE_LOGIN_SCREEN) return;
     authAuthorized = false;
     authMember = null;
     authSession = null;
@@ -11397,15 +11400,19 @@
   }
 
   function initTestOwnerPreview() {
+    const isTestParam = new URLSearchParams(window.location.search).get('test_owner') === '1';
+    const ownerDisplayName = isTestParam
+      ? (isEn ? 'Test Owner' : '테스트 관리자')
+      : (isEn ? 'Store Owner' : '매장 관리자');
     initSupabaseClient = function() { return null; };
     authSession = {
       user: {
-        id: 'test-owner-preview',
+        id: isTestParam ? 'test-owner-preview' : 'direct-store-owner',
         email: 'owner@test.local',
-        user_metadata: { full_name: isEn ? 'Test Owner' : '테스트 관리자' }
+        user_metadata: { full_name: ownerDisplayName }
       }
     };
-    authMember = { store_id: STORE_ID, role: 'owner', display_name: isEn ? 'Test Owner' : '테스트 관리자' };
+    authMember = { store_id: STORE_ID, role: 'owner', display_name: ownerDisplayName };
     authAuthorized = true;
     authViewState = 'authorized';
     authErrorMsg = '';
@@ -11434,6 +11441,8 @@
   if (new URLSearchParams(window.location.search).get('test_owner') === '1') {
     const mf = document.getElementById('pwaManifestLink');
     if (mf) mf.setAttribute('href', './manifest-test.json');
+    initTestOwnerPreview();
+  } else if (window.FK_DISABLE_LOGIN_SCREEN) {
     initTestOwnerPreview();
   } else {
     initAuthAndSync();
