@@ -2910,7 +2910,7 @@
 
   /* 3 Big Non-Duplicate Home Quick Actions */
   .home-quick3-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px;
   }
   @media (max-width: 560px) { .home-quick3-grid { grid-template-columns: 1fr; } }
   .home-quick3-btn {
@@ -5276,7 +5276,7 @@
     { id: 'kp_batter',  zone: 'kitchen', ico: '<img src="./assets/icons/k-corndog-classic.webp" alt="Corn Dog" class="k-inline-ico" />', ko: '주방 1 · 한국식 콘도그 반죽 & 꼬치 라인', en: 'Kitchen 1 · Korean Corn Dog Batter & Skewers' },
     { id: 'kp_chicken', zone: 'kitchen', ico: '🍗', ko: '주방 2 · 핫치킨 텐더 & 감자튀김 라인', en: 'Kitchen 2 · Hot Chicken & Fries Line' },
     { id: 'kp_sauce',   zone: 'kitchen', ico: '🌶️', ko: '주방 3 · 주방 스퀴즈 소스 & 치즈워머', en: 'Kitchen 3 · Kitchen Sauces & Warmer' },
-    { id: 'kp_fryer',   zone: 'kitchen', ico: '🔥', ko: '주방 4 · 튀김기 예열/유량 & 패스 세팅', en: 'Kitchen 4 · Fryers & Hot Pass Setup' },
+    { id: 'kp_fryer',   zone: 'kitchen', ico: '🔥', ko: '주방 4 · 튀김기 3대 · 오일관리(3일 주기) & 패스', en: 'Kitchen 4 · 3 Fryers, Oil Cycle & Pass' },
     { id: 'hp_boba',    zone: 'hall',    ico: '🧋', ko: '홀 1 · 버블티 보바 삶기 & 음료바 베이스', en: 'Hall 1 · Boba Cooker & Drink Bar Prep' },
     { id: 'hp_pickup',  zone: 'hall',    ico: '🛍️', ko: '홀 2 · 픽업바 포션소스컵 & 포장 스테이션', en: 'Hall 2 · Portion Cups & To-Go Packaging' },
     { id: 'hp_floor',   zone: 'hall',    ico: '🏪', ko: '홀 3 · 키오스크/POS & 다이닝 홀 오픈', en: 'Hall 3 · Kiosk/POS & Dining Floor Setup' },
@@ -5625,12 +5625,56 @@
         const items = PREP_ITEMS.filter(it => it.station === st.id);
         const readyCnt = items.filter(it => prepDetailState[it.id] === 'ready').length;
         const lowCnt = items.filter(it => prepDetailState[it.id] === 'low').length;
+        const fryerOilBlockHtml = st.id === 'kp_fryer' ? (() => {
+          const fm = (val) => val === 'active'
+            ? { cls: 'st-ok', chip: isEn ? '350°F On' : '가동 350°F' }
+            : (val === 'oil' ? { cls: 'st-alert', chip: isEn ? 'Change Oil' : '오일교체 필요' } : { cls: '', chip: isEn ? 'Standby' : '대기' });
+          const f1 = fm(floorState.kitchen.fryer1);
+          const f2 = fm(floorState.kitchen.fryer2);
+          const f3 = fm(floorState.kitchen.fryer3);
+          const oilDt = floorState.kitchen.oilChangedAt;
+          const oilTxt = oilDt
+            ? (isEn ? `🛢️ Last oil change: ${oilDt} (3-day cycle)` : `🛢️ 최근 오일 교체: ${oilDt} (3일 주기)`)
+            : (isEn ? '🛢️ Oil change cycle: Every 3 days' : '🛢️ 오일 교체 주기: 3일마다 1회');
+          return `
+            <div style="padding:10px 12px;border-bottom:1.5px dashed #E5D9C7;background:#FFFBF4;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
+                <button type="button" class="zone-row-btn ${f1.cls}" onclick="cycleKitchenStation('fryer1')">
+                  <div class="zone-row-left">
+                    <div class="zone-row-name">${corndogIco('classic')} Fryer #1 · ${isEn ? 'Corn Dog' : '핫도그'}</div>
+                    <div class="zone-row-meta">${isEn ? 'Tap: Hot / Oil / Off' : '탭: 가동 / 교체 / 대기'}</div>
+                  </div>
+                  <span class="zone-chip">${f1.chip}</span>
+                </button>
+                <button type="button" class="zone-row-btn ${f2.cls}" onclick="cycleKitchenStation('fryer2')">
+                  <div class="zone-row-left">
+                    <div class="zone-row-name">🍟 Fryer #2 · ${isEn ? 'Fries' : '프라이즈'}</div>
+                    <div class="zone-row-meta">${isEn ? 'Fries & Tots' : '감튀 · 타츠'}</div>
+                  </div>
+                  <span class="zone-chip">${f2.chip}</span>
+                </button>
+                <button type="button" class="zone-row-btn ${f3.cls}" onclick="cycleKitchenStation('fryer3')">
+                  <div class="zone-row-left">
+                    <div class="zone-row-name">🍗 Fryer #3 · ${isEn ? 'Chicken' : '치킨'}</div>
+                    <div class="zone-row-meta">${isEn ? 'Hot tenders' : '핫치킨 텐더'}</div>
+                  </div>
+                  <span class="zone-chip">${f3.chip}</span>
+                </button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                <span style="font-size:13px;font-weight:800;color:var(--kuma-muted);">${oilTxt}</span>
+                <button type="button" class="inv-copy-btn sm" onclick="recordOilChangeNow()">🛢️ ${isEn ? 'Log Oil Change Today' : '오늘 오일 교체 기록'}</button>
+              </div>
+            </div>
+          `;
+        })() : '';
         return `
           <div class="prep-station-box">
             <div class="prep-station-head ${st.zone}">
               <div class="prep-station-title"><span>${st.ico}</span><span>${isEn ? st.en : st.ko}</span></div>
               <span class="prep-station-cnt">${lowCnt > 0 ? (isEn ? `! ${lowCnt} Need · ` : `보충 ${lowCnt} · `) : ''}${readyCnt}/${items.length}</span>
             </div>
+            ${fryerOilBlockHtml}
             ${items.map(it => {
               const s = prepDetailState[it.id] || 'unchecked';
               const rowCls = s === 'ready' ? 'is-ready' : (s === 'low' ? 'is-low' : '');
@@ -7776,6 +7820,7 @@
     }
     saveFloorState();
     renderVirtualStoreBoard();
+    if (activeTabId === 'prep') renderPrepPanel();
     showToast(isEn ? 'Kitchen status updated' : '주방 상태가 업데이트되었습니다');
   }
 
@@ -7786,6 +7831,7 @@
     floorState.kitchen.fryer3 = 'active';
     saveFloorState();
     renderVirtualStoreBoard();
+    if (activeTabId === 'prep') renderPrepPanel();
     showToast(isEn ? '🛢️ Oil change logged (next change in 3 days)' : '🛢️ 오늘 오일 교체 완료 기록 (3일 주기)');
   }
 
@@ -8001,6 +8047,13 @@
             </div>
             <span class="zone-chip">${f3m.chip}</span>
           </button>
+          <button type="button" class="zone-row-btn ${oilWarn ? 'st-alert' : (floorState.kitchen.oilChangedAt ? 'st-ok' : '')}" onclick="recordOilChangeNow()">
+            <div class="zone-row-left">
+              <div class="zone-row-name">🛢️ ${isEn ? 'Oil Cycle (3-Day)' : '오일 관리 (3일 주기)'}</div>
+              <div class="zone-row-meta">${floorState.kitchen.oilChangedAt ? (isEn ? `Last changed: ${floorState.kitchen.oilChangedAt}` : `최근 교체: ${floorState.kitchen.oilChangedAt}`) : (isEn ? 'Tap to log oil change today' : '탭해서 오늘 오일 교체 기록')}</div>
+            </div>
+            <span class="zone-chip">${oilWarn ? (isEn ? 'Log Now' : '오늘 교체') : (floorState.kitchen.oilChangedAt ? (isEn ? 'Logged ✓' : '교체완료') : (isEn ? 'Log Oil' : '교체기록'))}</span>
+          </button>
         </div>
         <div class="quad-foot">
           <button type="button" class="quad-link-btn" onclick="openPrepZone('kitchen')">
@@ -8158,11 +8211,9 @@
 
     const doneQuests = DAILY_QUESTS.filter(q => isQuestClaimedToday(q.id)).length;
     const hub = document.getElementById('homeOpsHub');
-    const anyOilWarn = floorState.kitchen.fryer1 === 'oil' || floorState.kitchen.fryer2 === 'oil' || floorState.kitchen.fryer3 === 'oil';
     if (hub) {
       const quick3 = isOwner ? [
         { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Cooler · Prep · Dry · Fry' : '냉장·프렙·건조·튀김기', alert: false, tab: 'photos' },
-        { title: isEn ? '3 Fryers · Oil' : '튀김기 3대 · 오일', sub: anyOilWarn ? (isEn ? 'Oil change needed!' : '오일교체 필요!') : (isEn ? '3-day oil cycle' : '3일 주기 오일관리'), alert: anyOilWarn, tab: 'fryer' },
         { title: isEn ? 'MVP · Crew (21)' : 'MVP · 크루 21명', sub: `LV.${progressState.level} · ${progressState.points}P`, alert: false, tab: 'mvp' },
       ] : [
         { title: isEn ? '4-Zone Photos' : '4구역 마감사진', sub: isEn ? 'Closing photo check' : '마감 사진 점검 (+25P)', alert: false, tab: 'photos' },
@@ -9134,6 +9185,6 @@
 </script>
 <script src="./kuma-features.js?v=4"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=5"></script>
+<script src="./role-mode.js?v=6"></script>
 </body>
 </html>

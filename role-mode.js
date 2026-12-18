@@ -51,7 +51,6 @@
       '<button type="button" class="big-btn" id="fkLangBtn">' + kIco + (e ? '한국어 / English' : '한국어 / English') + '</button>';
 
     var ownerBtns = isOwnerCapable ? (
-      '<button type="button" class="big-btn" data-fk-go="fryer">' + kIco + (e ? '3 Fryers · Oil Cycle' : '튀김기 3대 · 오일 관리') + '</button>' +
       '<button type="button" class="big-btn" id="fkFillParBtn">' + kIco + (e ? 'Fill Unchecked Stock w/ Par' : '미확인 재고 적정수량 채우기') + '</button>' +
       '<button type="button" class="big-btn" id="fkResetSchedBtn">' + kIco + (e ? 'Restore Default Schedule' : '기본 주간 시간표 복원') + '</button>' +
       '<button type="button" class="big-btn" id="fkStaffPreviewBtn">' + kIco + (e ? 'Preview Staff Mode' : '직원 화면 미리보기') + '</button>'
