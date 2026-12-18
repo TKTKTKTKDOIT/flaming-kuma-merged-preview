@@ -3896,6 +3896,82 @@
     filter: drop-shadow(0 2px 3px rgba(153,27,27,0.28));
   }
 
+  /* ── v19 EMPLOYEE RPG ABILITY STATS & FUN TRAIT BADGES ── */
+  .crew-grade-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 900;
+    letter-spacing: 0.03em; border: 1.5px solid transparent;
+  }
+  .crew-grade-pill.ssr { background: linear-gradient(135deg, #DC2626, #991B1B); color: #FEF08A; border-color: #F59E0B; box-shadow: 0 2px 6px rgba(220,38,38,0.28); }
+  .crew-grade-pill.sr  { background: linear-gradient(135deg, #7C3AED, #5B21B6); color: #F5F3FF; border-color: #C4B5FD; }
+  .crew-grade-pill.r   { background: linear-gradient(135deg, #15803D, #166534); color: #DCFCE7; border-color: #86EFAC; }
+  .crew-grade-pill.n   { background: #F3EFE8; color: #57534E; border-color: #D6C4A8; }
+
+  .crew-traits-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px;
+  }
+  .crew-trait-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 900;
+    border: 1.5px solid #D6C4A8; background: #FFFDF9; color: #18181B;
+  }
+  .crew-trait-pill.good { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+  .crew-trait-pill.fun  { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+  .crew-trait-pill.custom { background: #EFF6FF; border-color: #93C5FD; color: #1E40AF; }
+  .crew-trait-pill.clickable { cursor: pointer; }
+  .crew-trait-pill.clickable:hover { transform: translateY(-1px); }
+
+  .crew-stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+    background: #FAF6F0; border: 1.5px solid #E5D9C7; border-radius: 14px;
+    padding: 8px 10px; margin-bottom: 10px;
+  }
+  .crew-stat-item { display: flex; flex-direction: column; gap: 3px; }
+  .crew-stat-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 900; color: #3F3F46;
+  }
+  .crew-stat-val { color: var(--kuma-crimson); font-weight: 900; }
+  .crew-stat-bar {
+    height: 7px; border-radius: 99px; background: #E5DDD0; overflow: hidden;
+  }
+  .crew-stat-fill { height: 100%; border-radius: 99px; transition: width 0.2s ease; }
+  .crew-stat-fill.lv-high { background: linear-gradient(90deg, #16A34A, #22C55E); }
+  .crew-stat-fill.lv-mid  { background: linear-gradient(90deg, #D97706, #F59E0B); }
+  .crew-stat-fill.lv-low  { background: linear-gradient(90deg, #DC2626, #EF4444); }
+
+  .crew-act-btn.traits {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A) !important;
+    border: 2px solid #F59E0B !important; color: #78350F !important;
+  }
+
+  .trait-picker-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+  .trait-picker-chip {
+    min-height: 40px; padding: 0 12px; border-radius: 999px;
+    border: 2px solid #D6C4A8; background: #FAF6F0; color: #18181B;
+    font-size: 13.5px; font-weight: 900; cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .trait-picker-chip:active { transform: scale(0.95); }
+  .trait-picker-chip.good.on { background: #16A34A; border-color: #15803D; color: #FFFFFF; }
+  .trait-picker-chip.fun.on  { background: #DC2626; border-color: #991B1B; color: #FFFFFF; }
+  .trait-picker-chip.custom.on { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; }
+
+  .stat-edit-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 0; border-bottom: 1px dashed #E5D9C7;
+  }
+  .stat-edit-lbl { font-size: 14px; font-weight: 900; color: #18181B; min-width: 82px; }
+  .stat-level-btns { display: flex; gap: 6px; }
+  .stat-level-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 2px solid #D6C4A8;
+    background: #FAF6F0; color: #3F3F46; font-size: 14px; font-weight: 900; cursor: pointer;
+  }
+  .stat-level-btn.on {
+    background: linear-gradient(135deg, #DC2626, #991B1B);
+    border-color: #F59E0B; color: #FFFFFF;
+  }
+
 </style>
 </head>
 <body>
@@ -4248,8 +4324,15 @@
 
 <div class="inv-modal-backdrop" id="teamMemberModal" onclick="if(event.target===this)closeTeamMemberModal()">
   <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="teamMemberModalTitle">
-    <h3 id="teamMemberModalTitle">👤 팀원 구역 배정 · 정보 수정</h3>
+    <h3 id="teamMemberModalTitle">👤 근무자 정보 수정</h3>
     <div id="teamMemberModalBody"></div>
+  </div>
+</div>
+
+<div class="inv-modal-backdrop" id="crewTraitModal" onclick="if(event.target===this)closeCrewTraitModal()">
+  <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="crewTraitModalTitle">
+    <h3 id="crewTraitModalTitle" style="display:flex;align-items:center;gap:8px;font-size:18px;">⚡ 능력치 · 재미 태그 편집</h3>
+    <div id="crewTraitModalBody"></div>
   </div>
 </div>
 
@@ -7485,6 +7568,224 @@
     `;
   }
 
+  /* ── v19 Employee RPG Ability Stats (1-5) & Direct Humor Trait Tags (Owner 1-Tap Editable) ── */
+  const CREW_TRAIT_STORAGE_KEY = 'flaming_kuma_crew_traits_v1';
+
+  const CREW_TRAIT_PRESETS = [
+    // Positive / Ace traits
+    { id: 'fast_hands',   cat: 'good', ko: '⚡ 빠른손',        en: '⚡ Fast Hands' },
+    { id: 'food_master',  cat: 'good', ko: '🔥 음식 마스터',   en: '🔥 Food Master' },
+    { id: 'drink_master', cat: 'good', ko: '🧋 음료 장인',     en: '🧋 Drink Master' },
+    { id: 'reliable_max', cat: 'good', ko: '🛡️ 책임감 만렙',   en: '🛡️ 100% Reliable' },
+    { id: 'cover_hero',   cat: 'good', ko: '🦸 대타 영웅',     en: '🦸 Cover Hero' },
+    { id: 'smile_king',   cat: 'good', ko: '😄 스마일 킹',     en: '😄 Smile King' },
+    { id: 'multitask',    cat: 'good', ko: '🎯 멀티태스킹',    en: '🎯 Multitasker' },
+    // Rookie / Direct Humor traits
+    { id: 'rookie',       cat: 'fun',  ko: '🐣 초보',          en: '🐣 Rookie' },
+    { id: 'lazy',         cat: 'fun',  ko: '🦥 게으른 사람',   en: '🦥 Lazy Mode' },
+    { id: 'no_resp',      cat: 'fun',  ko: '💨 책임감 없음',   en: '💨 No Responsibility' },
+    { id: 'slow_motion',  cat: 'fun',  ko: '🐢 슬로우 모션',   en: '🐢 Slow Motion' },
+    { id: 'clueless',     cat: 'fun',  ko: '👀 눈치 0단',      en: '👀 Zero Awareness' },
+    { id: 'phone_addict', cat: 'fun',  ko: '📱 폰 중독',       en: '📱 Phone Addict' },
+    { id: 'always_late',  cat: 'fun',  ko: '⏰ 지각 단골',     en: '⏰ Always Late' },
+  ];
+
+  const CREW_STAT_DEFS = [
+    { key: 'speed',   ko: '⚡ 스피드', en: '⚡ Speed' },
+    { key: 'cook',    ko: '🍳 조리력', en: '🍳 Cooking' },
+    { key: 'service', ko: '😊 친절도', en: '😊 Service' },
+    { key: 'resp',    ko: '🛡️ 책임감', en: '🛡️ Reliability' },
+  ];
+
+  let crewTraitsMap = {};
+  let activeTraitMemberId = null;
+
+  function defaultCrewTraitsMap() {
+    return {
+      'Crew 03': { traits: ['fast_hands', 'food_master'], custom: [], stats: { speed: 5, cook: 5, service: 4, resp: 5 } },
+      'Crew 06': { traits: ['food_master', 'reliable_max'], custom: [], stats: { speed: 4, cook: 5, service: 4, resp: 5 } },
+      'Crew 05': { traits: ['rookie', 'slow_motion'], custom: [], stats: { speed: 2, cook: 3, service: 4, resp: 3 } },
+      'Crew 09': { traits: ['drink_master', 'smile_king'], custom: [], stats: { speed: 5, cook: 4, service: 5, resp: 4 } },
+      'Crew 04': { traits: ['lazy', 'phone_addict'], custom: [], stats: { speed: 2, cook: 2, service: 3, resp: 2 } },
+      'Crew 10': { traits: ['no_resp', 'always_late'], custom: [], stats: { speed: 2, cook: 2, service: 2, resp: 1 } },
+    };
+  }
+
+  function loadCrewTraitsState() {
+    const def = defaultCrewTraitsMap();
+    try {
+      const raw = localStorage.getItem(CREW_TRAIT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          crewTraitsMap = Object.assign(def, parsed);
+          return;
+        }
+      }
+    } catch (e) {}
+    crewTraitsMap = def;
+  }
+
+  function saveCrewTraitsState() {
+    try { localStorage.setItem(CREW_TRAIT_STORAGE_KEY, JSON.stringify(crewTraitsMap)); } catch (e) {}
+  }
+
+  function getCrewTraitProfile(name) {
+    if (!crewTraitsMap[name]) {
+      crewTraitsMap[name] = { traits: ['rookie'], custom: [], stats: { speed: 3, cook: 3, service: 3, resp: 3 } };
+    }
+    const p = crewTraitsMap[name];
+    if (!Array.isArray(p.traits)) p.traits = [];
+    if (!Array.isArray(p.custom)) p.custom = [];
+    if (!p.stats || typeof p.stats !== 'object') p.stats = { speed: 3, cook: 3, service: 3, resp: 3 };
+    return p;
+  }
+
+  function getCrewGradeInfo(stats) {
+    const sum = (stats.speed || 3) + (stats.cook || 3) + (stats.service || 3) + (stats.resp || 3);
+    if (sum >= 17) return { cls: 'ssr', ko: 'SSR 불꽃', en: 'SSR Flame' };
+    if (sum >= 13) return { cls: 'sr',  ko: 'SR 베테랑', en: 'SR Pro' };
+    if (sum >= 9)  return { cls: 'r',   ko: 'R 성장중', en: 'R Rising' };
+    return { cls: 'n', ko: 'N 요주의', en: 'N Rookie' };
+  }
+
+  function openCrewTraitModal(memberId) {
+    if (!isOwner) return;
+    activeTraitMemberId = memberId;
+    renderCrewTraitModal();
+    const modal = document.getElementById('crewTraitModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function closeCrewTraitModal() {
+    const modal = document.getElementById('crewTraitModal');
+    if (modal) modal.classList.remove('open');
+    activeTraitMemberId = null;
+  }
+
+  function toggleMemberTraitPreset(memberId, presetId) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const p = getCrewTraitProfile(m.name);
+    const idx = p.traits.indexOf(presetId);
+    if (idx >= 0) p.traits.splice(idx, 1);
+    else p.traits.push(presetId);
+    saveCrewTraitsState();
+    renderCrewTraitModal();
+    renderTeamPanel();
+  }
+
+  function setMemberAbilityStat(memberId, statKey, val) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const p = getCrewTraitProfile(m.name);
+    p.stats[statKey] = Math.max(1, Math.min(5, Number(val) || 3));
+    saveCrewTraitsState();
+    renderCrewTraitModal();
+    renderTeamPanel();
+  }
+
+  function addMemberCustomTrait(memberId) {
+    const m = teamMembers.find(x => x.id === memberId);
+    const inp = document.getElementById('customTraitInput');
+    if (!m || !inp) return;
+    const txt = String(inp.value || '').trim();
+    if (!txt) return;
+    const p = getCrewTraitProfile(m.name);
+    if (!p.custom.includes(txt)) p.custom.push(txt);
+    inp.value = '';
+    saveCrewTraitsState();
+    renderCrewTraitModal();
+    renderTeamPanel();
+    showToast(isEn ? `Added tag "${txt}"` : `"${txt}" 태그가 추가되었습니다`);
+  }
+
+  function removeMemberCustomTrait(memberId, idx) {
+    const m = teamMembers.find(x => x.id === memberId);
+    if (!m) return;
+    const p = getCrewTraitProfile(m.name);
+    p.custom.splice(idx, 1);
+    saveCrewTraitsState();
+    renderCrewTraitModal();
+    renderTeamPanel();
+  }
+
+  function renderCrewTraitModal() {
+    const m = teamMembers.find(x => x.id === activeTraitMemberId);
+    const titleEl = document.getElementById('crewTraitModalTitle');
+    const bodyEl = document.getElementById('crewTraitModalBody');
+    if (!m || !bodyEl) return;
+
+    const p = getCrewTraitProfile(m.name);
+    const grade = getCrewGradeInfo(p.stats);
+    const dispName = isEn ? (m.nameEn || m.name) : m.name;
+
+    if (titleEl) {
+      titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${getCrewCode(m.name)} ${escHtml(dispName)} · ${isEn ? 'Stats & Tags' : '능력치 · 재미 태그'}</span><span class="crew-grade-pill ${grade.cls}">${isEn ? grade.en : grade.ko}</span>`;
+    }
+
+    const goodPresets = CREW_TRAIT_PRESETS.filter(t => t.cat === 'good');
+    const funPresets  = CREW_TRAIT_PRESETS.filter(t => t.cat === 'fun');
+
+    bodyEl.innerHTML = `
+      <div style="font-size:13.5px;font-weight:900;color:#065F46;">${isEn ? 'Ace / Strength Tags (Tap to toggle)' : '🔥 강점 · 에이스 태그 (터치해서 선택)'}</div>
+      <div class="trait-picker-grid">
+        ${goodPresets.map(t => `
+          <button type="button" class="trait-picker-chip good ${p.traits.includes(t.id) ? 'on' : ''}" onclick="toggleMemberTraitPreset('${m.id}', '${t.id}')">
+            ${isEn ? t.en : t.ko}
+          </button>
+        `).join('')}
+      </div>
+
+      <div style="font-size:13.5px;font-weight:900;color:#991B1B;">${isEn ? 'Rookie / Humor Tags (Tap to toggle)' : '😂 초보 · 직설 유머 태그 (터치해서 선택)'}</div>
+      <div class="trait-picker-grid">
+        ${funPresets.map(t => `
+          <button type="button" class="trait-picker-chip fun ${p.traits.includes(t.id) ? 'on' : ''}" onclick="toggleMemberTraitPreset('${m.id}', '${t.id}')">
+            ${isEn ? t.en : t.ko}
+          </button>
+        `).join('')}
+      </div>
+
+      <div style="font-size:13.5px;font-weight:900;color:#1E40AF;margin-bottom:6px;">${isEn ? 'Custom Tag' : '✏️ 직접 만든 커스텀 태그'}</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input type="text" id="customTraitInput" class="avail-note-input" style="min-height:42px;" placeholder="${isEn ? 'e.g. 🍟 Fry Thief, 👑 Closing King...' : '예: 🍟 감튀 도둑, 👑 마감 왕...'}" />
+        <button type="button" class="avail-filter-pill active" style="min-height:42px;white-space:nowrap;" onclick="addMemberCustomTrait('${m.id}')">+ ${isEn ? 'Add' : '추가'}</button>
+      </div>
+      ${p.custom.length ? `
+        <div class="trait-picker-grid" style="margin-top:4px;">
+          ${p.custom.map((txt, idx) => `
+            <button type="button" class="trait-picker-chip custom on" onclick="removeMemberCustomTrait('${m.id}', ${idx})" title="${isEn ? 'Tap to remove' : '탭해서 삭제'}">
+              ${escHtml(txt)} ✕
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div style="font-size:14px;font-weight:900;color:#18181B;margin-top:10px;margin-bottom:4px;">${isEn ? '4 Ability Stats (1 – 5)' : '📊 4대 능력치 조절 (1 ~ 5)'}</div>
+      <div>
+        ${CREW_STAT_DEFS.map(st => {
+          const cur = p.stats[st.key] || 3;
+          return `
+            <div class="stat-edit-row">
+              <span class="stat-edit-lbl">${isEn ? st.en : st.ko}</span>
+              <div class="stat-level-btns">
+                ${[1, 2, 3, 4, 5].map(v => `
+                  <button type="button" class="stat-level-btn ${cur === v ? 'on' : ''}" onclick="setMemberAbilityStat('${m.id}', '${st.key}', ${v})">${v}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="margin-top:14px;">
+        <button type="button" class="numpad-confirm-btn" onclick="closeCrewTraitModal()">${isEn ? 'Done' : '완료'}</button>
+      </div>
+    `;
+  }
+
+  loadCrewTraitsState();
+
   function renderTeamPanel() {
     const bodyEl = document.getElementById('teamPanelBody');
     if (!bodyEl) return;
@@ -7492,10 +7793,10 @@
     const titleEl = document.getElementById('teamHeaderTitle');
     const subEl = document.getElementById('teamHeaderSub');
     const backEl = document.getElementById('teamBackBtn');
-    if (titleEl) titleEl.textContent = isEn ? 'Staff Roster & Floor Page' : '근무자 현황 & 현장 호출';
+    if (titleEl) titleEl.textContent = isEn ? 'Staff Roster · Stats & Page' : '근무자 능력치 · 현황 & 현장 호출';
     if (subEl) subEl.textContent = isEn
-      ? 'Unified store staff roster · 1-tap duty status and instant floor page'
-      : '홀/주방 구분 없이 통합 근무자 관리 · 원터치 호출 및 근무상태 전환';
+      ? 'Staff ability stats, fun tags & instant floor page · Owner can 1-tap edit'
+      : '직원별 4대 능력치 · 재미 태그 확인 및 원터치 호출 (오너 1탭 편집)';
     if (backEl) backEl.textContent = isEn ? '← Store Board' : '← 가게현황판';
 
     const filteredCrew = teamMembers;
@@ -7519,9 +7820,9 @@
         </button>
       </div>
 
-      <!-- 2) UNIFIED STAFF DIRECTORY: DUTY STATUS + PAGE / EDIT -->
+      <!-- 2) UNIFIED STAFF DIRECTORY: RPG ABILITY STATS + HUMOR TRAITS + PAGE -->
       <div class="crew-section-head">
-        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? `Store Staff (${filteredCrew.length})` : `통합 근무자 현황 (${filteredCrew.length}명)`}</span></span>
+        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? `Store Staff Cards (${filteredCrew.length})` : `근무자 능력치 카드 (${filteredCrew.length}명)`}</span></span>
         <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, 'hall')">+ ${isEn ? 'Add Staff' : '근무자 추가'}</button>
       </div>
 
@@ -7531,8 +7832,28 @@
         ` : filteredCrew.map(m => {
           const sb = statusBadge(m.status);
           const dispName = isEn ? (m.nameEn || m.name) : m.name;
-          const dispRole = isEn ? (m.roleEn || m.roleKo) : m.roleKo;
           const dispTask = isEn ? (m.taskEn || m.taskKo) : m.taskKo;
+          const profile = getCrewTraitProfile(m.name);
+          const grade = getCrewGradeInfo(profile.stats);
+          const presetBadges = profile.traits.map(tid => {
+            const meta = CREW_TRAIT_PRESETS.find(x => x.id === tid);
+            if (!meta) return '';
+            return `<span class="crew-trait-pill ${meta.cat} ${isOwner ? 'clickable' : ''}" ${isOwner ? `onclick="openCrewTraitModal('${m.id}')"` : ''}>${isEn ? meta.en : meta.ko}</span>`;
+          }).join('');
+          const customBadges = profile.custom.map(txt =>
+            `<span class="crew-trait-pill custom ${isOwner ? 'clickable' : ''}" ${isOwner ? `onclick="openCrewTraitModal('${m.id}')"` : ''}>${escHtml(txt)}</span>`
+          ).join('');
+          const statsHtml = CREW_STAT_DEFS.map(st => {
+            const val = profile.stats[st.key] || 3;
+            const pct = Math.round((val / 5) * 100);
+            const lvCls = val >= 4 ? 'lv-high' : (val >= 3 ? 'lv-mid' : 'lv-low');
+            return `
+              <div class="crew-stat-item">
+                <div class="crew-stat-top"><span>${isEn ? st.en : st.ko}</span><span class="crew-stat-val">${val}/5</span></div>
+                <div class="crew-stat-bar"><div class="crew-stat-fill ${lvCls}" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('');
           return `
             <div class="crew-card">
               <div class="crew-card-top">
@@ -7545,7 +7866,7 @@
                     <div class="crew-name-row">
                       <span class="emp-code-inline">${getCrewCode(m.name)}</span>
                       <span class="crew-name">${escHtml(dispName)}</span>
-                      <span class="crew-role-pill">${escHtml(dispRole)}</span>
+                      <span class="crew-grade-pill ${grade.cls}">${isEn ? grade.en : grade.ko}</span>
                     </div>
                     <div class="crew-task-txt" style="margin-top:3px;">📌 ${escHtml(dispTask)}</div>
                   </div>
@@ -7553,8 +7874,17 @@
                 <button type="button" class="crew-status-btn ${sb.cls}" onclick="cycleMemberDutyStatus('${m.id}')" title="${isEn ? 'Tap to toggle status' : '탭해서 근무상태 전환'}">${sb.txt}</button>
               </div>
 
+              <div class="crew-traits-row">
+                ${presetBadges}${customBadges || (!presetBadges ? `<span class="crew-trait-pill ${isOwner ? 'clickable' : ''}" ${isOwner ? `onclick="openCrewTraitModal('${m.id}')"` : ''}>+ ${isEn ? 'Add tag' : '태그 추가'}</span>` : '')}
+              </div>
+
+              <div class="crew-stats-grid" ${isOwner ? `style="cursor:pointer;" onclick="openCrewTraitModal('${m.id}')" title="${isEn ? 'Tap to edit stats' : '탭해서 능력치 편집'}"` : ''}>
+                ${statsHtml}
+              </div>
+
               <div class="crew-actions ${m.phone ? '' : 'single-act'}">
                 <button type="button" class="crew-act-btn page" onclick="openTeamCallModal('member','${m.id}')">${KUMA_LOGO_ICO} ${isEn ? 'Page' : '현장 호출'}</button>
+                ${isOwner ? `<button type="button" class="crew-act-btn traits" onclick="openCrewTraitModal('${m.id}')">⚡ ${isEn ? 'Stats/Tags' : '능력치·태그'}</button>` : ''}
                 ${m.phone ? `<button type="button" class="crew-act-btn call" onclick="triggerDirectPhone('${m.id}')">📞 ${isEn ? 'Call' : '전화'}</button>` : ''}
                 ${m.phone ? `<button type="button" class="crew-act-btn sms" onclick="triggerDirectSms('${m.id}')">💬 ${isEn ? 'Text' : '문자'}</button>` : ''}
                 <button type="button" class="crew-act-btn edit" onclick="openTeamMemberModal('${m.id}')" title="${isEn ? 'Edit member' : '정보 수정'}">✏️</button>
