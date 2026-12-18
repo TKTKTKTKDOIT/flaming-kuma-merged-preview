@@ -2381,8 +2381,8 @@ window.KUMA_DATA = {
   },
   "CREW_ACTIVE": [
     {
-      "id": "tk",
-      "name": "TK",
+      "id": "crew-01",
+      "name": "Crew 01",
       "zone": "manager",
       "roleKo": "매니저",
       "roleEn": "Manager",
@@ -2392,8 +2392,8 @@ window.KUMA_DATA = {
       "code": "#01"
     },
     {
-      "id": "woong",
-      "name": "Woong",
+      "id": "crew-02",
+      "name": "Crew 02",
       "zone": "manager",
       "roleKo": "매니저",
       "roleEn": "Manager",
@@ -2403,8 +2403,8 @@ window.KUMA_DATA = {
       "code": "#02"
     },
     {
-      "id": "maddy",
-      "name": "Maddy",
+      "id": "crew-03",
+      "name": "Crew 03",
       "zone": "kitchen",
       "roleKo": "주방",
       "roleEn": "Kitchen",
@@ -2414,8 +2414,8 @@ window.KUMA_DATA = {
       "code": "#03"
     },
     {
-      "id": "ellie",
-      "name": "Ellie",
+      "id": "crew-04",
+      "name": "Crew 04",
       "zone": "kitchen",
       "roleKo": "주방",
       "roleEn": "Kitchen",
@@ -2425,8 +2425,8 @@ window.KUMA_DATA = {
       "code": "#04"
     },
     {
-      "id": "nate",
-      "name": "Nate",
+      "id": "crew-05",
+      "name": "Crew 05",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2436,8 +2436,8 @@ window.KUMA_DATA = {
       "code": "#05"
     },
     {
-      "id": "david",
-      "name": "David",
+      "id": "crew-06",
+      "name": "Crew 06",
       "zone": "kitchen",
       "roleKo": "주방",
       "roleEn": "Kitchen",
@@ -2447,8 +2447,8 @@ window.KUMA_DATA = {
       "code": "#06"
     },
     {
-      "id": "camille",
-      "name": "Camille",
+      "id": "crew-07",
+      "name": "Crew 07",
       "zone": "both",
       "roleKo": "주방·홀",
       "roleEn": "Kitchen·Hall",
@@ -2458,8 +2458,8 @@ window.KUMA_DATA = {
       "code": "#07"
     },
     {
-      "id": "spencer",
-      "name": "Spencer",
+      "id": "crew-08",
+      "name": "Crew 08",
       "zone": "kitchen",
       "roleKo": "주방",
       "roleEn": "Kitchen",
@@ -2469,8 +2469,8 @@ window.KUMA_DATA = {
       "code": "#08"
     },
     {
-      "id": "cady",
-      "name": "Cady",
+      "id": "crew-09",
+      "name": "Crew 09",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2480,8 +2480,8 @@ window.KUMA_DATA = {
       "code": "#09"
     },
     {
-      "id": "kyung",
-      "name": "Kyung",
+      "id": "crew-10",
+      "name": "Crew 10",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2491,8 +2491,8 @@ window.KUMA_DATA = {
       "code": "#10"
     },
     {
-      "id": "samuel",
-      "name": "Samuel",
+      "id": "crew-11",
+      "name": "Crew 11",
       "zone": "kitchen",
       "roleKo": "주방",
       "roleEn": "Kitchen",
@@ -2502,8 +2502,8 @@ window.KUMA_DATA = {
       "code": "#11"
     },
     {
-      "id": "ale",
-      "name": "Ale",
+      "id": "crew-12",
+      "name": "Crew 12",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2513,8 +2513,8 @@ window.KUMA_DATA = {
       "code": "#12"
     },
     {
-      "id": "zach",
-      "name": "Zach",
+      "id": "crew-13",
+      "name": "Crew 13",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2524,8 +2524,8 @@ window.KUMA_DATA = {
       "code": "#13"
     },
     {
-      "id": "Jinu Kim",
-      "name": "Jinu Kim",
+      "id": "crew-14",
+      "name": "Crew 14",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2535,8 +2535,8 @@ window.KUMA_DATA = {
       "code": "#14"
     },
     {
-      "id": "Akemi",
-      "name": "Akemi",
+      "id": "crew-15",
+      "name": "Crew 15",
       "zone": "hall",
       "roleKo": "홀",
       "roleEn": "Hall",
@@ -2546,8 +2546,8 @@ window.KUMA_DATA = {
       "code": "#15"
     },
     {
-      "id": "Aiden",
-      "name": "Aiden Martin",
+      "id": "crew-16",
+      "name": "Crew 16",
       "roleKo": "크루 · 홀/주방",
       "roleEn": "Crew · Hall/Kitchen",
       "zone": "hall",
@@ -2557,8 +2557,8 @@ window.KUMA_DATA = {
       "code": "#16"
     },
     {
-      "id": "Jay",
-      "name": "Jay",
+      "id": "crew-17",
+      "name": "Crew 17",
       "roleKo": "크루 · 주방",
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
@@ -2568,8 +2568,8 @@ window.KUMA_DATA = {
       "code": "#17"
     },
     {
-      "id": "Jobdori",
-      "name": "노박사",
+      "id": "crew-18",
+      "name": "Crew 18",
       "roleKo": "크루 · 주방",
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
@@ -2579,8 +2579,8 @@ window.KUMA_DATA = {
       "code": "#18"
     },
     {
-      "id": "Phd OH ㅅF",
-      "name": "오박사",
+      "id": "crew-19",
+      "name": "Crew 19",
       "roleKo": "크루 · 홀",
       "roleEn": "Crew · Hall",
       "zone": "hall",
@@ -2590,8 +2590,8 @@ window.KUMA_DATA = {
       "code": "#19"
     },
     {
-      "id": "Gun",
-      "name": "강건",
+      "id": "crew-20",
+      "name": "Crew 20",
       "roleKo": "크루 · 주방",
       "roleEn": "Crew · Kitchen",
       "zone": "kitchen",
@@ -2601,8 +2601,8 @@ window.KUMA_DATA = {
       "code": "#20"
     },
     {
-      "id": "꼰대킹",
-      "name": "장경진",
+      "id": "crew-21",
+      "name": "Crew 21",
       "roleKo": "크루 · 홀",
       "roleEn": "Crew · Hall",
       "zone": "hall",

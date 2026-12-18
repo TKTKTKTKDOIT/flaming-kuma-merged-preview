@@ -5742,7 +5742,7 @@
     : [];
   const CREW_PRESETS = CREW_LIST.length
     ? CREW_LIST.map(c => c.name)
-    : ['TK', 'Woong', 'Maddy', 'Ellie', 'Nate', 'David', 'Camille', 'Spencer', 'Cady', 'Kyung', 'Samuel', 'Ale', 'Zach', 'Jinu Kim', 'Akemi', 'Aiden Martin', 'Jay', '노박사', '오박사', '강건', '장경진'];
+    : ['Crew 01', 'Crew 02', 'Crew 03', 'Crew 04', 'Crew 05', 'Crew 06', 'Crew 07', 'Crew 08', 'Crew 09', 'Crew 10', 'Crew 11', 'Crew 12', 'Crew 13', 'Crew 14', 'Crew 15', 'Crew 16', 'Crew 17', 'Crew 18', 'Crew 19', 'Crew 20', 'Crew 21'];
   const VIP_FRIEND_PRESETS = [];
 
   function getCrewCode(name) {
@@ -5769,69 +5769,69 @@
 
   function defaultScheduleShifts() {
     return [
-      { id: 'sh-mon-1', day: 0, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 & 튀김기', stationEn: 'Open · Corndog & Fryers', status: 'scheduled' },
-      { id: 'sh-mon-2', day: 0, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
-      { id: 'sh-mon-3', day: 0, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 필터링', stationEn: 'Close · Hot Chicken & Filter', status: 'scheduled' },
-      { id: 'sh-mon-4', day: 0, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 마감', stationEn: 'Close · Bar & Dining Close', status: 'scheduled' },
+      { id: 'sh-mon-1', day: 0, name: 'Crew 03',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 콘도그 & 튀김기', stationEn: 'Open · Corndog & Fryers', status: 'scheduled' },
+      { id: 'sh-mon-2', day: 0, name: 'Crew 05',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-mon-3', day: 0, name: 'Crew 06',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 필터링', stationEn: 'Close · Hot Chicken & Filter', status: 'scheduled' },
+      { id: 'sh-mon-4', day: 0, name: 'Crew 09',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 홀 마감', stationEn: 'Close · Bar & Dining Close', status: 'scheduled' },
 
-      { id: 'sh-tue-1', day: 1, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 화요 콘도그 프렙', stationEn: 'Open · Tuesday Prep', status: 'scheduled' },
-      { id: 'sh-tue-2', day: 1, name: 'Kyung',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 & 포션컵', stationEn: 'Open · Tea & Sauce Cups', status: 'scheduled' },
-      { id: 'sh-tue-3', day: 1, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일', stationEn: 'Close · Kitchen & Oil', status: 'scheduled' },
-      { id: 'sh-tue-4', day: 1, name: 'Akemi',   zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 홀 정리', stationEn: 'Close · Boba & Dining', status: 'scheduled' },
+      { id: 'sh-tue-1', day: 1, name: 'Crew 04',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 화요 콘도그 프렙', stationEn: 'Open · Tuesday Prep', status: 'scheduled' },
+      { id: 'sh-tue-2', day: 1, name: 'Crew 10',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 티 & 포션컵', stationEn: 'Open · Tea & Sauce Cups', status: 'scheduled' },
+      { id: 'sh-tue-3', day: 1, name: 'Crew 08', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 주방 조리 & 오일', stationEn: 'Close · Kitchen & Oil', status: 'scheduled' },
+      { id: 'sh-tue-4', day: 1, name: 'Crew 15',   zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 버블티 & 홀 정리', stationEn: 'Close · Boba & Dining', status: 'scheduled' },
 
-      { id: 'sh-wed-1', day: 2, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryers', status: 'working' },
-      { id: 'sh-wed-2', day: 2, name: 'Ale',     zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 음료바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'working' },
-      { id: 'sh-wed-3', day: 2, name: 'Camille', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감', stationEn: 'Close · Hot Chicken', status: 'scheduled' },
-      { id: 'sh-wed-4', day: 2, name: 'Zach',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블', stationEn: 'Close · Pickup & Tables', status: 'scheduled' },
+      { id: 'sh-wed-1', day: 2, name: 'Crew 11',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치 & 튀김라인', stationEn: 'Open · Skewers & Fryers', status: 'working' },
+      { id: 'sh-wed-2', day: 2, name: 'Crew 12',     zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 음료바 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'working' },
+      { id: 'sh-wed-3', day: 2, name: 'Crew 07', zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 주방 마감', stationEn: 'Close · Hot Chicken', status: 'scheduled' },
+      { id: 'sh-wed-4', day: 2, name: 'Crew 13',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 픽업바 & 홀 테이블', stationEn: 'Close · Pickup & Tables', status: 'scheduled' },
 
-      { id: 'sh-thu-1', day: 3, name: 'Maddy',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽 & 튀김라인', stationEn: 'Open · Batter & Fryers', status: 'working' },
-      { id: 'sh-thu-2', day: 3, name: 'Jinu Kim',zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 포장', stationEn: 'Open · Boba & To-Go', status: 'working' },
-      { id: 'sh-thu-3', day: 3, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 재고체크', stationEn: 'Close · Fry Line & Stock', status: 'scheduled' },
-      { id: 'sh-thu-4', day: 3, name: 'Cady',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 마감 사진', stationEn: 'Close · Bar & Photos', status: 'cover' },
+      { id: 'sh-thu-1', day: 3, name: 'Crew 03',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 반죽 & 튀김라인', stationEn: 'Open · Batter & Fryers', status: 'working' },
+      { id: 'sh-thu-2', day: 3, name: 'Crew 14',zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 포장', stationEn: 'Open · Boba & To-Go', status: 'working' },
+      { id: 'sh-thu-3', day: 3, name: 'Crew 06',   zone: 'kitchen', start: '16:00', end: '22:00', stationKo: '마감 · 핫치킨 & 재고체크', stationEn: 'Close · Fry Line & Stock', status: 'scheduled' },
+      { id: 'sh-thu-4', day: 3, name: 'Crew 09',    zone: 'hall',    start: '16:00', end: '22:00', stationKo: '마감 · 음료바 & 마감 사진', stationEn: 'Close · Bar & Photos', status: 'cover' },
 
-      { id: 'sh-fri-1', day: 4, name: 'Ellie',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치프렙 & Fryer #1', stationEn: 'Open · Skewers & Fryer #1', status: 'scheduled' },
-      { id: 'sh-fri-2', day: 4, name: 'Nate',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
-      { id: 'sh-fri-3', day: 4, name: 'Camille', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미들 · 핫치킨 & 프라이', stationEn: 'Mid · Hot Chicken & Fries', status: 'scheduled' },
-      { id: 'sh-fri-4', day: 4, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 필터', stationEn: 'Close · Kitchen Lead', status: 'scheduled' },
-      { id: 'sh-fri-5', day: 4, name: 'Kyung',   zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 회전', stationEn: 'Close · Bar & Floor', status: 'scheduled' },
+      { id: 'sh-fri-1', day: 4, name: 'Crew 04',   zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 꼬치프렙 & Fryer #1', stationEn: 'Open · Skewers & Fryer #1', status: 'scheduled' },
+      { id: 'sh-fri-2', day: 4, name: 'Crew 05',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바 2배치 & 키오스크', stationEn: 'Open · Boba & Kiosk', status: 'scheduled' },
+      { id: 'sh-fri-3', day: 4, name: 'Crew 07', zone: 'kitchen', start: '13:00', end: '20:00', stationKo: '미들 · 핫치킨 & 프라이', stationEn: 'Mid · Hot Chicken & Fries', status: 'scheduled' },
+      { id: 'sh-fri-4', day: 4, name: 'Crew 08', zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 주방 총괄 & 필터', stationEn: 'Close · Kitchen Lead', status: 'scheduled' },
+      { id: 'sh-fri-5', day: 4, name: 'Crew 10',   zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 홀 회전', stationEn: 'Close · Bar & Floor', status: 'scheduled' },
 
-      { id: 'sh-sat-1', day: 5, name: 'Samuel',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 주방 프렙 & 조리', stationEn: 'Open · Kitchen Prep', status: 'scheduled' },
-      { id: 'sh-sat-2', day: 5, name: 'Akemi',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 홀 오픈', stationEn: 'Open · Boba & Floor', status: 'scheduled' },
-      { id: 'sh-sat-3', day: 5, name: 'Ale',     zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미들 · 픽업 & 테이블', stationEn: 'Mid · Pickup & Tables', status: 'scheduled' },
-      { id: 'sh-sat-4', day: 5, name: 'David',   zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 튀김기 & 주방마감', stationEn: 'Close · Fryers & Close', status: 'scheduled' },
-      { id: 'sh-sat-5', day: 5, name: 'Jinu Kim',zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감사진', stationEn: 'Close · Bar & Photos', status: 'scheduled' },
+      { id: 'sh-sat-1', day: 5, name: 'Crew 11',  zone: 'kitchen', start: '10:00', end: '16:30', stationKo: '오픈 · 주방 프렙 & 조리', stationEn: 'Open · Kitchen Prep', status: 'scheduled' },
+      { id: 'sh-sat-2', day: 5, name: 'Crew 15',   zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 버블티 & 홀 오픈', stationEn: 'Open · Boba & Floor', status: 'scheduled' },
+      { id: 'sh-sat-3', day: 5, name: 'Crew 12',     zone: 'hall',    start: '12:30', end: '19:30', stationKo: '미들 · 픽업 & 테이블', stationEn: 'Mid · Pickup & Tables', status: 'scheduled' },
+      { id: 'sh-sat-4', day: 5, name: 'Crew 06',   zone: 'kitchen', start: '16:00', end: '22:30', stationKo: '마감 · 튀김기 & 주방마감', stationEn: 'Close · Fryers & Close', status: 'scheduled' },
+      { id: 'sh-sat-5', day: 5, name: 'Crew 14',zone: 'hall',    start: '16:00', end: '22:30', stationKo: '마감 · 음료바 & 마감사진', stationEn: 'Close · Bar & Photos', status: 'scheduled' },
 
-      { id: 'sh-sun-1', day: 6, name: 'Maddy',   zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨', stationEn: 'Open · Corndog & Chicken', status: 'scheduled' },
-      { id: 'sh-sun-2', day: 6, name: 'Zach',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 픽업', stationEn: 'Open · Boba & Pickup', status: 'scheduled' },
-      { id: 'sh-sun-3', day: 6, name: 'Spencer', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 발주', stationEn: 'Close · Kitchen & Stock', status: 'scheduled' },
-      { id: 'sh-sun-4', day: 6, name: 'Cady',    zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 정리', stationEn: 'Close · Bar & Clean', status: 'scheduled' },
+      { id: 'sh-sun-1', day: 6, name: 'Crew 03',   zone: 'kitchen', start: '10:30', end: '16:30', stationKo: '오픈 · 콘도그 & 핫치킨', stationEn: 'Open · Corndog & Chicken', status: 'scheduled' },
+      { id: 'sh-sun-2', day: 6, name: 'Crew 13',    zone: 'hall',    start: '10:30', end: '16:30', stationKo: '오픈 · 보바/티 & 픽업', stationEn: 'Open · Boba & Pickup', status: 'scheduled' },
+      { id: 'sh-sun-3', day: 6, name: 'Crew 08', zone: 'kitchen', start: '16:00', end: '21:30', stationKo: '마감 · 주방 마감 & 발주', stationEn: 'Close · Kitchen & Stock', status: 'scheduled' },
+      { id: 'sh-sun-4', day: 6, name: 'Crew 09',    zone: 'hall',    start: '16:00', end: '21:30', stationKo: '마감 · 음료바 & 홀 정리', stationEn: 'Close · Bar & Clean', status: 'scheduled' },
     ];
   }
 
   function defaultAvailabilityMap() {
     const map = {};
     const patterns = {
-      'Maddy':        { am: [0,2,3,4,6], pm: [1,4,5] },
-      'David':        { am: [1,4,5],     pm: [0,2,3,5,6] },
-      'Cady':         { am: [1,2,5],     pm: [0,3,4,6] },
-      'Ellie':        { am: [0,1,3,4,5], pm: [2,3,5] },
-      'Nate':         { am: [0,2,4,6],   pm: [1,3,4,5] },
-      'Kyung':        { am: [1,3,5,6],   pm: [0,2,3,4,6] },
-      'Camille':      { am: [2,4,5],     pm: [1,2,3,4,5] },
-      'Spencer':      { am: [0,3,5],     pm: [1,3,4,6] },
-      'Samuel':       { am: [0,2,4,5],   pm: [2,3,5,6] },
-      'Ale':          { am: [1,2,5,6],   pm: [0,3,4,5] },
-      'Zach':         { am: [0,3,5,6],   pm: [2,3,4,6] },
-      'Jinu Kim':     { am: [1,3,4,6],   pm: [0,2,5] },
-      'Akemi':        { am: [0,2,5,6],   pm: [1,3,4] },
-      'Woong':        { am: [0,1,2,3,4], pm: [0,1,2,3,4] },
-      'TK':           { am: [0,1,2,3,4,5,6], pm: [0,1,2,3,4,5,6] },
-      'Aiden Martin': { am: [1,3,5],     pm: [2,4,5] },
-      'Jay':          { am: [0,2,5],     pm: [1,3,6] },
-      '노박사':        { am: [2,4,6],     pm: [0,3,5] },
-      '오박사':        { am: [1,4,5],     pm: [2,5,6] },
-      '강건':          { am: [0,3,6],     pm: [1,4,6] },
-      '장경진':        { am: [2,5,6],     pm: [0,4,5] },
+      'Crew 03':        { am: [0,2,3,4,6], pm: [1,4,5] },
+      'Crew 06':        { am: [1,4,5],     pm: [0,2,3,5,6] },
+      'Crew 09':         { am: [1,2,5],     pm: [0,3,4,6] },
+      'Crew 04':        { am: [0,1,3,4,5], pm: [2,3,5] },
+      'Crew 05':         { am: [0,2,4,6],   pm: [1,3,4,5] },
+      'Crew 10':        { am: [1,3,5,6],   pm: [0,2,3,4,6] },
+      'Crew 07':      { am: [2,4,5],     pm: [1,2,3,4,5] },
+      'Crew 08':      { am: [0,3,5],     pm: [1,3,4,6] },
+      'Crew 11':       { am: [0,2,4,5],   pm: [2,3,5,6] },
+      'Crew 12':          { am: [1,2,5,6],   pm: [0,3,4,5] },
+      'Crew 13':         { am: [0,3,5,6],   pm: [2,3,4,6] },
+      'Crew 14':     { am: [1,3,4,6],   pm: [0,2,5] },
+      'Crew 15':        { am: [0,2,5,6],   pm: [1,3,4] },
+      'Crew 02':        { am: [0,1,2,3,4], pm: [0,1,2,3,4] },
+      'Crew 01':           { am: [0,1,2,3,4,5,6], pm: [0,1,2,3,4,5,6] },
+      'Crew 16': { am: [1,3,5],     pm: [2,4,5] },
+      'Crew 17':          { am: [0,2,5],     pm: [1,3,6] },
+      'Crew 18':        { am: [2,4,6],     pm: [0,3,5] },
+      'Crew 19':        { am: [1,4,5],     pm: [2,5,6] },
+      'Crew 20':          { am: [0,3,6],     pm: [1,4,6] },
+      'Crew 21':        { am: [2,5,6],     pm: [0,4,5] },
     };
     CREW_PRESETS.forEach(name => {
       const p = patterns[name] || { am: [0,2,4,5], pm: [1,3,5,6] };
@@ -5853,7 +5853,7 @@
   let slotShowUnavailable = false;
   let schedWeekOffset = 0;
   let schedViewMode = 'table'; // 'table' | 'avail'
-  let availSelectedCrew = CREW_PRESETS[2] || CREW_PRESETS[0] || 'Maddy';
+  let availSelectedCrew = CREW_PRESETS[2] || CREW_PRESETS[0] || 'Crew 03';
   let slotAssignCtx = { day: 0, slot: 'am', zone: 'kitchen' };
   let activeShiftModalId = null;
   let shiftModalSubView = 'actions'; // 'actions' | 'cover' | 'edit'
@@ -5861,7 +5861,7 @@
   function defaultAvailSubmitMap() {
     const now = Date.now();
     const out = {};
-    ['Maddy', 'Ellie', 'Nate', 'David', 'Cady'].forEach((n, i) => {
+    ['Crew 03', 'Crew 04', 'Crew 05', 'Crew 06', 'Crew 09'].forEach((n, i) => {
       out[n] = { submitted: true, dirty: false, submittedAt: now - (i + 1) * 900000, note: '' };
     });
     return out;
@@ -6510,7 +6510,7 @@
     let mainContentHtml = '';
 
     if (schedViewMode === 'avail') {
-      if (!CREW_PRESETS.includes(availSelectedCrew)) availSelectedCrew = CREW_PRESETS[0] || 'Maddy';
+      if (!CREW_PRESETS.includes(availSelectedCrew)) availSelectedCrew = CREW_PRESETS[0] || 'Crew 03';
       const safeSel = availSelectedCrew.replace(/'/g, "\\'");
       const selCode = getCrewCode(availSelectedCrew);
       const selSub = getCrewSubmitInfo(availSelectedCrew);
@@ -6773,12 +6773,12 @@
 
   function defaultTeamMembers() {
     return [
-      { id: 'tm-maddy', name: 'Maddy', nameEn: 'Maddy', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #1 핫도그 · 반죽', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
-      { id: 'tm-david', name: 'David', nameEn: 'David', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #2 감자 · #3 치킨', taskEn: 'Fryer #2 Fries & #3 Chicken', status: 'working' },
-      { id: 'tm-nate',  name: 'Nate',  nameEn: 'Nate',  roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: '주방 프렙 · 소스/꼬치', taskEn: 'Kitchen Prep & Skewers', status: 'working' },
-      { id: 'tm-cady',  name: 'Cady',  nameEn: 'Cady',  roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '키오스크 · 음료/픽업바', taskEn: 'Kiosk · Boba & Pickup Bar', status: 'working' },
-      { id: 'tm-ellie', name: 'Ellie', nameEn: 'Ellie', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '홀 테이블 · 손님 응대', taskEn: 'Dining Tables & Guest Care', status: 'working' },
-      { id: 'tm-kyung', name: 'Kyung', nameEn: 'Kyung', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'break',   taskKo: '오후 4:00 마감 대기', taskEn: 'Standby for 4:00 PM Close', status: 'break' },
+      { id: 'tm-crew-03', name: 'Crew 03', nameEn: 'Crew 03', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #1 핫도그 · 반죽', taskEn: 'Fryer #1 Corndog & Batter', status: 'working' },
+      { id: 'tm-crew-06', name: 'Crew 06', nameEn: 'Crew 06', roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: 'Fryer #2 감자 · #3 치킨', taskEn: 'Fryer #2 Fries & #3 Chicken', status: 'working' },
+      { id: 'tm-crew-05',  name: 'Crew 05',  nameEn: 'Crew 05',  roleKo: '주방', roleEn: 'Kitchen', phone: '', zone: 'kitchen', taskKo: '주방 프렙 · 소스/꼬치', taskEn: 'Kitchen Prep & Skewers', status: 'working' },
+      { id: 'tm-crew-09',  name: 'Crew 09',  nameEn: 'Crew 09',  roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '키오스크 · 음료/픽업바', taskEn: 'Kiosk · Boba & Pickup Bar', status: 'working' },
+      { id: 'tm-crew-04', name: 'Crew 04', nameEn: 'Crew 04', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'hall',    taskKo: '홀 테이블 · 손님 응대', taskEn: 'Dining Tables & Guest Care', status: 'working' },
+      { id: 'tm-crew-10', name: 'Crew 10', nameEn: 'Crew 10', roleKo: '홀',   roleEn: 'Hall',    phone: '', zone: 'break',   taskKo: '오후 4:00 마감 대기', taskEn: 'Standby for 4:00 PM Close', status: 'break' },
     ];
   }
 
@@ -7319,7 +7319,7 @@
     bodyEl.innerHTML = `
       <div class="sched-field">
         <label>${isEn ? '1. Crew Name' : '1. 팀원 이름'}</label>
-        <input type="text" id="tmFormName" class="sched-input" placeholder="${isEn ? 'e.g. Maddy' : '예: Maddy'}" value="${escHtml(initName)}" />
+        <input type="text" id="tmFormName" class="sched-input" placeholder="${isEn ? 'e.g. Crew 03' : '예: Crew 03'}" value="${escHtml(initName)}" />
       </div>
       <div class="sched-field">
         <label>${isEn ? '2. Role / Position' : '2. 직책 · 담당 역할'}</label>
