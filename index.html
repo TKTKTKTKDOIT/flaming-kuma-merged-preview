@@ -5628,7 +5628,7 @@
         const fryerOilBlockHtml = st.id === 'kp_fryer' ? (() => {
           const fm = (val) => val === 'active'
             ? { cls: 'st-ok', chip: isEn ? '350°F On' : '가동 350°F' }
-            : (val === 'oil' ? { cls: 'st-alert', chip: isEn ? 'Change Oil' : '오일교체 필요' } : { cls: '', chip: isEn ? 'Standby' : '대기' });
+            : (val === 'oil' ? { cls: 'st-alert', chip: isEn ? 'Change Oil' : '교체필요' } : { cls: '', chip: isEn ? 'Standby' : '대기' });
           const f1 = fm(floorState.kitchen.fryer1);
           const f2 = fm(floorState.kitchen.fryer2);
           const f3 = fm(floorState.kitchen.fryer3);
@@ -5638,24 +5638,24 @@
             : (isEn ? '🛢️ Oil change cycle: Every 3 days' : '🛢️ 오일 교체 주기: 3일마다 1회');
           return `
             <div style="padding:10px 12px;border-bottom:1.5px dashed #E5D9C7;background:#FFFBF4;display:flex;flex-direction:column;gap:8px;">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px;">
                 <button type="button" class="zone-row-btn ${f1.cls}" onclick="cycleKitchenStation('fryer1')">
                   <div class="zone-row-left">
-                    <div class="zone-row-name">${corndogIco('classic')} Fryer #1 · ${isEn ? 'Corn Dog' : '핫도그'}</div>
+                    <div class="zone-row-name">${corndogIco('classic')} ${isEn ? '#1 Corn Dog' : '#1 핫도그'}</div>
                     <div class="zone-row-meta">${isEn ? 'Tap: Hot / Oil / Off' : '탭: 가동 / 교체 / 대기'}</div>
                   </div>
                   <span class="zone-chip">${f1.chip}</span>
                 </button>
                 <button type="button" class="zone-row-btn ${f2.cls}" onclick="cycleKitchenStation('fryer2')">
                   <div class="zone-row-left">
-                    <div class="zone-row-name">🍟 Fryer #2 · ${isEn ? 'Fries' : '프라이즈'}</div>
+                    <div class="zone-row-name">🍟 ${isEn ? '#2 Fries' : '#2 프라이즈'}</div>
                     <div class="zone-row-meta">${isEn ? 'Fries & Tots' : '감튀 · 타츠'}</div>
                   </div>
                   <span class="zone-chip">${f2.chip}</span>
                 </button>
                 <button type="button" class="zone-row-btn ${f3.cls}" onclick="cycleKitchenStation('fryer3')">
                   <div class="zone-row-left">
-                    <div class="zone-row-name">🍗 Fryer #3 · ${isEn ? 'Chicken' : '치킨'}</div>
+                    <div class="zone-row-name">🍗 ${isEn ? '#3 Chicken' : '#3 치킨'}</div>
                     <div class="zone-row-meta">${isEn ? 'Hot tenders' : '핫치킨 텐더'}</div>
                   </div>
                   <span class="zone-chip">${f3.chip}</span>
