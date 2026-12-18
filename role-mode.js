@@ -45,7 +45,7 @@
     var kIco = '<img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico sm" /> ';
     var hideMvpPoints = !!window.FK_HIDE_MVP_AND_POINTS;
     var commonBtns =
-      '<button type="button" class="big-btn" data-fk-go="team">' + kIco + (e ? 'Hall &amp; Kitchen · Page' : '홀 · 주방 배치 &amp; 호출') + '</button>' +
+      '<button type="button" class="big-btn" data-fk-go="team">' + kIco + (e ? 'Staff Roster &amp; Page' : '근무자 현황 &amp; 호출') + '</button>' +
       '<button type="button" class="big-btn" data-fk-go="photos">' + kIco + (e ? '4-Zone Closing Photos' : '4구역 마감 사진') + '</button>' +
       (hideMvpPoints ? '' : (
         '<button type="button" class="big-btn" data-fk-go="quests">' + kIco + (e ? 'Daily Quests &amp; Points' : '오늘의 퀘스트 · 포인트') + '</button>' +

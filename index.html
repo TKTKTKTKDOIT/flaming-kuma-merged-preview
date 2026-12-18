@@ -6070,7 +6070,7 @@
   }
 
   function toggleCrewInSlot(crewName) {
-    const { day, slot, zone } = slotAssignCtx;
+    const { day, slot } = slotAssignCtx;
     const idx = scheduleShifts.findIndex(s => s.day === day && getShiftSlot(s.start) === slot && s.name === crewName);
     if (idx >= 0) {
       scheduleShifts.splice(idx, 1);
@@ -6082,11 +6082,11 @@
         id: 'sh-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         day,
         name: crewName,
-        zone,
+        zone: 'staff',
         start,
         end,
-        stationKo: zone === 'kitchen' ? (slot === 'am' ? '오픈 · 주방 라인' : '마감 · 주방 라인') : (slot === 'am' ? '오픈 · 홀/음료바' : '마감 · 홀/음료바'),
-        stationEn: zone === 'kitchen' ? (slot === 'am' ? 'Open · Kitchen' : 'Close · Kitchen') : (slot === 'am' ? 'Open · Hall/Bar' : 'Close · Hall/Bar'),
+        stationKo: slot === 'am' ? '오전 근무' : '오후 근무',
+        stationEn: slot === 'am' ? 'AM Shift' : 'PM Shift',
         status: 'scheduled',
       });
       showToast(isEn ? `Assigned ${crewName}` : `${crewName} 배정 완료`);
@@ -6103,7 +6103,7 @@
     const bodyEl = document.getElementById('schedModalBody');
     if (!bodyEl) return;
 
-    const { day, slot, zone } = slotAssignCtx;
+    const { day, slot } = slotAssignCtx;
     const dates = getWeekDates(schedWeekOffset);
     const dLbl = isEn ? DAY_NAMES_EN[day] : `${DAY_NAMES_KO[day]}요일`;
     const slotLbl = slot === 'am'
@@ -6131,13 +6131,12 @@
               : (s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On' : '출근중'}</span>`
                 : (s.status === 'done' ? `<span class="k-tag done">${isEn ? 'Done' : '퇴근'}</span>` : ''));
             return `
-              <button type="button" class="slot-shift-chip zone-${s.zone} ${stCls}" onclick="closeScheduleModal();openShiftActionModal('${s.id}', 'actions')">
+              <button type="button" class="slot-shift-chip ${stCls}" onclick="closeScheduleModal();openShiftActionModal('${s.id}', 'actions')">
                 <span class="slot-chip-left">
                   ${KUMA_LOGO_ICO}
                   <span>
                     <span class="slot-chip-name">
                       <span><span class="emp-code-inline">${getCrewCode(s.name)}</span>${escHtml(s.name)}</span>
-                      <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
                     </span>
                     <span class="slot-chip-time">${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}</span>
                   </span>
@@ -6166,16 +6165,8 @@
     bodyEl.innerHTML = `
       <div style="font-size:14.5px;font-weight:800;color:#57534E;margin-bottom:10px;">${slotLbl}</div>
       ${assignedSectionHtml}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-        <button type="button" class="zone-tab-btn kitchen ${zone === 'kitchen' ? 'active' : ''}" onclick="setSlotAssignZone('kitchen')">
-          <span>${isEn ? 'Assign Kitchen' : '주방으로 배정'}</span>
-        </button>
-        <button type="button" class="zone-tab-btn hall ${zone === 'hall' ? 'active' : ''}" onclick="setSlotAssignZone('hall')">
-          <span>${isEn ? 'Assign Hall' : '홀로 배정'}</span>
-        </button>
-      </div>
 
-      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew Only (${availList.length}) — Tap to Assign` : `근무 가능자 (${availList.length}명) — 터치하면 즉시 배정`}</div>
+      <div style="font-size:14.5px;font-weight:900;color:#166534;">${isEn ? `Available Crew (${availList.length}) — Tap to Assign` : `근무 가능자 (${availList.length}명) — 터치하면 즉시 배정`}</div>
       <div class="assign-crew-grid">
         ${availList.length ? availList.map(n => renderBtn(n, true)).join('') : `<div style="font-size:14px;color:var(--kuma-muted);padding:6px 0;">${isEn ? 'No crew marked available for this slot.' : '이 시간에 근무 가능한 직원이 없습니다.'}</div>`}
       </div>
@@ -6238,7 +6229,7 @@
     if (titleEl) {
       const headLbl = shiftModalSubView === 'cover'
         ? (isEn ? `Assign Cover · ${dLbl} ${slotTxt}` : `대타 배정 · ${dLbl} ${slotTxt}`)
-        : (shiftModalSubView === 'edit' ? (isEn ? 'Edit Time & Zone' : '시간 · 파트 수정') : `${escHtml(s.name)} · ${dLbl} ${slotTxt}`);
+        : (shiftModalSubView === 'edit' ? (isEn ? 'Edit Shift Time' : '근무 시간 수정') : `${escHtml(s.name)} · ${dLbl} ${slotTxt}`);
       titleEl.innerHTML = `${KUMA_LOGO_ICO}<span>${headLbl}</span>`;
     }
 
@@ -6248,7 +6239,6 @@
           ${KUMA_LOGO_ICO}
           <span class="emp-code-inline">${getCrewCode(s.name)}</span>
           <strong style="font-size:17px;">${escHtml(s.name)}</strong>
-          <span class="k-tag ${s.zone}">${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')}</span>
           ${s.status === 'working' ? `<span class="k-tag working">${isEn ? 'On Shift' : '출근중'}</span>` : ''}
           ${s.status === 'cover' ? `<span class="k-tag cover">${isEn ? 'Cover Needed' : '대타필요'}</span>` : ''}
         </div>
@@ -6293,14 +6283,6 @@
       bodyEl.innerHTML = `
         ${summaryCard}
         <div class="sched-field">
-          <label style="font-size:14.5px;">${isEn ? 'Zone' : '근무 파트'}</label>
-          <input type="hidden" id="editShiftZone" value="${s.zone}" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" id="editZoneK" class="zone-tab-btn kitchen ${s.zone === 'kitchen' ? 'active' : ''}" onclick="pickEditShiftZone('kitchen')"><span>${isEn ? 'Kitchen' : '주방'}</span></button>
-            <button type="button" id="editZoneH" class="zone-tab-btn hall ${s.zone === 'hall' ? 'active' : ''}" onclick="pickEditShiftZone('hall')"><span>${isEn ? 'Hall' : '홀'}</span></button>
-          </div>
-        </div>
-        <div class="sched-field">
           <label style="font-size:14.5px;">${isEn ? 'Quick Time Presets (AM / PM)' : '원탭 시간 선택 (오전 / 오후)'}</label>
           <div class="sched-chip-wrap" style="margin-bottom:8px;">
             <button type="button" class="sched-preset-chip" style="min-height:42px;font-size:13.5px;" onclick="setEditShiftTime('10:00','16:30')">${isEn ? 'Open 10:00 AM–4:30 PM' : '오픈 (오전 10시–오후 4:30)'}</button>
@@ -6329,7 +6311,7 @@
       <div class="assign-action-grid">
         <button type="button" class="assign-action-btn primary" onclick="cycleShiftAttendance('${s.id}')">${nextStatusLbl}</button>
         <button type="button" class="assign-action-btn cover" onclick="setShiftModalSubView('cover')">${s.status === 'cover' ? (isEn ? 'Assign Cover' : '대타 배정하기') : (isEn ? 'Request / Swap Cover' : '대타 요청 · 교체')}</button>
-        <button type="button" class="assign-action-btn" onclick="setShiftModalSubView('edit')">${isEn ? 'Edit Time / Zone' : '시간 · 파트 수정'}</button>
+        <button type="button" class="assign-action-btn" onclick="setShiftModalSubView('edit')">${isEn ? 'Edit Time' : '시간 수정'}</button>
         <button type="button" class="assign-action-btn danger" onclick="deleteScheduleShift('${s.id}')">${isEn ? 'Remove Shift' : '배정 해제 (삭제)'}</button>
       </div>
       <div style="margin-top:12px;">
@@ -6341,10 +6323,6 @@
   function pickEditShiftZone(z) {
     const inp = document.getElementById('editShiftZone');
     if (inp) inp.value = z;
-    const kb = document.getElementById('editZoneK');
-    const hb = document.getElementById('editZoneH');
-    if (kb) kb.classList.toggle('active', z === 'kitchen');
-    if (hb) hb.classList.toggle('active', z === 'hall');
   }
 
   function setEditShiftTime(st, en) {
@@ -6357,14 +6335,13 @@
   function saveEditShift(shiftId) {
     const target = scheduleShifts.find(s => s.id === shiftId);
     if (!target) return;
-    target.zone = (document.getElementById('editShiftZone')?.value === 'hall') ? 'hall' : 'kitchen';
     target.start = document.getElementById('editShiftStart')?.value || target.start;
     target.end = document.getElementById('editShiftEnd')?.value || target.end;
     saveScheduleState();
     closeCoverAssignModal();
     renderSchedulePanel();
     syncHomeScheduleAndZones();
-    showToast(isEn ? 'Shift updated' : '근무 시간·파트를 저장했습니다');
+    showToast(isEn ? 'Shift time updated' : '근무 시간을 저장했습니다');
   }
 
   function cycleShiftAttendance(shiftId) {
@@ -6453,9 +6430,8 @@
         lines.push(isEn ? '  - None' : '  - 배정 없음');
       } else {
         dayShifts.forEach(s => {
-          const z = s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀');
           const cov = s.status === 'cover' ? (isEn ? ' [COVER NEEDED]' : ' [대타필요]') : '';
-          lines.push(`  - [${z}] ${s.name}: ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}${cov}`);
+          lines.push(`  - ${getCrewCode(s.name)} ${s.name}: ${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)}${cov}`);
         });
       }
     }
@@ -6499,7 +6475,7 @@
           return `
             <div class="cover-alert-row">
               <div class="cover-alert-info">
-                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${getCrewCode(s.name)} ${escHtml(s.name)} (${s.zone === 'kitchen' ? (isEn ? 'Kitchen' : '주방') : (isEn ? 'Hall' : '홀')})</strong>
+                <strong>${dLbl} (${fmtDate(dates[s.day])}) · ${getCrewCode(s.name)} ${escHtml(s.name)}</strong>
                 <span>${formatTimeAMPM(s.start)} – ${formatTimeAMPM(s.end)} · ${isEn ? `${availCnt} available` : `가능 크루 ${availCnt}명`}</span>
               </div>
               <button type="button" class="cover-assign-cta" onclick="openCoverAssignModal('${s.id}')">${isEn ? 'Assign Cover' : '대타 배정'}</button>
@@ -6654,13 +6630,13 @@
       const renderMatrixCell = (dayIdx, slot) => {
         const list = scheduleShifts
           .filter(s => s.day === dayIdx && getShiftSlot(s.start) === slot)
-          .sort((a, b) => (a.zone === 'kitchen' ? -1 : 1));
+          .sort((a, b) => getCrewCode(a.name).localeCompare(getCrewCode(b.name)));
         const availCnt = getAvailableCrewForSlot(dayIdx, slot).length;
         const hasCov = list.some(s => s.status === 'cover');
         const isTodayCol = schedWeekOffset === 0 && dayIdx === todayMon0;
         const pillsHtml = list.map(s => {
           const stCls = s.status === 'cover' ? 'cover' : (s.status === 'working' ? 'working' : (s.status === 'done' ? 'done' : ''));
-          return `<span class="sm-pill ${s.zone} ${stCls}"><small style="opacity:0.78;margin-right:2px;">${getCrewCode(s.name)}</small>${escHtml(s.name)}</span>`;
+          return `<span class="sm-pill ${stCls}"><small style="opacity:0.78;margin-right:2px;">${getCrewCode(s.name)}</small>${escHtml(s.name)}</span>`;
         }).join('');
         return `
           <td>
@@ -6705,9 +6681,9 @@
           </div>
           <div class="sm-legend-row">
             <div class="sm-legend-items">
-              <span class="k-tag kitchen">${isEn ? 'Red = Kitchen' : '빨강선 = 주방'}</span>
-              <span class="k-tag hall">${isEn ? 'Green = Hall' : '초록선 = 홀'}</span>
-              <span class="k-tag cover">${isEn ? 'Solid Red = Cover' : '빨강칸 = 대타필요'}</span>
+              <span class="k-tag kitchen">${isEn ? 'Scheduled' : '근무 배정'}</span>
+              <span class="k-tag working">${isEn ? 'On Shift' : '출근중'}</span>
+              <span class="k-tag cover">${isEn ? 'Cover Needed' : '대타필요'}</span>
             </div>
             <span>${isEn ? '+N = Available Crew' : '+숫자 = 가능 인원'}</span>
           </div>
@@ -7516,16 +7492,13 @@
     const titleEl = document.getElementById('teamHeaderTitle');
     const subEl = document.getElementById('teamHeaderSub');
     const backEl = document.getElementById('teamBackBtn');
-    if (titleEl) titleEl.textContent = isEn ? 'Hall & Kitchen Assignment · Page' : '홀 · 주방 배치 & 현장 호출';
+    if (titleEl) titleEl.textContent = isEn ? 'Staff Roster & Floor Page' : '근무자 현황 & 현장 호출';
     if (subEl) subEl.textContent = isEn
-      ? 'Assign staff to Hall or Kitchen only and send instant floor pages'
-      : '쿠마는 홀과 주방에만 인원을 배정합니다 · 원터치 호출 및 배치 관리';
+      ? 'Unified store staff roster · 1-tap duty status and instant floor page'
+      : '홀/주방 구분 없이 통합 근무자 관리 · 원터치 호출 및 근무상태 전환';
     if (backEl) backEl.textContent = isEn ? '← Store Board' : '← 가게현황판';
 
-    const zones4 = FLOOR_ZONES.slice(0, 2);
-    const filteredCrew = teamZoneFilter === 'all'
-      ? teamMembers
-      : teamMembers.filter(m => m.zone === teamZoneFilter);
+    const filteredCrew = teamMembers;
 
     const statusBadge = (st) => {
       if (st === 'working') return { cls: 'working', txt: isEn ? '🟢 Working' : '🟢 근무중' };
@@ -7534,75 +7507,34 @@
     };
 
     bodyEl.innerHTML = `
-      <!-- 1) ONE-TAP FLOOR BROADCAST BAR -->
-      <div class="team-broadcast-bar">
+      <!-- 1) UNIFIED ONE-TAP FLOOR BROADCAST BAR -->
+      <div class="team-broadcast-bar" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
         <button type="button" class="team-quick-btn urgent" onclick="openTeamCallModal('all','all',true)">
           <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Urgent All-Call' : '전체 긴급 호출'}</span>
-          <span class="tq-sub">${isEn ? 'Alert every floor crew' : '매장 전체 팀원 즉시 알림'}</span>
-        </button>
-        <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','kitchen',false)">
-          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Page Kitchen' : '주방 호출'}</span>
-          <span class="tq-sub">${getZoneMembers('kitchen', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
-        </button>
-        <button type="button" class="team-quick-btn" onclick="openTeamCallModal('zone','hall',false)">
-          <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Page Hall' : '홀 호출'}</span>
-          <span class="tq-sub">${getZoneMembers('hall', true).map(m => isEn ? (m.nameEn || m.name) : m.name).join(', ') || (isEn ? 'No active crew' : '배정 인원 없음')}</span>
+          <span class="tq-sub">${isEn ? 'Alert every active staff member' : '매장 전체 근무자 즉시 알림'}</span>
         </button>
         <button type="button" class="team-quick-btn" onclick="openTeamCallModal('all','all',false)">
           <span style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}${isEn ? 'Custom Page' : '메시지 호출'}</span>
-          <span class="tq-sub">${isEn ? 'Pick crew / preset' : '대상 · 메시지 직접 선택'}</span>
+          <span class="tq-sub">${isEn ? 'Pick staff / quick preset' : '대상 · 메시지 직접 선택'}</span>
         </button>
       </div>
 
-      <!-- 2) 4-ZONE LIVE ASSIGNMENT BOARD -->
+      <!-- 2) UNIFIED STAFF DIRECTORY: DUTY STATUS + PAGE / EDIT -->
       <div class="crew-section-head">
-        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? 'Hall & Kitchen Assignment' : '홀 · 주방 배치 현황 (탭해서 필터)'}</span></span>
-        ${teamZoneFilter !== 'all' ? `<button type="button" class="table-clear-btn" onclick="setTeamZoneFilter('all')">${isEn ? 'Show All Zones' : '전체 구역 보기'}</button>` : ''}
-      </div>
-      <div class="team-zone-map two-zones">
-        ${zones4.map(z => {
-          const zCrew = getZoneMembers(z.id, false);
-          const activeCnt = zCrew.filter(m => m.status === 'working').length;
-          return `
-            <div class="team-zone-box zone-${z.id} ${teamZoneFilter === z.id ? 'active' : ''}" onclick="setTeamZoneFilter('${teamZoneFilter === z.id ? 'all' : z.id}')">
-              <div class="tz-head">
-                <span class="tz-title">${z.ico} ${isEn ? z.shortEn : z.shortKo}</span>
-                <span class="tz-cnt">${isEn ? `${activeCnt} on` : `${activeCnt}명 근무`}</span>
-              </div>
-              <div class="tz-crew-list">
-                ${zCrew.length > 0 ? zCrew.map(m => `
-                  <span class="quad-crew-chip ${m.status === 'break' ? 'st-break' : (m.status === 'off' ? 'st-off' : '')}" onclick="event.stopPropagation();openTeamCallModal('member','${m.id}')">
-                    <span class="crew-dot"></span>
-                    <span><strong style="opacity:0.75;margin-right:2px;">${getCrewCode(m.name)}</strong>${escHtml(isEn ? (m.nameEn || m.name) : m.name)}</span>
-                  </span>
-                `).join('') : `<span class="tz-empty">${isEn ? 'No crew assigned' : '배정된 팀원 없음'}</span>`}
-              </div>
-              <div class="tz-foot">
-                <button type="button" class="quad-crew-add-btn" onclick="event.stopPropagation();openTeamMemberModal(null,'${z.id}')">+ ${isEn ? 'Add' : '배정'}</button>
-                <button type="button" class="tz-call-btn" onclick="event.stopPropagation();openTeamCallModal('zone','${z.id}')">${KUMA_LOGO_ICO} ${isEn ? 'Page' : '호출'}</button>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <!-- 3) CREW DIRECTORY: ZONE REASSIGN + PAGE / CALL / SMS -->
-      <div class="crew-section-head">
-        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? `Staff Directory (${filteredCrew.length})` : `근무자 홀/주방 배치 (${filteredCrew.length}명)`}</span></span>
-        <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, '${teamZoneFilter === 'all' ? 'hall' : teamZoneFilter}')">+ ${isEn ? 'Add Staff' : '근무자 추가'}</button>
+        <span class="crew-section-title" style="display:inline-flex;align-items:center;gap:6px;">${KUMA_LOGO_ICO}<span>${isEn ? `Store Staff (${filteredCrew.length})` : `통합 근무자 현황 (${filteredCrew.length}명)`}</span></span>
+        <button type="button" class="sched-add-btn" onclick="openTeamMemberModal(null, 'hall')">+ ${isEn ? 'Add Staff' : '근무자 추가'}</button>
       </div>
 
       <div class="crew-grid">
         ${filteredCrew.length === 0 ? `
-          <div class="inv-empty-state">${isEn ? 'No crew assigned to this zone yet.' : '이 구역에 배정된 팀원이 없습니다. "+ 팀원 추가" 또는 다른 팀원의 구역을 변경해 배정하세요.'}</div>
+          <div class="inv-empty-state">${isEn ? 'No staff listed yet.' : '등록된 근무자가 없습니다. "+ 근무자 추가" 버튼으로 추가하세요.'}</div>
         ` : filteredCrew.map(m => {
-          const zm = getFloorZoneMeta(m.zone);
           const sb = statusBadge(m.status);
           const dispName = isEn ? (m.nameEn || m.name) : m.name;
           const dispRole = isEn ? (m.roleEn || m.roleKo) : m.roleKo;
           const dispTask = isEn ? (m.taskEn || m.taskKo) : m.taskKo;
           return `
-            <div class="crew-card zone-${m.zone}">
+            <div class="crew-card">
               <div class="crew-card-top">
                 <div class="crew-id-wrap">
                   <div class="crew-avatar" style="background:#FAF6F0;padding:2px;">
@@ -7615,27 +7547,17 @@
                       <span class="crew-name">${escHtml(dispName)}</span>
                       <span class="crew-role-pill">${escHtml(dispRole)}</span>
                     </div>
-                    <div class="crew-phone-txt">📱 ${m.phone ? escHtml(m.phone) : (isEn ? 'No phone' : '번호 미등록')}</div>
+                    <div class="crew-task-txt" style="margin-top:3px;">📌 ${escHtml(dispTask)}</div>
                   </div>
                 </div>
                 <button type="button" class="crew-status-btn ${sb.cls}" onclick="cycleMemberDutyStatus('${m.id}')" title="${isEn ? 'Tap to toggle status' : '탭해서 근무상태 전환'}">${sb.txt}</button>
-              </div>
-
-              <div class="crew-zone-row">
-                <div class="crew-zone-info">
-                  <div class="crew-zone-badge">${zm.ico} ${isEn ? zm.en : zm.ko}</div>
-                  <div class="crew-task-txt">📌 ${escHtml(dispTask)}</div>
-                </div>
-                <select class="crew-zone-select" aria-label="${isEn ? 'Change zone' : '배정 구역 변경'}" onchange="quickAssignMemberZone('${m.id}', this.value)">
-                  ${FLOOR_ZONES.map(z => `<option value="${z.id}" ${z.id === m.zone ? 'selected' : ''}>${z.ico} ${isEn ? z.shortEn : z.shortKo}</option>`).join('')}
-                </select>
               </div>
 
               <div class="crew-actions ${m.phone ? '' : 'single-act'}">
                 <button type="button" class="crew-act-btn page" onclick="openTeamCallModal('member','${m.id}')">${KUMA_LOGO_ICO} ${isEn ? 'Page' : '현장 호출'}</button>
                 ${m.phone ? `<button type="button" class="crew-act-btn call" onclick="triggerDirectPhone('${m.id}')">📞 ${isEn ? 'Call' : '전화'}</button>` : ''}
                 ${m.phone ? `<button type="button" class="crew-act-btn sms" onclick="triggerDirectSms('${m.id}')">💬 ${isEn ? 'Text' : '문자'}</button>` : ''}
-                <button type="button" class="crew-act-btn edit" onclick="openTeamMemberModal('${m.id}')" title="${isEn ? 'Edit member' : '정보·구역 수정'}">✏️</button>
+                <button type="button" class="crew-act-btn edit" onclick="openTeamMemberModal('${m.id}')" title="${isEn ? 'Edit member' : '정보 수정'}">✏️</button>
               </div>
             </div>
           `;
@@ -7982,7 +7904,6 @@
           <span class="quad-status ${hallStatusCls}">${hallStatusTxt}</span>
         </div>
         <div class="hall-boxwood-strip" aria-hidden="true"></div>
-        ${renderQuadCrewStrip('hall')}
         <div class="quad-body">
           <button type="button" class="zone-row-btn ${floorState.hall.kiosk === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleHallStation('kiosk')">
             <div class="zone-row-left">
@@ -8026,7 +7947,6 @@
           </div>
           <span class="quad-status ${kitchenStatusCls}">${kitchenStatusTxt}</span>
         </div>
-        ${renderQuadCrewStrip('kitchen')}
         <div class="quad-body">
           <button type="button" class="zone-row-btn ${f1m.cls}" onclick="cycleKitchenStation('fryer1')">
             <div class="zone-row-left">
@@ -9192,6 +9112,6 @@
 </script>
 <script src="./kuma-features.js?v=5"></script>
 <script src="./barcode-scanner.js?v=2"></script>
-<script src="./role-mode.js?v=7"></script>
+<script src="./role-mode.js?v=8"></script>
 </body>
 </html>
