@@ -51,7 +51,7 @@
         '<button type="button" class="big-btn" data-fk-go="quests">' + kIco + (e ? 'Daily Quests &amp; Points' : '오늘의 퀘스트 · 포인트') + '</button>' +
         '<button type="button" class="big-btn" data-fk-go="mvp">' + kIco + (e ? 'MVP · Store Level · 21 Crew' : 'MVP · 매장레벨 · 크루 21') + '</button>'
       )) +
-      '<button type="button" class="big-btn" id="fkLangBtn">' + kIco + (e ? '한국어 / English' : '한국어 / English') + '</button>';
+      (window.FK_ENGLISH_ONLY ? '' : '<button type="button" class="big-btn" id="fkLangBtn">' + kIco + (e ? '한국어 / English' : '한국어 / English') + '</button>');
 
     var ownerBtns = isOwnerCapable ? (
       '<button type="button" class="big-btn" id="fkFillParBtn">' + kIco + (e ? 'Fill Unchecked Stock w/ Par' : '미확인 재고 적정수량 채우기') + '</button>' +

@@ -74,20 +74,22 @@
     '.fk-bc-unlinked{background:#fff7e8;border:1px solid #f0c36d;border-radius:14px;padding:12px}';
   document.head.appendChild(style);
 
+  var enOnly = !!window.FK_ENGLISH_ONLY;
   var overlay = document.createElement('div');
   overlay.id = 'fk-barcode-overlay';
   overlay.innerHTML =
     '<div id="fk-barcode-card" role="dialog" aria-modal="true" aria-label="Barcode scanner">' +
-    '<h3>📷 바코드 스캔 / Scan Barcode</h3>' +
-    '<div>카메라로 바코드·QR을 비추거나, 코드를 직접 입력하세요.<br>' +
-    'Point the camera at a barcode/QR, or enter the code manually.</div>' +
+    '<h3>' + (enOnly ? '📷 Scan Barcode' : '📷 바코드 스캔 / Scan Barcode') + '</h3>' +
+    '<div>' + (enOnly
+      ? 'Point the camera at a barcode/QR, or enter the code manually.'
+      : '카메라로 바코드·QR을 비추거나, 코드를 직접 입력하세요.<br>Point the camera at a barcode/QR, or enter the code manually.') + '</div>' +
     '<video id="fk-barcode-video" playsinline muted></video>' +
     '<div id="fk-barcode-status"></div>' +
     '<div class="fk-bc-row"><input id="fk-barcode-manual" inputmode="text" autocomplete="off" ' +
-    'placeholder="바코드 직접 입력 / Enter barcode manually">' +
-    '<button type="button" class="fk-bc-btn" id="fk-barcode-search">검색 / Search</button></div>' +
+    'placeholder="' + (enOnly ? 'Enter barcode manually' : '바코드 직접 입력 / Enter barcode manually') + '">' +
+    '<button type="button" class="fk-bc-btn" id="fk-barcode-search">' + (enOnly ? 'Search' : '검색 / Search') + '</button></div>' +
     '<div id="fk-barcode-result"></div>' +
-    '<div class="fk-bc-row"><button type="button" class="fk-bc-btn secondary" id="fk-barcode-close">닫기 / Close</button></div>' +
+    '<div class="fk-bc-row"><button type="button" class="fk-bc-btn secondary" id="fk-barcode-close">' + (enOnly ? 'Close' : '닫기 / Close') + '</button></div>' +
     '</div>';
   document.body.appendChild(overlay);
 
@@ -261,7 +263,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'fk-barcode-btn';
-    btn.textContent = '📷 바코드 스캔 / Scan Barcode';
+    btn.textContent = enOnly ? '📷 Scan Barcode' : '📷 바코드 스캔 / Scan Barcode';
     btn.addEventListener('click', openModal);
     var wrap = input.parentElement;
     if (wrap && wrap !== document.body && wrap.children.length <= 3) {

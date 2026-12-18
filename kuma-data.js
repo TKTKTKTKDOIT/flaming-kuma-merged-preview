@@ -40,6 +40,7 @@ window.KUMA_DATA = {
       "id": "inhouse",
       "ico": "🥣",
       "name": "자체 제조 (매장 프렙)",
+      "nameEn": "In-House Prep",
       "routeKo": "매장 프렙",
       "routeEn": "In-House Prep"
     },
@@ -47,6 +48,7 @@ window.KUMA_DATA = {
       "id": "cintas",
       "ico": "🧻",
       "name": "Cintas (위생)",
+      "nameEn": "Cintas (Hygiene)",
       "routeKo": "수시 위생서비스",
       "routeEn": "Hygiene Service"
     },
@@ -61,6 +63,7 @@ window.KUMA_DATA = {
       "id": "chicago",
       "ico": "🍢",
       "name": "시카고 (Chicago)",
+      "nameEn": "Chicago Supplier",
       "routeKo": "수시 오더",
       "routeEn": "Special Order"
     },
@@ -68,6 +71,7 @@ window.KUMA_DATA = {
       "id": "other",
       "ico": "❓",
       "name": "기타 · 벤더 미확인",
+      "nameEn": "Other / TBD",
       "routeKo": "확인 필요",
       "routeEn": "TBD"
     }

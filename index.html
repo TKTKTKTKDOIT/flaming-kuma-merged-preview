@@ -5291,13 +5291,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="./kuma-data.js?v=4"></script>
 <script>
-  let isEn = false;
-  let isOwner = true;
-  let activeTabId = 'store';
   // Non-destructive feature toggle: set to false to restore MVP & Points/Quests UI anytime
   window.FK_HIDE_MVP_AND_POINTS = true;
   // Non-destructive feature toggle: set to false to restore Google login screen anytime
   window.FK_DISABLE_LOGIN_SCREEN = true;
+  // Non-destructive feature toggle: set to false to restore KO/EN language toggle anytime
+  window.FK_ENGLISH_ONLY = true;
+
+  let isEn = !!window.FK_ENGLISH_ONLY;
+  let isOwner = true;
+  let activeTabId = 'store';
 
   const OWNER_TABS = [
     { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
@@ -5880,7 +5883,7 @@
         const unit = isEn ? it.unitEn : it.unitKo;
         const need = it.par - st.qty;
         const zTag = it.zone === 'kitchen' ? (isEn ? '[Kitchen]' : '[주방]') : (isEn ? '[Hall]' : '[홀]');
-        const name = isEn ? `${it.en} (${it.ko})` : `${it.ko} (${it.en})`;
+        const name = window.FK_ENGLISH_ONLY ? it.en : (isEn ? `${it.en} (${it.ko})` : `${it.ko} (${it.en})`);
         lines.push(`- ${zTag} ${name}: ${isEn ? 'Now' : '현재'} ${st.qty}${unit} / ${isEn ? 'Par' : '최소'} ${it.par}${unit} → ${isEn ? 'Order' : '권장 발주'} +${need}${unit}`);
       });
     });
@@ -5968,12 +5971,12 @@
         <div class="inv-item-top">
           <div class="inv-item-names">
             <div class="inv-item-ko">${isEn ? it.en : it.ko}</div>
-            <div class="inv-item-en">${isEn ? it.ko : it.en}</div>
+            ${window.FK_ENGLISH_ONLY ? '' : `<div class="inv-item-en">${isEn ? it.ko : it.en}</div>`}
             <div class="inv-item-meta">
               ${zoneBadge}
               <span class="inv-meta-tag loc-pill">📍 ${isEn ? it.locEn : it.locKo}</span>
               ${sec ? `<span class="inv-meta-tag cat-pill">${sec.ico} ${isEn ? sec.en.replace(/^(Kitchen|Hall)\s*·\s*/, '') : sec.ko.replace(/^(주방|홀)\s*·\s*/, '')}</span>` : ''}
-              ${vObj ? `<span class="inv-meta-tag">${vObj.ico} ${vObj.name.split(' (')[0]}</span>` : ''}
+              ${vObj ? `<span class="inv-meta-tag">${vObj.ico} ${(isEn && vObj.nameEn ? vObj.nameEn : vObj.name).split(' (')[0]}</span>` : ''}
               <span class="inv-meta-tag">${isEn ? `Par: ${it.par} ${unit}` : `최소: ${it.par} ${unit}`}</span>
             </div>
           </div>
@@ -6149,7 +6152,7 @@
         return `
           <div class="inv-order-vendor">
             <div class="inv-order-vhead">
-              <span class="inv-order-vname">${v.ico} ${v.name} (${lows.length}${isEn ? '' : '건'})</span>
+              <span class="inv-order-vname">${v.ico} ${isEn && v.nameEn ? v.nameEn : v.name} (${lows.length}${isEn ? '' : '건'})</span>
               <button type="button" class="inv-copy-btn sm" onclick="copyOrderList('${v.id}', '${invZoneFilter}')">📋 ${isEn ? 'Copy' : '복사'}</button>
             </div>
             ${lows.map(it => {
@@ -6159,7 +6162,7 @@
               const zBadge = it.zone === 'kitchen' ? '🔥' : '🏪';
               return `
                 <div class="inv-order-line">
-                  <span>${zBadge} ${isEn ? it.en : it.ko} <small style="color:#6B7280">(${isEn ? it.ko : it.en})</small></span>
+                  <span>${zBadge} ${isEn ? it.en : it.ko}${window.FK_ENGLISH_ONLY ? '' : ` <small style="color:#6B7280">(${isEn ? it.ko : it.en})</small>`}</span>
                   <span class="inv-order-qty">${isEn ? 'Now' : '현재'} ${st.qty} / ${isEn ? 'Par' : '최소'} ${it.par} ${unit} · +${need}${unit}</span>
                 </div>
               `;
@@ -6240,7 +6243,7 @@
         return `
           <div class="inv-vendor-section">
             <div class="inv-vendor-head">
-              <div class="inv-vendor-title"><span>${v.ico}</span><span>${v.name}</span></div>
+              <div class="inv-vendor-title"><span>${v.ico}</span><span>${isEn && v.nameEn ? v.nameEn : v.name}</span></div>
               <div class="inv-vendor-badges">
                 ${vLowCount > 0 ? `<span class="inv-vbadge low">${isEn ? `${vLowCount} Low` : `부족 ${vLowCount}`}</span>` : ''}
                 <span class="inv-vbadge">${vItems.length}${isEn ? ' items' : '개'}</span>
@@ -6684,7 +6687,7 @@
                 <div class="prep-item-row ${rowCls}">
                   <div class="prep-item-info">
                     <div class="prep-item-name">${isEn ? it.en : it.ko}</div>
-                    <div class="prep-item-sub">${isEn ? it.ko : it.en}</div>
+                    ${window.FK_ENGLISH_ONLY ? '' : `<div class="prep-item-sub">${isEn ? it.ko : it.en}</div>`}
                     <div class="prep-item-meta-row">
                       <span class="prep-item-par">📌 ${isEn ? it.parEn : it.parKo}</span>
                       ${checkedByHtml}
@@ -7985,7 +7988,7 @@
       }
     } else if (teamCallDraft.targetType === 'zone') {
       const zm = getFloorZoneMeta(targetId);
-      targetDisplay = `${zm.ico} ${isEn ? zm.ko : zm.ko} ${isEn ? 'Crew' : '전체'}`;
+      targetDisplay = `${zm.ico} ${isEn ? zm.en : zm.ko} ${isEn ? 'Crew' : '전체'}`;
       if (isEn) targetDisplay = `${zm.ico} ${zm.en} Crew`;
     }
 
@@ -9024,6 +9027,20 @@
         ['11. 스파게티 (Spaghetti)', '$5.99'],
         ['12. 프루티 페블 (Fruity Pebble)', '$5.99']
       ],
+      itemsEn: [
+        ['1. Original', '$4.99'],
+        ['2. Nashville Hot', '$5.99'],
+        ['3. Potato', '$5.99'],
+        ['4. Sweet Potato', '$5.99'],
+        ['5. Ramen', '$5.99'],
+        ['6. American Classic', '$5.99'],
+        ['7. Churros', '$5.99'],
+        ['8. Hot Cheetos', '$5.99'],
+        ['9. Sweet Chili Doritos', '$5.99'],
+        ['10. Cheeseling', '$5.99'],
+        ['11. Spaghetti', '$5.99'],
+        ['12. Fruity Pebble', '$5.99']
+      ],
       noteKo: '📌 속재료(FILLING) 선택: A.비프소시지 · B.점보폴리쉬(+$1) · C.통모짜 · D.반반(비프+모짜) · E.치킨소시지 · F.식물성소시지',
       noteEn: '📌 FILLING: A. Beef · B. Jumbo Hot Polish (+$1) · C. Whole Mozz · D. Half Beef Half Mozz · E. Chicken · F. Plant-Based'
     },
@@ -9041,6 +9058,14 @@
         ['COMBO 4 · 과카몰리 샌드위치', '$13.99'],
         ['🍗 핫 치킨 텐더 3pcs', '$11.99'],
         ['단품 샌드위치 (Only)', '$8.99~9.99']
+      ],
+      itemsEn: [
+        ['COMBO 1 · Nashville Sandwich', '$12.99'],
+        ['COMBO 2 · Chicago Sandwich', '$12.99'],
+        ['COMBO 3 · Mac & Cheese Sandwich', '$12.99'],
+        ['COMBO 4 · Guacamole Sandwich', '$13.99'],
+        ['🍗 Hot Chicken Tenders (3pcs)', '$11.99'],
+        ['Sandwich Only', '$8.99–$9.99']
       ],
       noteKo: '🌶️ 맵기 단계(HEAT LEVEL): 0.플레인 · 1.마일드 · 2.미디엄 · 3.핫 · 4.익스트림 핫 (콤보 = 감자튀김+소다 포함)',
       noteEn: '🌶️ HEAT LEVEL: 0. Plain · 1. Mild · 2. Medium · 3. Hot · 4. Extreme Hot (Combos include Fries & Soda)'
@@ -9062,6 +9087,16 @@
         ['🥤 아이스티 (Iced Tea)', '$2.99'],
         ['🧴 추가 소스 (Kuma/Spicy Mayo 등)', '+$0.50']
       ],
+      itemsEn: [
+        ['🍟 French Fries / Tater Tots', '$3.99'],
+        ['🔥 Kuma Fries / Kuma Tots', '$6.99'],
+        ['🧋 Brown Sugar / Oreo / Black Sesame Tea', '$5.99'],
+        ['🧋 Taro / Strawberry Matcha Milk Tea', '$5.99'],
+        ['🧊 Slushies (Strawberry·Mango·Kiwi·Blueberry)', '$5.99'],
+        ['🍋 Lemonades (Mango·Strawberry·Kiwi·Blueberry)', '$3.99'],
+        ['🥤 Iced Tea', '$2.99'],
+        ['🧴 Extra Sauce (Kuma / Spicy Mayo)', '+$0.50']
+      ],
       noteKo: '🍋 4구 레모네이드 머신 4가지 맛: 망고(노랑) · 딸기(핑크) · 키위(연두) · 블루베리(보라) / 바로 옆 셀프 레몬 물통 이용',
       noteEn: '🍋 4-Tank Lemonade Flavors: Mango · Strawberry · Kiwi · Blueberry · Free Lemon Water right beside it'
     }
@@ -9079,6 +9114,7 @@
     tabsEl.innerHTML = TV_MENU_BOARDS_V23.map((b, i) => `
       <button type="button" class="ktvm-tab ${i === activeTvMenuIdx ? 'active' : ''}" onclick="openTvMenuModal(${i})">${isEn ? b.tabEn : b.tabKo}</button>
     `).join('');
+    const tvItems = (isEn && cur.itemsEn) ? cur.itemsEn : cur.items;
     bodyEl.innerHTML = `
       <div class="ktvm-screen-frame" onclick="if(typeof openKumaLightbox==='function')openKumaLightbox('${cur.photo}','${escHtml(isEn ? cur.titleEn : cur.titleKo)}','${isEn ? 'Tap outside to close' : '바깥을 탭하면 닫힙니다'}')">
         <img src="${cur.photo}" alt="${escHtml(isEn ? cur.titleEn : cur.titleKo)}" />
@@ -9086,7 +9122,7 @@
       </div>
       <div class="ktvm-list-title">📋 ${isEn ? 'Quick Menu & Prices' : '메뉴 · 가격 한눈에 보기'}</div>
       <div class="ktvm-grid">
-        ${cur.items.map(([name, price]) => `
+        ${tvItems.map(([name, price]) => `
           <div class="ktvm-item"><span>${name}</span><span class="ktvm-item-price">${price}</span></div>
         `).join('')}
       </div>
@@ -10529,19 +10565,37 @@
     if (typeof ensureNpcLoop === 'function') ensureNpcLoop();
   }
 
-  function toggleLang() {
-    isEn = !isEn;
-    document.getElementById('langKo').classList.toggle('active', !isEn);
-    document.getElementById('langEn').classList.toggle('active', isEn);
+  function applyLanguageDom() {
+    if (window.FK_ENGLISH_ONLY) isEn = true;
+    document.documentElement.lang = isEn ? 'en' : 'ko';
+    document.querySelectorAll('.lang-toggle').forEach(el => {
+      el.style.display = window.FK_ENGLISH_ONLY ? 'none' : '';
+    });
+    const langKo = document.getElementById('langKo');
+    const langEn = document.getElementById('langEn');
+    if (langKo) langKo.classList.toggle('active', !isEn);
+    if (langEn) langEn.classList.toggle('active', isEn);
     const authKo = document.getElementById('authLangKo');
     const authEn = document.getElementById('authLangEn');
     if (authKo) authKo.classList.toggle('active', !isEn);
     if (authEn) authEn.classList.toggle('active', isEn);
-    document.getElementById('roleLabel').textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
-    document.getElementById('brandSub').textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
+    const roleLbl = document.getElementById('roleLabel');
+    if (roleLbl) roleLbl.textContent = isOwner ? (isEn ? 'Owner' : '오너') : (isEn ? 'Staff' : '스태프');
+    const brandSub = document.getElementById('brandSub');
+    if (brandSub) brandSub.textContent = isOwner ? (isEn ? 'STORE #342 · OWNER' : 'STORE #342 · OPS') : 'STORE #342 · STAFF';
     document.querySelectorAll('[data-ko][data-en]').forEach(el => {
       el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ko');
     });
+  }
+
+  function toggleLang() {
+    if (window.FK_ENGLISH_ONLY) {
+      isEn = true;
+      applyLanguageDom();
+      return;
+    }
+    isEn = !isEn;
+    applyLanguageDom();
     renderInventory();
     renderPrepPanel();
     renderSchedulePanel();
@@ -11330,6 +11384,7 @@
   }
 
   async function initAuthAndSync() {
+    applyLanguageDom();
     resetInMemoryData();
     renderSyncStatus();
     renderAuthGate();
@@ -11400,6 +11455,7 @@
   }
 
   function initTestOwnerPreview() {
+    applyLanguageDom();
     const isTestParam = new URLSearchParams(window.location.search).get('test_owner') === '1';
     const ownerDisplayName = isTestParam
       ? (isEn ? 'Test Owner' : '테스트 관리자')
