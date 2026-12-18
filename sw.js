@@ -3,7 +3,7 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v20';
+const CACHE_NAME = 'flaming-kuma-pwa-v21';
 const APP_SHELL = [
   './',
   './index.html',
@@ -35,7 +35,19 @@ const APP_SHELL = [
   './assets/characters/kuma-boss.webp',
   './assets/characters/kuma-mvp.webp',
   './assets/characters/kuma-welcome.webp',
-  './assets/characters/kuma-vip.webp'
+  './assets/characters/kuma-vip.webp',
+  './assets/npc/cheese-a.webp',
+  './assets/npc/cheese-b.webp',
+  './assets/npc/delivery-a.webp',
+  './assets/npc/delivery-b.webp',
+  './assets/npc/kid-a.webp',
+  './assets/npc/kid-b.webp',
+  './assets/npc/selfie-a.webp',
+  './assets/npc/selfie-b.webp',
+  './assets/npc/freeze-a.webp',
+  './assets/npc/freeze-b.webp',
+  './assets/npc/cleaner-a.webp',
+  './assets/npc/cleaner-b.webp'
 ];
 
 self.addEventListener('install', (event) => {
