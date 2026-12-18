@@ -3,7 +3,7 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v25';
+const CACHE_NAME = 'flaming-kuma-pwa-v26';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const APP_SHELL = [
   './kuma-features.js?v=5',
   './barcode-scanner.js?v=2',
   './role-mode.js?v=8',
+  './kuma-ops-v26.js?v=1',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
@@ -48,6 +49,18 @@ const APP_SHELL = [
   './assets/npc/freeze-b.webp',
   './assets/npc/cleaner-a.webp',
   './assets/npc/cleaner-b.webp',
+  './assets/npc/ice-smash-a.webp',
+  './assets/npc/ice-smash-b.webp',
+  './assets/npc/sauce-wash-a.webp',
+  './assets/npc/sauce-wash-b.webp',
+  './assets/npc/switch-guard-a.webp',
+  './assets/npc/switch-guard-b.webp',
+  './assets/npc/auto-fan-a.webp',
+  './assets/npc/auto-fan-b.webp',
+  './assets/npc/skewer-chef-a.webp',
+  './assets/npc/skewer-chef-b.webp',
+  './assets/npc/rag-mop-a.webp',
+  './assets/npc/rag-mop-b.webp',
   './assets/menus/board-corndog.webp',
   './assets/menus/board-sandwich.webp',
   './assets/menus/board-side-drink.webp'
