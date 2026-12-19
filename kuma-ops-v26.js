@@ -154,14 +154,18 @@
       badgeEn: 'BACK-RIGHT COOLER',
       badgeKo: '우측 뒤 쇼케이스',
       stock: [
-        { en: 'Coca-Cola 12oz Cans (Top Shelf)', ko: '코카콜라 12oz 캔 (상단)' },
-        { en: 'Diet Coke / Coke Zero 12oz Cans', ko: '다이어트/제로 콜라 12oz 캔' },
-        { en: 'Sprite 12oz Cans', ko: '스프라이트 12oz 캔' },
-        { en: 'Pure Life Bottled Water (Bottom)', ko: '생수 페트병 (하단)' },
-        { en: 'Fresh Parmesan Cheese (Cambro + Scoop)', ko: '생 파마산 치즈 (통+스쿱)' },
-        { en: 'Chopped Bacon', ko: '베이컨 찹' },
-        { en: '4 House Sauces: Mango Hab · BBQ · Parm Garlic · Buffalo', ko: '하우스 소스 4종 (망고하바·BBQ·파마산갈릭·버팔로)' },
-        { en: '2oz Portion Cups: Relish & Giardiniera', ko: '2oz 소분컵 (렐리시 · 잘디니에라)' }
+        { en: 'Coca-Cola 12oz Can', ko: '코카콜라 12oz 캔' },
+        { en: 'Diet Coke 12oz Can', ko: '다이어트 콜라 12oz 캔' },
+        { en: 'Sprite 12oz Can', ko: '스프라이트 12oz 캔' },
+        { en: 'Pure Life Water Bottle', ko: '생수 페트병' },
+        { en: 'Mango Hab Sauce Bottle', ko: '망고하바네로 소스' },
+        { en: 'BBQ Sauce Bottle', ko: 'BBQ 소스' },
+        { en: 'Parm Garlic Sauce Bottle', ko: '파마산갈릭 소스' },
+        { en: 'Buffalo Sauce Bottle', ko: '버팔로 소스' },
+        { en: 'Fresh Parmesan Cheese', ko: '생 파마산 치즈' },
+        { en: 'Chopped Bacon Tub', ko: '베이컨 찹' },
+        { en: '2oz Relish Portion Cup', ko: '2oz 렐리시 컵' },
+        { en: '2oz Giardiniera Cup', ko: '2oz 잘디니에라 컵' }
       ],
       checks: [
         { en: 'Face & restock all soda cans & bottled water', ko: '음료 캔 및 생수 앞줄 정리·보충' },
@@ -237,14 +241,16 @@
       badgeKo: '냉장 온도·누수 주의',
       leakButton: true,
       stock: [
-        { en: 'Opened 1-Gal Kuma Sauce Refill (Labeled)', ko: '개봉 1갤런 쿠마 소스 (라벨 필수)' },
-        { en: 'Opened 1-Gal Extra Heavy Mayo & Soy Sauce', ko: '개봉 1갤런 마요네즈 · 간장' },
-        { en: 'Opened 1-Gal Honey Mustard · Buffalo Ranch · Prego · Ketchup · Relish', ko: '개봉 소스통 (허니머스타드·버팔로랜치·프레고·케첩·렐리시)' },
-        { en: 'Backup Squeeze Bottles: Alfredo · Sriracha Aioli · Yogurt · Sweet Sauce', ko: '여분 소스병 (알프레도·스리라차아이올리·요거트·스위트)' },
-        { en: '5 LB Grated Parmesan Cheese (Bulk Bag)', ko: '5LB 간 파마산 치즈 (대용량 백)' },
-        { en: 'Coleslaw (Prepped Tub) & Lettuce (Deluxe)', ko: '코울슬로 통 · 디럭스용 양상추' },
-        { en: 'Sliced Tomatoes & Sliced Cheddar/American Cheese', ko: '슬라이스 토마토 · 슬라이스 치즈' },
-        { en: 'Guacamole (In Prep Tub) & Milk', ko: '과카몰리 (프렙통 보관) · 우유' }
+        { en: '1-Gal Kuma Sauce Jug', ko: '1갤런 쿠마 소스' },
+        { en: '1-Gal Heavy Mayo Jug', ko: '1갤런 마요네즈' },
+        { en: '1-Gal Soy Sauce Jug', ko: '1갤런 간장' },
+        { en: '2oz Honey Mustard Cup', ko: '허니머스타드 2oz' },
+        { en: 'Alfredo Squeeze Bottle', ko: '알프레도 소스병' },
+        { en: '5 LB Grated Parmesan', ko: '5LB 파마산 치즈' },
+        { en: 'Coleslaw Prep Tub', ko: '코울슬로 프렙통' },
+        { en: 'Fresh Lettuce Head', ko: '양상추 (디럭스용)' },
+        { en: 'Sliced Tomatoes', ko: '슬라이스 토마토' },
+        { en: 'Cheddar Cheese Slices', ko: '체다치즈 슬라이스' }
       ],
       checks: [
         { en: 'Verify Upper & Lower Green LED Temps (35–40°F)', ko: '상/하단 녹색 LED 온도 확인 (35~40°F)' },
@@ -265,11 +271,11 @@
       badgeEn: '≤ 0°F · FRY PULL PAR',
       badgeKo: '0°F 이하 · 감자튀김 해동',
       stock: [
-        { en: 'Ore-Ida Crispy Tater Tots / Crowns (Bottom Shelf)', ko: '테이터 탓츠 / 크라운 (하단)' },
-        { en: 'Frozen French Fries (Kitchen Pull — ~10 bags Wknd)', ko: '프렌치프라이 (주말 ~10봉 준비)' },
-        { en: 'Frozen Chicken Tenders & Sandwich Filets', ko: '냉동 치킨 텐더 · 샌드위치 패티' },
-        { en: 'Cheddar Cheese Backup', ko: '체다치즈 예비분' },
-        { en: 'Frozen Mandu (Dumplings)', ko: '냉동 만두' }
+        { en: 'Frozen French Fries Bag', ko: '프렌치프라이 봉지' },
+        { en: 'Crispy Tater Tots Bag', ko: '테이터 탓츠 봉지' },
+        { en: 'Frozen Chicken Tender', ko: '냉동 치킨 텐더' },
+        { en: 'Cheddar Cheese Pack', ko: '체다치즈 예비분' },
+        { en: 'Frozen Mandu Pack', ko: '냉동 만두' }
       ],
       checks: [
         { en: 'Verify Green LED Freezer Temp (≤ 0°F)', ko: '녹색 LED 냉동 온도 확인 (0°F 이하)' },
@@ -288,10 +294,10 @@
       badgeEn: 'BULK FROZEN · 600g',
       badgeKo: '대용량 냉동·600g',
       stock: [
-        { en: 'Bulk Frozen French Fries Cases', ko: '대용량 냉동 프렌치프라이 박스' },
-        { en: 'Frozen Sweet Potatoes (2–3 bags/batch → 600g)', ko: '냉동 고구마 (배치당 2~3봉 → 600g)' },
-        { en: 'Bulk Diced / Chopped Potatoes (600g batches)', ko: '냉동 다진 감자 (600g 단위)' },
-        { en: 'Overflow Frozen Proteins / Corn Dog Backup', ko: '예비 냉동 육류 / 핫도그 백업' }
+        { en: 'Bulk French Fries Case', ko: '벌크 프렌치프라이' },
+        { en: 'Frozen Sweet Potato Bag', ko: '냉동 고구마' },
+        { en: 'Diced Potato Bag (600g)', ko: '다진 감자 (600g)' },
+        { en: 'Bulk Tater Tots Case', ko: '예비 테이터 탓츠' }
       ],
       checks: [
         { en: 'Pull fries & potatoes ahead of weekend rush', ko: '주말 피크 전 감자·프라이 미리 꺼내두기' },
@@ -640,6 +646,7 @@
       washAudit: {},
       stockState: {},
       checkState: {},
+      fridgePos: {},
       postRole: 'owner',
       feed: [
         {
@@ -664,6 +671,7 @@
       var st = Object.assign(defaultState(), parsed || {});
       if (!st.stockState || typeof st.stockState !== 'object') st.stockState = {};
       if (!st.checkState || typeof st.checkState !== 'object') st.checkState = {};
+      if (!st.fridgePos || typeof st.fridgePos !== 'object') st.fridgePos = {};
       return st;
     } catch (e) {
       return defaultState();
@@ -894,18 +902,25 @@
       '.kv29-wc-pin:active{transform:translate(-50%,-50%) scale(.92);}',
       '.kv29-skewer-prop{width:20px;height:20px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 0 rgba(0,0,0,.22));}',
       /* v30 Game-Item Moving Fridge Inventory & Visual-First Popups */
-      '.kv30-item-slot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:52px;height:52px;padding:2px;border:2px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(15,23,42,.38);backdrop-filter:blur(2px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .32s ease .42s,transform .16s ease,border-color .18s,background .18s;z-index:3;}',
-      '.kv29-fridge-stage.tall .kv30-item-slot{width:44px;height:44px;border-radius:10px;}',
-      '.kv29-fridge-stage.tall .kv30-item-slot img.gi{width:34px;height:34px;}',
+      '.kv30-item-slot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:50px;height:50px;padding:2px;border:2px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(15,23,42,.42);backdrop-filter:blur(2px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .32s ease .42s,transform .14s ease,border-color .18s,background .18s;z-index:3;}',
+      '.kv29-fridge-stage.tall .kv30-item-slot{width:38px;height:38px;border-radius:9px;}',
+      '.kv29-fridge-stage.tall .kv30-item-slot img.gi{width:29px;height:29px;}',
+      '.kv29-fridge-stage.tall .kv30-item-slot .gi-lbl{font-size:6.5px;bottom:-6px;padding:0.5px 3px;}',
+      '.kv30-item-slot.dragging{cursor:grabbing;z-index:20!important;transform:translate(-50%,-50%) scale(1.18)!important;border-color:#FACC15!important;background:rgba(15,23,42,.82)!important;box-shadow:0 0 16px rgba(250,204,21,.75)!important;transition:none!important;}',
       '.kv29-fridge-stage.open .kv30-item-slot{opacity:1;}',
-      '.kv30-item-slot img.gi{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:kv30ItemFloat 2.9s ease-in-out infinite;}',
-      '.kv30-item-slot .gi-lbl{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#F8FAFC;font-size:7.5px;font-weight:900;padding:1px 4px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.28);}',
+      '.kv30-item-slot img.gi{width:38px;height:38px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:kv30ItemFloat 2.9s ease-in-out infinite;}',
+      '.kv30-item-slot .gi-lbl{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#F8FAFC;font-size:7px;font-weight:900;padding:1px 4px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.28);pointer-events:none;}',
       '.kv30-item-slot.ok{border-color:#4ADE80;background:rgba(22,101,52,.36);box-shadow:0 0 10px rgba(74,222,128,.45);}',
       '.kv30-item-slot.ok .gi-lbl{background:#166534;color:#DCFCE7;border-color:#4ADE80;}',
       '.kv30-item-slot.low{border:2px dashed #FCA5A5;background:rgba(185,28,28,.28);animation:kv30LowPulse 1.15s ease-in-out infinite;}',
       '.kv30-item-slot.low img.gi{opacity:.38;filter:grayscale(.45) drop-shadow(0 0 6px #EF4444);animation:none;}',
       '.kv30-item-slot.low .gi-lbl{background:#DC2626;color:#FFF;border-color:#FCA5A5;}',
       '.kv30-item-slot.land{animation:kv30LandBounce .42s cubic-bezier(.22,1.5,.36,1)!important;}',
+      '.kv31-open-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0;}',
+      '.kv31-open-tile{border:2px solid #475569;border-radius:12px;background:#0F172A;color:#94A3B8;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;font-size:9px;font-weight:900;}',
+      '.kv31-open-tile .o-led{font-size:11px;font-weight:900;letter-spacing:.6px;padding:1px 7px;border-radius:6px;border:1.5px solid #334155;background:#1E293B;color:#64748B;}',
+      '.kv31-open-tile.on{border-color:#EF4444;background:radial-gradient(circle at 50% 35%,#3B0712,#0F172A);color:#FEF2F2;box-shadow:0 0 12px rgba(239,68,68,.42);}',
+      '.kv31-open-tile.on .o-led{color:#FF6B6B;border-color:#38BDF8;background:#0B1220;text-shadow:0 0 8px #EF4444;box-shadow:0 0 8px rgba(56,189,248,.55);}',
       '@keyframes kv30ItemFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-2.8px);}}',
       '@keyframes kv30LowPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}50%{box-shadow:0 0 12px 3px rgba(239,68,68,.75);}}',
       '@keyframes kv30LandBounce{0%{transform:translate(-50%,-50%) scale(.72,1.25);}45%{transform:translate(-50%,-50%) scale(1.22,.82);}75%{transform:translate(-50%,-50%) scale(.94,1.08);}100%{transform:translate(-50%,-50%) scale(1,1);}}',
@@ -978,14 +993,18 @@
       shape: 'tall', doorMode: 'single-glass',
       kuma: './assets/btn-kuma/btn-12-boba.webp',
       chips: [
-        { x: 39, y: 27, img: './assets/items/item-coke.webp', ko: '코카콜라', en: 'Coke' },
-        { x: 39, y: 39, img: './assets/items/item-diet.webp', ko: '다이어트', en: 'Diet' },
-        { x: 56, y: 39, img: './assets/items/item-sprite.webp', ko: '스프라이트', en: 'Sprite' },
-        { x: 46, y: 74, img: './assets/items/item-water.webp', ko: '생수', en: 'Water' },
-        { x: 39, y: 63, img: './assets/items/item-parm.webp', ko: '파마산', en: 'Parm' },
-        { x: 56, y: 63, img: './assets/items/item-bacon.webp', ko: '베이컨', en: 'Bacon' },
-        { x: 38, y: 51, img: './assets/props/sauce-mangohab.webp', ko: '소스4종', en: '4 Sauces' },
-        { x: 57, y: 51, img: './assets/props/cup2oz-relish.webp', ko: '2oz렐리시', en: '2oz Relish' }
+        { x: 34, y: 27, img: './assets/items/single-coke.webp', ko: '콜라', en: 'Coke' },
+        { x: 48, y: 27, img: './assets/items/single-diet.webp', ko: '다이어트', en: 'Diet' },
+        { x: 62, y: 27, img: './assets/items/single-sprite.webp', ko: '스프라이트', en: 'Sprite' },
+        { x: 34, y: 42, img: './assets/items/single-water.webp', ko: '생수', en: 'Water' },
+        { x: 48, y: 42, img: './assets/props/sauce-mangohab.webp', ko: '망고하바', en: 'MangoHab' },
+        { x: 62, y: 42, img: './assets/props/sauce-bbq.webp', ko: 'BBQ', en: 'BBQ' },
+        { x: 34, y: 57, img: './assets/props/sauce-parmgarlic.webp', ko: '파마갈릭', en: 'ParmGrl' },
+        { x: 48, y: 57, img: './assets/props/sauce-buffalo.webp', ko: '버팔로', en: 'Buffalo' },
+        { x: 62, y: 57, img: './assets/items/item-parm.webp', ko: '파마산', en: 'Parm' },
+        { x: 34, y: 73, img: './assets/items/item-bacon.webp', ko: '베이컨', en: 'Bacon' },
+        { x: 48, y: 73, img: './assets/props/cup2oz-relish.webp', ko: '렐리시', en: 'Relish' },
+        { x: 62, y: 73, img: './assets/props/cup2oz-giardiniera.webp', ko: '잘디니', en: 'Giard' }
       ]
     },
     fridge_boba: {
@@ -1021,14 +1040,16 @@
       shape: 'tall', doorMode: 'double',
       kuma: './assets/btn-kuma/btn-11-thermo.webp',
       chips: [
-        { x: 38, y: 33, img: './assets/items/item-gallon-sauce.webp', ko: '쿠마소스', en: 'Kuma 1G' },
-        { x: 58, y: 33, img: './assets/props/sauce-spicymayo.webp', ko: '마요·간장', en: 'Mayo/Soy' },
-        { x: 38, y: 47, img: './assets/props/cup2oz-honeymustard.webp', ko: '머스타드', en: 'H.Must' },
-        { x: 58, y: 47, img: './assets/props/sauce-alfredo.webp', ko: '여분병', en: 'Bottles' },
-        { x: 38, y: 60, img: './assets/items/item-parm.webp', ko: '5LB파마산', en: 'Parm5lb' },
-        { x: 58, y: 60, img: './assets/items/item-slaw.webp', ko: '코울·양상추', en: 'Slaw' },
-        { x: 38, y: 74, img: './assets/items/item-tomato-cheese.webp', ko: '토마토·치즈', en: 'Tom/Chz' },
-        { x: 58, y: 74, img: './assets/items/item-milk.webp', ko: '과카·우유', en: 'Guac/Milk' }
+        { x: 34, y: 28, img: './assets/items/single-kuma-gal.webp', ko: '쿠마1G', en: 'Kuma 1G' },
+        { x: 48, y: 28, img: './assets/items/single-mayo-gal.webp', ko: '마요1G', en: 'Mayo 1G' },
+        { x: 62, y: 28, img: './assets/items/single-soy-gal.webp', ko: '간장1G', en: 'Soy 1G' },
+        { x: 34, y: 43, img: './assets/props/cup2oz-honeymustard.webp', ko: '머스타드', en: 'H.Must' },
+        { x: 48, y: 43, img: './assets/props/sauce-alfredo.webp', ko: '알프레도', en: 'Alfredo' },
+        { x: 62, y: 43, img: './assets/items/item-parm.webp', ko: '5LB파마', en: 'Parm5lb' },
+        { x: 34, y: 58, img: './assets/items/item-slaw.webp', ko: '코울슬로', en: 'Slaw' },
+        { x: 48, y: 58, img: './assets/items/single-lettuce.webp', ko: '양상추', en: 'Lettuce' },
+        { x: 62, y: 58, img: './assets/items/single-tomato.webp', ko: '토마토', en: 'Tomato' },
+        { x: 48, y: 73, img: './assets/items/single-cheddar.webp', ko: '체다치즈', en: 'Cheddar' }
       ]
     },
     fridge_freezer: {
@@ -1036,11 +1057,11 @@
       shape: 'tall', doorMode: 'single',
       kuma: './assets/btn-kuma/btn-05-ice.webp',
       chips: [
-        { x: 47, y: 75, img: './assets/items/item-tots.webp', ko: '탓츠', en: 'Tots' },
-        { x: 47, y: 32, img: './assets/items/item-fries.webp', ko: '감자튀김', en: 'Fries' },
-        { x: 47, y: 46, img: './assets/items/item-chicken.webp', ko: '텐더·패티', en: 'Chicken' },
-        { x: 47, y: 60, img: './assets/items/item-mozz.webp', ko: '체다예비', en: 'Cheddar' },
-        { x: 60, y: 75, img: './assets/items/item-chicken.webp', ko: '만두', en: 'Mandu' }
+        { x: 47, y: 29, img: './assets/items/item-fries.webp', ko: '감자튀김', en: 'Fries' },
+        { x: 47, y: 43, img: './assets/items/item-tots.webp', ko: '탓츠', en: 'Tots' },
+        { x: 47, y: 57, img: './assets/items/single-tender.webp', ko: '텐더', en: 'Tender' },
+        { x: 38, y: 72, img: './assets/items/single-cheddar.webp', ko: '체다', en: 'Cheddar' },
+        { x: 56, y: 72, img: './assets/items/single-mandu.webp', ko: '만두', en: 'Mandu' }
       ]
     },
     fridge_chest: {
@@ -1051,7 +1072,7 @@
         { x: 33, y: 55, img: './assets/items/item-fries.webp', ko: '벌크감자', en: 'Bulk Fry' },
         { x: 47, y: 62, img: './assets/items/item-sweetpotato.webp', ko: '고구마', en: 'SwPot' },
         { x: 59, y: 62, img: './assets/items/item-potato.webp', ko: '다진감자', en: 'Diced' },
-        { x: 70, y: 58, img: './assets/items/item-tots.webp', ko: '예비박스', en: 'Backup' }
+        { x: 70, y: 58, img: './assets/items/item-tots.webp', ko: '예비탓츠', en: 'Tots' }
       ]
     }
   };
@@ -1285,8 +1306,11 @@
           : '<div class="kv29-door l"></div><div class="kv29-door r"></div>');
       var chipsHtml = (st.stock || []).map(function (it, idx) {
         var c = fMeta.chips[idx] || { x: 50, y: 25 + (idx * 10) % 55, img: './assets/props/cup2oz-kuma.webp', ko: it.ko.slice(0, 5), en: it.en.slice(0, 7) };
+        var savedPos = opsState.fridgePos && opsState.fridgePos[key + '::' + idx];
+        var px = (savedPos && typeof savedPos.x === 'number') ? savedPos.x : c.x;
+        var py = (savedPos && typeof savedPos.y === 'number') ? savedPos.y : c.y;
         var v = opsState.stockState[key + '::' + idx] || '';
-        return '<button type="button" id="kv30-slot-' + idx + '" class="kv30-item-slot ' + v + '" style="left:' + c.x + '%;top:' + c.y + '%;animation-delay:' + (idx * 0.25) + 's;" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')" title="' + esc(t(it.ko, it.en)) + '">' +
+        return '<button type="button" id="kv30-slot-' + idx + '" class="kv30-item-slot ' + v + '" data-fk-key="' + esc(key) + '" data-fk-idx="' + idx + '" style="left:' + px + '%;top:' + py + '%;animation-delay:' + (idx * 0.25) + 's;" title="' + esc(t(it.ko, it.en)) + '">' +
           '<img class="gi" src="' + (c.img || './assets/props/cup2oz-kuma.webp') + '" style="animation-delay:' + (idx * 0.35) + 's;" alt="" />' +
           '<span class="gi-lbl">' + esc(t(c.ko, c.en)) + (v === 'ok' ? ' ✓' : (v === 'low' ? ' !' : '')) + '</span>' +
         '</button>';
@@ -1312,8 +1336,11 @@
           '</div>' +
           trayHtml +
           '<div class="kv29-fridge-bar">' +
-            '<span>' + t('✨ 트레이 탭 → 선반으로 쏙! (아이템 탭=부족)', '✨ Tap tray to fly in! Tap shelf item=LOW') + '</span>' +
-            '<button type="button" class="kv26-sm-btn" style="min-height:26px;font-size:10px;padding:2px 8px;" onclick="window.fkV26CloseModal()">' + t('문 닫기', 'Close') + '</button>' +
+            '<span>' + t('✋ 드래그=이동 · 탭=체크 · 트레이=쏙!', '✋ Drag=move · Tap=status · Tray=fill') + '</span>' +
+            '<span style="display:flex;gap:4px;flex-shrink:0;">' +
+              '<button type="button" class="kv26-sm-btn" style="min-height:26px;font-size:10px;padding:2px 7px;" onclick="window.fkV31ResetFridgePos(\'' + key + '\')">' + t('↺ 배치초기화', '↺ Reset') + '</button>' +
+              '<button type="button" class="kv26-sm-btn" style="min-height:26px;font-size:10px;padding:2px 8px;" onclick="window.fkV26CloseModal()">' + t('닫기', 'Close') + '</button>' +
+            '</span>' +
           '</div>' +
         '</div>';
     }
@@ -1419,20 +1446,36 @@
       '</div>'
     ) : '';
 
-    var switchHtml = st.showSwitches ? (
-      '<div class="kv26-sw-diagram">' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('좌상단 OFF', 'Top-L OFF') + '</div>' +
-        '<div class="kv26-sw-cell keep-on" style="grid-column:span 2;">⬆️ ' + t('우상단 ON! (-$3)', 'TOP-R ON! (-$3)') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단1 OFF', 'Bot1 OFF') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단2 OFF', 'Bot2 OFF') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단3 OFF', 'Bot3 OFF') + '</div>' +
-      '</div>' +
-      '<div class="kv30-visual-grid">' +
-        '<div class="kv30-vtile ok"><span class="vt-ico">🌡️</span><span class="vt-lbl">72°F AUTO</span></div>' +
-        '<div class="kv30-vtile"><span class="vt-ico">🟥</span><span class="vt-lbl">' + t('주방 걸레', 'Kit Mop') + '</span></div>' +
-        '<div class="kv30-vtile"><span class="vt-ico">🟦</span><span class="vt-lbl">' + t('홀 걸레', 'Hall Mop') + '</span></div>' +
-      '</div>'
-    ) : '';
+    var switchHtml = '';
+    if (st.showSwitches) {
+      var osState = (window.fkV30 && window.fkV30.getOpenSignState) ? window.fkV30.getOpenSignState() : { 1: true, 2: true, 3: true };
+      var openTiles = [
+        { num: 1, ko: '정면 좌창', en: 'Front-L' },
+        { num: 2, ko: '정면 우창', en: 'Front-R' },
+        { num: 3, ko: '서쪽 옆창', en: 'West Side' }
+      ].map(function (o) {
+        var isOn = osState[o.num] !== false;
+        return '<button type="button" class="kv31-open-tile ' + (isOn ? 'on' : '') + '" onclick="window.fkV31ToggleOpenSign(' + o.num + ')">' +
+          '<span class="o-led">' + (isOn ? 'OPEN' : 'OFF') + '</span>' +
+          '<span>💡 #' + o.num + ' ' + esc(t(o.ko, o.en)) + '</span>' +
+        '</button>';
+      }).join('');
+      switchHtml =
+        '<div class="kv27-sec-title"><span>💡 ' + t('매장 OPEN 사인 3개 (탭=ON/OFF)', '3 OPEN Signs (Tap ON/OFF)') + '</span></div>' +
+        '<div class="kv31-open-grid">' + openTiles + '</div>' +
+        '<div class="kv26-sw-diagram">' +
+          '<div class="kv26-sw-cell">⬇️ ' + t('좌상단 OFF', 'Top-L OFF') + '</div>' +
+          '<div class="kv26-sw-cell keep-on" style="grid-column:span 2;">⬆️ ' + t('우상단 ON! (-$3)', 'TOP-R ON! (-$3)') + '</div>' +
+          '<div class="kv26-sw-cell">⬇️ ' + t('하단1 OFF', 'Bot1 OFF') + '</div>' +
+          '<div class="kv26-sw-cell">⬇️ ' + t('하단2 OFF', 'Bot2 OFF') + '</div>' +
+          '<div class="kv26-sw-cell">⬇️ ' + t('하단3 OFF', 'Bot3 OFF') + '</div>' +
+        '</div>' +
+        '<div class="kv30-visual-grid">' +
+          '<div class="kv30-vtile ok"><span class="vt-ico">🌡️</span><span class="vt-lbl">72°F AUTO</span></div>' +
+          '<div class="kv30-vtile"><span class="vt-ico">🟥</span><span class="vt-lbl">' + t('주방 걸레', 'Kit Mop') + '</span></div>' +
+          '<div class="kv30-vtile"><span class="vt-ico">🟦</span><span class="vt-lbl">' + t('홀 걸레', 'Hall Mop') + '</span></div>' +
+        '</div>';
+    }
 
     // Collapse text checklists inside sleek <details> drawer by default!
     var stockList = st.stock || [];
@@ -1509,6 +1552,7 @@
       '</div>';
 
     bg.classList.add('open');
+    if (fMeta) bindFridgeDrag(key);
     if (fMeta && !skipDoorAnim && !reduced) {
       setTimeout(function () {
         var stg = document.getElementById('kv29FridgeStage');
@@ -1516,6 +1560,81 @@
       }, 60);
     }
   }
+
+  /* ── v31 Single-Item Pointer Drag inside all 6 Fridges (tap <7px, drag >=7px) ── */
+  function bindFridgeDrag(key) {
+    var stage = document.getElementById('kv29FridgeStage');
+    if (!stage) return;
+    var slots = stage.querySelectorAll('.kv30-item-slot');
+    slots.forEach(function (el) {
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        if (!stage.classList.contains('open')) return;
+        var idx = parseInt(el.getAttribute('data-fk-idx'), 10);
+        if (isNaN(idx)) return;
+        var startX = e.clientX, startY = e.clientY;
+        var moved = false;
+        var rect = stage.getBoundingClientRect();
+        var pid = e.pointerId;
+        try { el.setPointerCapture(pid); } catch (err) {}
+
+        function onMove(ev) {
+          if (ev.pointerId !== pid) return;
+          var dx = ev.clientX - startX, dy = ev.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) >= 7) {
+            moved = true;
+            el.classList.add('dragging');
+          }
+          if (moved && rect.width > 0 && rect.height > 0) {
+            ev.preventDefault();
+            var px = Math.round(Math.max(16, Math.min(84, ((ev.clientX - rect.left) / rect.width) * 100)) * 10) / 10;
+            var py = Math.round(Math.max(18, Math.min(84, ((ev.clientY - rect.top) / rect.height) * 100)) * 10) / 10;
+            el.style.left = px + '%';
+            el.style.top = py + '%';
+          }
+        }
+        function onEnd(ev) {
+          if (ev.pointerId !== pid) return;
+          el.removeEventListener('pointermove', onMove);
+          el.removeEventListener('pointerup', onEnd);
+          el.removeEventListener('pointercancel', onEnd);
+          try { el.releasePointerCapture(pid); } catch (err) {}
+          el.classList.remove('dragging');
+          if (moved) {
+            var px = parseFloat(el.style.left) || 50;
+            var py = parseFloat(el.style.top) || 50;
+            if (!opsState.fridgePos || typeof opsState.fridgePos !== 'object') opsState.fridgePos = {};
+            opsState.fridgePos[key + '::' + idx] = { x: px, y: py };
+            saveState();
+            spawnSparkles(ev.clientX || startX, ev.clientY || startY, t('배치 저장 ✓', 'Saved ✓'));
+          } else {
+            window.fkV29TapChip(key, idx);
+          }
+        }
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerup', onEnd);
+        el.addEventListener('pointercancel', onEnd);
+      });
+    });
+  }
+
+  window.fkV31ResetFridgePos = function (key) {
+    if (opsState.fridgePos && typeof opsState.fridgePos === 'object') {
+      Object.keys(opsState.fridgePos).forEach(function (k) {
+        if (k.indexOf(key + '::') === 0) delete opsState.fridgePos[k];
+      });
+      saveState();
+    }
+    toast(t('↺ 냉장고 아이템 배치 초기화 완료', '↺ Fridge item positions reset'));
+    if (activeModalKey === key) openStationModal(key, true);
+  };
+
+  window.fkV31ToggleOpenSign = function (num) {
+    if (window.fkV30 && window.fkV30.toggleOpenSign) {
+      window.fkV30.toggleOpenSign(num);
+    }
+    if (activeModalKey === 'boh_closing') openStationModal('boh_closing', true);
+  };
 
   /* ── Render Always-Visible Compact Kitchen & 6 Fridges/Freezers Zone ── */
   function renderKitchenZone() {

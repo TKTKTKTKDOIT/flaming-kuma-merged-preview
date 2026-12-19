@@ -3,7 +3,7 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v30';
+const CACHE_NAME = 'flaming-kuma-pwa-v31';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,8 +11,8 @@ const APP_SHELL = [
   './kuma-features.js?v=5',
   './role-mode.js?v=8',
   './three.min.js',
-  './kuma-ops-v26.js?v=4',
-  './kuma-store-4d.js?v=1',
+  './kuma-ops-v26.js?v=5',
+  './kuma-store-4d.js?v=2',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
@@ -149,6 +149,18 @@ const APP_SHELL = [
   './assets/items/item-fries.webp',
   './assets/items/item-tots.webp',
   './assets/items/item-chicken.webp',
+  './assets/items/single-coke.webp',
+  './assets/items/single-diet.webp',
+  './assets/items/single-sprite.webp',
+  './assets/items/single-water.webp',
+  './assets/items/single-kuma-gal.webp',
+  './assets/items/single-mayo-gal.webp',
+  './assets/items/single-soy-gal.webp',
+  './assets/items/single-lettuce.webp',
+  './assets/items/single-tomato.webp',
+  './assets/items/single-cheddar.webp',
+  './assets/items/single-tender.webp',
+  './assets/items/single-mandu.webp',
   './assets/menus/board-corndog.webp',
   './assets/menus/board-sandwich.webp',
   './assets/menus/board-side-drink.webp'

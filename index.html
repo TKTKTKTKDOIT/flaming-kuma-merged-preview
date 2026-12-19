@@ -5206,6 +5206,127 @@
     .tbl-npc-seat.seat-far { animation: none !important; }
   }
 
+  /* ── v31 Unified Virtual Style 4D Dark-Glass Store Page Theme ── */
+  .main-scroll.kv31-store-mode {
+    background: linear-gradient(180deg, #0B101A 0%, #111927 55%, #0B0F18 100%) !important;
+    padding: 8px 8px 18px !important;
+  }
+  .main-scroll.kv31-store-mode #panel-store {
+    background: transparent !important;
+  }
+  .main-scroll.kv31-store-mode .store-facade-v8,
+  .main-scroll.kv31-store-mode .vstore-board-head {
+    display: none !important;
+  }
+  .main-scroll.kv31-store-mode #virtualStoreBoard.quad-board {
+    gap: 8px !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  /* Sleek 1-row dark-glass neon zone telemetry bar */
+  .main-scroll.kv31-store-mode .kuma-zone-tiles {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .main-scroll.kv31-store-mode .kuma-zone-tile {
+    background: linear-gradient(160deg, rgba(15,28,46,0.92), rgba(10,18,30,0.94)) !important;
+    border: 1.5px solid rgba(56,189,248,0.36) !important;
+    border-radius: 14px !important;
+    padding: 6px 4px !important;
+    min-height: 52px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+    color: #F0F9FF !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  .main-scroll.kv31-store-mode .kuma-zone-tile.st-warn {
+    border-color: rgba(251,191,36,0.72) !important;
+    box-shadow: 0 0 10px rgba(245,158,11,0.22) !important;
+  }
+  .main-scroll.kv31-store-mode .kuma-zone-tile.st-alert {
+    border-color: rgba(248,113,113,0.82) !important;
+    box-shadow: 0 0 12px rgba(239,68,68,0.3) !important;
+  }
+  .main-scroll.kv31-store-mode .kzt-label { color: #F8FAFC !important; font-size: 11px !important; }
+  .main-scroll.kv31-store-mode .kzt-sub { color: #7DD3FC !important; font-size: 9px !important; }
+  .main-scroll.kv31-store-mode .kuma-zone-tile.st-alert .kzt-sub { color: #FCA5A5 !important; }
+  .main-scroll.kv31-store-mode .kuma-zone-tile.st-warn .kzt-sub { color: #FDE047 !important; }
+  .main-scroll.kv31-store-mode .kzt-badge {
+    background: linear-gradient(135deg,#0EA5E9,#0284C7) !important;
+    color: #FFF !important;
+    border: 1px solid #7DD3FC !important;
+  }
+  .main-scroll.kv31-store-mode .kuma-zone-tile.st-alert .kzt-badge {
+    background: linear-gradient(135deg,#EF4444,#B91C1C) !important;
+    border-color: #FCA5A5 !important;
+  }
+  /* Borderless edge-to-edge 3D Virtual 4D card */
+  .main-scroll.kv31-store-mode #quad-tables {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .main-scroll.kv31-store-mode #quad-tables > .quad-body {
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  /* Dark-glass FOH detail pills below 3D stage */
+  .main-scroll.kv31-store-mode #kv26FohStrip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .main-scroll.kv31-store-mode .table-clear-btn {
+    background: rgba(15,28,46,0.92) !important;
+    border: 1.5px solid rgba(250,204,21,0.58) !important;
+    color: #FEF08A !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.32) !important;
+  }
+  .main-scroll.kv31-store-mode .kv26-foh-pill {
+    background: rgba(15,25,40,0.88) !important;
+    border: 1.5px solid rgba(56,189,248,0.34) !important;
+    color: #E0F2FE !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.28) !important;
+    font-size: 11px !important;
+    padding: 7px 8px !important;
+  }
+  .main-scroll.kv31-store-mode .kv26-foh-pill.alert {
+    background: rgba(127,29,29,0.78) !important;
+    border-color: #FCA5A5 !important;
+    color: #FEF2F2 !important;
+  }
+  .main-scroll.kv31-store-mode .kv26-foh-pill.ok {
+    background: rgba(6,78,59,0.72) !important;
+    border-color: #4ADE80 !important;
+    color: #DCFCE7 !important;
+  }
+  /* Dark-glass Quick Ops Hub cards */
+  .main-scroll.kv31-store-mode #homeOpsHub {
+    margin-top: 8px !important;
+  }
+  .main-scroll.kv31-store-mode .home-quick3-grid {
+    gap: 7px !important;
+  }
+  .main-scroll.kv31-store-mode .home-quick3-btn {
+    background: linear-gradient(145deg, rgba(16,28,46,0.92), rgba(22,18,28,0.92)) !important;
+    border: 1.5px solid rgba(251,146,60,0.45) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.32) !important;
+    color: #F8FAFC !important;
+  }
+  .main-scroll.kv31-store-mode .home-quick3-title { color: #FFFBEB !important; }
+  .main-scroll.kv31-store-mode .home-quick3-sub { color: #7DD3FC !important; }
+
 </style>
 </head>
 <body>
@@ -5309,7 +5430,7 @@
   </header>
   <div class="live-call-banner" id="liveCallBanner" role="alert" aria-live="assertive"></div>
 
-  <main class="main-scroll">
+  <main class="main-scroll kv31-store-mode">
     <!-- TAB 0: RE-INTERIORED VIRTUAL STORE #342 (4-SPLIT LIVE STATUS BOARD) -->
     <section class="tab-panel active" id="panel-store">
       <div class="store-facade-v8">
@@ -11085,7 +11206,10 @@
     if (resolvedId === 'mvp' && typeof window.renderMvpRoster === 'function') window.renderMvpRoster();
     if (resolvedId === 'quests' || resolvedId === 'mvp' || resolvedId === 'store') renderProgressUI();
     const scroller = document.querySelector('.main-scroll');
-    if (scroller) scroller.scrollTop = 0;
+    if (scroller) {
+      scroller.scrollTop = 0;
+      scroller.classList.toggle('kv31-store-mode', resolvedId === 'store');
+    }
     if (typeof ensureNpcLoop === 'function') ensureNpcLoop();
   }
 
@@ -12084,7 +12208,7 @@
 <!-- barcode scanner disabled v29; restore: barcode-scanner.js -->
 <script src="./role-mode.js?v=8"></script>
 <script src="./three.min.js"></script>
-<script src="./kuma-ops-v26.js?v=4"></script>
-<script src="./kuma-store-4d.js?v=1"></script>
+<script src="./kuma-ops-v26.js?v=5"></script>
+<script src="./kuma-store-4d.js?v=2"></script>
 </body>
 </html>

@@ -1,12 +1,26 @@
-/* Flaming Kuma #342 — v30 Virtual Style 4D (Three.js HD-2D) Interactive Store
- * + Real 3D Tables/Chairs/Counter/Kitchen/Restroom/Chicago Wall
- * + Multi-Frame Staff Walk Cycles & Action Animations
- * + Staff-Tap Sci-Fi Hologram Info Card (Crew 01~21 pseudonyms, 0 real names/contact info)
+/* Flaming Kuma #342 — v31 Virtual Style 4D (Three.js HD-2D) Real-World Accurate Store
+ * + Unified Dark-Glass Store Page Theme + Narrow West Corridor Beside Sofa
+ * + 3 Real Glowing LED OPEN Signs (IMG_1865 storefront positions, individually toggleable & movable)
+ * + EVERY Item = Independent Single Movable 3D Item (Drag + Rotate 90° + Reset + LocalStorage)
+ * + Multi-Frame Staff Walk Cycles & Action Animations + Staff-Tap Sci-Fi Hologram Card
+ * Zero real staff names, phone numbers, or street addresses included.
  */
 (function () {
   'use strict';
 
   var THREE = window.THREE;
+  var LAYOUT_KEY = 'fk_v31_layout_v1';
+  var OPEN_SIGNS_KEY = 'fk_v31_open_signs_v1';
+
+  var WALK_URLS = [
+    './assets/npc/staff-walk-1.webp',
+    './assets/npc/staff-walk-2.webp',
+    './assets/npc/staff-walk-3.webp',
+    './assets/npc/staff-walk-4.webp'
+  ];
+  var SEAT_EAT_URLS = ['./assets/npc/seat-eat-a.webp', './assets/npc/seat-eat-b.webp'];
+  var SEAT_DRINK_URLS = ['./assets/npc/seat-drink-a.webp', './assets/npc/seat-drink-b.webp'];
+
   var state = {
     inited: false,
     renderer: null,
@@ -15,19 +29,21 @@
     canvas: null,
     raycaster: null,
     pointer: null,
+    dragPlane: null,
     rafId: 0,
     lastTs: 0,
     elapsed: 0,
-    // Spherical orbit controls
-    camTarget: { x: 0, y: 0.7, z: -0.4 },
-    camGoalTarget: { x: 0, y: 0.7, z: -0.4 },
-    orbit: { az: 0.32, po: 0.82, dist: 24.5 },
-    goalOrbit: { az: 0.32, po: 0.82, dist: 24.5 },
+    camTarget: { x: -0.35, y: 0.6, z: 0.45 },
+    camGoalTarget: { x: -0.35, y: 0.6, z: 0.45 },
+    orbit: { az: 0.22, po: 0.73, dist: 32.5 },
+    goalOrbit: { az: 0.22, po: 0.73, dist: 32.5 },
     dragging: false,
     dragMoved: false,
+    downOnCanvas: false,
     dragStart: { x: 0, y: 0 },
     pinchDist: 0,
-    // Dynamic groups
+    listenersBound: false,
+    // Dynamic collections
     tableMeshes: {},
     tableHits: [],
     stationHits: [],
@@ -35,7 +51,6 @@
     stationDots: {},
     staffActors: [],
     customerActors: [],
-    tvMeshes: [],
     lights: {},
     particles: null,
     particleData: [],
@@ -47,32 +62,43 @@
     currentPhase: 'peak',
     textures: {},
     texLoader: null,
-    animTick: 0
+    animTick: 0,
+    // v31 Single Movable Items & Move Mode
+    moveMode: false,
+    movables: {},
+    movableHits: [],
+    selectedId: null,
+    draggingItem: null,
+    moveGrid: null,
+    selectRing: null,
+    savedLayout: {},
+    // v31 3 Real OPEN Signs
+    openSignMeshes: {},
+    openSignState: { 1: true, 2: true, 3: true },
+    corridorCount: 0
   };
 
   var PRESETS = {
-    all:      { t: [0.0, 0.7, -0.3],  az: 0.32, po: 0.82, dist: 24.5 },
-    hall:     { t: [0.4, 0.5,  2.8],  az: 0.28, po: 0.84, dist: 14.5 },
-    counter:  { t: [0.2, 0.9, -1.0],  az: 0.14, po: 0.95, dist: 12.2 },
+    all:      { t: [-0.35, 0.6, 0.45], az: 0.22, po: 0.73, dist: 32.5 },
+    hall:     { t: [0.5, 0.5,  2.8],  az: 0.28, po: 0.84, dist: 14.6 },
+    counter:  { t: [0.1, 0.9, -1.0],  az: 0.14, po: 0.95, dist: 12.2 },
     kitchen:  { t: [0.0, 1.0, -5.0],  az: 0.16, po: 0.86, dist: 14.2 },
-    restroom: { t: [-4.6, 0.8, 1.8],  az: 0.52, po: 0.78, dist: 10.6 }
+    restroom: { t: [-5.3, 0.8, 0.1],  az: 0.56, po: 0.74, dist: 10.2 }
   };
 
-  // Real store #342 table coordinates mapped cleanly in 3D world space (X: -6..+6, Z: -7..+7)
   var TABLE_SPECS = [
-    { id: 'T6_L', kind: 'T6', x:  1.1, z:  1.5, w: 2.3, d: 1.55, seats: 6 },
-    { id: 'T4_L', kind: 'T4', x:  4.5, z:  1.4, w: 1.55, d: 1.45, seats: 4 },
-    { id: 'T6_B', kind: 'T6', x: -1.6, z:  3.0, w: 1.35, d: 1.15, seats: 2 },
-    { id: 'T2_6', kind: 'T2', x: -0.2, z:  3.0, w: 1.2, d: 1.1, seats: 2 },
-    { id: 'T2_1', kind: 'T2', x:  4.5, z:  3.5, w: 1.2, d: 1.05, seats: 2 },
-    { id: 'T2_5', kind: 'T2', x: -4.4, z:  4.9, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_4', kind: 'T2', x: -2.4, z:  5.4, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_3', kind: 'T2', x:  0.8, z:  5.4, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_2', kind: 'T2', x:  2.7, z:  5.4, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T4_B', kind: 'T4', x:  4.6, z:  5.4, w: 1.55, d: 1.4, seats: 4 }
+    { id: 'T6_L', kind: 'T6', x:  1.1, z:  1.5, w: 2.3,  d: 1.55, seats: 6 },
+    { id: 'T4_L', kind: 'T4', x:  4.4, z:  1.4, w: 1.55, d: 1.45, seats: 4 },
+    { id: 'T6_B', kind: 'T6', x: -1.7, z:  3.0, w: 1.35, d: 1.15, seats: 2 },
+    { id: 'T2_6', kind: 'T2', x: -0.2, z:  3.0, w: 1.2,  d: 1.1,  seats: 2 },
+    { id: 'T2_1', kind: 'T2', x:  4.4, z:  3.5, w: 1.2,  d: 1.05, seats: 2 },
+    { id: 'T2_5', kind: 'T2', x: -4.1, z:  4.9, w: 1.15, d: 1.05, seats: 2 },
+    { id: 'T2_4', kind: 'T2', x: -2.2, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
+    { id: 'T2_3', kind: 'T2', x:  0.8, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
+    { id: 'T2_2', kind: 'T2', x:  2.7, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
+    { id: 'T4_B', kind: 'T4', x:  4.5, z:  5.3, w: 1.55, d: 1.4,  seats: 4 }
   ];
 
-  // Zone anchors for staff walking/working
   var ZONE_ANCHORS = {
     kitchen: [
       { x: -1.8, z: -4.1, act: 'skewer' },
@@ -94,7 +120,7 @@
       { x:  4.7, z: -4.2, act: 'ice' }
     ],
     break: [
-      { x: -5.0, z: -0.8, act: 'wave' }
+      { x: -4.0, z: -0.2, act: 'wave' }
     ]
   };
 
@@ -110,45 +136,74 @@
     return '';
   }
 
+  function loadLayout() {
+    try {
+      var raw = localStorage.getItem(LAYOUT_KEY);
+      if (raw) state.savedLayout = JSON.parse(raw) || {};
+    } catch (e) { state.savedLayout = {}; }
+    try {
+      var os = localStorage.getItem(OPEN_SIGNS_KEY);
+      if (os) {
+        var p = JSON.parse(os);
+        if (p && typeof p === 'object') {
+          state.openSignState = { 1: p[1] !== false, 2: p[2] !== false, 3: p[3] !== false };
+        }
+      }
+    } catch (e) {}
+  }
+  function saveLayout() {
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(state.savedLayout)); } catch (e) {}
+  }
+  function saveOpenSigns() {
+    try { localStorage.setItem(OPEN_SIGNS_KEY, JSON.stringify(state.openSignState)); } catch (e) {}
+  }
+
   function injectStyles() {
     if (document.getElementById('kv30-4d-style')) return;
     var st = document.createElement('style');
     st.id = 'kv30-4d-style';
     st.textContent = [
-      '/* v30 Minimal Virtual Style 4D Viewport */',
       '#kv27KitchenZone{display:none !important;}',
       '.kv30-hide-legacy{display:none !important;}',
       '.kv30-slim-card > .quad-head{display:none !important;}',
-      '.kv30-slim-card > .quad-body{padding:6px !important;}',
-      '.kv30-stage-shell{position:relative;width:100%;height:clamp(500px,71vh,650px);border-radius:20px;overflow:hidden;background:#161920;border:2px solid #2C2320;box-shadow:0 12px 28px rgba(0,0,0,.32);touch-action:none;user-select:none;-webkit-user-select:none;}',
+      '.kv30-slim-card > .quad-body{padding:0 !important;}',
+      '.kv30-stage-shell{position:relative;width:100%;height:clamp(500px,69vh,650px);border-radius:18px;overflow:hidden;background:#0F141D;border:1.5px solid rgba(56,189,248,.42);box-shadow:0 12px 30px rgba(0,0,0,.48),0 0 18px rgba(14,165,233,.14);touch-action:none;user-select:none;-webkit-user-select:none;}',
+      '.kv30-stage-shell.move-on{border-color:#22D3EE;box-shadow:0 0 0 2px rgba(34,211,238,.55),0 12px 30px rgba(0,0,0,.5);}',
       '.kv30-canvas-wrap{position:absolute;inset:0;}',
       '.kv30-canvas-wrap canvas{width:100%!important;height:100%!important;display:block;outline:none;}',
       /* Slim floating game HUD */
-      '.kv30-hud-top{position:absolute;top:8px;left:8px;right:8px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:none;}',
-      '.kv30-hud-pills{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:3px;border-radius:999px;background:rgba(17,22,30,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);}',
+      '.kv30-hud-top{position:absolute;top:7px;left:7px;right:7px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:4px;pointer-events:none;}',
+      '.kv30-hud-pills{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2.5px;border-radius:999px;background:rgba(11,18,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);}',
       '.kv30-hud-pills::-webkit-scrollbar{display:none;}',
-      '.kv30-pill{border:none;background:transparent;color:#E5E7EB;font-size:10.5px;font-weight:900;padding:5px 8px;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:3px;transition:transform .14s,background .18s,color .18s;}',
+      '.kv30-pill{border:none;background:transparent;color:#E5E7EB;font-size:9.5px;font-weight:900;padding:4px 5.5px;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:1.5px;transition:transform .14s,background .18s;}',
       '.kv30-pill:active{transform:scale(.94);}',
       '.kv30-pill.active{background:linear-gradient(135deg,#EA580C,#B91C1C);color:#FFF;box-shadow:0 2px 8px rgba(234,88,12,.45);}',
-      '.kv30-hud-right{display:flex;align-items:center;gap:4px;pointer-events:auto;flex-shrink:0;}',
-      '.kv30-icon-chip{border:1px solid rgba(255,255,255,.22);background:rgba(17,22,30,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-size:11px;font-weight:900;height:30px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;}',
-      '.kv30-icon-chip.alert{background:rgba(185,28,28,.9);border-color:#FCA5A5;animation:kv30AlertPulse 1.6s infinite;}',
+      '.kv30-hud-right{display:flex;align-items:center;gap:2.5px;pointer-events:auto;flex-shrink:0;}',
+      '.kv30-icon-chip{border:1px solid rgba(255,255,255,.22);background:rgba(11,18,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-size:9.5px;font-weight:900;height:26px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;gap:2px;cursor:pointer;white-space:nowrap;}',
+      '.kv30-icon-chip.move-active{background:linear-gradient(135deg,#0891B2,#0284C7);border-color:#67E8F9;color:#ECFEFF;box-shadow:0 0 12px rgba(34,211,238,.6);}',
+      '.kv30-icon-chip.alert{background:rgba(185,28,28,.92);border-color:#FCA5A5;animation:kv30AlertPulse 1.6s infinite;}',
       '@keyframes kv30AlertPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}50%{box-shadow:0 0 0 6px rgba(239,68,68,0);}}',
+      /* Move Mode Floating Bar */
+      '.kv31-move-bar{position:absolute;bottom:48px;left:8px;right:8px;z-index:16;display:none;align-items:center;justify-content:space-between;gap:5px;padding:6px 8px;border-radius:14px;background:rgba(8,26,42,.92);border:1.5px solid #22D3EE;box-shadow:0 0 18px rgba(34,211,238,.36);color:#E0F2FE;font-size:10px;font-weight:900;}',
+      '.kv31-move-bar.open{display:flex;}',
+      '.kv31-mb-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#FDE047;}',
+      '.kv31-mb-btn{border:1px solid rgba(103,232,249,.6);background:rgba(14,116,144,.55);color:#ECFEFF;font-size:9.5px;font-weight:900;padding:4px 7px;border-radius:9px;cursor:pointer;white-space:nowrap;}',
+      '.kv31-mb-btn.done{background:linear-gradient(135deg,#16A34A,#15803D);border-color:#86EFAC;}',
+      '.kv31-mb-btn.rst{background:rgba(153,27,27,.65);border-color:#FCA5A5;}',
       /* Bottom mini bar */
-      '.kv30-hud-bot{position:absolute;bottom:8px;left:8px;right:8px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:6px;pointer-events:none;}',
-      '.kv30-crew-dock{display:flex;align-items:center;gap:4px;pointer-events:auto;padding:3px 5px;border-radius:999px;background:rgba(12,18,28,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(34,211,238,.32);max-width:78%;overflow-x:auto;scrollbar-width:none;}',
+      '.kv30-hud-bot{position:absolute;bottom:7px;left:7px;right:7px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:5px;pointer-events:none;}',
+      '.kv30-crew-dock{display:flex;align-items:center;gap:4px;pointer-events:auto;padding:3px 5px;border-radius:999px;background:rgba(11,18,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(34,211,238,.32);max-width:79%;overflow-x:auto;scrollbar-width:none;}',
       '.kv30-crew-dock::-webkit-scrollbar{display:none;}',
-      '.kv30-crew-mini{position:relative;border:1.5px solid rgba(34,211,238,.45);background:rgba(15,30,45,.88);border-radius:999px;padding:2px 6px 2px 2px;display:inline-flex;align-items:center;gap:3px;color:#CFFAFE;font-size:9.5px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;}',
-      '.kv30-crew-mini img{width:22px;height:22px;border-radius:999px;object-fit:cover;background:#FFF7ED;}',
+      '.kv30-crew-mini{border:1.5px solid rgba(34,211,238,.45);background:rgba(15,30,45,.9);border-radius:999px;padding:2px 6px 2px 2px;display:inline-flex;align-items:center;gap:3px;color:#CFFAFE;font-size:9px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;}',
+      '.kv30-crew-mini img{width:20px;height:20px;border-radius:999px;object-fit:cover;background:#FFF7ED;}',
       '.kv30-crew-mini.active{border-color:#FACC15;box-shadow:0 0 10px rgba(34,211,238,.7);background:rgba(14,116,144,.85);}',
-      '.kv30-reset-btn{pointer-events:auto;border:1px solid rgba(255,255,255,.22);background:rgba(17,22,30,.75);color:#FFF;width:32px;height:32px;border-radius:999px;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}',
-      /* Sci-fi floating hint pill */
-      '.kv30-tip-pill{position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:11;font-size:10px;font-weight:800;color:#FEF3C7;background:rgba(15,20,28,.62);border:1px solid rgba(255,255,255,.15);padding:3px 10px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s;}',
+      '.kv30-reset-btn{pointer-events:auto;border:1px solid rgba(255,255,255,.22);background:rgba(11,18,30,.8);color:#FFF;width:30px;height:30px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}',
+      '.kv30-tip-pill{position:absolute;top:40px;left:50%;transform:translateX(-50%);z-index:11;font-size:9.5px;font-weight:800;color:#FEF3C7;background:rgba(15,20,28,.7);border:1px solid rgba(255,255,255,.16);padding:3px 9px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s;}',
       /* Sci-Fi Hologram Staff Info Overlay */
-      '.kv30-holo-wrap{position:absolute;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px 10px 46px;background:radial-gradient(circle at 50% 62%,rgba(34,211,238,.16),rgba(5,12,22,.42) 65%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}',
+      '.kv30-holo-wrap{position:absolute;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px 10px 46px;background:radial-gradient(circle at 50% 62%,rgba(34,211,238,.16),rgba(5,12,22,.44) 65%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}',
       '.kv30-holo-wrap.open{display:flex;animation:kv30HoloIn .26s cubic-bezier(.16,1.12,.3,1);}',
       '@keyframes kv30HoloIn{0%{opacity:0;transform:translateY(22px) scale(.88);}100%{opacity:1;transform:translateY(0) scale(1);}}',
-      '.kv30-holo-card{position:relative;width:100%;max-width:340px;background:linear-gradient(160deg,rgba(8,26,42,.92) 0%,rgba(6,18,30,.94) 65%,rgba(28,14,16,.92) 100%);border:1.5px solid rgba(34,211,238,.78);border-radius:18px;padding:13px 13px 11px;color:#E0F2FE;box-shadow:0 0 28px rgba(34,211,238,.36),inset 0 0 24px rgba(34,211,238,.12);overflow:hidden;}',
+      '.kv30-holo-card{position:relative;width:100%;max-width:340px;background:linear-gradient(160deg,rgba(8,26,42,.92) 0%,rgba(6,18,30,.95) 65%,rgba(28,14,16,.93) 100%);border:1.5px solid rgba(34,211,238,.8);border-radius:18px;padding:13px 13px 11px;color:#E0F2FE;box-shadow:0 0 28px rgba(34,211,238,.36),inset 0 0 24px rgba(34,211,238,.12);overflow:hidden;}',
       '.kv30-holo-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(34,211,238,.06) 0px,rgba(34,211,238,.06) 1px,transparent 1px,transparent 4px);pointer-events:none;}',
       '.kv30-holo-card::after{content:"";position:absolute;left:0;right:0;height:28px;background:linear-gradient(180deg,transparent,rgba(34,211,238,.16),transparent);animation:kv30Scan 2.8s linear infinite;pointer-events:none;}',
       '@keyframes kv30Scan{0%{top:-30px;}100%{top:110%;}}',
@@ -158,15 +213,15 @@
       '.kv30-holo-corner.bl{bottom:5px;left:5px;border-width:0 0 2.5px 2.5px;border-radius:0 0 0 4px;}',
       '.kv30-holo-corner.br{bottom:5px;right:5px;border-width:0 2.5px 2.5px 0;border-radius:0 0 4px 0;}',
       '.kv30-holo-head{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin-bottom:9px;}',
-      '.kv30-holo-ava{position:relative;width:58px;height:58px;border-radius:14px;background:radial-gradient(circle,rgba(34,211,238,.28),rgba(15,23,42,.9));border:1.5px solid #22D3EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(34,211,238,.4);}',
-      '.kv30-holo-ava img{width:50px;height:50px;object-fit:contain;animation:kv30Breathe 2.1s ease-in-out infinite;}',
+      '.kv30-holo-ava{position:relative;width:56px;height:56px;border-radius:14px;background:radial-gradient(circle,rgba(34,211,238,.28),rgba(15,23,42,.9));border:1.5px solid #22D3EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;}',
+      '.kv30-holo-ava img{width:48px;height:48px;object-fit:contain;animation:kv30Breathe 2.1s ease-in-out infinite;}',
       '@keyframes kv30Breathe{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-2.5px) scale(1.04);}}',
       '.kv30-holo-dot{position:absolute;bottom:-3px;right:-3px;width:13px;height:13px;border-radius:999px;border:2px solid #081A2A;background:#22C55E;}',
       '.kv30-holo-dot.break{background:#F59E0B;}',
       '.kv30-holo-dot.off{background:#94A3B8;}',
-      '.kv30-holo-grade{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;letter-spacing:.04em;}',
+      '.kv30-holo-grade{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;}',
       '.kv30-holo-grade.ssr{background:linear-gradient(135deg,#F59E0B,#DC2626);color:#FFFBEB;box-shadow:0 0 10px rgba(245,158,11,.6);}',
-      '.kv30-holo-grade.sr{background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFF;box-shadow:0 0 8px rgba(14,165,233,.5);}',
+      '.kv30-holo-grade.sr{background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#FFF;}',
       '.kv30-holo-grade.r{background:linear-gradient(135deg,#10B981,#047857);color:#FFF;}',
       '.kv30-holo-grade.n{background:#475569;color:#F8FAFC;}',
       '.kv30-holo-close{margin-left:auto;border:1px solid rgba(34,211,238,.5);background:rgba(15,23,42,.7);color:#67E8F9;width:28px;height:28px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;}',
@@ -181,13 +236,11 @@
       '.kv30-holo-tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.45);color:#CFFAFE;}',
       '.kv30-holo-tag.fun{background:rgba(234,88,12,.22);border-color:rgba(251,146,60,.6);color:#FFEDD5;}',
       '.kv30-holo-actions{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}',
-      '.kv30-hact{border:1.5px solid rgba(34,211,238,.55);background:rgba(12,35,54,.85);color:#E0F2FE;border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:900;cursor:pointer;transition:transform .12s,box-shadow .18s;}',
+      '.kv30-hact{border:1.5px solid rgba(34,211,238,.55);background:rgba(12,35,54,.85);color:#E0F2FE;border-radius:12px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:900;cursor:pointer;}',
       '.kv30-hact .ico{font-size:16px;line-height:1;}',
-      '.kv30-hact:active{transform:scale(.93);}',
-      '.kv30-hact.call{border-color:#FB923C;background:linear-gradient(180deg,rgba(234,88,12,.45),rgba(124,45,18,.7));box-shadow:0 0 12px rgba(234,88,12,.35);}',
+      '.kv30-hact.call{border-color:#FB923C;background:linear-gradient(180deg,rgba(234,88,12,.45),rgba(124,45,18,.7));}',
       '.kv30-hact.zone{border-color:#34D399;background:rgba(6,78,59,.62);}',
       '.kv30-hact.edit{border-color:#38BDF8;background:rgba(12,74,110,.62);}',
-      /* WebGL fallback */
       '.kv30-gl-fallback{padding:24px;text-align:center;color:#FEF3C7;font-size:13px;font-weight:800;}'
     ].join('\n');
     document.head.appendChild(st);
@@ -197,17 +250,13 @@
   function makeFloorTexture() {
     var c = document.createElement('canvas'); c.width = 512; c.height = 512;
     var ctx = c.getContext('2d');
-    // Warm beige ceramic tile grid matching real store (rich contrast under ACES tone mapping)
-    ctx.fillStyle = '#C7B296';
-    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#C7B296'; ctx.fillRect(0, 0, 512, 512);
     var step = 64;
     for (var y = 0; y < 512; y += step) {
       for (var x = 0; x < 512; x += step) {
-        var shade = ((x / step + y / step) % 2 === 0) ? '#CCB89E' : '#C1AB8E';
-        ctx.fillStyle = shade;
+        ctx.fillStyle = ((x / step + y / step) % 2 === 0) ? '#CCB89E' : '#C1AB8E';
         ctx.fillRect(x + 1, y + 1, step - 2, step - 2);
-        ctx.strokeStyle = 'rgba(82,62,40,0.34)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(82,62,40,0.34)'; ctx.lineWidth = 2;
         ctx.strokeRect(x, y, step, step);
       }
     }
@@ -220,14 +269,12 @@
   function makeKitchenTileTexture() {
     var c = document.createElement('canvas'); c.width = 256; c.height = 256;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = '#CFD5DC';
-    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = '#C7CDD6'; ctx.fillRect(0, 0, 256, 256);
     for (var y = 0; y < 256; y += 32) {
       for (var x = 0; x < 256; x += 32) {
-        ctx.fillStyle = ((x/32 + y/32) % 2 === 0) ? '#D4DAE1' : '#C7CED6';
+        ctx.fillStyle = ((x / 32 + y / 32) % 2 === 0) ? '#CDD3DC' : '#BCC3CE';
         ctx.fillRect(x + 1, y + 1, 30, 30);
-        ctx.strokeStyle = 'rgba(70,80,95,0.22)';
-        ctx.strokeRect(x, y, 32, 32);
+        ctx.strokeStyle = 'rgba(65,75,90,0.28)'; ctx.strokeRect(x, y, 32, 32);
       }
     }
     var tex = new THREE.CanvasTexture(c);
@@ -239,13 +286,11 @@
   function makeWoodTexture() {
     var c = document.createElement('canvas'); c.width = 256; c.height = 128;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = '#C9965F';
-    ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#C48F58'; ctx.fillRect(0, 0, 256, 128);
     for (var i = 0; i < 6; i++) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(145,94,46,0.16)' : 'rgba(255,222,173,0.14)';
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(135,84,38,0.18)' : 'rgba(255,218,165,0.16)';
       ctx.fillRect(0, i * 21, 256, 19);
-      ctx.fillStyle = 'rgba(92,56,24,0.28)';
-      ctx.fillRect(0, i * 21, 256, 2);
+      ctx.fillStyle = 'rgba(84,48,20,0.32)'; ctx.fillRect(0, i * 21, 256, 2);
     }
     return new THREE.CanvasTexture(c);
   }
@@ -253,13 +298,12 @@
   function makeBlackTileTexture() {
     var c = document.createElement('canvas'); c.width = 256; c.height = 128;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = '#1F242B'; ctx.fillRect(0, 0, 256, 128);
+    ctx.fillStyle = '#1E242C'; ctx.fillRect(0, 0, 256, 128);
     for (var y = 0; y < 128; y += 32) {
       for (var x = 0; x < 256; x += 64) {
-        ctx.fillStyle = ((x/64 + y/32)%2 === 0) ? '#272E37' : '#20262E';
+        ctx.fillStyle = ((x / 64 + y / 32) % 2 === 0) ? '#262D36' : '#1E242C';
         ctx.fillRect(x + 2, y + 2, 60, 28);
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-        ctx.strokeRect(x, y, 64, 32);
+        ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.strokeRect(x, y, 64, 32);
       }
     }
     var tex = new THREE.CanvasTexture(c);
@@ -271,16 +315,10 @@
   function makeBackWallTexture() {
     var c = document.createElement('canvas'); c.width = 1024; c.height = 256;
     var ctx = c.getContext('2d');
-    // Warm cream upper wall
     ctx.fillStyle = '#2B221F'; ctx.fillRect(0, 0, 1024, 256);
-    // Flame sunset sky behind Chicago skyline
-    var grad = ctx.createLinearGradient(0, 20, 0, 150);
-    grad.addColorStop(0, '#7F1D1D');
-    grad.addColorStop(0.55, '#EA580C');
-    grad.addColorStop(1, '#FACC15');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 12, 1024, 134);
-    // Chicago skyline silhouette
+    var grad = ctx.createLinearGradient(0, 16, 0, 148);
+    grad.addColorStop(0, '#7F1D1D'); grad.addColorStop(0.55, '#EA580C'); grad.addColorStop(1, '#FACC15');
+    ctx.fillStyle = grad; ctx.fillRect(0, 12, 1024, 134);
     ctx.fillStyle = '#171110';
     var bldgs = [
       [0,55,40],[40,35,34],[74,65,42],[116,40,36],[152,70,40],[192,28,32],[224,52,44],
@@ -292,54 +330,74 @@
       var bx = bldgs[i][0], by = bldgs[i][1] + 20, bw = bldgs[i][2];
       ctx.fillRect(bx, by, bw, 146 - by);
     }
-    ctx.fillStyle = '#FEF08A';
-    ctx.font = '900 18px sans-serif';
+    ctx.fillStyle = '#FEF08A'; ctx.font = '900 18px sans-serif';
     ctx.fillText('CHICAGO', 910, 42);
+    ctx.fillStyle = '#A30000'; ctx.fillRect(0, 146, 1024, 52);
+    ctx.fillStyle = '#FFA500'; ctx.fillRect(0, 146, 1024, 4); ctx.fillRect(0, 194, 1024, 4);
+    ctx.fillStyle = '#FFFBEB'; ctx.font = '900 24px sans-serif';
+    for (var x = 22; x < 1024; x += 256) ctx.fillText('🔥 FLAMING KUMA', x, 180);
+    ctx.fillStyle = '#3B2C28'; ctx.fillRect(0, 198, 1024, 58);
+    return new THREE.CanvasTexture(c);
+  }
 
-    // Red Flaming Kuma Logo Band
-    ctx.fillStyle = '#A30000';
-    ctx.fillRect(0, 146, 1024, 52);
-    ctx.fillStyle = '#FFA500';
-    ctx.fillRect(0, 146, 1024, 4);
-    ctx.fillRect(0, 194, 1024, 4);
-    ctx.fillStyle = '#FFFBEB';
-    ctx.font = '900 24px sans-serif';
-    for (var x = 22; x < 1024; x += 256) {
-      ctx.fillText('🔥 FLAMING KUMA', x, 180);
+  function makeCorridorMuralTexture() {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#B92B34'; ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = '#7F1D1D'; ctx.fillRect(0, 180, 256, 76);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 174, 256, 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '900 22px sans-serif';
+    ctx.fillText('KOREAN', 24, 54);
+    ctx.fillText('CORN DOG', 24, 82);
+    ctx.fillStyle = '#FEF08A'; ctx.font = '900 18px sans-serif';
+    ctx.fillText('HOT CHICKEN', 24, 114);
+    var tex = new THREE.CanvasTexture(c);
+    var img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = function () { ctx.drawImage(img, 144, 50, 96, 96); tex.needsUpdate = true; };
+    img.src = './kumamainlogo2-transparent.png';
+    return tex;
+  }
+
+  function makeOpenSignTexture(isOn, num) {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = isOn ? '#0A0D16' : '#1E242E';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.strokeStyle = isOn ? '#38BDF8' : '#475569';
+    ctx.lineWidth = 10;
+    roundRect(ctx, 10, 10, 236, 108, 22); ctx.stroke();
+    if (isOn) {
+      ctx.shadowColor = '#EF4444'; ctx.shadowBlur = 18;
+      ctx.fillStyle = '#FF3B30';
+    } else {
+      ctx.fillStyle = '#475569';
     }
-    // Warm dark lower wall
-    ctx.fillStyle = '#3B2C28';
-    ctx.fillRect(0, 198, 1024, 58);
-
+    ctx.font = '900 64px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('OPEN', 128, 66);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = isOn ? '#7DD3FC' : '#64748B';
+    ctx.font = '900 16px sans-serif';
+    ctx.fillText('#' + num + (isOn ? ' ON' : ' OFF'), 128, 104);
     return new THREE.CanvasTexture(c);
   }
 
   function makeMatTexture(labelText, isLarge) {
     var c = document.createElement('canvas'); c.width = 512; c.height = 256;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = '#181C22';
-    ctx.fillRect(0, 0, 512, 256);
-    ctx.strokeStyle = '#EAB308';
-    ctx.lineWidth = 10;
-    ctx.strokeRect(10, 10, 492, 236);
+    ctx.fillStyle = '#181C22'; ctx.fillRect(0, 0, 512, 256);
+    ctx.strokeStyle = '#EAB308'; ctx.lineWidth = 10; ctx.strokeRect(10, 10, 492, 236);
     ctx.fillStyle = '#252B34';
     for (var i = -256; i < 768; i += 28) {
       ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 128, 256); ctx.lineTo(i + 140, 256); ctx.lineTo(i + 12, 0); ctx.fill();
     }
-    // Logo bear silhouette circle
     ctx.fillStyle = '#A30000';
     ctx.beginPath(); ctx.arc(isLarge ? 140 : 120, 128, isLarge ? 56 : 48, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#FFF';
-    ctx.beginPath(); ctx.arc(isLarge ? 140 : 120, 134, isLarge ? 38 : 32, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#A30000';
-    ctx.beginPath(); ctx.arc(isLarge ? 126 : 108, 130, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(isLarge ? 154 : 132, 130, 5, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#FEF08A';
     ctx.font = isLarge ? '900 44px sans-serif' : '900 50px sans-serif';
     ctx.fillText(labelText, isLarge ? 215 : 190, 144);
     var tex = new THREE.CanvasTexture(c);
-    var logoImg = new Image();
-    logoImg.crossOrigin = 'anonymous';
+    var logoImg = new Image(); logoImg.crossOrigin = 'anonymous';
     logoImg.onload = function () {
       ctx.drawImage(logoImg, isLarge ? 80 : 66, isLarge ? 68 : 74, isLarge ? 120 : 108, isLarge ? 120 : 108);
       tex.needsUpdate = true;
@@ -348,23 +406,19 @@
     return tex;
   }
 
-  function makeHoloRingTexture() {
+  function makeHoloRingTexture(colorHex) {
     var c = document.createElement('canvas'); c.width = 256; c.height = 256;
     var ctx = c.getContext('2d');
-    ctx.clearRect(0, 0, 256, 256);
-    var grad = ctx.createRadialGradient(128, 128, 22, 128, 128, 124);
-    grad.addColorStop(0, 'rgba(34,211,238,0.55)');
-    grad.addColorStop(0.5, 'rgba(34,211,238,0.16)');
+    var grad = ctx.createRadialGradient(128, 128, 20, 128, 128, 124);
+    grad.addColorStop(0, 'rgba(34,211,238,0.52)');
+    grad.addColorStop(0.55, 'rgba(34,211,238,0.14)');
     grad.addColorStop(1, 'rgba(34,211,238,0)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = '#67E8F9'; ctx.lineWidth = 6;
+    ctx.strokeStyle = colorHex || '#67E8F9'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(128, 128, 108, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 4;
-    ctx.setLineDash([20, 14]);
-    ctx.beginPath(); ctx.arc(128, 128, 86, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 4; ctx.setLineDash([20, 14]);
+    ctx.beginPath(); ctx.arc(128, 128, 84, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(128, 128, 60, 0, Math.PI * 2); ctx.stroke();
     return new THREE.CanvasTexture(c);
   }
 
@@ -384,11 +438,9 @@
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#166534'; ctx.fillRect(0, 0, 128, 128);
     var greens = ['#15803D', '#22C55E', '#14532D', '#4ADE80', '#16A34A'];
-    for (var i = 0; i < 240; i++) {
+    for (var i = 0; i < 220; i++) {
       ctx.fillStyle = greens[i % greens.length];
-      var x = (i * 47) % 128;
-      var y = (i * 73) % 128;
-      ctx.beginPath(); ctx.arc(x, y, 4 + (i % 5), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc((i * 47) % 128, (i * 73) % 128, 4 + (i % 5), 0, Math.PI * 2); ctx.fill();
     }
     var tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
@@ -400,19 +452,13 @@
     var c = document.createElement('canvas'); c.width = 128; c.height = 256;
     var ctx = c.getContext('2d');
     ctx.fillStyle = '#DFF2FF'; ctx.fillRect(0, 0, 128, 256);
-    var rows = ['#EF4444', '#CBD5E1', '#22C55E', '#EA580C', '#60A5FA'];
+    var rows = ['#EF4444', '#CBD5E1', '#FACC15', '#EA580C', '#60A5FA'];
     for (var r = 0; r < 5; r++) {
       var y = 26 + r * 44;
       ctx.fillStyle = rows[r];
-      for (var col = 0; col < 4; col++) {
-        ctx.fillRect(14 + col * 26, y, 20, 28);
-      }
-      ctx.fillStyle = '#94A3B8';
-      ctx.fillRect(8, y + 30, 112, 4);
+      for (var col = 0; col < 4; col++) ctx.fillRect(14 + col * 26, y, 20, 28);
+      ctx.fillStyle = '#94A3B8'; ctx.fillRect(8, y + 30, 112, 4);
     }
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(18, 8); ctx.lineTo(66, 248); ctx.stroke();
     return new THREE.CanvasTexture(c);
   }
 
@@ -420,32 +466,23 @@
     var c = document.createElement('canvas'); c.width = 192; c.height = 56;
     var ctx = c.getContext('2d');
     ctx.fillStyle = bgColor || 'rgba(15,23,42,0.88)';
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 3;
-    roundRect(ctx, 4, 4, 184, 48, 20);
-    ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 3;
+    roundRect(ctx, 4, 4, 184, 48, 20); ctx.fill(); ctx.stroke();
     ctx.fillStyle = textColor || '#FFFBEB';
-    ctx.font = '900 24px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.font = '900 23px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(text, 96, 29);
-    var tex = new THREE.CanvasTexture(c);
-    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-    sp.scale.set(1.55, 0.45, 1);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+    sp.scale.set(1.5, 0.44, 1);
     return sp;
   }
 
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
     ctx.closePath();
   }
 
@@ -457,7 +494,6 @@
     return t;
   }
 
-  /* ── 3D Building Helpers ── */
   function tagHit(obj, kind, id) {
     obj.userData.hitKind = kind;
     obj.userData.hitId = id;
@@ -465,526 +501,587 @@
     else state.stationHits.push(obj);
   }
 
+  /* ── Single Movable Item Registry (EVERY item in store & corridor!) ── */
+  function registerMovable(id, group, opts) {
+    var saved = state.savedLayout[id];
+    var bx = (saved && typeof saved.x === 'number') ? saved.x : opts.defX;
+    var bz = (saved && typeof saved.z === 'number') ? saved.z : opts.defZ;
+    var bry = (saved && typeof saved.rotY === 'number') ? saved.rotY : (opts.defRotY || 0);
+    group.position.set(bx, opts.baseY || 0, bz);
+    group.rotation.y = bry;
+    group.traverse(function (child) {
+      if (child.isMesh || child.isSprite) {
+        child.userData.movableId = id;
+        state.movableHits.push(child);
+      }
+    });
+    state.movables[id] = {
+      id: id, group: group,
+      baseY: opts.baseY || 0,
+      defX: opts.defX, defZ: opts.defZ, defRotY: opts.defRotY || 0,
+      labelKo: opts.labelKo || id, labelEn: opts.labelEn || id,
+      kind: opts.kind || 'prop',
+      stationKey: opts.stationKey || null,
+      bounce: 0
+    };
+    if (opts.kind === 'corridor') state.corridorCount++;
+    state.scene.add(group);
+    return group;
+  }
+
   function buildChair(matSeat, matLeg, x, z, rotY) {
     var g = new THREE.Group();
-    g.position.set(x, 0, z);
-    g.rotation.y = rotY;
+    g.position.set(x, 0, z); g.rotation.y = rotY;
     var seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.44), matSeat);
-    seat.position.y = 0.46; seat.castShadow = true; seat.receiveShadow = true;
-    g.add(seat);
+    seat.position.y = 0.46; seat.castShadow = true; seat.receiveShadow = true; g.add(seat);
     var back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.06), matSeat);
-    back.position.set(0, 0.72, -0.19); back.castShadow = true;
-    g.add(back);
+    back.position.set(0, 0.72, -0.19); back.castShadow = true; g.add(back);
     var legGeo = new THREE.CylinderGeometry(0.025, 0.02, 0.46, 6);
     [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]].forEach(function (lp) {
       var leg = new THREE.Mesh(legGeo, matLeg);
-      leg.position.set(lp[0], 0.23, lp[1]);
-      leg.castShadow = true;
-      g.add(leg);
+      leg.position.set(lp[0], 0.23, lp[1]); leg.castShadow = true; g.add(leg);
     });
     return g;
   }
 
   function buildTable3D(spec, woodMat, metalMat, chairMat) {
     var g = new THREE.Group();
-    g.position.set(spec.x, 0, spec.z);
-
-    // Table top (real thick wood slab)
     var top = new THREE.Mesh(new THREE.BoxGeometry(spec.w, 0.10, spec.d), woodMat.clone());
-    top.position.y = 0.76;
-    top.castShadow = true; top.receiveShadow = true;
-    tagHit(top, 'table', spec.id);
-    g.add(top);
+    top.position.y = 0.76; top.castShadow = true; top.receiveShadow = true;
+    tagHit(top, 'table', spec.id); g.add(top);
 
-    // Subtle dark metal rim under top
     var rim = new THREE.Mesh(new THREE.BoxGeometry(spec.w - 0.1, 0.05, spec.d - 0.1), metalMat);
-    rim.position.y = 0.69;
-    g.add(rim);
+    rim.position.y = 0.69; g.add(rim);
 
-    // 4 real black metal legs
     var lx = spec.w * 0.42, lz = spec.d * 0.40;
     var legGeo = new THREE.BoxGeometry(0.08, 0.72, 0.08);
     [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]].forEach(function (p) {
       var leg = new THREE.Mesh(legGeo, metalMat);
-      leg.position.set(p[0], 0.36, p[1]);
-      leg.castShadow = true;
-      g.add(leg);
+      leg.position.set(p[0], 0.36, p[1]); leg.castShadow = true; g.add(leg);
     });
 
-    // Real 3D white/silver cafe chairs around the table
-    var chairSpots = [];
-    if (spec.seats === 6) {
-      [-0.68, 0, 0.68].forEach(function (cx) {
-        chairSpots.push([cx, -spec.d * 0.56, 0]);
-        chairSpots.push([cx,  spec.d * 0.56, Math.PI]);
-      });
-    } else if (spec.seats === 4) {
-      [-0.4, 0.4].forEach(function (cx) {
-        chairSpots.push([cx, -spec.d * 0.58, 0]);
-        chairSpots.push([cx,  spec.d * 0.58, Math.PI]);
-      });
-    } else {
-      chairSpots.push([0, -spec.d * 0.58, 0]);
-      chairSpots.push([0,  spec.d * 0.58, Math.PI]);
-    }
-    chairSpots.forEach(function (cs) {
-      g.add(buildChair(chairMat, metalMat, cs[0], cs[1], cs[2]));
-    });
+    var chairs = [];
+    if (spec.seats === 6) [-0.68, 0, 0.68].forEach(function (cx) { chairs.push([cx, -spec.d * 0.56, 0], [cx, spec.d * 0.56, Math.PI]); });
+    else if (spec.seats === 4) [-0.4, 0.4].forEach(function (cx) { chairs.push([cx, -spec.d * 0.58, 0], [cx, spec.d * 0.58, Math.PI]); });
+    else chairs.push([0, -spec.d * 0.58, 0], [0, spec.d * 0.58, Math.PI]);
+    chairs.forEach(function (cs) { g.add(buildChair(chairMat, metalMat, cs[0], cs[1], cs[2])); });
 
-    // Occupied Food Tray + Drink Cup props
-    var propsG = new THREE.Group();
-    propsG.position.y = 0.82;
+    var propsG = new THREE.Group(); propsG.position.y = 0.82;
     var tray = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.36), new THREE.MeshStandardMaterial({ color: 0xB91C1C, roughness: 0.5 }));
-    tray.position.set(-0.1, 0.02, 0);
-    propsG.add(tray);
-    var cd = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.28, 8), new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.65 }));
-    cd.rotation.z = Math.PI * 0.42; cd.position.set(-0.1, 0.08, 0);
-    propsG.add(cd);
+    tray.position.set(-0.1, 0.02, 0); propsG.add(tray);
+    var cd = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.28, 8), new THREE.MeshStandardMaterial({ color: 0xF59E0B }));
+    cd.rotation.z = Math.PI * 0.42; cd.position.set(-0.1, 0.08, 0); propsG.add(cd);
     var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.22, 10), new THREE.MeshStandardMaterial({ color: 0xFEF08A, transparent: true, opacity: 0.9 }));
-    cup.position.set(0.28, 0.11, -0.05);
-    propsG.add(cup);
-    propsG.visible = false;
-    g.add(propsG);
+    cup.position.set(0.28, 0.11, -0.05); propsG.add(cup);
+    propsG.visible = false; g.add(propsG);
 
-    // Seated animated bear sprite (behind tabletop on far chair)
-    var eatTexA = loadTex('./assets/npc/seat-eat-a.webp');
-    var drinkTexA = loadTex('./assets/npc/seat-drink-a.webp');
-    var seatTex = (spec.seats >= 4) ? eatTexA : drinkTexA;
-    var seatMat = new THREE.SpriteMaterial({ map: seatTex, transparent: true });
-    var seatBear = new THREE.Sprite(seatMat);
-    seatBear.scale.set(1.15, 1.15, 1);
-    seatBear.position.set(spec.seats >= 4 ? -0.35 : 0, 1.12, -spec.d * 0.52);
-    seatBear.visible = false;
-    g.add(seatBear);
+    var seatBear = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex(spec.seats >= 4 ? SEAT_EAT_URLS[0] : SEAT_DRINK_URLS[0]), transparent: true }));
+    seatBear.scale.set(1.15, 1.15, 1); seatBear.position.set(spec.seats >= 4 ? -0.35 : 0, 1.12, -spec.d * 0.52);
+    seatBear.visible = false; g.add(seatBear);
 
-    // Dirty sparkle badge
     var cleanBadge = makeLabelSprite('✨ CLEAN', 'rgba(202,138,4,0.92)', '#FFFBEB');
-    cleanBadge.position.set(0, 1.38, 0);
-    cleanBadge.visible = false;
-    g.add(cleanBadge);
+    cleanBadge.position.set(0, 1.38, 0); cleanBadge.visible = false; g.add(cleanBadge);
 
-    // Tiny table ID tag hovering softly on corner
-    var idTag = makeLabelSprite(spec.kind, 'rgba(20,24,32,0.72)', '#FEF3C7');
-    idTag.scale.set(0.76, 0.24, 1);
-    idTag.position.set(spec.w * 0.36, 0.94, spec.d * 0.32);
-    g.add(idTag);
+    var idTag = makeLabelSprite(spec.kind, 'rgba(20,24,32,0.74)', '#FEF3C7');
+    idTag.scale.set(0.76, 0.24, 1); idTag.position.set(spec.w * 0.34, 0.94, spec.d * 0.3); g.add(idTag);
 
-    // Bounce ring for status changes
-    state.scene.add(g);
+    registerMovable('tbl_' + spec.id, g, {
+      defX: spec.x, defZ: spec.z, baseY: 0, kind: 'table',
+      labelKo: spec.kind + ' 테이블', labelEn: spec.kind + ' Table'
+    });
     state.tableMeshes[spec.id] = {
-      group: g, top: top, props: propsG, seatBear: seatBear,
-      cleanBadge: cleanBadge, kind: spec.kind, seats: spec.seats, bounce: 0,
-      lastStatus: ''
+      group: g, top: top, props: propsG, seatBear: seatBear, cleanBadge: cleanBadge,
+      kind: spec.kind, seats: spec.seats, bounce: 0, lastStatus: ''
     };
   }
 
-  function buildFridge3D(key, x, z, w, h, d, bodyColor, doorMode, isGlass) {
+  function buildFridge3D(key, x, z, w, h, d, bodyColor, doorMode, isGlass, labelKo, labelEn) {
     var g = new THREE.Group();
-    g.position.set(x, 0, z);
-
     var bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, metalness: bodyColor === 0xFFFFFF ? 0.12 : 0.65, roughness: 0.35 });
     var box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bodyMat);
-    box.position.y = h / 2;
-    box.castShadow = true; box.receiveShadow = true;
-    tagHit(box, 'station', key);
-    g.add(box);
+    box.position.y = h / 2; box.castShadow = true; box.receiveShadow = true;
+    tagHit(box, 'station', key); g.add(box);
 
-    // Hinged door(s) / lid mesh that swings briefly open when tapped
-    var doorPivot = new THREE.Group();
     if (doorMode === 'lid') {
-      doorPivot.position.set(0, h, -d / 2);
+      var dp = new THREE.Group(); dp.position.set(0, h, -d / 2);
       var lid = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, 0.08, d * 0.98), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.3 }));
-      lid.position.set(0, 0.04, d / 2);
-      tagHit(lid, 'station', key);
-      doorPivot.add(lid);
-      g.add(doorPivot);
-      state.fridgeDoors[key] = { mode: 'lid', pivots: [doorPivot], openAmt: 0, opening: false };
+      lid.position.set(0, 0.04, d / 2); tagHit(lid, 'station', key); dp.add(lid); g.add(dp);
+      state.fridgeDoors[key] = { mode: 'lid', pivots: [dp], openAmt: 0, opening: false };
     } else if (doorMode === 'double') {
       var pL = new THREE.Group(); pL.position.set(-w / 2, h / 2, d / 2 + 0.02);
-      var pR = new THREE.Group(); pR.position.set( w / 2, h / 2, d / 2 + 0.02);
+      var pR = new THREE.Group(); pR.position.set(w / 2, h / 2, d / 2 + 0.02);
       var dMat = new THREE.MeshStandardMaterial({ color: 0xDCE3EB, metalness: 0.72, roughness: 0.25 });
       var dL = new THREE.Mesh(new THREE.BoxGeometry(w * 0.47, h * 0.88, 0.06), dMat); dL.position.x = w * 0.24;
       var dR = new THREE.Mesh(new THREE.BoxGeometry(w * 0.47, h * 0.88, 0.06), dMat); dR.position.x = -w * 0.24;
       tagHit(dL, 'station', key); tagHit(dR, 'station', key);
-      pL.add(dL); pR.add(dR);
-      g.add(pL); g.add(pR);
+      pL.add(dL); pR.add(dR); g.add(pL); g.add(pR);
       state.fridgeDoors[key] = { mode: 'double', pivots: [pL, pR], openAmt: 0, opening: false };
     } else {
-      doorPivot.position.set(w / 2, h / 2, d / 2 + 0.02);
+      var pS = new THREE.Group(); pS.position.set(w / 2, h / 2, d / 2 + 0.02);
       var sMat = isGlass
         ? new THREE.MeshStandardMaterial({ map: makeGlassDrinkFrontTexture(), roughness: 0.15, metalness: 0.1 })
         : new THREE.MeshStandardMaterial({ color: 0xDCE3EB, metalness: 0.72, roughness: 0.25 });
       var dS = new THREE.Mesh(new THREE.BoxGeometry(w * 0.90, h * 0.88, 0.06), sMat);
-      dS.position.x = -w * 0.45;
-      tagHit(dS, 'station', key);
-      doorPivot.add(dS);
-      g.add(doorPivot);
-      state.fridgeDoors[key] = { mode: 'single', pivots: [doorPivot], openAmt: 0, opening: false };
+      dS.position.x = -w * 0.45; tagHit(dS, 'station', key); pS.add(dS); g.add(pS);
+      state.fridgeDoors[key] = { mode: 'single', pivots: [pS], openAmt: 0, opening: false };
     }
 
-    // Tiny glowing green LED temperature indicator
-    var led = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.09, 0.04),
-      new THREE.MeshBasicMaterial({ color: 0x4ADE80 })
-    );
-    led.position.set(w * 0.22, h - 0.14, d / 2 + 0.05);
-    g.add(led);
-
-    // Status beacon dot hovering above fridge
-    var dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.14, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0x38BDF8 })
-    );
-    dot.position.set(0, h + 0.36, 0);
-    g.add(dot);
+    var led = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.09, 0.04), new THREE.MeshBasicMaterial({ color: 0x4ADE80 }));
+    led.position.set(w * 0.22, h - 0.14, d / 2 + 0.05); g.add(led);
+    var dot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0x38BDF8 }));
+    dot.position.set(0, h + 0.36, 0); g.add(dot);
     state.stationDots[key] = dot;
 
-    state.scene.add(g);
+    registerMovable(key, g, { defX: x, defZ: z, baseY: 0, kind: 'kitchen', stationKey: key, labelKo: labelKo, labelEn: labelEn });
     return g;
   }
 
-  /* ── Build Complete Store #342 3D Scene ── */
+  /* ── Single Corridor Item Builders (Beside Sofa — IMG_1865 00:44–00:50) ── */
+  function buildHighChair(colorHex) {
+    var g = new THREE.Group();
+    var wm = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.65 });
+    var seat = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.06, 0.36), wm); seat.position.y = 0.68; seat.castShadow = true; g.add(seat);
+    var back = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.32, 0.05), wm); back.position.set(0, 0.85, -0.15); g.add(back);
+    var bar = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.04, 0.04), wm); bar.position.set(0, 0.78, 0.14); g.add(bar);
+    [[-0.16, -0.14], [0.16, -0.14], [-0.16, 0.14], [0.16, 0.14]].forEach(function (p) {
+      var l = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.68, 0.05), wm);
+      l.position.set(p[0], 0.34, p[1]); l.castShadow = true; g.add(l);
+    });
+    return g;
+  }
+
+  function buildCorridorItems() {
+    // 1. Wood High Chair #1
+    registerMovable('corr_highchair_1', buildHighChair(0xA66E3E), { defX: -6.12, defZ: 0.55, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '하이체어 #1', labelEn: 'High Chair #1' });
+    // 2. Wood High Chair #2
+    registerMovable('corr_highchair_2', buildHighChair(0x945D30), { defX: -6.12, defZ: 0.0, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '하이체어 #2', labelEn: 'High Chair #2' });
+    // 3. Delivery Box #1
+    var b1 = new THREE.Group();
+    var bm1 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.36), new THREE.MeshStandardMaterial({ color: 0xC69C6D, roughness: 0.88 }));
+    bm1.position.y = 0.17; bm1.castShadow = true; b1.add(bm1);
+    var tp1 = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.03, 0.06), new THREE.MeshBasicMaterial({ color: 0xE7D5B8 }));
+    tp1.position.y = 0.345; b1.add(tp1);
+    registerMovable('corr_box_1', b1, { defX: -6.15, defZ: -0.58, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '택배 박스 #1', labelEn: 'Box #1' });
+    // 4. Delivery Box #2
+    var b2 = new THREE.Group();
+    var bm2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.34), new THREE.MeshStandardMaterial({ color: 0xB88B5A, roughness: 0.88 }));
+    bm2.position.y = 0.14; bm2.castShadow = true; b2.add(bm2);
+    registerMovable('corr_box_2', b2, { defX: -5.7, defZ: -0.78, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '납품 박스 #2', labelEn: 'Box #2' });
+    // 5. 1-Gal Sauce Jug #1 (Kuma Orange)
+    var j1 = new THREE.Group();
+    var jc1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.36, 0.20), new THREE.MeshStandardMaterial({ color: 0xEA580C, roughness: 0.4 }));
+    jc1.position.y = 0.18; jc1.castShadow = true; j1.add(jc1);
+    var cap1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 8), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
+    cap1.position.y = 0.39; j1.add(cap1);
+    registerMovable('corr_jug_1', j1, { defX: -6.22, defZ: -1.02, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '소스통 #1 (1Gal)', labelEn: 'Sauce Jug #1' });
+    // 6. 1-Gal Sauce Jug #2 (Mayo White)
+    var j2 = new THREE.Group();
+    var jc2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.36, 0.20), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.45 }));
+    jc2.position.y = 0.18; jc2.castShadow = true; j2.add(jc2);
+    var cap2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 8), new THREE.MeshBasicMaterial({ color: 0xDC2626 }));
+    cap2.position.y = 0.39; j2.add(cap2);
+    registerMovable('corr_jug_2', j2, { defX: -5.94, defZ: -1.02, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '마요통 #2 (1Gal)', labelEn: 'Mayo Jug #2' });
+    // 7. Broom
+    var br = new THREE.Group();
+    var bh = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.25, 6), new THREE.MeshStandardMaterial({ color: 0xD97706 }));
+    bh.position.y = 0.68; bh.rotation.z = 0.12; br.add(bh);
+    var bb = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.07), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+    bb.position.set(0.06, 0.09, 0); br.add(bb);
+    registerMovable('corr_broom', br, { defX: -5.04, defZ: 1.48, baseY: 0, kind: 'corridor', stationKey: 'foh_hall', labelKo: '빗자루', labelEn: 'Broom' });
+    // 8. Yellow Wet Floor Sign
+    var wf = new THREE.Group();
+    var wMat = new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.45 });
+    var wl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.56, 0.04), wMat); wl.position.set(0, 0.27, -0.07); wl.rotation.x = -0.2; wf.add(wl);
+    var wr = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.56, 0.04), wMat); wr.position.set(0, 0.27, 0.07); wr.rotation.x = 0.2; wf.add(wr);
+    registerMovable('corr_wet_sign', wf, { defX: -5.08, defZ: 1.15, baseY: 0, kind: 'corridor', stationKey: 'foh_hall', labelKo: '미끄럼주의 표지', labelEn: 'Wet Floor Sign' });
+    // 9. Black "THANK YOU" Trash Bin (by side entrance door!)
+    var ty = new THREE.Group();
+    var tyBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.96, 0.46), new THREE.MeshStandardMaterial({ color: 0x18181B, roughness: 0.5 }));
+    tyBody.position.y = 0.48; tyBody.castShadow = true; ty.add(tyBody);
+    var tyLbl = makeLabelSprite('THANK YOU', '#111827', '#E5E7EB');
+    tyLbl.scale.set(0.52, 0.16, 1); tyLbl.position.set(0, 0.62, 0.24); ty.add(tyLbl);
+    registerMovable('corr_thankyou_bin', ty, { defX: -5.98, defZ: 1.62, baseY: 0, kind: 'corridor', stationKey: 'foh_hall', labelKo: 'THANK YOU 수거함', labelEn: 'Thank You Bin' });
+    // 10. Round Gray Brute Trash Bin
+    var gb = new THREE.Group();
+    var gbM = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.66, 14), new THREE.MeshStandardMaterial({ color: 0x6B7280, roughness: 0.6 }));
+    gbM.position.y = 0.33; gbM.castShadow = true; gb.add(gbM);
+    registerMovable('corr_gray_bin', gb, { defX: -4.18, defZ: 0.98, baseY: 0, kind: 'corridor', stationKey: 'foh_hall', labelKo: '회색 대형 휴지통', labelEn: 'Gray Bin' });
+    // 11. Mop Bucket (Blue lobby bucket)
+    var mb = new THREE.Group();
+    var mbM = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.30), new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.45 }));
+    mbM.position.y = 0.17; mbM.castShadow = true; mb.add(mbM);
+    registerMovable('corr_mop_bucket', mb, { defX: -5.12, defZ: -0.25, baseY: 0, kind: 'corridor', stationKey: 'boh_closing', labelKo: '걸레 양동이', labelEn: 'Mop Bucket' });
+    // 12. Folding Orange/Wood Step Ladder (IMG_1865 00:49 right side!)
+    var ld = new THREE.Group();
+    var ldMat = new THREE.MeshStandardMaterial({ color: 0xC2410C, roughness: 0.5 });
+    var l1 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.05, 0.36), ldMat); l1.position.set(-0.18, 0.5, 0); l1.rotation.z = -0.14; ld.add(l1);
+    var l2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.05, 0.36), ldMat); l2.position.set(0.18, 0.5, 0); l2.rotation.z = 0.14; ld.add(l2);
+    [0.24, 0.52, 0.80].forEach(function (ry) {
+      var rg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.24), new THREE.MeshStandardMaterial({ color: 0xE7E5E4 }));
+      rg.position.set(0, ry, 0); ld.add(rg);
+    });
+    registerMovable('corr_step_ladder', ld, { defX: -5.12, defZ: -0.82, baseY: 0, kind: 'corridor', stationKey: 'counter_wc', labelKo: '접이식 사다리', labelEn: 'Step Ladder' });
+  }
+
+  /* ── 3 Real Glowing LED OPEN Signs (IMG_1865: 00:08, 00:12, 00:20) ── */
+  function buildOpenSign(num, x, y, z, rotY, labelKo, labelEn) {
+    var g = new THREE.Group();
+    var isOn = !!state.openSignState[num];
+    var frame = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.56, 0.08), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+    tagHit(frame, 'opensign', num); g.add(frame);
+    var tex = makeOpenSignTexture(isOn, num);
+    var faceMat = new THREE.MeshBasicMaterial({ map: tex });
+    var front = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 0.48), faceMat);
+    front.position.z = 0.045; tagHit(front, 'opensign', num); g.add(front);
+    var back = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 0.48), faceMat);
+    back.position.z = -0.045; back.rotation.y = Math.PI; tagHit(back, 'opensign', num); g.add(back);
+    state.openSignMeshes[num] = { group: g, mat: faceMat };
+    registerMovable('open_sign_' + num, g, {
+      defX: x, defZ: z, defRotY: rotY, baseY: y, kind: 'opensign',
+      labelKo: labelKo, labelEn: labelEn
+    });
+  }
+
+  function toggleOpenSign(num) {
+    var n = Number(num);
+    if (!state.openSignMeshes[n]) return;
+    state.openSignState[n] = !state.openSignState[n];
+    saveOpenSigns();
+    var on = !!state.openSignState[n];
+    state.openSignMeshes[n].mat.map = makeOpenSignTexture(on, n);
+    state.openSignMeshes[n].mat.needsUpdate = true;
+    try {
+      if (typeof showToast === 'function') {
+        showToast('OPEN #' + n + (on ? tr(' ON (켜짐)', ' ON') : tr(' OFF (꺼짐 · 플러그 확인!)', ' OFF (unplug check!)')));
+      }
+    } catch (e) {}
+  }
+
+  /* ── Build Complete Real-Store #342 3D Scene ── */
   function buildScene() {
     var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x161922);
-    scene.fog = new THREE.Fog(0x161922, 24, 42);
+    scene.background = new THREE.Color(0x10151F);
+    scene.fog = new THREE.Fog(0x10151F, 28, 48);
     state.scene = scene;
 
-    // Camera
-    var cam = new THREE.PerspectiveCamera(34, 390 / 560, 0.1, 100);
-    state.camera = cam;
+    state.camera = new THREE.PerspectiveCamera(38, 390 / 560, 0.1, 100);
+    state.dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
-    // Lights (dynamic 4D mood)
-    var hemi = new THREE.HemisphereLight(0xFFFBEB, 0x3B2F2F, 0.85);
-    scene.add(hemi);
-    var dir = new THREE.DirectionalLight(0xFFF3D6, 0.92);
-    dir.position.set(7, 14, 8);
-    dir.castShadow = true;
+    var hemi = new THREE.HemisphereLight(0xFFFBEB, 0x3B2F2F, 0.72); scene.add(hemi);
+    var dir = new THREE.DirectionalLight(0xFFEBD0, 0.78);
+    dir.position.set(7, 14, 8); dir.castShadow = true;
     dir.shadow.mapSize.set(1024, 1024);
     dir.shadow.camera.near = 2; dir.shadow.camera.far = 36;
     dir.shadow.camera.left = -10; dir.shadow.camera.right = 10;
     dir.shadow.camera.top = 10; dir.shadow.camera.bottom = -10;
-    dir.shadow.bias = -0.001;
-    scene.add(dir);
-    var neonPt = new THREE.PointLight(0xFF6B2C, 1.0, 9);
-    neonPt.position.set(0, 2.5, -2.5);
-    scene.add(neonPt);
-    var kitchenPt = new THREE.PointLight(0xE0F2FE, 0.7, 11);
-    kitchenPt.position.set(0, 3.2, -5.2);
-    scene.add(kitchenPt);
+    dir.shadow.bias = -0.001; scene.add(dir);
+    var neonPt = new THREE.PointLight(0xFF6B2C, 0.9, 9); neonPt.position.set(-4.5, 2.5, -2.5); scene.add(neonPt);
+    var kitchenPt = new THREE.PointLight(0xE0F2FE, 0.65, 11); kitchenPt.position.set(0, 3.2, -5.2); scene.add(kitchenPt);
     state.lights = { hemi: hemi, dir: dir, neon: neonPt, kitchen: kitchenPt };
 
     // Architectural Base Floor Slab
-    var slab = new THREE.Mesh(
-      new THREE.BoxGeometry(13.6, 0.5, 14.8),
-      new THREE.MeshStandardMaterial({ color: 0x3C302A, roughness: 0.9 })
+    var slab = new THREE.Mesh(new THREE.BoxGeometry(13.8, 0.5, 15.0), new THREE.MeshStandardMaterial({ color: 0x302722, roughness: 0.92 }));
+    slab.position.set(0, -0.26, -0.2); slab.receiveShadow = true; scene.add(slab);
+
+    var hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(13.4, 10.8), new THREE.MeshStandardMaterial({ map: makeFloorTexture(), roughness: 0.78 }));
+    hallFloor.rotation.x = -Math.PI / 2; hallFloor.position.set(0, 0.005, 1.9); hallFloor.receiveShadow = true; scene.add(hallFloor);
+
+    var kitFloor = new THREE.Mesh(new THREE.PlaneGeometry(13.4, 4.0), new THREE.MeshStandardMaterial({ map: makeKitchenTileTexture(), roughness: 0.72 }));
+    kitFloor.rotation.x = -Math.PI / 2; kitFloor.position.set(0, 0.006, -5.4); kitFloor.receiveShadow = true; scene.add(kitFloor);
+
+    // Move-Mode Translucent Cyan Grid
+    var grid = new THREE.GridHelper(13, 13, 0x22D3EE, 0x0EA5E9);
+    grid.position.set(0, 0.03, -0.2);
+    grid.material.transparent = true; grid.material.opacity = 0.42;
+    grid.visible = false; scene.add(grid);
+    state.moveGrid = grid;
+
+    // Selection Cyan Ring for Move Mode
+    var selRing = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.5, 1.5),
+      new THREE.MeshBasicMaterial({ map: makeHoloRingTexture('#FACC15'), transparent: true, depthWrite: false, side: THREE.DoubleSide })
     );
-    slab.position.set(0, -0.26, -0.3);
-    slab.receiveShadow = true;
-    scene.add(slab);
+    selRing.rotation.x = -Math.PI / 2; selRing.position.y = 0.05; selRing.visible = false;
+    scene.add(selRing); state.selectRing = selRing;
 
-    // Hall Floor (warm tile)
-    var hallFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(13.2, 10.6),
-      new THREE.MeshStandardMaterial({ map: makeFloorTexture(), roughness: 0.72 })
-    );
-    hallFloor.rotation.x = -Math.PI / 2;
-    hallFloor.position.set(0, 0.005, 1.8);
-    hallFloor.receiveShadow = true;
-    scene.add(hallFloor);
+    // ── Perimeter & Feature Walls ──
+    var backWall = new THREE.Mesh(new THREE.BoxGeometry(13.4, 2.75, 0.24), new THREE.MeshStandardMaterial({ map: makeBackWallTexture(), roughness: 0.72 }));
+    backWall.position.set(0, 1.38, -3.28); backWall.castShadow = true; backWall.receiveShadow = true; scene.add(backWall);
 
-    // Kitchen Floor (cool stainless-gray tile)
-    var kitFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(13.2, 4.0),
-      new THREE.MeshStandardMaterial({ map: makeKitchenTileTexture(), roughness: 0.68 })
-    );
-    kitFloor.rotation.x = -Math.PI / 2;
-    kitFloor.position.set(0, 0.006, -5.4);
-    kitFloor.receiveShadow = true;
-    scene.add(kitFloor);
-
-    // Enlarged Kuma Logo Carpet in front of Counter + 2 Door Mats
-    var mainCarpet = new THREE.Mesh(
-      new THREE.BoxGeometry(3.8, 0.025, 1.35),
-      new THREE.MeshStandardMaterial({ map: makeMatTexture('FLAMING KUMA', true), roughness: 0.95 })
-    );
-    mainCarpet.position.set(-1.35, 0.015, 0.48);
-    mainCarpet.receiveShadow = true;
-    scene.add(mainCarpet);
-
-    var doorMatMain = new THREE.Mesh(
-      new THREE.BoxGeometry(1.75, 0.025, 0.85),
-      new THREE.MeshStandardMaterial({ map: makeMatTexture('#342', false), roughness: 0.95 })
-    );
-    doorMatMain.position.set(-1.15, 0.015, 6.45);
-    scene.add(doorMatMain);
-
-    var doorMatSide = new THREE.Mesh(
-      new THREE.BoxGeometry(1.25, 0.025, 0.95),
-      new THREE.MeshStandardMaterial({ map: makeMatTexture('KUMA', false), roughness: 0.95 })
-    );
-    doorMatSide.position.set(-5.65, 0.015, 0.42);
-    scene.add(doorMatSide);
-
-    // ── Divider Back Wall (Chicago Skyline + Kuma Logo Band) ──
-    var wallMat = new THREE.MeshStandardMaterial({ map: makeBackWallTexture(), roughness: 0.72 });
-    var backWall = new THREE.Mesh(new THREE.BoxGeometry(13.4, 2.75, 0.24), wallMat);
-    backWall.position.set(0, 1.38, -3.28);
-    backWall.castShadow = true; backWall.receiveShadow = true;
-    scene.add(backWall);
-
-    // Low outer perimeter walls (side cutaway diorama style)
-    var outerMat = new THREE.MeshStandardMaterial({ color: 0x2B221F, roughness: 0.82 });
+    var outerMat = new THREE.MeshStandardMaterial({ color: 0x2B221F, roughness: 0.85 });
     var northWall = new THREE.Mesh(new THREE.BoxGeometry(13.4, 2.9, 0.22), outerMat);
-    northWall.position.set(0, 1.45, -7.52);
-    scene.add(northWall);
-    var westWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.5, 14.8), outerMat);
-    westWall.position.set(-6.68, 0.75, -0.3);
-    scene.add(westWall);
-    var eastWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.5, 14.8), outerMat);
-    eastWall.position.set(6.68, 0.75, -0.3);
-    scene.add(eastWall);
+    northWall.position.set(0, 1.45, -7.52); scene.add(northWall);
 
-    // ── 3 Overhead TV Menu Boards on Back Wall ──
-    var tvImgs = ['./assets/menus/board-corndog.webp', './assets/menus/board-sandwich.webp', './assets/menus/board-side-drink.webp'];
-    var tvXs = [-3.35, 0.0, 3.35];
-    tvXs.forEach(function (tx, i) {
-      var bezel = new THREE.Mesh(
-        new THREE.BoxGeometry(2.75, 1.45, 0.12),
-        new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 })
-      );
-      bezel.position.set(tx, 2.72, -3.02);
-      bezel.rotation.x = 0.18;
-      var screen = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.58, 1.30),
-        new THREE.MeshBasicMaterial({ map: loadTex(tvImgs[i]) })
-      );
-      screen.position.set(0, 0, 0.07);
-      screen.userData.tvIdx = i;
-      tagHit(screen, 'tv', i);
-      tagHit(bezel, 'tv', i);
-      bezel.add(screen);
-      scene.add(bezel);
-      state.tvMeshes.push(bezel);
+    // West Outer Wall (Solid by corridor/WC, Storefront glass South of side door)
+    var westBack = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.1, 4.9), outerMat);
+    westBack.position.set(-6.72, 1.05, -5.1); scene.add(westBack);
+    var westCorr = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.9, 4.6), new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.75 }));
+    westCorr.position.set(-6.72, 0.95, -0.5); scene.add(westCorr);
+    var westGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.0, 5.2), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.22, roughness: 0.1 }));
+    westGlass.position.set(-6.72, 1.1, 4.6); scene.add(westGlass);
+    // Mullion + Blind #3 on West window
+    var mullMat = new THREE.MeshStandardMaterial({ color: 0x18181B, metalness: 0.6 });
+    [2.0, 4.6, 7.1].forEach(function (mz) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.2, 0.12), mullMat);
+      m.position.set(-6.72, 1.1, mz); scene.add(m);
     });
+    var blind3 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.28, 2.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    blind3.position.set(-6.68, 2.12, 4.6); scene.add(blind3);
 
-    // Glowing Neon Sign Logo between TVs & Counter
-    var neonMat = new THREE.SpriteMaterial({ map: loadTex('./kumamainlogo2-transparent.png'), transparent: true });
-    var neonLogo = new THREE.Sprite(neonMat);
-    neonLogo.scale.set(1.25, 1.25, 1);
-    neonLogo.position.set(-5.35, 2.05, -2.95);
-    scene.add(neonLogo);
+    // South Storefront Glass Wall + 2 Window Blinds (low rail cutaway look)
+    var sGlassL = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.4, 0.08), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.18 }));
+    sGlassL.position.set(-4.4, 0.75, 7.12); scene.add(sGlassL);
+    var sGlassR = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.4, 0.08), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.18 }));
+    sGlassR.position.set(3.2, 0.75, 7.12); scene.add(sGlassR);
+    [-6.6, -2.2, -0.1, 3.2, 6.6].forEach(function (mx) {
+      var mp = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.15, 0.14), mullMat);
+      mp.position.set(mx, 1.07, 7.12); scene.add(mp);
+    });
+    // Bottom storefront brick sill
+    var sill = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.22, 0.24), new THREE.MeshStandardMaterial({ color: 0x8C3D2B, roughness: 0.85 }));
+    sill.position.set(0, 0.11, 7.12); scene.add(sill);
+    var blind1 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.24, 0.16), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    blind1.position.set(-4.4, 2.08, 7.06); scene.add(blind1);
+    var blind2 = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.24, 0.16), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    blind2.position.set(3.2, 2.08, 7.06); scene.add(blind2);
 
-    // ── L-Shaped Black-Tile Counter — EXACT VIDEO ORDER (IMG_1865): SOFA | POS → K1 → 4-Tank Lemonade → K2 → Corner → Oolong → Water → Pickup ──
+    // East Wall (Boxwood Green + Coral-Red Display Shelf Wall)
+    var eastWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.2, 14.8), outerMat);
+    eastWall.position.set(6.72, 1.1, -0.2); scene.add(eastWall);
+    var eastGreen = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.1, 3.6), new THREE.MeshStandardMaterial({ map: makeBoxwoodTexture(), roughness: 0.9 }));
+    eastGreen.position.set(6.58, 1.05, -0.8); scene.add(eastGreen);
+
+    // Coral-Red Merch Display Shelf (Single Movable!)
+    var shelfG = new THREE.Group();
+    var shBack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.05, 2.4), new THREE.MeshStandardMaterial({ color: 0xDC554E, roughness: 0.55 }));
+    shBack.position.y = 1.02; shBack.castShadow = true; shelfG.add(shBack);
+    [0.55, 1.1, 1.65].forEach(function (sy) {
+      var plank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 2.3), new THREE.MeshStandardMaterial({ color: 0xB91C1C }));
+      plank.position.set(-0.08, sy, 0); shelfG.add(plank);
+    });
+    [0xFACC15, 0xFFFBEB, 0xFB923C].forEach(function (bc, bi) {
+      var box = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.28, 0.24), new THREE.MeshStandardMaterial({ color: bc }));
+      box.position.set(-0.14, 0.72 + (bi % 2) * 0.55, -0.7 + bi * 0.7); shelfG.add(box);
+    });
+    registerMovable('item_east_shelf', shelfG, { defX: 6.32, defZ: 2.35, baseY: 0, kind: 'prop', labelKo: '레드 진열 선반', labelEn: 'Red Display Shelf' });
+
+    // Black 3-Tier Supply Cart by East Boxwood Wall (Single Movable!)
+    var cartG = new THREE.Group();
+    [0.2, 0.65, 1.1].forEach(function (cy) {
+      var sh = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.05, 0.72), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+      sh.position.y = cy; sh.castShadow = true; cartG.add(sh);
+    });
+    [[-0.2, -0.32], [0.2, -0.32], [-0.2, 0.32], [0.2, 0.32]].forEach(function (cp) {
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.15, 6), new THREE.MeshStandardMaterial({ color: 0x64748B }));
+      post.position.set(cp[0], 0.58, cp[1]); cartG.add(post);
+    });
+    registerMovable('item_east_cart', cartG, { defX: 6.18, defZ: 0.48, baseY: 0, kind: 'prop', labelKo: '3단 카트', labelEn: '3-Tier Cart' });
+
+    // ── NARROW WEST CORRIDOR PARTITION WALL (Separates Tan Sofa from Corridor to WC!) ──
+    var partWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.25, 2.35), new THREE.MeshStandardMaterial({ map: makeCorridorMuralTexture(), roughness: 0.68 }));
+    partWall.position.set(-4.65, 1.125, -0.22); partWall.castShadow = true; partWall.receiveShadow = true; scene.add(partWall);
+    // Corridor signage pill
+    var corrSign = makeLabelSprite('🚻 WC 복도', 'rgba(15,23,42,0.88)', '#FDE047');
+    corrSign.scale.set(1.15, 0.3, 1); corrSign.position.set(-5.65, 2.05, 1.2); tagHit(corrSign, 'station', 'counter_wc'); scene.add(corrSign);
+
+    // ── Cutaway Restroom (WC) at North End of Narrow Corridor ──
+    var wcG = new THREE.Group(); wcG.position.set(-5.68, 0, -2.25);
+    var wcFloor = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.06, 1.9), new THREE.MeshStandardMaterial({ color: 0xD6C7B2 }));
+    wcFloor.position.y = 0.03; tagHit(wcFloor, 'station', 'counter_wc'); wcG.add(wcFloor);
+    var wcBack = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.45, 0.14), new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.7 }));
+    wcBack.position.set(0, 0.72, -0.88); tagHit(wcBack, 'station', 'counter_wc'); wcG.add(wcBack);
+    var wcMirror = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.6, 0.05), new THREE.MeshStandardMaterial({ color: 0xBAE6FD, metalness: 0.9, roughness: 0.1 }));
+    wcMirror.position.set(-0.2, 1.0, -0.79); wcG.add(wcMirror);
+    var wcTowel = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, 0.11), new THREE.MeshStandardMaterial({ color: 0x111827 }));
+    wcTowel.position.set(-0.66, 0.94, -0.76); wcG.add(wcTowel); // LEFT of mirror
+    var wcSoap = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.22, 0.08), new THREE.MeshStandardMaterial({ color: 0xE2E8F0 }));
+    wcSoap.position.set(0.22, 0.94, -0.77); wcG.add(wcSoap); // RIGHT of mirror
+    var wcSink = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.32), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
+    wcSink.position.set(-0.2, 0.56, -0.64); wcG.add(wcSink);
+    var wcToilet = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.42, 0.5), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+    wcToilet.position.set(0.58, 0.21, 0.24); wcG.add(wcToilet);
+    // Tan wood WC door frame (IMG_1865 00:50)
+    var wcDoor = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.55, 0.06), new THREE.MeshStandardMaterial({ color: 0xC4A747, roughness: 0.6 }));
+    wcDoor.position.set(-0.55, 0.78, 0.92); wcDoor.rotation.y = -1.1; tagHit(wcDoor, 'station', 'counter_wc'); wcG.add(wcDoor);
+    scene.add(wcG);
+
+    // ── Build ALL 12 Single Corridor Items Beside Sofa! ──
+    buildCorridorItems();
+
+    // ── Tan Waiting Sofa (Sitting against Hall side of the red partition wall!) ──
+    var sofa = new THREE.Group();
+    var sBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.44, 1.65), new THREE.MeshStandardMaterial({ color: 0xC28B59, roughness: 0.85 }));
+    sBase.position.y = 0.22; sBase.castShadow = true; tagHit(sBase, 'station', 'foh_hall'); sofa.add(sBase);
+    var sBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.58, 1.65), new THREE.MeshStandardMaterial({ color: 0xA87243, roughness: 0.85 }));
+    sBack.position.set(-0.36, 0.58, 0); sBack.castShadow = true; sofa.add(sBack);
+    var pillow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.36), new THREE.MeshStandardMaterial({ color: 0xF5EFE6 }));
+    pillow.position.set(-0.18, 0.55, -0.4); pillow.rotation.z = -0.2; sofa.add(pillow);
+    registerMovable('item_sofa', sofa, { defX: -4.08, defZ: -0.2, baseY: 0, kind: 'prop', stationKey: 'foh_hall', labelKo: '대기 소파', labelEn: 'Waiting Sofa' });
+
+    // Wooden A-Frame Chalkboard Menu Sign (Single Movable!)
+    var cb = new THREE.Group();
+    var c1 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0x1F2937 }));
+    c1.position.set(0, 0.32, 0.08); c1.rotation.x = -0.15; cb.add(c1);
+    var c2 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0x92400E }));
+    c2.position.set(0, 0.32, -0.08); c2.rotation.x = 0.15; cb.add(c2);
+    registerMovable('item_chalkboard', cb, { defX: -3.92, defZ: -1.35, baseY: 0, kind: 'prop', labelKo: 'A-프레임 메뉴판', labelEn: 'Chalkboard Sign' });
+
+    // ── 3 Overhead TV Menu Boards + Left Neon Logo ──
+    var tvImgs = ['./assets/menus/board-corndog.webp', './assets/menus/board-sandwich.webp', './assets/menus/board-side-drink.webp'];
+    [-3.35, 0.0, 3.35].forEach(function (tx, i) {
+      var bezel = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.45, 0.12), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
+      bezel.position.set(tx, 2.72, -3.02); bezel.rotation.x = 0.18;
+      var screen = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 1.30), new THREE.MeshBasicMaterial({ map: loadTex(tvImgs[i]) }));
+      screen.position.set(0, 0, 0.07); tagHit(screen, 'tv', i); tagHit(bezel, 'tv', i);
+      bezel.add(screen); scene.add(bezel);
+    });
+    var neonLogo = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex('./kumamainlogo2-transparent.png'), transparent: true }));
+    neonLogo.scale.set(1.25, 1.25, 1); neonLogo.position.set(-5.35, 2.05, -2.95); scene.add(neonLogo);
+
+    // ── L-Shaped Black-Tile Counter + Red Trim Stripe (EXACT VIDEO ORDER: POS → K1 → Lemonade → K2 → Corner → Oolong → Water → Pickup) ──
     var blkTileMat = new THREE.MeshStandardMaterial({ map: makeBlackTileTexture(), roughness: 0.45, metalness: 0.2 });
     var topMat = new THREE.MeshStandardMaterial({ color: 0xC8C3BC, roughness: 0.55 });
     var steelMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.72, roughness: 0.25 });
+    var redTrimMat = new THREE.MeshBasicMaterial({ color: 0xDC2626 });
 
-    // West Sofa
-    var sofa = new THREE.Group();
-    sofa.position.set(-5.2, 0, -1.25);
-    var sBase = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.44, 0.92), new THREE.MeshStandardMaterial({ color: 0xC28B59, roughness: 0.85 }));
-    sBase.position.y = 0.22; sBase.castShadow = true;
-    var sBack = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.56, 0.24), new THREE.MeshStandardMaterial({ color: 0xA87243, roughness: 0.85 }));
-    sBack.position.set(0, 0.58, -0.34); sBack.castShadow = true;
-    tagHit(sBase, 'station', 'counter_pos');
-    sofa.add(sBase); sofa.add(sBack);
-    scene.add(sofa);
+    var mainCtr = new THREE.Mesh(new THREE.BoxGeometry(5.9, 1.05, 1.25), blkTileMat);
+    mainCtr.position.set(-0.95, 0.525, -1.18); mainCtr.castShadow = true; mainCtr.receiveShadow = true; scene.add(mainCtr);
+    var mainTop = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.08, 1.35), topMat);
+    mainTop.position.set(-0.95, 1.09, -1.18); mainTop.receiveShadow = true; scene.add(mainTop);
+    var mainStripe = new THREE.Mesh(new THREE.BoxGeometry(6.02, 0.06, 0.04), redTrimMat);
+    mainStripe.position.set(-0.95, 1.05, -0.51); scene.add(mainStripe);
 
-    // Main Front Counter Body (POS → K1 → Lemonade → K2)
-    var mainCtr = new THREE.Mesh(new THREE.BoxGeometry(6.0, 1.05, 1.25), blkTileMat);
-    mainCtr.position.set(-1.05, 0.525, -1.18);
-    mainCtr.castShadow = true; mainCtr.receiveShadow = true;
-    scene.add(mainCtr);
-    var mainTop = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.08, 1.35), topMat);
-    mainTop.position.set(-1.05, 1.09, -1.18); mainTop.receiveShadow = true;
-    scene.add(mainTop);
+    // Single Movable Countertop Equipment (baseY = 1.13!)
+    var posG = new THREE.Group();
+    var posB = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.45, 0.52), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+    posB.position.y = 0.225; posB.castShadow = true; tagHit(posB, 'station', 'counter_pos'); posG.add(posB);
+    var posS = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.36, 0.06), new THREE.MeshBasicMaterial({ color: 0x38BDF8 }));
+    posS.position.set(0, 0.44, 0.24); posS.rotation.x = -0.35; posG.add(posS);
+    registerMovable('eq_pos', posG, { defX: -3.1, defZ: -1.2, baseY: 1.13, kind: 'counter', stationKey: 'counter_pos', labelKo: 'POS 단말기', labelEn: 'POS Terminal' });
 
-    // 1. POS Station (x=-3.25)
-    var posBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.45, 0.52), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
-    posBase.position.set(-3.25, 1.35, -1.2); posBase.castShadow = true;
-    tagHit(posBase, 'station', 'counter_pos');
-    scene.add(posBase);
-    var posScreen = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.36, 0.06), new THREE.MeshBasicMaterial({ color: 0x38BDF8 }));
-    posScreen.position.set(-3.25, 1.56, -0.96); posScreen.rotation.x = -0.35;
-    scene.add(posScreen);
+    function makeKioskGroup() {
+      var kg = new THREE.Group();
+      var kb = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.28), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+      kb.position.y = 0.36; kb.castShadow = true; tagHit(kb, 'station', 'counter_kiosks'); kg.add(kb);
+      var ks = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.54), new THREE.MeshBasicMaterial({ color: 0x86EFAC }));
+      ks.position.set(0, 0.40, 0.145); kg.add(ks);
+      return kg;
+    }
+    registerMovable('eq_kiosk1', makeKioskGroup(), { defX: -1.85, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #1', labelEn: 'Kiosk #1' });
 
-    // 2. Kiosk #1 (x=-1.95)
-    var k1 = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.28), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
-    k1.position.set(-1.95, 1.48, -0.96); k1.castShadow = true;
-    tagHit(k1, 'station', 'counter_kiosks');
-    var k1Scr = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.54), new THREE.MeshBasicMaterial({ color: 0x86EFAC }));
-    k1Scr.position.set(0, 0.04, 0.145); k1.add(k1Scr);
-    scene.add(k1);
-
-    // 3. 4-Tank Crathco Lemonade Machine (x=-0.65)
+    var lemG = new THREE.Group();
     var lemBase = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.38, 0.65), steelMat);
-    lemBase.position.set(-0.65, 1.32, -1.16); lemBase.castShadow = true;
-    tagHit(lemBase, 'station', 'counter_lemonade');
-    scene.add(lemBase);
-    var tankColors = [0xFACC15, 0xFB7185, 0x4ADE80, 0xA855F7];
-    tankColors.forEach(function (col, ti) {
-      var tk = new THREE.Mesh(
-        new THREE.BoxGeometry(0.30, 0.66, 0.44),
-        new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.85, roughness: 0.15 })
-      );
-      tk.position.set(-1.16 + ti * 0.34, 1.84, -1.16);
-      tk.castShadow = true;
-      tagHit(tk, 'station', 'counter_lemonade');
-      scene.add(tk);
+    lemBase.position.y = 0.19; lemBase.castShadow = true; tagHit(lemBase, 'station', 'counter_lemonade'); lemG.add(lemBase);
+    [0xFACC15, 0xFB7185, 0x4ADE80, 0xA855F7].forEach(function (col, ti) {
+      var tk = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.66, 0.44), new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.86, roughness: 0.15 }));
+      tk.position.set(-0.51 + ti * 0.34, 0.71, 0); tk.castShadow = true; tagHit(tk, 'station', 'counter_lemonade'); lemG.add(tk);
     });
+    registerMovable('eq_lemonade', lemG, { defX: -0.58, defZ: -1.16, baseY: 1.13, kind: 'counter', stationKey: 'counter_lemonade', labelKo: '4구 레모네이드', labelEn: '4-Tank Lemonade' });
 
-    // 4. Kiosk #2 (x=+0.68)
-    var k2 = k1.clone();
-    k2.position.set(0.68, 1.48, -0.96);
-    k2.userData = { hitKind: 'station', hitId: 'counter_kiosks' };
-    state.stationHits.push(k2);
-    scene.add(k2);
+    registerMovable('eq_kiosk2', makeKioskGroup(), { defX: 0.72, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #2', labelEn: 'Kiosk #2' });
 
-    // East Pickup Counter with Boxwood Green Wall (Oolong → Water → Pickup)
+    // East Pickup Counter with Boxwood Green Wall
     var eastCtr = new THREE.Mesh(new THREE.BoxGeometry(3.85, 1.05, 1.25), new THREE.MeshStandardMaterial({ map: makeBoxwoodTexture(), roughness: 0.9 }));
-    eastCtr.position.set(4.55, 0.525, -1.18);
-    eastCtr.castShadow = true; eastCtr.receiveShadow = true;
-    scene.add(eastCtr);
+    eastCtr.position.set(4.55, 0.525, -1.18); eastCtr.castShadow = true; eastCtr.receiveShadow = true; scene.add(eastCtr);
     var eastTop = new THREE.Mesh(new THREE.BoxGeometry(3.92, 0.08, 1.35), topMat);
-    eastTop.position.set(4.55, 1.09, -1.18);
-    scene.add(eastTop);
+    eastTop.position.set(4.55, 1.09, -1.18); scene.add(eastTop);
 
-    // Oolong Stainless Urn
+    var urnG = new THREE.Group();
     var urn = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.24, 0.72, 14), steelMat);
-    urn.position.set(3.25, 1.48, -1.18); urn.castShadow = true;
-    tagHit(urn, 'station', 'counter_oolong');
-    scene.add(urn);
+    urn.position.y = 0.36; urn.castShadow = true; tagHit(urn, 'station', 'counter_oolong'); urnG.add(urn);
+    registerMovable('eq_oolong', urnG, { defX: 3.25, defZ: -1.18, baseY: 1.13, kind: 'counter', stationKey: 'counter_oolong', labelKo: '우롱티 디스펜서', labelEn: 'Oolong Urn' });
 
-    // Clear Lemon Water Jug
-    var jug = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 14), new THREE.MeshStandardMaterial({ color: 0xFEF08A, transparent: true, opacity: 0.72, roughness: 0.1 }));
-    jug.position.set(4.25, 1.40, -1.18); jug.castShadow = true;
-    tagHit(jug, 'station', 'counter_water');
-    scene.add(jug);
+    var jugG = new THREE.Group();
+    var jug = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 14), new THREE.MeshStandardMaterial({ color: 0xFEF08A, transparent: true, opacity: 0.74, roughness: 0.1 }));
+    jug.position.y = 0.28; jug.castShadow = true; tagHit(jug, 'station', 'counter_water'); jugG.add(jug);
+    registerMovable('eq_water', jugG, { defX: 4.25, defZ: -1.18, baseY: 1.13, kind: 'counter', stationKey: 'counter_water', labelKo: '레몬 물통', labelEn: 'Lemon Water Jug' });
 
-    // Pickup Sign + 2oz Sauce Cup Display
+    var pkG = new THREE.Group();
     var pkSign = makeLabelSprite('PICKUP', '#B91C1C', '#FEF3C7');
-    pkSign.scale.set(1.15, 0.34, 1);
-    pkSign.position.set(5.45, 1.65, -1.12);
-    tagHit(pkSign, 'station', 'counter_pickup');
-    scene.add(pkSign);
-    var cupColors = [0xFB923C, 0xF8FAFC, 0xFACC15, 0xEF4444];
-    cupColors.forEach(function (cc, ci) {
+    pkSign.scale.set(1.12, 0.32, 1); pkSign.position.set(0, 0.52, 0); tagHit(pkSign, 'station', 'counter_pickup'); pkG.add(pkSign);
+    [0xFB923C, 0xF8FAFC, 0xFACC15, 0xEF4444].forEach(function (cc, ci) {
       var pc = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.06, 0.09, 10), new THREE.MeshStandardMaterial({ color: cc }));
-      pc.position.set(5.1 + ci * 0.22, 1.18, -1.05);
-      tagHit(pc, 'station', 'counter_pickup');
-      scene.add(pc);
+      pc.position.set(-0.33 + ci * 0.22, 0.05, 0.14); tagHit(pc, 'station', 'counter_pickup'); pkG.add(pc);
     });
+    registerMovable('eq_pickup_tray', pkG, { defX: 5.45, defZ: -1.12, baseY: 1.13, kind: 'counter', stationKey: 'counter_pickup', labelKo: '픽업·2oz 소스', labelEn: 'Pickup & 2oz Cups' });
 
-    // ── Kitchen Zone Behind Divider Wall (ALL 6 3D Fridges + Hot Line + Ice + Expo + Switch Panel) ──
-    buildFridge3D('fridge_chest',   -5.1, -6.5, 1.85, 0.98, 1.05, 0xFFFFFF, 'lid', false);
-    buildFridge3D('fridge_freezer', -2.9, -6.5, 1.25, 2.15, 1.05, 0xCBD5E1, 'single', false);
-    buildFridge3D('fridge_reachin', -0.9, -6.5, 1.95, 2.15, 1.05, 0xCBD5E1, 'double', false);
+    // ── 3 Single Movable Floor Mats ──
+    var mainMat = new THREE.Group();
+    var mm = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.025, 1.32), new THREE.MeshStandardMaterial({ map: makeMatTexture('FLAMING KUMA', true), roughness: 0.95 }));
+    mm.position.y = 0.015; mm.receiveShadow = true; mainMat.add(mm);
+    registerMovable('mat_main_kuma', mainMat, { defX: -1.15, defZ: 0.42, baseY: 0, kind: 'mat', labelKo: '대형 쿠마 카펫', labelEn: 'Main Kuma Mat' });
 
-    // Hot Line (3 Fryers + Hood)
+    var dm1 = new THREE.Group();
+    var dm1M = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.025, 0.85), new THREE.MeshStandardMaterial({ map: makeMatTexture('#342', false), roughness: 0.95 }));
+    dm1M.position.y = 0.015; dm1.add(dm1M);
+    registerMovable('mat_door_front', dm1, { defX: -1.15, defZ: 6.42, baseY: 0, kind: 'mat', labelKo: '정문 도어매트', labelEn: 'Front Door Mat' });
+
+    var dm2 = new THREE.Group();
+    var dm2M = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.025, 0.88), new THREE.MeshStandardMaterial({ map: makeMatTexture('KUMA', false), roughness: 0.95 }));
+    dm2M.position.y = 0.015; dm2.add(dm2M);
+    registerMovable('mat_door_side', dm2, { defX: -6.02, defZ: 2.8, baseY: 0, kind: 'mat', labelKo: '측면 도어매트', labelEn: 'Side Door Mat' });
+
+    // ── 3 Real Glowing LED OPEN Signs (IMG_1865: 00:08, 00:12, 00:20) ──
+    buildOpenSign(1, -3.7, 1.65, 6.95, 0, '오픈사인 #1 (정면 좌)', 'OPEN Sign #1');
+    buildOpenSign(2,  3.1, 1.65, 6.95, 0, '오픈사인 #2 (정면 우)', 'OPEN Sign #2');
+    buildOpenSign(3, -6.54, 1.65, 4.15, Math.PI / 2, '오픈사인 #3 (측면문)', 'OPEN Sign #3');
+
+    // ── Kitchen Zone Behind Divider Wall (ALL 6 Single Movable Fridges + Hot Line + Ice + Expo) ──
+    buildFridge3D('fridge_chest',   -5.1, -6.5, 1.85, 0.98, 1.05, 0xFFFFFF, 'lid', false, '화이트 체스트냉동고', 'Chest Freezer');
+    buildFridge3D('fridge_freezer', -2.9, -6.5, 1.25, 2.15, 1.05, 0xCBD5E1, 'single', false, '스텐 냉동고', 'Upright Freezer');
+    buildFridge3D('fridge_reachin', -0.9, -6.5, 1.95, 2.15, 1.05, 0xCBD5E1, 'double', false, '대형 주방냉장고', 'Reach-In Fridge');
+
+    var hotG = new THREE.Group();
     var fryerBank = new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.05, 1.1), steelMat);
-    fryerBank.position.set(2.05, 0.525, -6.5); fryerBank.castShadow = true;
-    tagHit(fryerBank, 'station', 'hood_fryers');
-    scene.add(fryerBank);
+    fryerBank.position.y = 0.525; fryerBank.castShadow = true; tagHit(fryerBank, 'station', 'hood_fryers'); hotG.add(fryerBank);
     var hood = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.58, 1.3), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.78, roughness: 0.28 }));
-    hood.position.set(2.05, 2.55, -6.48); hood.castShadow = true;
-    tagHit(hood, 'station', 'hood_fryers');
-    scene.add(hood);
+    hood.position.set(0, 2.55, 0.02); hood.castShadow = true; tagHit(hood, 'station', 'hood_fryers'); hotG.add(hood);
     [-0.7, 0, 0.7].forEach(function (ox) {
       var oil = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.05, 0.62), new THREE.MeshBasicMaterial({ color: 0xF59E0B }));
-      oil.position.set(2.05 + ox, 1.07, -6.5);
-      scene.add(oil);
+      oil.position.set(ox, 1.07, 0); hotG.add(oil);
     });
     var hotDot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0xFB923C }));
-    hotDot.position.set(2.05, 3.05, -6.4); scene.add(hotDot);
-    state.stationDots['hood_fryers'] = hotDot;
+    hotDot.position.set(0, 3.05, 0.1); hotG.add(hotDot); state.stationDots['hood_fryers'] = hotDot;
+    registerMovable('hood_fryers', hotG, { defX: 2.05, defZ: -6.5, baseY: 0, kind: 'kitchen', stationKey: 'hood_fryers', labelKo: '핫라인·튀김기3', labelEn: 'Hot Line & Fryers' });
 
-    // 5-Switch & Thermostat Panel
     var swBoard = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.95, 0.14), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    swBoard.position.set(4.85, 1.65, -7.25);
-    tagHit(swBoard, 'station', 'boh_closing');
+    swBoard.position.set(4.85, 1.65, -7.25); tagHit(swBoard, 'station', 'boh_closing');
     var swOnLed = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.06), new THREE.MeshBasicMaterial({ color: 0x4ADE80 }));
-    swOnLed.position.set(0.22, 0.24, 0.09); swBoard.add(swOnLed);
-    scene.add(swBoard);
+    swOnLed.position.set(0.22, 0.24, 0.09); swBoard.add(swOnLed); scene.add(swBoard);
 
-    // Kitchen Front Row (True Prep | Expo | Ice Machine | Boba Cooler | Glass Drink Fridge)
-    buildFridge3D('fridge_prep',  -4.6, -4.25, 2.15, 1.05, 1.0, 0xCBD5E1, 'double', false);
-    // 6-color skewer dots on True Prep top
-    [0x18181B, 0x2563EB, 0xEAB308, 0x16A34A, 0xDC2626, 0xF5EFE6].forEach(function (sc, si) {
-      var dot = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.25), new THREE.MeshStandardMaterial({ color: sc }));
-      dot.position.set(-5.3 + si * 0.24, 1.12, -4.35);
-      scene.add(dot);
-    });
-
-    // Expo Pass + Sauce Bottles
+    buildFridge3D('fridge_prep', -4.6, -4.25, 2.15, 1.05, 1.0, 0xCBD5E1, 'double', false, '트루 프렙냉장고', 'True Prep Fridge');
+    var expoG = new THREE.Group();
     var expo = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.92), steelMat);
-    expo.position.set(-1.7, 0.5, -4.25); expo.castShadow = true;
-    tagHit(expo, 'station', 'expo_sauce');
-    scene.add(expo);
+    expo.position.y = 0.5; expo.castShadow = true; tagHit(expo, 'station', 'expo_sauce'); expoG.add(expo);
     [0xFB923C, 0xEA580C, 0xDC2626].forEach(function (bc, bi) {
       var btl = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.26, 8), new THREE.MeshStandardMaterial({ color: bc }));
-      btl.position.set(-2.1 + bi * 0.22, 1.13, -4.25);
-      scene.add(btl);
+      btl.position.set(-0.4 + bi * 0.22, 1.13, 0); expoG.add(btl);
     });
+    registerMovable('expo_sauce', expoG, { defX: -1.7, defZ: -4.25, baseY: 0, kind: 'kitchen', stationKey: 'expo_sauce', labelKo: '엑스포·소스대', labelEn: 'Expo Sauce Line' });
 
-    // Commercial Ice Machine
+    var iceG = new THREE.Group();
     var iceM = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.65, 0.95), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.65, roughness: 0.28 }));
-    iceM.position.set(0.65, 0.825, -4.25); iceM.castShadow = true;
-    tagHit(iceM, 'station', 'boba_ice');
-    scene.add(iceM);
+    iceM.position.y = 0.825; iceM.castShadow = true; tagHit(iceM, 'station', 'boba_ice'); iceG.add(iceM);
+    registerMovable('boba_ice', iceG, { defX: 0.65, defZ: -4.25, baseY: 0, kind: 'kitchen', stationKey: 'boba_ice', labelKo: '제빙기', labelEn: 'Ice Machine' });
 
-    // Boba Undercounter Cooler
-    buildFridge3D('fridge_boba',  2.75, -4.25, 1.85, 1.02, 0.95, 0xCBD5E1, 'double', false);
+    buildFridge3D('fridge_boba',  2.75, -4.25, 1.85, 1.02, 0.95, 0xCBD5E1, 'double', false, '보바 냉장고', 'Boba Cooler');
+    buildFridge3D('fridge_drink', 5.15, -4.25, 1.35, 2.25, 1.0,  0x1E293B, 'single', true,  '음료 쇼케이스', 'Drink Fridge');
 
-    // Glass-Door Drink & Sauce Fridge
-    buildFridge3D('fridge_drink', 5.15, -4.25, 1.35, 2.25, 1.0, 0x1E293B, 'single', true);
-
-    // ── West Restroom Cutaway (Exact Interior Details: Maroon Wainscot, Mirror, Left Towel, Right Soap, Sink, Toilet) ──
-    var wcG = new THREE.Group();
-    wcG.position.set(-5.45, 0, 2.15);
-    var wcFloor = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.06, 2.45), new THREE.MeshStandardMaterial({ color: 0xD6C7B2 }));
-    wcFloor.position.y = 0.03;
-    tagHit(wcFloor, 'station', 'counter_wc');
-    wcG.add(wcFloor);
-    var wainscotMat = new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.7 });
-    var wcBack = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.4, 0.14), wainscotMat);
-    wcBack.position.set(0, 0.7, -1.16);
-    tagHit(wcBack, 'station', 'counter_wc');
-    wcG.add(wcBack);
-    var mirror = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.64, 0.05), new THREE.MeshStandardMaterial({ color: 0xBAE6FD, metalness: 0.9, roughness: 0.1 }));
-    mirror.position.set(-0.2, 1.02, -1.07); wcG.add(mirror);
-    var towel = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.34, 0.12), new THREE.MeshStandardMaterial({ color: 0x111827 }));
-    towel.position.set(-0.68, 0.94, -1.04); wcG.add(towel); // LEFT of mirror
-    var soap = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.09), new THREE.MeshStandardMaterial({ color: 0xE2E8F0 }));
-    soap.position.set(0.2, 0.94, -1.05); wcG.add(soap); // RIGHT of mirror
-    var sink = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.16, 0.34), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
-    sink.position.set(-0.2, 0.56, -0.92); wcG.add(sink);
-    var toilet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.52), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
-    toilet.position.set(0.62, 0.22, 0.32); wcG.add(toilet);
-    var wcLbl = makeLabelSprite('🚻 WC', 'rgba(30,27,26,0.85)', '#FEF3C7');
-    wcLbl.scale.set(0.95, 0.3, 1);
-    wcLbl.position.set(0, 1.65, -0.95);
-    tagHit(wcLbl, 'station', 'counter_wc');
-    wcG.add(wcLbl);
-    scene.add(wcG);
-
-    // ── 10 Real 3D Dining Tables + Chairs ──
-    var woodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.52 });
+    // ── 10 Single Movable Real 3D Dining Tables + Chairs ──
+    var woodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.56 });
     var metalMat = new THREE.MeshStandardMaterial({ color: 0x1F2937, metalness: 0.72, roughness: 0.38 });
     var chairMat = new THREE.MeshStandardMaterial({ color: 0xF8FAFC, metalness: 0.25, roughness: 0.38 });
     TABLE_SPECS.forEach(function (spec) { buildTable3D(spec, woodMat, metalMat, chairMat); });
 
-    // ── Warm Hanging Pendant Lamps ──
+    // Hanging Edison Pendant Lamps + Conduit Pipe
+    var pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 10.5, 6), new THREE.MeshStandardMaterial({ color: 0x18181B }));
+    pipe.rotation.z = Math.PI / 2; pipe.position.set(0, 4.1, 1.4); scene.add(pipe);
     [[-3.0, 0.2], [0.2, 1.2], [3.8, 1.2], [0.2, 4.6], [3.8, 4.6]].forEach(function (lp) {
-      var bulb = new THREE.Mesh(
-        new THREE.SphereGeometry(0.14, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0xFEF08A })
-      );
-      bulb.position.set(lp[0], 3.85, lp[1]);
-      scene.add(bulb);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0xFEF08A }));
+      bulb.position.set(lp[0], 3.85, lp[1]); scene.add(bulb);
     });
 
-    // ── Lightweight 3D Atmosphere Particles (fryer steam + cold sparkles) ──
+    // Steam & Cold Sparkle Particles
     var pCount = 36;
     var pPos = new Float32Array(pCount * 3);
     state.particleData = [];
@@ -994,35 +1091,25 @@
       var pz = isSteam ? (-6.7 + Math.random() * 0.6) : (-4.5 + Math.random() * 0.8);
       var py = 1.2 + Math.random() * 2.0;
       pPos[i * 3] = px; pPos[i * 3 + 1] = py; pPos[i * 3 + 2] = pz;
-      state.particleData.push({ baseX: px, baseZ: pz, vy: 0.35 + Math.random() * 0.35, phase: Math.random() * 6.28, isSteam: isSteam });
+      state.particleData.push({ baseX: px, baseZ: pz, vy: 0.35 + Math.random() * 0.35, phase: Math.random() * 6.28 });
     }
-    var pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    var pMat = new THREE.PointsMaterial({ color: 0xFFFBEB, size: 0.22, transparent: true, opacity: 0.55, depthWrite: false });
-    state.particles = new THREE.Points(pGeo, pMat);
+    var pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    state.particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xFFFBEB, size: 0.22, transparent: true, opacity: 0.52, depthWrite: false }));
     scene.add(state.particles);
 
-    // ── 3D Hologram Floor Ring + Expanding Light Cone (Hidden until staff tapped) ──
+    // 3D Hologram Floor Ring + Light Cone
     var ring = new THREE.Mesh(
       new THREE.PlaneGeometry(1.9, 1.9),
-      new THREE.MeshBasicMaterial({ map: makeHoloRingTexture(), transparent: true, depthWrite: false, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ map: makeHoloRingTexture('#67E8F9'), transparent: true, depthWrite: false, side: THREE.DoubleSide })
     );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.y = 0.04;
-    ring.visible = false;
-    scene.add(ring);
-    state.holoRing = ring;
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; ring.visible = false; scene.add(ring); state.holoRing = ring;
 
     var cone = new THREE.Mesh(
       new THREE.CylinderGeometry(1.15, 0.55, 2.35, 24, 1, true),
       new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.19, side: THREE.DoubleSide, depthWrite: false })
     );
-    cone.position.y = 1.2;
-    cone.visible = false;
-    scene.add(cone);
-    state.holoCone = cone;
+    cone.position.y = 1.2; cone.visible = false; scene.add(cone); state.holoCone = cone;
 
-    // ── Populate Multi-Frame Staff Kuma Bears + Customer Kuma Bears ──
     initActors();
     applyPhaseMood(getSafePhase());
     syncTablesAndStatus();
@@ -1035,9 +1122,7 @@
 
   function getWorkingCrewList() {
     try {
-      if (typeof teamMembers !== 'undefined' && Array.isArray(teamMembers) && teamMembers.length) {
-        return teamMembers.slice(0, 6);
-      }
+      if (typeof teamMembers !== 'undefined' && Array.isArray(teamMembers) && teamMembers.length) return teamMembers.slice(0, 6);
     } catch (e) {}
     return [
       { id: 'tm-crew-03', name: 'Crew 03', roleKo: '주방', zone: 'kitchen', status: 'working' },
@@ -1061,113 +1146,52 @@
 
   function initActors() {
     var shadowTex = makeSoftShadowTexture();
-    var walkUrls = [
-      './assets/npc/staff-walk-1.webp',
-      './assets/npc/staff-walk-2.webp',
-      './assets/npc/staff-walk-3.webp',
-      './assets/npc/staff-walk-4.webp'
-    ];
-    walkUrls.forEach(loadTex);
-
+    WALK_URLS.forEach(loadTex);
     var crew = getWorkingCrewList();
     state.staffActors = crew.map(function (m, idx) {
       var zKey = ZONE_ANCHORS[m.zone] ? m.zone : (idx < 3 ? 'kitchen' : 'hall');
-      var anchors = ZONE_ANCHORS[zKey];
-      var spot = anchors[idx % anchors.length];
-
-      var group = new THREE.Group();
-      group.position.set(spot.x, 0, spot.z);
-
-      var sh = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.15, 0.72),
-        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
-      );
-      sh.rotation.x = -Math.PI / 2;
-      sh.position.y = 0.025;
-      group.add(sh);
-
-      var pair = getActionTexPair(spot.act);
-      var spMat = new THREE.SpriteMaterial({ map: loadTex(pair[0]), transparent: true });
-      var sp = new THREE.Sprite(spMat);
-      sp.scale.set(1.38, 1.38, 1);
-      sp.position.y = 0.72;
-      sp.userData.hitKind = 'staff';
-      sp.userData.hitId = m.id;
-      group.add(sp);
-
-      // Tiny cyan Crew pill hovering above staff bear
+      var spot = ZONE_ANCHORS[zKey][idx % ZONE_ANCHORS[zKey].length];
+      var group = new THREE.Group(); group.position.set(spot.x, 0, spot.z);
+      var sh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.72), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.025; group.add(sh);
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex(getActionTexPair(spot.act)[0]), transparent: true }));
+      sp.scale.set(1.38, 1.38, 1); sp.position.y = 0.72; sp.userData.hitKind = 'staff'; sp.userData.hitId = m.id; group.add(sp);
       var code = getCrewCodeSafe(m.name) || m.name.replace('Crew ', 'C');
       var badge = makeLabelSprite(code, 'rgba(8,47,73,0.9)', '#67E8F9');
-      badge.scale.set(0.78, 0.24, 1);
-      badge.position.y = 1.62;
-      badge.userData.hitKind = 'staff';
-      badge.userData.hitId = m.id;
-      group.add(badge);
-
+      badge.scale.set(0.78, 0.24, 1); badge.position.y = 1.62; badge.userData.hitKind = 'staff'; badge.userData.hitId = m.id; group.add(badge);
       state.scene.add(group);
-      return {
-        memberId: m.id,
-        memberName: m.name,
-        zone: zKey,
-        act: spot.act,
-        group: group,
-        sprite: sp,
-        shadow: sh,
-        badge: badge,
-        x: spot.x, z: spot.z,
-        tx: spot.x, tz: spot.z,
-        frameT: idx * 0.23,
-        jumpVel: 0, jumpY: 0,
-        walking: false,
-        facing: 1
-      };
+      return { memberId: m.id, memberName: m.name, zone: zKey, act: spot.act, group: group, sprite: sp, shadow: sh, badge: badge, x: spot.x, z: spot.z, tx: spot.x, tz: spot.z, jumpVel: 0, jumpY: 0, walking: false, facing: 1 };
     });
 
-    // Roaming Customer Kuma Bears (cheese, delivery, kid, selfie)
     var custDefs = [
       { id: 'c1', a: './assets/npc/delivery-a.webp', b: './assets/npc/delivery-b.webp', pts: [[-1.1, 6.2], [-1.2, 2.0], [1.0, 0.2], [-2.5, 0.2]] },
       { id: 'c2', a: './assets/npc/kid-a.webp',      b: './assets/npc/kid-b.webp',      pts: [[2.4, 4.2], [2.4, 0.8], [3.5, 0.2], [3.0, 3.8]] },
-      { id: 'c3', a: './assets/npc/selfie-a.webp',   b: './assets/npc/selfie-b.webp',   pts: [[-3.4, 2.0], [-2.6, 0.4], [-3.8, 3.8]] },
+      { id: 'c3', a: './assets/npc/selfie-a.webp',   b: './assets/npc/selfie-b.webp',   pts: [[-3.2, 2.0], [-2.6, 0.4], [-3.6, 3.6]] },
       { id: 'c4', a: './assets/npc/freeze-a.webp',   b: './assets/npc/freeze-b.webp',   pts: [[0.0, 0.5], [1.2, 0.5], [-0.8, 1.8]] }
     ];
     state.customerActors = custDefs.map(function (cd, i) {
-      var group = new THREE.Group();
-      group.position.set(cd.pts[0][0], 0, cd.pts[0][1]);
-      var sh = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.95, 0.62),
-        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
-      );
-      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02;
-      group.add(sh);
+      var group = new THREE.Group(); group.position.set(cd.pts[0][0], 0, cd.pts[0][1]);
+      var sh = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.62), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; group.add(sh);
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex(cd.a), transparent: true }));
-      sp.scale.set(1.22, 1.22, 1); sp.position.y = 0.64;
-      group.add(sp);
-      state.scene.add(group);
-      return {
-        id: cd.id, a: cd.a, b: cd.b, pts: cd.pts, pi: 0,
-        group: group, sprite: sp, shadow: sh,
-        x: cd.pts[0][0], z: cd.pts[0][1], wait: i * 0.7, frameT: i * 0.18
-      };
+      sp.scale.set(1.22, 1.22, 1); sp.position.y = 0.64; group.add(sp); state.scene.add(group);
+      return { id: cd.id, a: cd.a, b: cd.b, pts: cd.pts, pi: 0, group: group, sprite: sp, shadow: sh, x: cd.pts[0][0], z: cd.pts[0][1], wait: i * 0.7 };
     });
   }
 
   function applyPhaseMood(phase) {
     state.currentPhase = phase;
-    var L = state.lights;
-    if (!L.hemi) return;
+    var L = state.lights; if (!L.hemi) return;
     if (phase === 'open') {
-      state.scene.background.setHex(0x2B3340);
-      state.scene.fog.color.setHex(0x2B3340);
-      L.hemi.intensity = 1.05; L.dir.color.setHex(0xE0F2FE); L.dir.intensity = 0.9;
-      L.neon.intensity = 0.55; L.kitchen.intensity = 0.95;
+      state.scene.background.setHex(0x202A38); state.scene.fog.color.setHex(0x202A38);
+      L.hemi.intensity = 0.85; L.dir.color.setHex(0xE0F2FE); L.dir.intensity = 0.82;
+      L.neon.intensity = 0.6; L.kitchen.intensity = 0.82;
     } else if (phase === 'night') {
-      state.scene.background.setHex(0x0B1018);
-      state.scene.fog.color.setHex(0x0B1018);
-      L.hemi.intensity = 0.45; L.dir.color.setHex(0x93C5FD); L.dir.intensity = 0.42;
-      L.neon.intensity = 1.55; L.kitchen.intensity = 0.8;
+      state.scene.background.setHex(0x090D16); state.scene.fog.color.setHex(0x090D16);
+      L.hemi.intensity = 0.42; L.dir.color.setHex(0x93C5FD); L.dir.intensity = 0.38;
+      L.neon.intensity = 1.45; L.kitchen.intensity = 0.72;
     } else {
-      state.scene.background.setHex(0x161922);
-      state.scene.fog.color.setHex(0x161922);
+      state.scene.background.setHex(0x10151F); state.scene.fog.color.setHex(0x10151F);
       L.hemi.intensity = 0.72; L.dir.color.setHex(0xFFEBD0); L.dir.intensity = 0.78;
       L.neon.intensity = 0.9; L.kitchen.intensity = 0.65;
     }
@@ -1178,55 +1202,33 @@
     Object.keys(state.tableMeshes).forEach(function (id) {
       var tm = state.tableMeshes[id];
       var st = tables[id] || 'empty';
-      if (st !== tm.lastStatus) {
-        if (tm.lastStatus) tm.bounce = 1.0;
-        tm.lastStatus = st;
-      }
-      if (st === 'occupied') {
-        tm.top.material.color.setHex(0xFCA5A5);
-        tm.props.visible = true;
-        tm.seatBear.visible = true;
-        tm.cleanBadge.visible = false;
-      } else if (st === 'dirty') {
-        tm.top.material.color.setHex(0xFDE047);
-        tm.props.visible = true;
-        tm.seatBear.visible = false;
-        tm.cleanBadge.visible = true;
-      } else {
-        tm.top.material.color.setHex(0xFFFFFF);
-        tm.props.visible = false;
-        tm.seatBear.visible = false;
-        tm.cleanBadge.visible = false;
-      }
+      if (st !== tm.lastStatus) { if (tm.lastStatus) tm.bounce = 1.0; tm.lastStatus = st; }
+      if (st === 'occupied') { tm.top.material.color.setHex(0xFCA5A5); tm.props.visible = true; tm.seatBear.visible = true; tm.cleanBadge.visible = false; }
+      else if (st === 'dirty') { tm.top.material.color.setHex(0xFDE047); tm.props.visible = true; tm.seatBear.visible = false; tm.cleanBadge.visible = true; }
+      else { tm.top.material.color.setHex(0xFFFFFF); tm.props.visible = false; tm.seatBear.visible = false; tm.cleanBadge.visible = false; }
     });
 
-    // Update kitchen/fridge alert dots & HUD low badge
     var totalLow = 0;
     try {
       if (typeof window.fkV26GetProgress === 'function') {
         Object.keys(state.stationDots).forEach(function (k) {
           var p = window.fkV26GetProgress(k);
           var dot = state.stationDots[k];
-          if (p && p.low > 0) {
-            totalLow += p.low;
-            dot.material.color.setHex(0xEF4444);
-          } else if (p && p.total > 0 && p.done === p.total) {
-            dot.material.color.setHex(0x22C55E);
-          } else {
-            dot.material.color.setHex(0x38BDF8);
-          }
+          if (p && p.low > 0) { totalLow += p.low; dot.material.color.setHex(0xEF4444); }
+          else if (p && p.total > 0 && p.done === p.total) dot.material.color.setHex(0x22C55E);
+          else dot.material.color.setHex(0x38BDF8);
         });
       }
     } catch (e) {}
+
     var alertBtn = document.getElementById('kv30AlertChip');
     if (alertBtn) {
-      var nextTxt = totalLow > 0 ? ('⚠️ ' + totalLow) : '✓ OK';
+      var nextTxt = totalLow > 0 ? ('⚠️ ' + totalLow) : '✓';
       if (alertBtn.textContent !== nextTxt) alertBtn.textContent = nextTxt;
       var hasAlert = totalLow > 0;
       if (alertBtn.classList.contains('alert') !== hasAlert) alertBtn.classList.toggle('alert', hasAlert);
     }
 
-    // Sync staff zones from live teamMembers
     try {
       if (typeof teamMembers !== 'undefined' && Array.isArray(teamMembers)) {
         state.staffActors.forEach(function (actor, idx) {
@@ -1234,15 +1236,14 @@
           if (m && m.zone !== actor.zone && ZONE_ANCHORS[m.zone]) {
             actor.zone = m.zone;
             var sp = ZONE_ANCHORS[m.zone][idx % ZONE_ANCHORS[m.zone].length];
-            actor.tx = sp.x; actor.tz = sp.z; actor.act = sp.act;
-            actor.walking = true;
+            actor.tx = sp.x; actor.tz = sp.z; actor.act = sp.act; actor.walking = true;
           }
         });
       }
     } catch (e) {}
   }
 
-  /* ── Camera Controls & Raycasting ── */
+  /* ── Camera, Move Mode & Interaction ── */
   function focusZone(zoneKey) {
     var p = PRESETS[zoneKey] || PRESETS.all;
     state.currentZone = zoneKey;
@@ -1253,108 +1254,201 @@
     });
   }
 
-  function pulseFridgeDoor(key) {
-    var d = state.fridgeDoors[key];
-    if (d) d.opening = true;
+  function setMoveMode(on) {
+    state.moveMode = !!on;
+    state.draggingItem = null;
+    if (state.moveGrid) state.moveGrid.visible = state.moveMode;
+    if (!state.moveMode && state.selectRing) state.selectRing.visible = false;
+    var shell = document.getElementById('kv30StageShell');
+    if (shell) shell.classList.toggle('move-on', state.moveMode);
+    var btn = document.getElementById('kv31MoveBtn');
+    if (btn) btn.classList.toggle('move-active', state.moveMode);
+    var bar = document.getElementById('kv31MoveBar');
+    if (bar) bar.classList.toggle('open', state.moveMode);
+    if (state.moveMode) updateMoveBarLabel();
+  }
+  function toggleMoveMode() { setMoveMode(!state.moveMode); }
+
+  function updateMoveBarLabel() {
+    var el = document.getElementById('kv31MoveName');
+    if (!el) return;
+    var mv = state.selectedId && state.movables[state.selectedId];
+    el.textContent = mv
+      ? ('✋ ' + tr(mv.labelKo, mv.labelEn))
+      : tr('✋ 아무 아이템이나 드래그해 옮기세요', '✋ Drag any single item');
+  }
+
+  function moveItemTo(id, x, z) {
+    var mv = state.movables[id]; if (!mv) return false;
+    var cx = Math.max(-6.35, Math.min(6.35, x));
+    var cz = Math.max(-7.15, Math.min(6.95, z));
+    mv.group.position.set(cx, mv.baseY, cz);
+    state.savedLayout[id] = { x: Number(cx.toFixed(2)), z: Number(cz.toFixed(2)), rotY: Number(mv.group.rotation.y.toFixed(3)) };
+    saveLayout();
+    state.selectedId = id;
+    if (state.selectRing && state.moveMode) {
+      state.selectRing.visible = true;
+      state.selectRing.position.set(cx, mv.baseY + 0.05, cz);
+    }
+    updateMoveBarLabel();
+    return true;
+  }
+
+  function rotateSelectedItem() {
+    var mv = state.selectedId && state.movables[state.selectedId]; if (!mv) return;
+    mv.group.rotation.y += Math.PI / 2;
+    state.savedLayout[mv.id] = { x: Number(mv.group.position.x.toFixed(2)), z: Number(mv.group.position.z.toFixed(2)), rotY: Number(mv.group.rotation.y.toFixed(3)) };
+    saveLayout();
+  }
+
+  function resetSelectedItem() {
+    var mv = state.selectedId && state.movables[state.selectedId]; if (!mv) return;
+    mv.group.position.set(mv.defX, mv.baseY, mv.defZ);
+    mv.group.rotation.y = mv.defRotY;
+    delete state.savedLayout[mv.id];
+    saveLayout();
+    if (state.selectRing && state.moveMode) state.selectRing.position.set(mv.defX, mv.baseY + 0.05, mv.defZ);
+  }
+
+  function resetItemLayout() {
+    Object.keys(state.movables).forEach(function (id) {
+      var mv = state.movables[id];
+      mv.group.position.set(mv.defX, mv.baseY, mv.defZ);
+      mv.group.rotation.y = mv.defRotY;
+    });
+    state.savedLayout = {};
+    saveLayout();
+    state.selectedId = null;
+    if (state.selectRing) state.selectRing.visible = false;
+    updateMoveBarLabel();
+  }
+
+  function pulseFridgeDoor(key) { var d = state.fridgeDoors[key]; if (d) d.opening = true; }
+
+  function setPointerFromEvent(clientX, clientY) {
+    var rect = state.canvas.getBoundingClientRect();
+    state.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    state.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
   }
 
   function onPointerDown(e) {
     if (e.target !== state.canvas) { state.downOnCanvas = false; return; }
     if (e.touches && e.touches.length === 2) {
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
-      state.pinchDist = Math.hypot(dx, dy);
-      state.dragging = false;
-      state.downOnCanvas = false;
+      state.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.dragging = false; state.downOnCanvas = false; state.draggingItem = null;
       return;
     }
     var pt = e.touches ? e.touches[0] : e;
-    state.downOnCanvas = true;
-    state.dragging = true;
-    state.dragMoved = false;
+    state.downOnCanvas = true; state.dragging = true; state.dragMoved = false;
     state.dragStart = { x: pt.clientX, y: pt.clientY };
+
+    if (state.moveMode && state.raycaster) {
+      setPointerFromEvent(pt.clientX, pt.clientY);
+      state.raycaster.setFromCamera(state.pointer, state.camera);
+      var hits = state.raycaster.intersectObjects(state.movableHits, false);
+      if (hits.length > 0) {
+        var mid = hits[0].object.userData.movableId;
+        var mv = state.movables[mid];
+        if (mv) {
+          state.selectedId = mid;
+          state.draggingItem = mv;
+          state.dragPlane.set(new THREE.Vector3(0, 1, 0), -mv.baseY);
+          mv.group.position.y = mv.baseY + 0.22;
+          if (state.selectRing) {
+            state.selectRing.visible = true;
+            state.selectRing.position.set(mv.group.position.x, mv.baseY + 0.05, mv.group.position.z);
+          }
+          updateMoveBarLabel();
+        }
+      }
+    }
   }
 
   function onPointerMove(e) {
     if (e.touches && e.touches.length === 2 && state.pinchDist > 0) {
-      var dx = e.touches[0].clientX - e.touches[1].clientX;
-      var dy = e.touches[0].clientY - e.touches[1].clientY;
-      var nd = Math.hypot(dx, dy);
-      state.goalOrbit.dist = Math.max(8.5, Math.min(24.0, state.goalOrbit.dist - (nd - state.pinchDist) * 0.04));
-      state.pinchDist = nd;
-      return;
+      var nd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.goalOrbit.dist = Math.max(7.5, Math.min(38.0, state.goalOrbit.dist - (nd - state.pinchDist) * 0.04));
+      state.pinchDist = nd; return;
     }
     if (!state.dragging) return;
     var pt = e.touches ? e.touches[0] : e;
     var mx = pt.clientX - state.dragStart.x;
     var my = pt.clientY - state.dragStart.y;
-    if (Math.hypot(mx, my) > 5) state.dragMoved = true;
+    if (Math.hypot(mx, my) > 4) state.dragMoved = true;
+
+    if (state.moveMode && state.draggingItem) {
+      setPointerFromEvent(pt.clientX, pt.clientY);
+      state.raycaster.setFromCamera(state.pointer, state.camera);
+      var hitPt = new THREE.Vector3();
+      if (state.raycaster.ray.intersectPlane(state.dragPlane, hitPt)) {
+        var cx = Math.max(-6.35, Math.min(6.35, hitPt.x));
+        var cz = Math.max(-7.15, Math.min(6.95, hitPt.z));
+        state.draggingItem.group.position.set(cx, state.draggingItem.baseY + 0.22, cz);
+        if (state.selectRing) state.selectRing.position.set(cx, state.draggingItem.baseY + 0.05, cz);
+      }
+      return;
+    }
+
     state.dragStart = { x: pt.clientX, y: pt.clientY };
-    state.goalOrbit.az = Math.max(-0.72, Math.min(0.72, state.goalOrbit.az - mx * 0.0065));
-    state.goalOrbit.po = Math.max(0.52, Math.min(1.12, state.goalOrbit.po - my * 0.0055));
+    state.goalOrbit.az = Math.max(-0.78, Math.min(0.78, state.goalOrbit.az - mx * 0.0065));
+    state.goalOrbit.po = Math.max(0.48, Math.min(1.15, state.goalOrbit.po - my * 0.0055));
   }
 
   function onPointerUp(e) {
     if (e.touches && e.touches.length > 0) return;
-    var wasDrag = state.dragMoved;
-    var wasCanvas = state.downOnCanvas;
-    state.dragging = false;
-    state.downOnCanvas = false;
-    state.pinchDist = 0;
-    if (!wasCanvas || wasDrag) return;
+    var wasDrag = state.dragMoved, wasCanvas = state.downOnCanvas;
+    state.dragging = false; state.downOnCanvas = false; state.pinchDist = 0;
+
+    if (state.draggingItem) {
+      var mv = state.draggingItem;
+      mv.group.position.y = mv.baseY;
+      mv.bounce = 1.0;
+      state.savedLayout[mv.id] = { x: Number(mv.group.position.x.toFixed(2)), z: Number(mv.group.position.z.toFixed(2)), rotY: Number(mv.group.rotation.y.toFixed(3)) };
+      saveLayout();
+      state.draggingItem = null;
+      return;
+    }
+    if (!wasCanvas || wasDrag || state.moveMode) return;
     var pt = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e;
     if (pt && state.canvas) handleTap(pt.clientX, pt.clientY);
   }
 
   function onWheel(e) {
     e.preventDefault();
-    state.goalOrbit.dist = Math.max(8.5, Math.min(24.0, state.goalOrbit.dist + e.deltaY * 0.012));
+    state.goalOrbit.dist = Math.max(7.5, Math.min(38.0, state.goalOrbit.dist + e.deltaY * 0.012));
   }
 
   function handleTap(clientX, clientY) {
-    var rect = state.canvas.getBoundingClientRect();
-    state.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-    state.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    setPointerFromEvent(clientX, clientY);
     state.raycaster.setFromCamera(state.pointer, state.camera);
 
-    // 1. Priority: Staff Kuma Bears → Sci-Fi Hologram!
+    // 1. Staff Kuma Bears → Sci-Fi Hologram
     var staffObjs = [];
     state.staffActors.forEach(function (a) { staffObjs.push(a.sprite); staffObjs.push(a.badge); });
     var sh = state.raycaster.intersectObjects(staffObjs, true);
-    if (sh.length > 0) {
-      var id = sh[0].object.userData.hitId;
-      openHologram(id);
-      return;
-    }
+    if (sh.length > 0) { openHologram(sh[0].object.userData.hitId); return; }
 
-    // 2. Stations / Fridges / TVs
+    // 2. OPEN Signs / Stations / Fridges / TVs
     var stHits = state.raycaster.intersectObjects(state.stationHits, true);
     if (stHits.length > 0) {
       var obj = stHits[0].object;
-      if (obj.userData.hitKind === 'tv') {
-        if (typeof openTvMenuModal === 'function') openTvMenuModal(obj.userData.hitId);
-        return;
-      }
+      if (obj.userData.hitKind === 'opensign') { toggleOpenSign(obj.userData.hitId); return; }
+      if (obj.userData.hitKind === 'tv') { if (typeof openTvMenuModal === 'function') openTvMenuModal(obj.userData.hitId); return; }
       var sKey = obj.userData.hitId;
       if (state.fridgeDoors[sKey]) {
         pulseFridgeDoor(sKey);
-        setTimeout(function () {
-          if (typeof window.fkV26OpenStation === 'function') window.fkV26OpenStation(sKey);
-        }, 180);
+        setTimeout(function () { if (typeof window.fkV26OpenStation === 'function') window.fkV26OpenStation(sKey); }, 180);
       } else {
         if (typeof window.fkV26OpenStation === 'function') window.fkV26OpenStation(sKey);
       }
       return;
     }
 
-    // 3. 3D Dining Tables → cycle status with snappy bounce!
+    // 3. Dining Tables
     var tbHits = state.raycaster.intersectObjects(state.tableHits, true);
-    if (tbHits.length > 0) {
-      var tId = tbHits[0].object.userData.hitId;
-      if (typeof cycleTableStatus === 'function') {
-        cycleTableStatus(tId);
-        syncTablesAndStatus();
-      }
+    if (tbHits.length > 0 && typeof cycleTableStatus === 'function') {
+      cycleTableStatus(tbHits[0].object.userData.hitId);
+      syncTablesAndStatus();
     }
   }
 
@@ -1364,34 +1458,22 @@
     var m = crew.find(function (x) { return x.id === memberId; }) || crew[0];
     if (!m) return;
     state.activeCrewId = m.id;
-
     var actor = state.staffActors.find(function (a) { return a.memberId === m.id; }) || state.staffActors[0];
     state.holoTargetActor = actor || null;
     if (actor) {
       actor.jumpVel = 3.2;
-      if (state.holoRing) {
-        state.holoRing.visible = true;
-        state.holoRing.position.set(actor.x, 0.045, actor.z);
-      }
-      if (state.holoCone) {
-        state.holoCone.visible = true;
-        state.holoCone.position.set(actor.x, 1.2, actor.z);
-      }
-      // Subtle camera focus toward selected staff bear
+      if (state.holoRing) { state.holoRing.visible = true; state.holoRing.position.set(actor.x, 0.045, actor.z); }
+      if (state.holoCone) { state.holoCone.visible = true; state.holoCone.position.set(actor.x, 1.2, actor.z); }
       state.camGoalTarget = { x: actor.x * 0.65, y: 0.9, z: actor.z * 0.72 + 0.4 };
     }
-
     renderHologramCard(m);
     var wrap = document.getElementById('kv30HoloOverlay');
     if (wrap) wrap.classList.add('open');
-    document.querySelectorAll('.kv30-crew-mini').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-cid') === m.id);
-    });
+    document.querySelectorAll('.kv30-crew-mini').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-cid') === m.id); });
   }
 
   function closeHologram() {
-    state.activeCrewId = null;
-    state.holoTargetActor = null;
+    state.activeCrewId = null; state.holoTargetActor = null;
     if (state.holoRing) state.holoRing.visible = false;
     if (state.holoCone) state.holoCone.visible = false;
     var wrap = document.getElementById('kv30HoloOverlay');
@@ -1400,69 +1482,38 @@
   }
 
   function renderHologramCard(m) {
-    var wrap = document.getElementById('kv30HoloOverlay');
-    if (!wrap) return;
-
+    var wrap = document.getElementById('kv30HoloOverlay'); if (!wrap) return;
     var prof = { traits: [], custom: [], stats: { speed: 3, cook: 3, service: 3, resp: 3 } };
     try { if (typeof getCrewTraitProfile === 'function') prof = getCrewTraitProfile(m.name); } catch (e) {}
     var grade = { cls: 'sr', ko: 'SR 베테랑', en: 'SR Pro' };
     try { if (typeof getCrewGradeInfo === 'function') grade = getCrewGradeInfo(prof.stats); } catch (e) {}
     var presets = [];
     try { if (typeof CREW_TRAIT_PRESETS !== 'undefined') presets = CREW_TRAIT_PRESETS; } catch (e) {}
-
     var code = getCrewCodeSafe(m.name) || m.name;
-    var zLabel = m.zone === 'kitchen' ? tr('🔥 주방', '🔥 Kitchen') :
-                 m.zone === 'hall'    ? tr('🧾 카운터', '🧾 Counter') :
-                 m.zone === 'tables'  ? tr('🪑 홀', '🪑 Hall') :
-                 m.zone === 'prep'    ? tr('🥣 프렙', '🥣 Prep') : tr('☕ 대기', '☕ Standby');
-
-    var portrait = m.zone === 'kitchen' ? './assets/btn-kuma/btn-01-chef.webp' :
-                   m.zone === 'prep'    ? './assets/btn-kuma/btn-12-boba.webp' :
-                   m.zone === 'tables'  ? './assets/btn-kuma/btn-06-cleaning.webp' :
-                                          './assets/btn-kuma/btn-07-pos.webp';
-
-    var statsMeta = [
-      { k: 'speed',   ico: '⚡', ko: '스피드', en: 'SPD' },
-      { k: 'cook',    ico: '🍳', ko: '조리력', en: 'COOK' },
+    var zLabel = m.zone === 'kitchen' ? tr('🔥 주방', '🔥 Kitchen') : m.zone === 'hall' ? tr('🧾 카운터', '🧾 Counter') : m.zone === 'tables' ? tr('🪑 홀', '🪑 Hall') : m.zone === 'prep' ? tr('🥣 프렙', '🥣 Prep') : tr('☕ 대기', '☕ Standby');
+    var portrait = m.zone === 'kitchen' ? './assets/btn-kuma/btn-01-chef.webp' : m.zone === 'prep' ? './assets/btn-kuma/btn-12-boba.webp' : m.zone === 'tables' ? './assets/btn-kuma/btn-06-cleaning.webp' : './assets/btn-kuma/btn-07-pos.webp';
+    var statsHtml = [
+      { k: 'speed', ico: '⚡', ko: '스피드', en: 'SPD' },
+      { k: 'cook', ico: '🍳', ko: '조리력', en: 'COOK' },
       { k: 'service', ico: '😊', ko: '친절도', en: 'SVC' },
-      { k: 'resp',    ico: '🛡️', ko: '책임감', en: 'REL' }
-    ];
-    var statsHtml = statsMeta.map(function (st) {
+      { k: 'resp', ico: '🛡️', ko: '책임감', en: 'REL' }
+    ].map(function (st) {
       var val = Math.max(1, Math.min(5, Number((prof.stats || {})[st.k]) || 3));
       var segs = '';
-      for (var i = 1; i <= 5; i++) {
-        segs += '<span class="kv30-holo-seg ' + (i <= val ? ('on' + (val >= 4 ? ' hi' : '')) : '') + '"></span>';
-      }
+      for (var i = 1; i <= 5; i++) segs += '<span class="kv30-holo-seg ' + (i <= val ? ('on' + (val >= 4 ? ' hi' : '')) : '') + '"></span>';
       return '<div class="kv30-holo-srow"><span class="lbl">' + st.ico + ' ' + tr(st.ko, st.en) + '</span><div class="kv30-holo-segs">' + segs + '</div><span>' + val + '/5</span></div>';
     }).join('');
-
     var tags = (prof.traits || []).slice(0, 4).map(function (tid) {
       var found = presets.find(function (p) { return p.id === tid; });
-      if (!found) return '';
-      return '<span class="kv30-holo-tag ' + (found.cat === 'fun' ? 'fun' : '') + '">' + esc(tr(found.ko, found.en)) + '</span>';
+      return found ? '<span class="kv30-holo-tag ' + (found.cat === 'fun' ? 'fun' : '') + '">' + esc(tr(found.ko, found.en)) + '</span>' : '';
     }).join('');
-    if (prof.custom && prof.custom.length) {
-      tags += prof.custom.slice(0, 2).map(function (ct) {
-        return '<span class="kv30-holo-tag">' + esc(ct) + '</span>';
-      }).join('');
-    }
-
     wrap.innerHTML =
       '<div class="kv30-holo-card" onclick="event.stopPropagation()">' +
-        '<span class="kv30-holo-corner tl"></span><span class="kv30-holo-corner tr"></span>' +
-        '<span class="kv30-holo-corner bl"></span><span class="kv30-holo-corner br"></span>' +
+        '<span class="kv30-holo-corner tl"></span><span class="kv30-holo-corner tr"></span><span class="kv30-holo-corner bl"></span><span class="kv30-holo-corner br"></span>' +
         '<div class="kv30-holo-head">' +
-          '<div class="kv30-holo-ava">' +
-            '<img src="' + portrait + '" alt="" />' +
-            '<span class="kv30-holo-dot ' + esc(m.status || 'working') + '"></span>' +
-          '</div>' +
-          '<div style="min-width:0;">' +
-            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-              '<span style="font-size:15.5px;font-weight:900;color:#F0F9FF;letter-spacing:.03em;">' + esc(code) + '</span>' +
-              '<span class="kv30-holo-grade ' + esc(grade.cls) + '">' + esc(tr(grade.ko, grade.en)) + '</span>' +
-            '</div>' +
-            '<div style="font-size:11px;font-weight:800;color:#7DD3FC;margin-top:3px;">' + zLabel + ' · ' + esc(tr(m.taskKo || '', m.taskEn || '')) + '</div>' +
-          '</div>' +
+          '<div class="kv30-holo-ava"><img src="' + portrait + '" alt="" /><span class="kv30-holo-dot ' + esc(m.status || 'working') + '"></span></div>' +
+          '<div style="min-width:0;"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:15.5px;font-weight:900;color:#F0F9FF;">' + esc(code) + '</span><span class="kv30-holo-grade ' + esc(grade.cls) + '">' + esc(tr(grade.ko, grade.en)) + '</span></div>' +
+          '<div style="font-size:11px;font-weight:800;color:#7DD3FC;margin-top:3px;">' + zLabel + ' · ' + esc(tr(m.taskKo || '', m.taskEn || '')) + '</div></div>' +
           '<button type="button" class="kv30-holo-close" onclick="window.fkV30.closeHologram()">✕</button>' +
         '</div>' +
         '<div class="kv30-holo-stats">' + statsHtml + '</div>' +
@@ -1478,47 +1529,30 @@
   function pageCrew(id) {
     var actor = state.staffActors.find(function (a) { return a.memberId === id; });
     if (actor) actor.jumpVel = 5.2;
-    try {
-      if (typeof playCallChime === 'function') playCallChime(false);
-      if (typeof showToast === 'function') showToast(tr('📢 현장 호출 전송 완료!', '📢 Crew page sent!'));
-    } catch (e) {}
+    try { if (typeof playCallChime === 'function') playCallChime(false); if (typeof showToast === 'function') showToast(tr('📢 현장 호출 전송 완료!', '📢 Crew page sent!')); } catch (e) {}
   }
 
   function cycleCrewZone(id) {
     var order = ['kitchen', 'hall', 'tables', 'prep'];
     var m = null;
-    try {
-      if (typeof teamMembers !== 'undefined') m = teamMembers.find(function (x) { return x.id === id; });
-    } catch (e) {}
+    try { if (typeof teamMembers !== 'undefined') m = teamMembers.find(function (x) { return x.id === id; }); } catch (e) {}
     if (!m) return;
-    var ni = (order.indexOf(m.zone) + 1) % order.length;
-    m.zone = order[ni];
+    m.zone = order[(order.indexOf(m.zone) + 1) % order.length];
     try { if (typeof saveTeamState === 'function') saveTeamState(); } catch (e) {}
-    syncTablesAndStatus();
-    renderHologramCard(m);
+    syncTablesAndStatus(); renderHologramCard(m);
     if (typeof showToast === 'function') showToast('🔄 ' + m.name + ' → ' + m.zone.toUpperCase());
   }
 
   function editCrew(id) {
-    try {
-      if (typeof openCrewTraitModal === 'function') {
-        openCrewTraitModal(id);
-      } else {
-        showToast(tr('✏️ 오너 모드에서 수정 가능합니다', '✏️ Edit available in Owner mode'));
-      }
-    } catch (e) {}
+    try { if (typeof openCrewTraitModal === 'function') openCrewTraitModal(id); } catch (e) {}
   }
 
-  /* ── Main Animation Loop (60fps smooth Virtual 4D) ── */
   function animate(ts) {
     state.rafId = requestAnimationFrame(animate);
     if (!state.renderer || document.hidden) return;
     var dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0.016;
-    state.lastTs = ts;
-    state.elapsed += dt;
-    state.animTick += dt;
+    state.lastTs = ts; state.elapsed += dt; state.animTick += dt;
 
-    // Smooth camera orbit lerp
     var k = Math.min(1, dt * 6.5);
     state.orbit.az += (state.goalOrbit.az - state.orbit.az) * k;
     state.orbit.po += (state.goalOrbit.po - state.orbit.po) * k;
@@ -1535,38 +1569,33 @@
     );
     state.camera.lookAt(state.camTarget.x, state.camTarget.y, state.camTarget.z);
 
-    // Phase mood live sync
-    var ph = getSafePhase();
-    if (ph !== state.currentPhase) applyPhaseMood(ph);
+    var ph = getSafePhase(); if (ph !== state.currentPhase) applyPhaseMood(ph);
 
-    // Swing fridge doors when clicked
+    // Bounce dropped movable single items
+    Object.keys(state.movables).forEach(function (id) {
+      var mv = state.movables[id];
+      if (mv.bounce > 0) {
+        mv.bounce = Math.max(0, mv.bounce - dt * 4);
+        var sc = 1 + Math.sin(mv.bounce * Math.PI) * 0.1;
+        mv.group.scale.set(sc, sc, sc);
+      }
+    });
+
+    // Hinged fridge door animations
     Object.keys(state.fridgeDoors).forEach(function (fk) {
       var d = state.fridgeDoors[fk];
       if (!d.opening && d.openAmt <= 0.001) return;
       d.openAmt += (d.opening ? 1 : -1) * dt * 3.8;
       if (d.openAmt >= 1) { d.openAmt = 1; d.opening = false; }
-      if (d.openAmt <= 0) { d.openAmt = 0; }
+      if (d.openAmt <= 0) d.openAmt = 0;
       var ease = 1 - Math.pow(1 - d.openAmt, 2);
-      if (d.mode === 'lid') {
-        d.pivots[0].rotation.x = -ease * 1.15;
-      } else if (d.mode === 'double') {
-        d.pivots[0].rotation.y = -ease * 1.25;
-        d.pivots[1].rotation.y =  ease * 1.25;
-      } else {
-        d.pivots[0].rotation.y =  ease * 1.3;
-      }
+      if (d.mode === 'lid') d.pivots[0].rotation.x = -ease * 1.15;
+      else if (d.mode === 'double') { d.pivots[0].rotation.y = -ease * 1.25; d.pivots[1].rotation.y = ease * 1.25; }
+      else d.pivots[0].rotation.y = ease * 1.3;
     });
 
-    // Bounce tables on status toggle & animate seated bear chew/drink loop
+    // Tables & seated bears
     var seatAlt = Math.floor(state.elapsed * 1.4) % 2;
-    var SEAT_EAT_URLS = ['./assets/npc/seat-eat-a.webp', './assets/npc/seat-eat-b.webp'];
-    var SEAT_DRINK_URLS = ['./assets/npc/seat-drink-a.webp', './assets/npc/seat-drink-b.webp'];
-    var WALK_URLS = [
-      './assets/npc/staff-walk-1.webp',
-      './assets/npc/staff-walk-2.webp',
-      './assets/npc/staff-walk-3.webp',
-      './assets/npc/staff-walk-4.webp'
-    ];
     Object.keys(state.tableMeshes).forEach(function (id) {
       var tm = state.tableMeshes[id];
       if (tm.bounce > 0) {
@@ -1575,72 +1604,50 @@
         tm.group.scale.set(sc, 1 + Math.sin(tm.bounce * Math.PI) * 0.22, sc);
       }
       if (tm.seatBear.visible) {
-        var sUrl = tm.seats >= 4 ? SEAT_EAT_URLS[seatAlt] : SEAT_DRINK_URLS[seatAlt];
-        tm.seatBear.material.map = loadTex(sUrl);
+        tm.seatBear.material.map = loadTex(tm.seats >= 4 ? SEAT_EAT_URLS[seatAlt] : SEAT_DRINK_URLS[seatAlt]);
         tm.seatBear.position.y = 1.12 + Math.sin(state.elapsed * 4.5 + tm.group.position.x) * 0.03;
       }
-      if (tm.cleanBadge.visible) {
-        tm.cleanBadge.position.y = 1.38 + Math.sin(state.elapsed * 3.8) * 0.06;
-      }
+      if (tm.cleanBadge.visible) tm.cleanBadge.position.y = 1.38 + Math.sin(state.elapsed * 3.8) * 0.06;
     });
 
-    // Multi-frame animated staff bears (4-frame walk cycle + action loops + bounce + jump)
-    var walkFrame = Math.floor(state.elapsed * 7.5) % 4;
-    var actFrame = Math.floor(state.elapsed * 2.4) % 2;
+    // Staff multi-frame animation
+    var wf = Math.floor(state.elapsed * 7.5) % 4;
+    var af = Math.floor(state.elapsed * 2.4) % 2;
     state.staffActors.forEach(function (a, idx) {
-      var dx = a.tx - a.x, dz = a.tz - a.z;
-      var dist = Math.hypot(dx, dz);
+      var dx = a.tx - a.x, dz = a.tz - a.z, dist = Math.hypot(dx, dz);
       if (dist > 0.08) {
         var spd = 2.4 * dt;
-        a.x += (dx / dist) * Math.min(dist, spd);
-        a.z += (dz / dist) * Math.min(dist, spd);
-        a.walking = true;
-        a.facing = dx >= 0 ? 1 : -1;
-        a.sprite.material.map = loadTex(WALK_URLS[walkFrame]);
+        a.x += (dx / dist) * Math.min(dist, spd); a.z += (dz / dist) * Math.min(dist, spd);
+        a.walking = true; a.facing = dx >= 0 ? 1 : -1;
+        a.sprite.material.map = loadTex(WALK_URLS[wf]);
       } else {
         a.walking = false;
-        var pair = getActionTexPair(a.act);
-        a.sprite.material.map = loadTex(pair[actFrame]);
+        a.sprite.material.map = loadTex(getActionTexPair(a.act)[af]);
       }
-
-      if (a.jumpY > 0 || a.jumpVel > 0) {
-        a.jumpY += a.jumpVel * dt;
-        a.jumpVel -= 14 * dt;
-        if (a.jumpY <= 0) { a.jumpY = 0; a.jumpVel = 0; }
-      }
+      if (a.jumpY > 0 || a.jumpVel > 0) { a.jumpY += a.jumpVel * dt; a.jumpVel -= 14 * dt; if (a.jumpY <= 0) { a.jumpY = 0; a.jumpVel = 0; } }
       var bob = a.walking ? Math.abs(Math.sin(state.elapsed * 10 + idx)) * 0.14 : Math.sin(state.elapsed * 3.4 + idx) * 0.04;
       a.group.position.set(a.x, 0, a.z);
       a.sprite.position.y = 0.72 + bob + a.jumpY;
-      var squash = 1 + (a.walking ? Math.sin(state.elapsed * 10 + idx) * 0.05 : Math.sin(state.elapsed * 3.4 + idx) * 0.025);
-      a.sprite.scale.set(a.facing * (1.38 / squash), 1.38 * squash, 1);
+      var sq = 1 + (a.walking ? Math.sin(state.elapsed * 10 + idx) * 0.05 : Math.sin(state.elapsed * 3.4 + idx) * 0.025);
+      a.sprite.scale.set(a.facing * (1.38 / sq), 1.38 * sq, 1);
       var shSc = Math.max(0.55, 1 - (bob + a.jumpY) * 0.35);
       a.shadow.scale.set(shSc, shSc, 1);
     });
 
-    // Roaming customer bears
+    // Customer bears
     state.customerActors.forEach(function (c, i) {
-      if (c.wait > 0) { c.wait -= dt; }
+      if (c.wait > 0) c.wait -= dt;
       else {
-        var tgt = c.pts[c.pi];
-        var cdx = tgt[0] - c.x, cdz = tgt[1] - c.z;
-        var cd = Math.hypot(cdx, cdz);
-        if (cd < 0.1) {
-          c.pi = (c.pi + 1) % c.pts.length;
-          c.wait = 1.6 + (i % 2) * 1.1;
-        } else {
-          var cs = 1.35 * dt;
-          c.x += (cdx / cd) * Math.min(cd, cs);
-          c.z += (cdz / cd) * Math.min(cd, cs);
-          c.sprite.scale.x = (cdx >= 0 ? 1 : -1) * 1.22;
-        }
+        var tgt = c.pts[c.pi], cdx = tgt[0] - c.x, cdz = tgt[1] - c.z, cd = Math.hypot(cdx, cdz);
+        if (cd < 0.1) { c.pi = (c.pi + 1) % c.pts.length; c.wait = 1.6 + (i % 2) * 1.1; }
+        else { var cs = 1.35 * dt; c.x += (cdx / cd) * Math.min(cd, cs); c.z += (cdz / cd) * Math.min(cd, cs); c.sprite.scale.x = (cdx >= 0 ? 1 : -1) * 1.22; }
       }
-      var cbob = Math.abs(Math.sin(state.elapsed * 6.5 + i)) * 0.07;
       c.group.position.set(c.x, 0, c.z);
-      c.sprite.position.y = 0.64 + cbob;
+      c.sprite.position.y = 0.64 + Math.abs(Math.sin(state.elapsed * 6.5 + i)) * 0.07;
       c.sprite.material.map = loadTex((Math.floor(state.elapsed * 2.8 + i) % 2 === 0) ? c.a : c.b);
     });
 
-    // Particles (fryer steam rising + cool fridge sparkle)
+    // Particles & Rings
     if (state.particles) {
       var arr = state.particles.geometry.attributes.position.array;
       for (var i = 0; i < state.particleData.length; i++) {
@@ -1651,66 +1658,46 @@
       }
       state.particles.geometry.attributes.position.needsUpdate = true;
     }
-
-    // Rotate 3D Hologram projector ring & follow target bear
     if (state.holoRing && state.holoRing.visible) {
       state.holoRing.rotation.z += dt * 1.4;
       if (state.holoTargetActor) {
         state.holoRing.position.set(state.holoTargetActor.x, 0.045, state.holoTargetActor.z);
         state.holoCone.position.set(state.holoTargetActor.x, 1.2, state.holoTargetActor.z);
-        state.holoCone.material.opacity = 0.15 + Math.sin(state.elapsed * 5.2) * 0.05;
       }
     }
+    if (state.selectRing && state.selectRing.visible) state.selectRing.rotation.z -= dt * 1.2;
 
-    // Periodically pulse red alert dots above low-stock fridges
     var pulse = 0.85 + Math.sin(state.elapsed * 6) * 0.25;
-    Object.keys(state.stationDots).forEach(function (k) {
-      state.stationDots[k].scale.setScalar(pulse);
-    });
+    Object.keys(state.stationDots).forEach(function (k) { state.stationDots[k].scale.setScalar(pulse); });
 
-    // Update live HUD sync every ~0.75s
-    if (state.animTick > 0.75) {
-      state.animTick = 0;
-      syncTablesAndStatus();
-    }
-
+    if (state.animTick > 0.75) { state.animTick = 0; syncTablesAndStatus(); }
     state.renderer.render(state.scene, state.camera);
   }
 
   function resizeRenderer() {
     var wrap = document.getElementById('kv30CanvasWrap');
     if (!wrap || !state.renderer || !state.camera) return;
-    var w = wrap.clientWidth || 370;
-    var h = wrap.clientHeight || 520;
-    state.camera.aspect = w / h;
-    state.camera.updateProjectionMatrix();
+    var w = wrap.clientWidth || 370, h = wrap.clientHeight || 520;
+    state.camera.aspect = w / h; state.camera.updateProjectionMatrix();
     state.renderer.setSize(w, h, false);
   }
 
   function mount() {
+    loadLayout();
     injectStyles();
     var oldStage = document.getElementById('kuma3DStoreStage');
     if (!oldStage) return;
     var quadCard = document.getElementById('quad-tables');
     if (quadCard) quadCard.classList.add('kv30-slim-card');
-    if (document.getElementById('kv30StageShell')) {
-      syncTablesAndStatus();
-      return;
-    }
+    if (document.getElementById('kv30StageShell')) { syncTablesAndStatus(); return; }
 
     THREE = window.THREE;
-    // Build ultra-clean Virtual 4D shell replacing flat HTML floorplan visually
     var shell = document.createElement('div');
-    shell.id = 'kv30StageShell';
-    shell.className = 'kv30-stage-shell';
-
+    shell.id = 'kv30StageShell'; shell.className = 'kv30-stage-shell';
     var crew = getWorkingCrewList();
     var dockHtml = crew.map(function (m) {
       var code = getCrewCodeSafe(m.name) || m.name.replace('Crew ', 'C');
-      var ico = m.zone === 'kitchen' ? './assets/btn-kuma/btn-01-chef.webp' :
-                m.zone === 'prep'    ? './assets/btn-kuma/btn-12-boba.webp' :
-                m.zone === 'tables'  ? './assets/btn-kuma/btn-06-cleaning.webp' :
-                                       './assets/btn-kuma/btn-07-pos.webp';
+      var ico = m.zone === 'kitchen' ? './assets/btn-kuma/btn-01-chef.webp' : m.zone === 'prep' ? './assets/btn-kuma/btn-12-boba.webp' : m.zone === 'tables' ? './assets/btn-kuma/btn-06-cleaning.webp' : './assets/btn-kuma/btn-07-pos.webp';
       return '<button type="button" class="kv30-crew-mini" data-cid="' + esc(m.id) + '" onclick="window.fkV30.openHologram(\'' + esc(m.id) + '\')"><img src="' + ico + '" alt="" /><span>' + esc(code) + '</span></button>';
     }).join('');
 
@@ -1722,60 +1709,51 @@
           '<button type="button" class="kv30-pill" data-zone="hall" onclick="window.fkV30.focusZone(\'hall\')">🪑 ' + tr('홀', 'Hall') + '</button>' +
           '<button type="button" class="kv30-pill" data-zone="counter" onclick="window.fkV30.focusZone(\'counter\')">🧾 ' + tr('카운터', 'POS') + '</button>' +
           '<button type="button" class="kv30-pill" data-zone="kitchen" onclick="window.fkV30.focusZone(\'kitchen\')">🔥 ' + tr('주방', 'Kit') + '</button>' +
-          '<button type="button" class="kv30-pill" data-zone="restroom" onclick="window.fkV30.focusZone(\'restroom\')">🚻 ' + tr('화장실', 'WC') + '</button>' +
+          '<button type="button" class="kv30-pill" data-zone="restroom" onclick="window.fkV30.focusZone(\'restroom\')">🚪' + tr('복도', 'WC') + '</button>' +
         '</div>' +
         '<div class="kv30-hud-right">' +
-          '<button type="button" class="kv30-icon-chip" onclick="if(typeof cycleStorePhasePreview===\'function\'){cycleStorePhasePreview();}" title="4D Lighting">🌗</button>' +
-          '<button type="button" class="kv30-icon-chip" id="kv30AlertChip" onclick="window.fkV30.focusZone(\'kitchen\')">✓ OK</button>' +
+          '<button type="button" class="kv30-icon-chip" id="kv31MoveBtn" onclick="window.fkV30.toggleMoveMode()" title="Move single items">✋ ' + tr('이동', 'Move') + '</button>' +
+          '<button type="button" class="kv30-icon-chip" onclick="if(typeof cycleStorePhasePreview===\'function\')cycleStorePhasePreview();" title="4D Lighting">🌗</button>' +
+          '<button type="button" class="kv30-icon-chip" id="kv30AlertChip" onclick="window.fkV30.focusZone(\'kitchen\')">✓</button>' +
         '</div>' +
       '</div>' +
-      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('드래그 회전 · 줌 · 냉장고/테이블/직원 탭', 'Drag to orbit · Tap fridge, table or crew') + '</div>' +
+      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('✋ 이동 탭 → 모든 싱글아이템 드래그 · 회전 가능', '✋ Move mode → Drag & rotate any single item') + '</div>' +
       '<div id="kv30HoloOverlay" class="kv30-holo-wrap" onclick="window.fkV30.closeHologram()"></div>' +
+      '<div id="kv31MoveBar" class="kv31-move-bar">' +
+        '<span id="kv31MoveName" class="kv31-mb-name">' + tr('✋ 아이템을 드래그하세요', '✋ Drag any item') + '</span>' +
+        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.rotateSelectedItem()">↻ 90°</button>' +
+        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.resetSelectedItem()">↺</button>' +
+        '<button type="button" class="kv31-mb-btn rst" onclick="window.fkV30.resetItemLayout()">' + tr('전체초기화', 'Reset All') + '</button>' +
+        '<button type="button" class="kv31-mb-btn done" onclick="window.fkV30.setMoveMode(false)">✓</button>' +
+      '</div>' +
       '<div class="kv30-hud-bot">' +
         '<div class="kv30-crew-dock">' + dockHtml + '</div>' +
         '<button type="button" class="kv30-reset-btn" onclick="window.fkV30.focusZone(\'all\')" title="Reset camera">↺</button>' +
       '</div>';
 
-    // Hide bulky flat 2D floorplan & keep legacy node in DOM for other helpers
     oldStage.classList.add('kv30-hide-legacy');
     oldStage.parentNode.insertBefore(shell, oldStage);
-
-    // Hide bulky top live bar duplicate when 3D shell is active
     var liveBar = oldStage.parentNode.querySelector('.kuma-live-bar');
     if (liveBar) liveBar.classList.add('kv30-hide-legacy');
 
-    if (!THREE) {
-      document.getElementById('kv30CanvasWrap').innerHTML = '<div class="kv30-gl-fallback">3D Engine loading...</div>';
-      return;
-    }
+    if (!THREE) { document.getElementById('kv30CanvasWrap').innerHTML = '<div class="kv30-gl-fallback">3D Engine loading...</div>'; return; }
 
     var wrap = document.getElementById('kv30CanvasWrap');
     var renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
-    } catch (err) {
-      wrap.innerHTML = '<div class="kv30-gl-fallback">WebGL unavailable — falling back to 2D view</div>';
-      oldStage.classList.remove('kv30-hide-legacy');
-      return;
-    }
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true }); }
+    catch (err) { wrap.innerHTML = '<div class="kv30-gl-fallback">WebGL unavailable</div>'; oldStage.classList.remove('kv30-hide-legacy'); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
     wrap.appendChild(renderer.domElement);
 
-    state.renderer = renderer;
-    state.canvas = renderer.domElement;
-    state.raycaster = new THREE.Raycaster();
-    state.pointer = new THREE.Vector2();
+    state.renderer = renderer; state.canvas = renderer.domElement;
+    state.raycaster = new THREE.Raycaster(); state.pointer = new THREE.Vector2();
     state.texLoader = new THREE.TextureLoader();
 
-    buildScene();
-    resizeRenderer();
+    buildScene(); resizeRenderer();
 
-    // Pointer / Touch Events
     var dom = state.canvas;
     dom.addEventListener('mousedown', onPointerDown);
     dom.addEventListener('touchstart', onPointerDown, { passive: true });
@@ -1789,14 +1767,8 @@
       state.listenersBound = true;
     }
 
-    // Fade helper tip after 4s
-    setTimeout(function () {
-      var tp = document.getElementById('kv30TipPill');
-      if (tp) tp.style.opacity = '0';
-    }, 4500);
-
-    state.inited = true;
-    state.lastTs = 0;
+    setTimeout(function () { var tp = document.getElementById('kv30TipPill'); if (tp) tp.style.opacity = '0'; }, 4500);
+    state.inited = true; state.lastTs = 0;
     if (state.rafId) cancelAnimationFrame(state.rafId);
     state.rafId = requestAnimationFrame(animate);
   }
@@ -1804,6 +1776,7 @@
   window.fkV30 = {
     mount: mount,
     focusZone: focusZone,
+    focus: focusZone,
     openHologram: openHologram,
     closeHologram: closeHologram,
     pageCrew: pageCrew,
@@ -1811,14 +1784,27 @@
     editCrew: editCrew,
     refresh3D: syncTablesAndStatus,
     pulseFridgeDoor: pulseFridgeDoor,
+    toggleMoveMode: toggleMoveMode,
+    setMoveMode: setMoveMode,
+    moveItemTo: moveItemTo,
+    rotateSelectedItem: rotateSelectedItem,
+    resetSelectedItem: resetSelectedItem,
+    resetItemLayout: resetItemLayout,
+    toggleOpenSign: toggleOpenSign,
+    getOpenSignState: function () { return Object.assign({}, state.openSignState); },
+    getMovableCount: function () { return Object.keys(state.movables).length; },
     getDebugInfo: function () {
       return {
-        inited: state.inited,
-        hasCanvas: !!state.canvas,
+        inited: state.inited, hasCanvas: !!state.canvas,
         tables: Object.keys(state.tableMeshes).length,
         fridges: Object.keys(state.fridgeDoors).length,
         staff: state.staffActors.length,
         customers: state.customerActors.length,
+        movableItems: Object.keys(state.movables).length,
+        corridorItems: state.corridorCount,
+        openSigns: Object.keys(state.openSignMeshes).length,
+        openSignState: Object.assign({}, state.openSignState),
+        moveMode: state.moveMode,
         zone: state.currentZone,
         holoOpen: !!state.activeCrewId
       };
@@ -1828,17 +1814,14 @@
   function boot() {
     mount();
     var syncTimer = 0;
-    // Re-mount cleanly whenever renderVirtualStoreBoard rewrites #quad-tables
     var obs = new MutationObserver(function (muts) {
       var shell = document.getElementById('kv30StageShell');
-      // Ignore mutations that occur purely inside our own 3D shell
       var external = false;
       for (var i = 0; i < muts.length; i++) {
         var tgt = muts[i].target;
         if (!shell || !tgt || !shell.contains(tgt)) { external = true; break; }
       }
-      if (!external) return;
-      if (syncTimer) return;
+      if (!external || syncTimer) return;
       syncTimer = setTimeout(function () {
         syncTimer = 0;
         var oldStage = document.getElementById('kuma3DStoreStage');
@@ -1847,7 +1830,8 @@
           if (state.renderer) { try { state.renderer.dispose(); } catch (e) {} state.renderer = null; }
           state.tableMeshes = {}; state.tableHits = []; state.stationHits = [];
           state.fridgeDoors = {}; state.stationDots = {}; state.staffActors = [];
-          state.customerActors = []; state.tvMeshes = [];
+          state.customerActors = []; state.movables = {}; state.movableHits = [];
+          state.openSignMeshes = {}; state.corridorCount = 0;
           mount();
         } else if (state.inited) {
           syncTablesAndStatus();
@@ -1857,9 +1841,6 @@
     obs.observe(document.body, { childList: true, subtree: true });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 120); });
-  } else {
-    setTimeout(boot, 120);
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 120); });
+  else setTimeout(boot, 120);
 })();
