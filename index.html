@@ -4093,19 +4093,19 @@
     box-shadow: 0 6px 0 #271C19, 0 12px 24px rgba(39,28,25,0.18);
   }
 
-  /* Tier 0: FULL-WIDTH Overhead 3 TV Menu Board Screens (BIG & Individually Tappable!) */
+  /* Tier 0: Compact Overhead 3 TV Menu Board Screens (Individually Tappable to Enlarge!) */
   .kv22-tv-canopy {
-    position: relative; width: 100%; padding: 6px 6px 7px;
+    position: relative; width: 100%; padding: 4px 5px 5px;
     background: linear-gradient(180deg, #991B1B 0%, #DC2626 55%, #B91C1C 100%);
     border-bottom: 2.5px solid #271C19;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
     z-index: 15;
   }
   .kv22-tv-btn {
-    position: relative; border: 2.5px solid #18181B; border-radius: 9px; padding: 0; margin: 0;
+    position: relative; border: 2px solid #18181B; border-radius: 8px; padding: 0; margin: 0;
     background: #18181B; cursor: pointer; font-family: inherit; overflow: hidden;
-    aspect-ratio: 16 / 10; min-height: 62px;
-    box-shadow: 0 3px 0 #18181B, 0 0 12px rgba(254,240,138,0.42);
+    height: 44px; min-height: 44px; aspect-ratio: auto;
+    box-shadow: 0 2.5px 0 #18181B, 0 0 8px rgba(254,240,138,0.38);
     transition: transform 0.12s ease, box-shadow 0.15s ease;
     display: block;
   }
@@ -4123,58 +4123,50 @@
   @keyframes kv22Sweep { 0%, 70% { transform: translateX(-130%); } 100% { transform: translateX(140%); } }
   .kv22-tv-cap {
     position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 2px 4px;
+    padding: 1.5px 4px;
     background: linear-gradient(180deg, rgba(24,24,27,0) 0%, rgba(24,24,27,0.88) 42%, rgba(24,24,27,0.96) 100%);
-    color: #FEF9C3; font-size: 9.5px; font-weight: 900; line-height: 1.15;
+    color: #FEF9C3; font-size: 9px; font-weight: 900; line-height: 1.15;
     display: flex; align-items: center; justify-content: space-between; gap: 2px;
     text-shadow: 0 1px 1px #000;
   }
   .kv22-tv-zoom {
-    font-size: 8px; padding: 1px 4px; border-radius: 99px;
+    font-size: 7.5px; padding: 0.5px 3.5px; border-radius: 99px;
     background: #FDE047; color: #18181B; font-weight: 900; flex-shrink: 0;
   }
 
-  /* Tier 1: North Backwall Strip (WC Door | Red Kuma Mural | Pass + Neon + Fridge | OPEN + K-Pop TV) */
+  /* Tier 1: Slim North Neon Divider Strip (Kitchen Pass | Flaming Kuma Neon | OPEN + K-Pop Mini EQ) */
   .kv22-upper {
-    position: relative; width: 100%; height: 42px;
+    position: relative; width: 100%; height: 28px;
     background: linear-gradient(180deg, #FFFFFF 0%, #F3EFE6 100%);
     border-bottom: 2.5px solid #271C19;
     display: flex; align-items: stretch; overflow: hidden;
   }
   .kv22-u-wc {
-    flex: 0 0 13.5%; position: relative;
+    flex: 0 0 10%; position: relative;
     background: linear-gradient(180deg, #3F342F 0%, #27201D 100%);
     border-right: 2px solid #271C19;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    padding: 2px 2px 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1px 2px;
   }
   .kv22-wc-sign {
-    font-size: 8px; font-weight: 900; padding: 0 4px; border-radius: 5px;
+    font-size: 7px; font-weight: 900; padding: 0 3px; border-radius: 4px;
     background: #FEF08A; color: #271C19; border: 1.5px solid #271C19;
-    box-shadow: 0 0 6px rgba(254,240,138,0.8); line-height: 1.25; white-space: nowrap; z-index: 3;
+    line-height: 1.25; white-space: nowrap; z-index: 3;
   }
-  .kv22-wc-door {
-    width: 68%; height: 18px; border-radius: 4px 4px 0 0;
-    background: linear-gradient(180deg, #FDE68A, #D97706);
-    border: 1.5px solid #271C19; border-bottom: 0; position: relative;
-  }
-  .kv22-wc-door::after {
-    content: ''; position: absolute; right: 3px; top: 50%; width: 3px; height: 3px;
-    border-radius: 50%; background: #271C19;
-  }
+  .kv22-wc-door { display: none; }
 
   .kv22-u-mural {
-    flex: 0 0 10.5%; position: relative;
+    flex: 0 0 8.5%; position: relative;
     background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
     border-right: 2px solid #271C19;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+    display: flex; align-items: center; justify-content: center; gap: 1px;
     padding: 1px; z-index: 3;
   }
-  .kv22-u-mural img { width: 22px; height: 22px; object-fit: contain; filter: drop-shadow(0 1.5px 0 rgba(39,28,25,0.4)); }
-  .kv22-u-mural span { font-size: 6.5px; font-weight: 900; color: #FEF08A; letter-spacing: 0.02em; line-height: 1; }
+  .kv22-u-mural img { width: 18px; height: 18px; object-fit: contain; filter: drop-shadow(0 1px 0 rgba(39,28,25,0.4)); }
+  .kv22-u-mural span { display: none; }
 
   .kv22-u-center {
-    flex: 0 0 53%; display: flex; flex-direction: column; justify-content: center; position: relative;
+    flex: 0 0 58.5%; display: flex; flex-direction: column; justify-content: center; position: relative;
     background:
       repeating-linear-gradient(90deg, rgba(0,0,0,0.035) 0 12px, transparent 12px 13px),
       linear-gradient(180deg, #FFFFFF 0%, #F5F2EB 100%);
@@ -4184,25 +4176,25 @@
   /* Back Kitchen Pass Window + Backlit Neon Sign + Drink Fridge */
   .kv22-backstrip {
     flex: 1; display: flex; align-items: center; justify-content: space-between;
-    padding: 2px 5px; gap: 4px; position: relative; z-index: 3;
+    padding: 1px 5px; gap: 4px; position: relative; z-index: 3;
   }
   .kv22-pass {
-    width: 24%; height: 24px; border-radius: 4px; border: 1.5px solid #271C19;
+    padding: 0 6px; height: 20px; border-radius: 4px; border: 1.5px solid #271C19;
     background: linear-gradient(180deg, #FEF08A 0%, #F59E0B 100%);
     display: flex; align-items: center; justify-content: center;
-    font-size: 7.5px; font-weight: 900; color: #78350F;
+    font-size: 7px; font-weight: 900; color: #78350F; white-space: nowrap;
     box-shadow: inset 0 2px 4px rgba(180,83,9,0.28);
   }
   .kuma-3d-neon {
     display: inline-flex; align-items: center; gap: 3px;
-    padding: 2px 7px; border-radius: 99px;
+    padding: 1px 7px; border-radius: 99px;
     background: #FFFFFF; border: 1.5px solid #EF4444;
-    box-shadow: 0 0 12px rgba(239,68,68,0.85), 0 0 4px rgba(251,146,60,0.9);
+    box-shadow: 0 0 10px rgba(239,68,68,0.8), 0 0 4px rgba(251,146,60,0.9);
   }
-  .kuma-3d-neon img.n-bear { width: 17px; height: 17px; object-fit: contain; }
-  .kuma-3d-neon img.n-word { height: 12px; width: auto; object-fit: contain; }
+  .kuma-3d-neon img.n-bear { width: 15px; height: 15px; object-fit: contain; }
+  .kuma-3d-neon img.n-word { height: 10px; width: auto; object-fit: contain; }
   .kv22-fridge {
-    width: 17%; height: 25px; border-radius: 4px; border: 1.5px solid #271C19;
+    width: 14%; height: 19px; border-radius: 4px; border: 1.5px solid #271C19;
     background: linear-gradient(180deg, #E0F2FE 0%, #FFFFFF 55%, #BAE6FD 100%);
     display: flex; flex-direction: column; justify-content: space-evenly; padding: 2px;
   }
@@ -4212,20 +4204,20 @@
   .kv22-u-right {
     flex: 1; position: relative;
     background: linear-gradient(180deg, #166534 0%, #15803D 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
-    padding: 2px 4px; z-index: 3;
+    display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 3px;
+    padding: 2px 3px; z-index: 3;
   }
   .kuma-3d-open-sign {
-    font-size: 7.5px; font-weight: 900; letter-spacing: 0.08em;
-    padding: 0 5px; border-radius: 4px; background: #18181B; color: #FEF08A;
-    border: 1.5px solid #FDE047; box-shadow: 0 0 6px rgba(253,224,71,0.75); line-height: 1.25;
+    font-size: 6.5px; font-weight: 900; letter-spacing: 0.04em;
+    padding: 0 3.5px; border-radius: 4px; background: #18181B; color: #FEF08A;
+    border: 1.5px solid #FDE047; box-shadow: 0 0 5px rgba(253,224,71,0.7); line-height: 1.25; white-space: nowrap;
   }
-  .kuma-3d-open-sign.closed { color: #FCA5A5; border-color: #EF4444; box-shadow: 0 0 10px rgba(239,68,68,0.85); }
+  .kuma-3d-open-sign.closed { color: #FCA5A5; border-color: #EF4444; box-shadow: 0 0 8px rgba(239,68,68,0.85); }
   .kv22-kpoptv {
-    width: 94%; height: 18px; border-radius: 4px; border: 1.5px solid #271C19;
+    flex: 1; min-width: 28px; height: 18px; border-radius: 4px; border: 1.5px solid #271C19;
     background: linear-gradient(135deg, #4C1D95 0%, #DB2777 52%, #06B6D4 100%);
-    display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 2px 4px;
-    position: relative; box-shadow: 0 2px 8px rgba(219,39,119,0.5);
+    display: flex; align-items: flex-end; justify-content: center; gap: 1.5px; padding: 2px 3px;
+    position: relative; box-shadow: 0 2px 6px rgba(219,39,119,0.45);
   }
   .kv22-kpoptv::before {
     content: 'K-POP'; position: absolute; top: 1px; left: 3px;
@@ -4314,9 +4306,9 @@
   }
   #kumaLightboxModal { z-index: 280; }
 
-  /* Tier 2: Interactive Main Counter Row (WC | Sofa | POS | Kiosk1 | Kiosk2 | 4-Tank Lemonade | Lemon Water | Pickup) */
+  /* Tier 2: Interactive Main Counter Row (WC | Sofa | POS | K1 | K2 | Lemon 4 | Oolong | Water | Pick) */
   .kv22-counter-row {
-    position: relative; width: 100%; height: 68px;
+    position: relative; width: 100%; height: 72px;
     background: linear-gradient(180deg, #FFF5E4 0%, #FDE8C8 100%);
     border-bottom: 3px solid #271C19;
     display: flex; align-items: stretch;
@@ -4324,22 +4316,26 @@
     z-index: 12;
   }
   .kv22-st {
-    position: relative; border: 0; padding: 3px 2px 4px; margin: 0;
-    cursor: pointer; font-family: inherit;
+    position: relative; border: 0; padding: 3px 1px 4px; margin: 0;
+    cursor: pointer; font-family: inherit; min-width: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
     transition: transform 0.1s ease, filter 0.15s ease;
     background: transparent;
   }
   .kv22-st:active { transform: scale(0.95); }
   .kv22-st-lbl {
-    font-size: 8.5px; font-weight: 900; color: #271C19; line-height: 1; white-space: nowrap;
-    background: #FFFFFF; border: 1.5px solid #271C19; border-radius: 6px; padding: 1px 4px;
-    box-shadow: 0 1.5px 0 #271C19; z-index: 3;
+    font-size: 7.5px; font-weight: 900; color: #271C19; line-height: 1; white-space: nowrap;
+    background: #FFFFFF; border: 1.5px solid #271C19; border-radius: 5px; padding: 1px 3px;
+    box-shadow: 0 1.5px 0 #271C19; z-index: 3; letter-spacing: -0.02em;
+  }
+  .kv22-equip-ico {
+    width: 34px; height: 34px; object-fit: contain;
+    filter: drop-shadow(0 2px 0 rgba(39,28,25,0.28)); z-index: 2;
   }
   .kv22-st.st-warn .kv22-st-lbl { background: #FEF08A; border-color: #B45309; color: #78350F; }
   .kv22-st.st-alert .kv22-st-lbl { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
   .kv22-dot {
-    position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%;
+    position: absolute; top: 3px; right: 2px; width: 8px; height: 8px; border-radius: 50%;
     background: #22C55E; border: 1.5px solid #271C19; z-index: 5;
   }
   .kv22-st.st-warn .kv22-dot { background: #F59E0B; animation: kv22Blink 1s infinite; }
@@ -4348,95 +4344,77 @@
 
   /* 1. Restroom Entry */
   .kv22-st.s-wc {
-    flex: 0 0 13.5%;
+    flex: 0 0 9.5%;
     background: linear-gradient(180deg, #4B3D37 0%, #6D5D55 60%, #E7D5BA 60%, #F5E6CE 100%);
-    border-right: 2px solid #271C19;
+    border-right: 1.5px solid #271C19;
   }
   .kv22-wc-ico {
-    font-size: 18px; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.25));
+    font-size: 16px; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.25));
   }
 
   /* 2. Waiting Sofa */
   .kv22-st.s-sofa {
-    flex: 0 0 10.5%;
+    flex: 0 0 8.5%;
     background: linear-gradient(180deg, #FEE2E2 0%, #FDE8C8 100%);
-    border-right: 2px solid #271C19;
+    border-right: 1.5px solid #271C19;
   }
   .kv22-sofa-art {
-    width: 86%; height: 24px; border-radius: 7px 7px 4px 4px;
+    width: 88%; height: 22px; border-radius: 6px 6px 3px 3px;
     background: linear-gradient(180deg, #E5B97B 0%, #C68E4E 100%);
-    border: 2px solid #271C19; position: relative;
-    box-shadow: 0 3px 0 #7C4D1E;
-    display: flex; align-items: center; justify-content: center; gap: 3px; padding: 2px;
+    border: 1.8px solid #271C19; position: relative;
+    box-shadow: 0 2.5px 0 #7C4D1E;
+    display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px;
   }
   .kv22-sofa-art i {
-    display: block; width: 10px; height: 9px; border-radius: 3px;
+    display: block; width: 8px; height: 8px; border-radius: 2px;
     background: #FFFDF8; border: 1px solid #92400E;
   }
 
-  /* Shared Main Counter Surface (POS | Kiosk1 | Kiosk2 | 4-Tank Lemonade) */
+  /* Shared Main Counter Surface (POS | K1 | K2 | Lemon 4) */
   .kv22-st.s-counter {
     background:
       linear-gradient(180deg, #FFFDF8 0%, #FFF5E4 32%, #3F3F46 32%, #27272A 54%, #EF4444 54%, #DC2626 62%, #52525B 62%, #3F3F46 100%);
   }
-  .kv22-st.s-pos { flex: 0 0 12.5%; border-left: 1px solid #271C19; }
-  .kv22-st.s-k1  { flex: 0 0 11.5%; }
-  .kv22-st.s-k2  { flex: 0 0 11.5%; }
-  .kv22-st.s-lem { flex: 0 0 17.5%; border-right: 2.5px solid #271C19; }
-
-  /* POS Mini Art (Chalkboard + White Terminal + Neon Green Straws) */
-  .kv22-pos-art {
-    display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 34px;
-  }
-  .kv22-pos-term {
-    width: 20px; height: 22px; border-radius: 4px; border: 1.5px solid #271C19;
-    background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    box-shadow: 0 2px 0 #271C19;
-  }
-  .kv22-pos-term i { width: 13px; height: 9px; border-radius: 2px; background: #38BDF8; border: 1px solid #271C19; display: block; }
-  .kv22-pos-straw {
-    width: 9px; height: 18px; border-radius: 2px 2px 3px 3px; border: 1.5px solid #271C19;
-    background: repeating-linear-gradient(90deg, #A3E635 0 2px, #BEF264 2px 4px);
-  }
+  .kv22-st.s-pos { flex: 0 0 13%; border-left: 1.5px solid #271C19; }
+  .kv22-st.s-k1  { flex: 0 0 9.5%; }
+  .kv22-st.s-k2  { flex: 0 0 9.5%; }
+  .kv22-st.s-lem { flex: 0 0 15.5%; border-right: 2px solid #271C19; }
 
   /* Standing White Self-Order Kiosks (#1 & #2) */
   .kv22-kiosk-art {
-    width: 22px; height: 36px; border-radius: 4px 4px 3px 3px;
-    background: #FFFFFF; border: 2px solid #271C19;
-    box-shadow: 0 3px 0 #271C19, 0 0 8px rgba(132,204,22,0.45);
-    display: flex; flex-direction: column; overflow: hidden; padding: 2px; gap: 2px;
+    width: 20px; height: 34px; border-radius: 4px 4px 3px 3px;
+    background: #FFFFFF; border: 1.8px solid #271C19;
+    box-shadow: 0 2.5px 0 #271C19, 0 0 6px rgba(132,204,22,0.45);
+    display: flex; flex-direction: column; overflow: hidden; padding: 2px; gap: 1.5px;
   }
   .kv22-kiosk-top { flex: 1; background: #F8FAFC; border-radius: 1px; border: 1px solid #CBD5E1; }
   .kv22-kiosk-bot {
-    height: 14px; border-radius: 1px;
+    height: 13px; border-radius: 1px;
     background: linear-gradient(180deg, #84CC16 0%, #65A30D 100%);
     animation: kv22PulseScreen 2.2s ease-in-out infinite;
   }
   @keyframes kv22PulseScreen { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
 
-  /* 4-Tank Crathco Lemonade / Drink Dispenser (BETWEEN Kiosk #1 and Kiosk #2!) */
+  /* 4-Tank Crathco Lemonade / Drink Dispenser */
   .kv22-lem-art {
-    width: 92%; max-width: 62px; height: 38px;
+    width: 94%; max-width: 56px; height: 36px;
     display: flex; flex-direction: column; align-items: center;
   }
   .kv22-lem-tanks {
-    width: 100%; height: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px;
+    width: 100%; height: 23px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
     padding: 0 1px;
   }
   .kv22-tank {
-    position: relative; border-radius: 3px 3px 1px 1px; border: 1.5px solid #271C19;
+    position: relative; border-radius: 3px 3px 1px 1px; border: 1.3px solid #271C19;
     background: rgba(255,255,255,0.75); overflow: hidden;
   }
-  .kv22-tank-fill {
-    position: absolute; left: 0; right: 0; bottom: 0;
-  }
+  .kv22-tank-fill { position: absolute; left: 0; right: 0; bottom: 0; }
   .kv22-tank.t1 .kv22-tank-fill { height: 76%; background: linear-gradient(180deg, #FEF08A, #EAB308); }
   .kv22-tank.t2 .kv22-tank-fill { height: 82%; background: linear-gradient(180deg, #FDA4AF, #F43F5E); }
   .kv22-tank.t3 .kv22-tank-fill { height: 78%; background: linear-gradient(180deg, #86EFAC, #22C55E); }
   .kv22-tank.t4 .kv22-tank-fill { height: 84%; background: linear-gradient(180deg, #A78BFA, #5B21B6); }
   .kv22-tank-fill::after {
-    content: ''; position: absolute; left: 25%; bottom: 2px; width: 3px; height: 3px;
+    content: ''; position: absolute; left: 25%; bottom: 2px; width: 2.5px; height: 2.5px;
     border-radius: 50%; background: rgba(255,255,255,0.85);
     animation: kv22Bub 1.6s ease-in infinite;
   }
@@ -4445,43 +4423,51 @@
   .kv22-tank.t4 .kv22-tank-fill::after { animation-delay: 1.2s; left: 55%; }
   @keyframes kv22Bub {
     0% { transform: translateY(0) scale(0.7); opacity: 0.9; }
-    100% { transform: translateY(-13px) scale(1.2); opacity: 0; }
+    100% { transform: translateY(-12px) scale(1.2); opacity: 0; }
   }
   .kv22-lem-base {
-    width: 100%; height: 13px; border-radius: 2px; border: 1.5px solid #271C19; border-top: 0;
+    width: 100%; height: 12px; border-radius: 2px; border: 1.5px solid #271C19; border-top: 0;
     background: linear-gradient(180deg, #E4E4E7 0%, #A1A1AA 100%);
     box-shadow: 0 2px 0 #271C19;
   }
 
-  /* 7. Step-back Corner: Lemon Water Jug + Silver Hot Urn + Cups (Right of Kiosk #2!) */
-  .kv22-st.s-water {
+  /* 7. Oolong Tea Dispenser Urn (Dedicated Nano Banana icon right of Lemonade!) */
+  .kv22-st.s-oolong {
     flex: 0 0 11.5%;
     background:
       linear-gradient(180deg, #FFFDF8 0%, #FFF5E4 42%, #27272A 42%, #27272A 64%, #22C55E 64%, #15803D 84%, #18181B 84%);
+  }
+
+  /* 8. Lemon Water Jug + Cups (Right of Oolong Tea!) */
+  .kv22-st.s-water {
+    flex: 0 0 11%;
+    background:
+      linear-gradient(180deg, #FFFDF8 0%, #FFF5E4 42%, #27272A 42%, #27272A 64%, #22C55E 64%, #15803D 84%, #18181B 84%);
+    border-left: 1px solid rgba(39,28,25,0.45);
   }
   .kv22-water-art {
     display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 34px;
   }
   .kv22-jug {
-    position: relative; width: 17px; height: 24px; border-radius: 4px 4px 3px 3px;
-    border: 1.5px solid #271C19;
+    position: relative; width: 20px; height: 27px; border-radius: 4px 4px 3px 3px;
+    border: 1.6px solid #271C19;
     background: linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 38%, #BAE6FD 100%);
     box-shadow: 0 2px 0 #271C19; overflow: hidden;
   }
   .kv22-jug::before {
-    content: ''; position: absolute; top: 4px; left: 2px; width: 6px; height: 6px;
+    content: ''; position: absolute; top: 5px; left: 2px; width: 7px; height: 7px;
     border-radius: 50%; background: #FACC15; border: 1px solid #CA8A04;
   }
   .kv22-jug::after {
-    content: ''; position: absolute; top: 6px; right: 2px; width: 5px; height: 5px;
+    content: ''; position: absolute; top: 8px; right: 2px; width: 5.5px; height: 5.5px;
     border-radius: 50%; background: #FDE047; border: 1px solid #CA8A04;
   }
-  .kv22-urn {
-    width: 10px; height: 22px; border-radius: 5px 5px 2px 2px; border: 1.5px solid #271C19;
-    background: linear-gradient(90deg, #D4D4D8, #FFFFFF, #A1A1AA);
+  .kv22-cups {
+    width: 9px; height: 15px; border-radius: 1px 1px 3px 3px; border: 1.4px solid #271C19;
+    background: repeating-linear-gradient(180deg, #FFFFFF 0 3px, #E2E8F0 3px 4px);
   }
 
-  /* 8. Pickup Bar with Lush Green Boxwood Planter */
+  /* 9. Pickup Bar with Lush Green Boxwood Planter */
   .kv22-st.s-pickup {
     flex: 1;
     background:
@@ -4489,7 +4475,7 @@
     border-left: 1.5px solid #271C19;
   }
   .kv22-pickup-badge {
-    font-size: 7px; font-weight: 900; padding: 2px 4px; border-radius: 4px;
+    font-size: 6.5px; font-weight: 900; padding: 2px 3.5px; border-radius: 4px;
     background: #DC2626; color: #FFFFFF; border: 1.5px solid #271C19;
     box-shadow: 0 2px 0 #271C19; margin-bottom: 6px; letter-spacing: 0.02em;
   }
@@ -4535,7 +4521,7 @@
 
   /* Floor Architectural Props (Runner Mat, Doors, Storefront Glass, East Red Shelf & Boxwood Wall) */
   .kv22-runner {
-    position: absolute; left: 25%; top: 2.5%; width: 45%; height: 9.5%; z-index: 1;
+    position: absolute; left: 19%; top: 2.5%; width: 34%; height: 9.5%; z-index: 1;
     border-radius: 5px; background: #27272A; border: 1.5px solid #18181B;
     display: flex; align-items: center; justify-content: center; gap: 6px;
     pointer-events: none;
@@ -9414,20 +9400,20 @@
       arrive: ['Table for 2!🙋', 'We sit here!']
     }
   };
-  // Exact real-store #342 waypoint graph (feet % inside floor canvas, anchored to POS | K1 | K2 | LEM | WAT | PICKUP)
+  // Exact real-store #342 waypoint graph (feet % inside floor canvas, anchored to 9-station counter)
   const NPC_NODES = {
     E: [39, 93], M1: [39, 71], M2: [39, 55], M3: [42, 34],
-    WC: [7, 13], SOFA: [19, 14], POS: [30, 14], K1: [42, 14], K2: [54, 14], LEM: [68, 14], WAT: [83, 14], PICKUP: [93, 14],
+    WC: [5, 13], SOFA: [14, 14], POS: [25, 14], K1: [36, 14], K2: [46, 14], LEM: [58, 14], OOLONG: [71, 14], WAT: [82, 14], PICKUP: [94, 14],
     W1: [18, 30], W2: [18, 66], E1: [76, 33], E2: [76, 58], E3: [59, 64],
     T6_L: [48, 34], T4_L: [76, 31], T2_1: [78, 59], T4_B: [75, 71],
     T2_2: [68, 71], T2_3: [52, 71], T2_4: [25, 71], T2_5: [18, 76], T2_6: [36, 54], T6_B: [18, 49]
   };
   const NPC_EDGES = [
     ['E', 'M1'], ['M1', 'M2'], ['M2', 'M3'], ['M3', 'K1'], ['M3', 'POS'], ['M3', 'K2'],
-    ['WC', 'SOFA'], ['SOFA', 'POS'], ['POS', 'K1'], ['K1', 'K2'], ['K2', 'LEM'], ['LEM', 'WAT'], ['WAT', 'PICKUP'],
+    ['WC', 'SOFA'], ['SOFA', 'POS'], ['POS', 'K1'], ['K1', 'K2'], ['K2', 'LEM'], ['LEM', 'OOLONG'], ['OOLONG', 'WAT'], ['WAT', 'PICKUP'],
     ['WC', 'W1'], ['SOFA', 'W1'], ['POS', 'W1'], ['W1', 'M3'], ['W1', 'T6_B'], ['T6_B', 'W2'],
     ['W2', 'T2_5'], ['W2', 'T2_4'], ['T2_4', 'M1'], ['W2', 'M1'], ['M2', 'T2_6'], ['W1', 'T2_6'],
-    ['LEM', 'E1'], ['WAT', 'E1'], ['PICKUP', 'E1'], ['E1', 'T4_L'], ['E1', 'E2'], ['E2', 'T2_1'],
+    ['LEM', 'E1'], ['OOLONG', 'E1'], ['WAT', 'E1'], ['PICKUP', 'E1'], ['E1', 'T4_L'], ['E1', 'E2'], ['E2', 'T2_1'],
     ['E2', 'T4_B'], ['E2', 'E3'], ['E3', 'T2_2'], ['E3', 'T2_3'], ['T2_3', 'M1'], ['M2', 'E3'],
     ['M3', 'T6_L'], ['T6_L', 'M2'], ['T6_L', 'E3']
   ];
@@ -9441,7 +9427,7 @@
     });
     return adj;
   })();
-  const NPC_ROAM_SPOTS = ['M1', 'M2', 'M3', 'W1', 'W2', 'E1', 'E2', 'E3', 'POS', 'K1', 'K2', 'SOFA', 'WAT', 'LEM', 'PICKUP', 'WC'];
+  const NPC_ROAM_SPOTS = ['M1', 'M2', 'M3', 'W1', 'W2', 'E1', 'E2', 'E3', 'POS', 'K1', 'K2', 'SOFA', 'OOLONG', 'WAT', 'LEM', 'PICKUP', 'WC'];
   const NPC_SPEED = { cheese: 10, kid: 12.5, selfie: 10, freeze: 10, delivery: 22, cleaner: 8, guest: 10 };
   const NPC_WALK_ANIM = { cheese: true, delivery: true, kid: true };
   const NPC_TABLE_IDS = ['T6_L', 'T4_L', 'T2_1', 'T4_B', 'T2_2', 'T2_3', 'T2_4', 'T2_5', 'T2_6', 'T6_B'];
@@ -10025,7 +10011,7 @@
           <button type="button" class="zone-row-btn ${waterSt === 'ok' ? 'st-ok' : 'st-warn'}" onclick="cycleWaterKiosk()">
             <div class="zone-row-left">
               <div class="zone-row-name">💧 ${isEn ? 'Lemon Water Jug & Cups' : '레몬 물통 · 온수 · 종이컵'}</div>
-              <div class="zone-row-meta">${isEn ? 'Right next to Lemonade machine' : '레모네이드 머신 바로 옆'}</div>
+              <div class="zone-row-meta">${isEn ? 'Next to Oolong Tea & Lemonade' : '우롱티·레모네이드 머신 옆'}</div>
             </div>
             <span class="zone-chip">${waterKioskLabel(waterSt)}</span>
           </button>
@@ -10161,7 +10147,7 @@
             </div>
           </div>
           <div class="kuma-3d-stage ${storeTable3DMode ? 'mode-3d' : 'mode-2d'}" id="kuma3DStoreStage" data-phase="${phase}">
-            <!-- Tier 0: BIG Full-Width 3 Overhead TV Menu Board Screens (Tap any TV to view full menu!) -->
+            <!-- Tier 0: Compact 3 Overhead TV Menu Board Screens (Tap any TV to view full menu!) -->
             <div class="kv22-tv-canopy" id="kv22MenuScreens">
               <button type="button" class="kv22-tv-btn tv1" id="kv22Tv1" onclick="openTvMenuModal(0)" title="${isEn ? 'TV #1 Corn Dogs Menu — Tap to enlarge' : 'TV #1 핫도그 메뉴판 — 탭하면 크게 보기'}">
                 <img src="./assets/menus/board-corndog.webp" alt="Corn Dogs TV Menu" loading="lazy" />
@@ -10177,19 +10163,20 @@
               </button>
             </div>
 
-            <!-- Tier 1: North Backwall Strip (WC Door | Red Kuma Mural | Pass + Neon + Fridge | OPEN + K-Pop TV) -->
+            <!-- Tier 0.5: ALWAYS-VISIBLE Compact Real Kitchen & 6 Fridges/Freezers Zone (populated by kuma-ops-v26.js) -->
+            <div id="kv27KitchenZone" class="kv27-kitchen-zone"></div>
+
+            <!-- Tier 1: Slim North Neon Divider Strip (Kitchen Pass | Neon Sign | OPEN + K-Pop TV) -->
             <div class="kv22-upper">
               <div class="kv22-u-wc" aria-hidden="true">
-                <span class="kv22-wc-sign">🚻 WC</span>
-                <span class="kv22-wc-door"></span>
+                <span class="kv22-wc-sign">WC</span>
               </div>
               <div class="kv22-u-mural" aria-hidden="true">
                 <img src="./kumamainlogo2-transparent.png" alt="" />
-                <span>KUMA</span>
               </div>
               <div class="kv22-u-center">
                 <div class="kv22-backstrip">
-                  <span class="kv22-pass" aria-hidden="true">🔥 ${isEn ? 'PASS' : '주방'}</span>
+                  <span class="kv22-pass" aria-hidden="true">🔥 ${isEn ? 'KITCHEN PASS' : '주방 패스'}</span>
                   <div class="kuma-3d-neon">
                     <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="n-bear" />
                     <img src="./assets/brand/wordmark.webp" alt="FLAMING KUMA" class="n-word" />
@@ -10206,33 +10193,33 @@
               </div>
             </div>
 
-            <!-- Tier 2: Interactive Counter & Fixtures (WC | Sofa | POS | Kiosk1 | Kiosk2 | 4-Tank Lemonade | Water | Pickup) -->
+            <!-- Tier 2: Exact 9-Station Front Counter (WC | Sofa | POS | K1 | K2 | Lemon 4 | Oolong | Water | Pick) -->
             <div class="kv22-counter-row">
-              <button type="button" class="kv22-st s-wc ${stClsOf(wcSt, 'clean')}" id="kv22Restroom" onclick="cycleRestroomStatus()" title="${isEn ? 'Restroom (Back-Left Hallway)' : '화장실 (왼쪽 뒤 복도)'}">
+              <button type="button" class="kv22-st s-wc ${stClsOf(wcSt, 'clean')}" id="kv22Restroom" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_wc');else cycleRestroomStatus();" title="${isEn ? 'Restroom & Corridor Storage' : '화장실 및 복도 창고'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-wc-ico" aria-hidden="true">🚻</span>
                 <span class="kv22-st-lbl">${isEn ? 'WC' : '화장실'}</span>
               </button>
-              <button type="button" class="kv22-st s-sofa" onclick="tapWaitingSofa()" title="${isEn ? 'Waiting Sofa' : '대기 소파'}">
+              <button type="button" class="kv22-st s-sofa" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('foh_hall');else tapWaitingSofa();" title="${isEn ? 'Waiting Sofa & Hall Details' : '대기 소파 · 홀 세부사항'}">
                 <span class="kv22-sofa-art" aria-hidden="true"><i></i><i></i></span>
                 <span class="kv22-st-lbl">${isEn ? 'Sofa' : '소파'}</span>
               </button>
-              <button type="button" class="kv22-st s-counter s-pos ${stClsOf(posSt, 'check')}" id="kv22Pos" onclick="cycleHallStation('pos')" title="${isEn ? 'POS Machine' : 'POS 기계'}">
+              <button type="button" class="kv22-st s-counter s-pos ${stClsOf(posSt, 'check')}" id="kv22Pos" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pos');else cycleHallStation('pos');" title="${isEn ? 'POS · Calendar · Printer · Safe · Wi-Fi' : 'POS · 달력 · 프린터 · 금고 · Wi-Fi'}">
                 <span class="kv22-dot"></span>
-                <span class="kv22-pos-art" aria-hidden="true"><span class="kv22-pos-term"><i></i></span><span class="kv22-pos-straw"></span></span>
+                <img src="./assets/equip/pos-station.webp" class="kv22-equip-ico" alt="POS" />
                 <span class="kv22-st-lbl">POS</span>
               </button>
-              <button type="button" class="kv22-st s-counter s-k1 ${stClsOf(kiosk1St, 'check')}" id="kv22Kiosk1" onclick="cycleHallStation('kiosk')" title="${isEn ? 'Self Kiosk #1' : '셀프 키오스크 #1'}">
+              <button type="button" class="kv22-st s-counter s-k1 ${stClsOf(kiosk1St, 'check')}" id="kv22Kiosk1" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_kiosks');else cycleHallStation('kiosk');" title="${isEn ? 'Self Kiosk #1' : '셀프 키오스크 #1'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-kiosk-art" aria-hidden="true"><span class="kv22-kiosk-top"></span><span class="kv22-kiosk-bot"></span></span>
                 <span class="kv22-st-lbl">${isEn ? 'K1' : '키오1'}</span>
               </button>
-              <button type="button" class="kv22-st s-counter s-k2 ${stClsOf(kiosk2St, 'check')}" id="kv22Kiosk2" onclick="cycleHallStation('kiosk2')" title="${isEn ? 'Self Kiosk #2 (Next to Kiosk #1)' : '셀프 키오스크 #2 (키오스크 1 바로 옆)'}">
+              <button type="button" class="kv22-st s-counter s-k2 ${stClsOf(kiosk2St, 'check')}" id="kv22Kiosk2" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_kiosks');else cycleHallStation('kiosk2');" title="${isEn ? 'Self Kiosk #2 (Next to Kiosk #1)' : '셀프 키오스크 #2 (키오스크 1 바로 옆)'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-kiosk-art" aria-hidden="true"><span class="kv22-kiosk-top"></span><span class="kv22-kiosk-bot"></span></span>
                 <span class="kv22-st-lbl">${isEn ? 'K2' : '키오2'}</span>
               </button>
-              <button type="button" class="kv22-st s-counter s-lem ${stClsOf(lemSt, 'clean')}" id="kv22Lemonade" onclick="cycleLemonadeMachine()" title="${isEn ? '4-Tank Lemonade Machine' : '4구 레모네이드 머신 (망고·딸기·키위·블루베리)'}">
+              <button type="button" class="kv22-st s-counter s-lem ${stClsOf(lemSt, 'clean')}" id="kv22Lemonade" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_lemonade');else cycleLemonadeMachine();" title="${isEn ? '4-Tank Lemonade (Mango · Berry · Kiwi · Blue)' : '4구 레모네이드 머신 (망고·딸기·키위·블루베리)'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-lem-art" aria-hidden="true">
                   <span class="kv22-lem-tanks">
@@ -10245,12 +10232,17 @@
                 </span>
                 <span class="kv22-st-lbl">${isEn ? 'Lemon 4' : '레몬4구'}</span>
               </button>
-              <button type="button" class="kv22-st s-water ${stClsOf(waterSt, 'clean')}" id="kv22Water" onclick="cycleWaterKiosk()" title="${isEn ? 'Lemon Water Jug & Cups (Next to Lemonade)' : '레몬 물통 · 온수 · 컵 (레모네이드 머신 바로 옆)'}">
+              <button type="button" class="kv22-st s-oolong" id="kv22Oolong" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_oolong');" title="${isEn ? 'Oolong Tea Urn & Rag Rule' : '우롱티 디스펜서 · 행주 규칙'}">
                 <span class="kv22-dot"></span>
-                <span class="kv22-water-art" aria-hidden="true"><span class="kv22-jug"></span><span class="kv22-urn"></span></span>
-                <span class="kv22-st-lbl">${waterSt === 'ok' ? (isEn ? 'Water' : '물통') : waterKioskLabel(waterSt)}</span>
+                <img src="./assets/equip/oolong-urn.webp" class="kv22-equip-ico" alt="Oolong Tea" />
+                <span class="kv22-st-lbl">${isEn ? 'Oolong' : '우롱티'}</span>
               </button>
-              <button type="button" class="kv22-st s-pickup ${stClsOf(pickupSt, 'refill')}" id="kv22Pickup" onclick="cycleHallStation('pickup')" title="${isEn ? 'Pickup Bar (Boxwood)' : '픽업바 (박스우드)'}">
+              <button type="button" class="kv22-st s-water ${stClsOf(waterSt, 'clean')}" id="kv22Water" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_water');else cycleWaterKiosk();" title="${isEn ? 'Lemon Water Jug & Cups' : '레몬 물통 · 종이컵'}">
+                <span class="kv22-dot"></span>
+                <span class="kv22-water-art" aria-hidden="true"><span class="kv22-jug"></span><span class="kv22-cups"></span></span>
+                <span class="kv22-st-lbl">${isEn ? 'Water' : '물통'}</span>
+              </button>
+              <button type="button" class="kv22-st s-pickup ${stClsOf(pickupSt, 'refill')}" id="kv22Pickup" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pickup');else cycleHallStation('pickup');" title="${isEn ? 'Pickup Bar · Condiments · K-Pop TV' : '픽업바 · 소스컵 · K-POP TV'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-pickup-badge" aria-hidden="true">PICKUP</span>
                 <span class="kv22-st-lbl">${isEn ? 'Pick' : '픽업'}</span>
@@ -11518,6 +11510,6 @@
 <script src="./kuma-features.js?v=5"></script>
 <script src="./barcode-scanner.js?v=2"></script>
 <script src="./role-mode.js?v=8"></script>
-<script src="./kuma-ops-v26.js?v=1"></script>
+<script src="./kuma-ops-v26.js?v=2"></script>
 </body>
 </html>

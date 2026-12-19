@@ -1,7 +1,8 @@
-/* Flaming Kuma #342 — v26 Real Store Interior (FOH + BOH Kitchen Blueprint),
- * Nano Banana Animated Comic Prep Characters & Owner <-> Staff Prep Community Hub.
+/* Flaming Kuma #342 — v27 Unified Real Store Map (FOH + Compact Always-Visible Kitchen),
+ * 6 Nano Banana Fridges/Freezers + POS/Ice/Oolong Icons, Interactive Stock Lists & Checklists,
+ * 6 Animated Comic Prep Kuma Characters & Owner <-> Crew Prep Community Hub.
  * Built directly from IMG_1929.MOV (9m28s) + IMG_1930.MOV (31m54s) walkthrough analysis.
- * Supports both English-only (window.FK_ENGLISH_ONLY) and Korean/English modes cleanly.
+ * Zero real staff names, phone numbers, or street addresses included.
  */
 (function () {
   'use strict';
@@ -97,353 +98,525 @@
 
   /* ── 6-Color Corn Dog Skewer Reference (IMG_1930 11:03–14:42) ── */
   var SKEWER_COLORS = [
-    { color: '#18181B', border: '#18181B', txt: '#FFFFFF', dotEn: 'BLACK', dotKo: '검정', itemEn: 'Half & Half (Mozza + Beef)', itemKo: '반반 (모짜+비프)' },
-    { color: '#2563EB', border: '#1D4ED8', txt: '#FFFFFF', dotEn: 'BLUE',  dotKo: '파랑', itemEn: 'Whole Mozzarella', itemKo: '통모짜렐라' },
-    { color: '#EAB308', border: '#A16207', txt: '#18181B', dotEn: 'YELLOW', dotKo: '노랑', itemEn: 'Jumbo Hot Polish (Thick)', itemKo: '점보 소시지 (굵음)' },
-    { color: '#16A34A', border: '#15803D', txt: '#FFFFFF', dotEn: 'GREEN', dotKo: '초록', itemEn: 'Plant-Based', itemKo: '식물성 소시지' },
-    { color: '#DC2626', border: '#991B1B', txt: '#FFFFFF', dotEn: 'RED',   dotKo: '빨강', itemEn: 'Chicken Sausage (Thin/Short)', itemKo: '치킨 소시지 (얇고 짧음)' },
-    { color: '#F5EFE6', border: '#92400E', txt: '#44403C', dotEn: 'PLAIN', dotKo: '무색', itemEn: 'Regular Beef (No Stamp)', itemKo: '기본 비프 (색 없음)' }
+    { color: '#18181B', border: '#18181B', txt: '#FFFFFF', dotEn: 'BLACK',  dotKo: '검정', itemEn: 'Half & Half (Mozza + Beef)', itemKo: '반반 (모짜+비프)' },
+    { color: '#2563EB', border: '#1D4ED8', txt: '#FFFFFF', dotEn: 'BLUE',   dotKo: '파랑', itemEn: 'Whole Mozzarella',           itemKo: '통모짜렐라' },
+    { color: '#EAB308', border: '#A16207', txt: '#18181B', dotEn: 'YELLOW', dotKo: '노랑', itemEn: 'Jumbo Hot Polish (Thick)',   itemKo: '점보 소시지 (굵음)' },
+    { color: '#16A34A', border: '#15803D', txt: '#FFFFFF', dotEn: 'GREEN',  dotKo: '초록', itemEn: 'Plant-Based',                itemKo: '식물성 소시지' },
+    { color: '#DC2626', border: '#991B1B', txt: '#FFFFFF', dotEn: 'RED',    dotKo: '빨강', itemEn: 'Chicken Sausage (Thin/Short)', itemKo: '치킨 소시지 (얇고 짧음)' },
+    { color: '#F5EFE6', border: '#92400E', txt: '#44403C', dotEn: 'PLAIN',  dotKo: '무색', itemEn: 'Regular Beef (No Stamp)',    itemKo: '기본 비프 (색 없음)' }
   ];
 
-  /* ── Dynamic Weekday vs Weekend Par Targets (IMG_1930 25:14–29:15) ── */
+  /* ── Dynamic Weekday vs Weekend Par Targets ── */
   var PAR_ITEMS = [
-    { id: 'dough',    ico: '🥖', nameEn: 'Corn Dog Dough Tubs',    nameKo: '핫도그 도우 통',       wkEn: '3 tubs',   weEn: '5 tubs',   wkKo: '3통',   weKo: '5통',   noteEn: 'Ferment 2h · Label Initials + Date + Time', noteKo: '2시간 발효 · 이니셜+날짜+시간 필수' },
-    { id: 'mozz',     ico: '🧀', nameEn: 'Cut Mozzarella Tubs',    nameKo: '모짜렐라 컷팅 통',     wkEn: '3 tubs',   weEn: '5 tubs',   wkKo: '3통',   weKo: '5통',   noteEn: 'Stored right next to dough · Big date label', noteKo: '도우 바로 옆 보관 · 날짜 크게 표기' },
-    { id: 'fries',    ico: '🍟', nameEn: 'French Fries Pulled',    nameKo: '프렌치프라이 사전 해동', wkEn: '5 bags',   weEn: '10 bags',  wkKo: '5봉',   weKo: '10봉',  noteEn: 'White chest freezer backup · Fryer 375°F', noteKo: '화이트 냉동고 예비 · 튀김기 375°F' },
-    { id: 'potato',   ico: '🥔', nameEn: 'Diced Potato & Sw.Pot',  nameKo: '감자·고구마 큐브',      wkEn: '1 tub ea', weEn: '1+ tub ea', wkKo: '각 1통', weKo: '각 1통+', noteEn: '600g/batch · 2–3 bags/chop · Chop if thawed!', noteKo: '600g/배치 · 2~3봉지 · 해동돼있으면 바로 썰기' },
-    { id: 'sauceline',ico: '🧴', nameEn: 'Spicy Mayo / Sw. Chili', nameKo: '스파이시마요 / 스위트칠리', wkEn: '2 / 1 btl', weEn: '2 / 1 btl', wkKo: '2병 / 1병', weKo: '2병 / 1병', noteEn: 'Keep 2 Spicy Mayo + 1 Sweet Chili on line', noteKo: '라인에 스파이시마요 2병 · 스위트칠리 1병' },
-    { id: 'coatings', ico: '🌶️', nameEn: 'Cheetos / Doritos',     nameKo: '치토스 / 도리토스',     wkEn: '3 / 2',    weEn: '3 / 2',    wkKo: '3통 / 2통', weKo: '3통 / 2통', noteEn: 'Check Parmesan shaker lid flap before shaking', noteKo: '파마산 통 구멍 크기 꼭 확인' },
-    { id: 'chkpan',   ico: '🍗', nameEn: 'Chicken Drain Pans',     nameKo: '치킨 기름받이 팬',      wkEn: 'M×2 · L2-4×1', weEn: 'M×2 · L2-4×1', wkKo: '순한×2 · 2~4단계×1', weKo: '순한×2 · 2~4단계×1', noteEn: 'Separate wire grate from pan & scrub both!', noteKo: '철망과 팬 분리해서 둘 다 빡빡 세척!' }
+    { id: 'dough',     ico: '🥖', nameEn: 'Corn Dog Dough Tubs',     nameKo: '핫도그 도우 통',          wkEn: '3 tubs',       weEn: '5 tubs',       wkKo: '3통',              weKo: '5통',              noteEn: 'Ferment 2h · Label Initials + Date + Time',    noteKo: '2시간 발효 · 이니셜+날짜+시간 필수' },
+    { id: 'mozz',      ico: '🧀', nameEn: 'Cut Mozzarella Tubs',     nameKo: '모짜렐라 컷팅 통',        wkEn: '3 tubs',       weEn: '5 tubs',       wkKo: '3통',              weKo: '5통',              noteEn: 'Stored next to dough · Big date label',        noteKo: '도우 바로 옆 보관 · 날짜 크게 표기' },
+    { id: 'fries',     ico: '🍟', nameEn: 'French Fries Pulled',     nameKo: '프렌치프라이 사전 해동',   wkEn: '5 bags',       weEn: '10 bags',      wkKo: '5봉',              weKo: '10봉',             noteEn: 'White chest freezer backup · Fryer 375°F',     noteKo: '화이트 냉동고 예비 · 튀김기 375°F' },
+    { id: 'potato',    ico: '🥔', nameEn: 'Diced Potato & Sw.Pot',   nameKo: '감자·고구마 큐브',         wkEn: '1 tub ea',     weEn: '1+ tub ea',    wkKo: '각 1통',           weKo: '각 1통+',          noteEn: '600g/batch · 2–3 bags/chop · Chop if thawed!', noteKo: '600g/배치 · 2~3봉지 · 해동 시 바로 썰기' },
+    { id: 'sauceline', ico: '🧴', nameEn: 'Spicy Mayo / Sw. Chili',  nameKo: '스파이시마요 / 스위트칠리', wkEn: '2 / 1 btl',    weEn: '2 / 1 btl',    wkKo: '2병 / 1병',        weKo: '2병 / 1병',        noteEn: 'Keep 2 Spicy Mayo + 1 Sweet Chili on line',    noteKo: '라인에 스파이시마요 2병 · 스위트칠리 1병' },
+    { id: 'coatings',  ico: '🌶️', nameEn: 'Cheetos / Doritos',      nameKo: '치토스 / 도리토스',        wkEn: '3 / 2',        weEn: '3 / 2',        wkKo: '3통 / 2통',        weKo: '3통 / 2통',        noteEn: 'Check Parmesan shaker lid flap before shaking', noteKo: '파마산 통 구멍 크기 꼭 확인' },
+    { id: 'chkpan',    ico: '🍗', nameEn: 'Chicken Drain Pans',      nameKo: '치킨 기름받이 팬',         wkEn: 'M×2 · L2-4×1', weEn: 'M×2 · L2-4×1', wkKo: '순한×2 · 2~4단계×1', weKo: '순한×2 · 2~4단계×1', noteEn: 'Separate wire grate from pan & scrub both!',   noteKo: '철망과 팬 분리해서 둘 다 빡빡 세척!' }
   ];
 
-  /* ── 2-Step Wash-Before-Refill Audit Items (IMG_1930 28:25–28:49) ── */
+  /* ── 2-Step Wash-Before-Refill Audit Items ── */
   var WASH_ITEMS = [
-    { id: 'spicy_mayo', en: 'Spicy Mayo (×2)', ko: '스파이시 마요 (×2)' },
-    { id: 'ketchup',    en: 'Ketchup Bottle',  ko: '케첩 병' },
-    { id: 'sweet_chili',en: 'Sweet Chili (×1)',ko: '스위트 칠리 (×1)' },
-    { id: 'cheeseling', en: 'Cheese Shaker',   ko: '치즈링 시즈닝통' },
-    { id: 'dough_tub',  en: 'Dough Tub',       ko: '도우 통' }
+    { id: 'spicy_mayo',  en: 'Spicy Mayo (×2)',  ko: '스파이시 마요 (×2)' },
+    { id: 'ketchup',     en: 'Ketchup Bottle',   ko: '케첩 병' },
+    { id: 'sweet_chili', en: 'Sweet Chili (×1)', ko: '스위트 칠리 (×1)' },
+    { id: 'cheeseling',  en: 'Cheese Shaker',    ko: '치즈링 시즈닝통' },
+    { id: 'dough_tub',   en: 'Dough Tub',        ko: '도우 통' }
   ];
 
-  /* ── Station Deep-Dive Specs (FOH + BOH) ── */
+  /* ── Compact Always-Visible Kitchen & Cold Storage Grid (2 Rows × 5 Tiles) ── */
+  var KITCHEN_ROW_1 = [
+    { key: 'fridge_chest',   icoImg: './assets/equip/freezer-chest.webp',   labelEn: 'Chest Frz',   labelKo: '화이트냉동', subEn: 'Fries·SwPot',   subKo: '감자·고구마',  isFridge: true },
+    { key: 'fridge_freezer', icoImg: './assets/equip/freezer-reachin.webp', labelEn: 'Reach Frz',   labelKo: '스텐냉동고', subEn: 'Tots·Chk·0°F',  subKo: '탓츠·치킨',    isFridge: true },
+    { key: 'fridge_reachin', icoImg: './assets/equip/fridge-reachin.webp',  labelEn: 'Large Fridge',labelKo: '대형냉장고', subEn: 'Sauces·Leak!',  subKo: '소스·누수주의', isFridge: true, warn: true },
+    { key: 'hood_fryers',    emoji: '🔥',                                   labelEn: 'Hot Line',    labelKo: '핫라인',     subEn: '350/375/325°',  subKo: '튀김·철판·스팀' },
+    { key: 'boh_closing',    emoji: '💡',                                   labelEn: '5-Sw·HVAC',   labelKo: '스위치·마감', subEn: 'Auto·Rags',     subKo: '우상단ON·행주', warn: true }
+  ];
+  var KITCHEN_ROW_2 = [
+    { key: 'fridge_prep',    icoImg: './assets/equip/fridge-prep-true.webp',labelEn: 'True Prep',   labelKo: '트루프렙대', subEn: '6-Color·Dough', subKo: '6색꼬치·도우', isFridge: true },
+    { key: 'expo_sauce',     emoji: '🧴',                                   labelEn: 'Expo Pass',   labelKo: '엑스포·소스', subEn: 'Wash-1st·Bell', subKo: '세척후리필' },
+    { key: 'boba_ice',       icoImg: './assets/equip/ice-machine.webp',     labelEn: 'Ice Machine', labelKo: '제빙기',     subEn: 'Break Ice!',    subKo: '얼음깨기!' },
+    { key: 'fridge_boba',    icoImg: './assets/equip/fridge-boba.webp',     labelEn: 'Boba Cooler', labelKo: '보바냉장고', subEn: 'Fruit·4h',      subKo: '과일·4시간',   isFridge: true },
+    { key: 'fridge_drink',   icoImg: './assets/equip/fridge-drink.webp',    labelEn: 'Drink Fridge',labelKo: '음료냉장고', subEn: 'Soda·4 Sauce',  subKo: '캔·소스4종',   isFridge: true }
+  ];
+
+  var FRIDGE_KEYS = ['fridge_chest', 'fridge_freezer', 'fridge_reachin', 'fridge_prep', 'fridge_boba', 'fridge_drink'];
+
+  /* ── Complete Real-Video Station Specs (Stock Lists + Checklists) ── */
   var STATIONS = {
-    hood_fryers: {
-      cast: 'skewer',
-      titleEn: '🔥 Hot Line: Hood, 3 Fryers, Steam & Flat-Top',
-      titleKo: '🔥 핫라인: 후드 · 튀김기 3대 · 스팀 · 철판',
-      badgeEn: '350°F · 375°F · 325°F',
-      badgeKo: '350°F · 375°F · 325°F',
-      rulesEn: [
-        'Fryer #1 (Corn Dogs): 350°F exact — keep batter tub right beside fryer.',
-        'Fryer #2 (Fries & Tater Tots): 375°F · Fryer #3 (All Chicken): 375°F.',
-        '3 Red Digital Timers above line · Use paper filters & drain unclogger rod when filtering oil.',
-        'Flat-Top Griddle: ALWAYS 325°F (350°F is too hot!) — butter roller + hamburger buns beside it.',
-        '4-Well Steam Table: Keep finished Mac & Cheese tightly covered with plastic wrap.',
-        'Avantco Countertop Warmer: ALWAYS Setting 3 + keep water bath filled! Warning: Nutella & Cheddar tubs look identical.',
-        'Exhaust Hood & Ansul (2026 tag): Tap "Vendor & Repair" for Hood/Fan cleaning company contact.'
+    fridge_drink: {
+      cast: 'sauce',
+      equipImg: './assets/equip/fridge-drink.webp',
+      titleEn: 'Glass-Door Drink & Sauce Fridge',
+      titleKo: '유리문 음료 · 소스 냉장고',
+      badgeEn: 'BACK-RIGHT COOLER',
+      badgeKo: '우측 뒤 쇼케이스',
+      stock: [
+        { en: 'Coca-Cola 12oz Cans (Top Shelf)', ko: '코카콜라 12oz 캔 (상단)' },
+        { en: 'Diet Coke / Coke Zero 12oz Cans', ko: '다이어트/제로 콜라 12oz 캔' },
+        { en: 'Sprite 12oz Cans', ko: '스프라이트 12oz 캔' },
+        { en: 'Pure Life Bottled Water (Bottom)', ko: '생수 페트병 (하단)' },
+        { en: 'Fresh Parmesan Cheese (Cambro + Scoop)', ko: '생 파마산 치즈 (통+스쿱)' },
+        { en: 'Chopped Bacon', ko: '베이컨 찹' },
+        { en: '4 House Sauces: Mango Hab · BBQ · Parm Garlic · Buffalo', ko: '하우스 소스 4종 (망고하바·BBQ·파마산갈릭·버팔로)' },
+        { en: '2oz Portion Cups: Relish & Giardiniera', ko: '2oz 소분컵 (렐리시 · 잘디니에라)' }
       ],
-      rulesKo: [
-        '튀김기 #1 (핫도그): 350°F 고정 — 반죽(도우) 통은 튀김기 바로 옆에 두기.',
-        '튀김기 #2 (감자/탓츠): 375°F · 튀김기 #3 (치킨 전용): 375°F.',
-        '상단 빨간 타이머 3대 · 오일 필터링 시 페이퍼 필터 + 드레인 뚫는 봉 사용.',
-        '플랫탑 철판: 무조건 325°F (350°F는 너무 높음!) — 버터 롤러 & 번 옆에 배치.',
-        '4구 스팀 워머: 완성된 맥앤치즈는 반드시 랩 씌워 보관.',
-        'Avantco 워머: 항상 다이얼 3 + 물 채움 유지! 주의: 누텔라통과 체다치즈통 모양 동일.',
-        '배기 후드 & 소화기(26년 점검): "수리·업체 연락처"에서 팬 청소 업체 확인.'
+      checks: [
+        { en: 'Face & restock all soda cans & bottled water', ko: '음료 캔 및 생수 앞줄 정리·보충' },
+        { en: 'Check Fresh Parmesan scoop & bacon freshness', ko: '파마산 스쿱 및 베이컨 찹 신선도 확인' },
+        { en: 'Verify 2oz Relish & Giardiniera date label (remove stale dates)', ko: '렐리시·잘디니에라 2oz 날짜 라벨 확인' }
       ],
-      feedTagEn: '🔥 Hot Line temps verified (350°F / 375°F / 325°F · Avantco #3)',
-      feedTagKo: '🔥 핫라인 온도 확인 완료 (350°F / 375°F / 325°F · 워머 3단)'
+      feedTagEn: '🥤 Drink & Sauce Fridge stock & dates checked',
+      feedTagKo: '🥤 유리문 음료·소스 냉장고 스탁/날짜 확인'
     },
-    boba_ice: {
+
+    fridge_boba: {
       cast: 'ice',
-      titleEn: '🧊 Boba Bar & Leased Ice Machine',
-      titleKo: '🧊 보바·음료바 & 렌탈 제빙기',
-      badgeEn: '4-HR TIMER + BREAK ICE',
-      badgeKo: '4시간 타이머 + 얼음 깨기',
-      rulesEn: [
-        'ICE RULE: Chop up clumped ice with the metal scoop and push ice toward the inside — do NOT leave frozen chunks!',
-        '4-HOUR TIMER: Reset/replace boba & drink batch timer every 4 hours and log initials below.',
-        'Taro SOP: Prep large batch tub, then decant into small service bottle.',
-        'Boba Straws + Red Lid Plugs: ALWAYS restock together as a pair!',
-        'Gloves: Large = Black Nitrile · Small/Medium = White · Standard cup = 16 oz (500 ml).',
-        'Syrups check: Check boxes in storage before saying we are out! Keep boba counter wiped spotless.',
-        'Leased Ice Machine: Check vendor sticker / Owner Vendor Directory for service · Drink-bar sink scheduled for replacement.',
-        '3-Tier Rolling Cart: Scissors, Post-its, Scotch tape refills, stapler refills (and keep mystery Pokémon cards tidy!).'
+      equipImg: './assets/equip/fridge-boba.webp',
+      titleEn: 'Boba Bar Undercounter Cooler & Topping Rail',
+      titleKo: '보바바 하부 냉장고 & 토핑 레일',
+      badgeEn: 'FRUIT · MILK · 4-HR',
+      badgeKo: '과일·우유·4시간',
+      stock: [
+        { en: 'Frozen Mango (Wrapped Pan)', ko: '냉동 망고 (랩 보관)' },
+        { en: 'Frozen Strawberry (Wrapped Pan)', ko: '냉동 딸기 (랩 보관)' },
+        { en: 'Blueberries (Wrapped Pan)', ko: '블루베리 (랩 보관)' },
+        { en: 'Milk (Boba / Milk Tea)', ko: '우유 (버블티/밀크티)' },
+        { en: 'Taro Base (Large Batch + Small Bottle)', ko: '타로 베이스 (대용량 통 + 소형 작업통)' },
+        { en: 'Yogurt Sauce (Labeled Squeeze Bottle)', ko: '요거트 소스 (라벨 병)' },
+        { en: 'Syrups: Mango · Berry · Kiwi · Blueberry · Vanilla · Sugar', ko: '시럽류 (망고·딸기·키위·블루베리·바닐라·설탕)' }
       ],
-      rulesKo: [
-        '얼음 규칙: 스쿱으로 뭉친 얼음을 빡빡 깨서 안쪽으로 밀어 넣어 두기!',
-        '4시간 타이머: 보바/음료 4시간마다 교체하고 이니셜 기록 필수.',
-        '타로 SOP: 큰 통에 제조 후 작은 작업통으로 덜어 쓰기.',
-        '보바 빨대 + 빨간 뚜껑 마개(꼭대기): 반드시 세트로 함께 채우기!',
-        '장갑: 큰 사이즈 = 검은 니트릴 · S/M = 흰 장갑 · 기준 컵 = 500ml (16oz).',
-        '시럽 체크: 창고 박스째 있는 시럽 빠뜨리지 말기! 보바 카운터 상시 깔끔하게 닦기.',
-        '렌탈 제빙기: 고장 시 업체 연락처 확인 · 음료바 싱크대 교체 예정.',
-        '3단 카트: 가위, 포스트잇, 스카치테이프 리필, 스테이플러 리필 (포켓몬 카드 정리!).'
+      checks: [
+        { en: '4-Hr Boba/Drink batch timer reset & logged', ko: '보바/음료 4시간 타이머 리셋 및 기록' },
+        { en: 'Check back storage syrup boxes before marking out!', ko: '품절 체크 전 창고 시럽 박스 재확인!' },
+        { en: 'Large Black Nitrile & S/M White gloves stocked + 16oz cups', ko: '검정 큰장갑·흰 S/M 장갑·16oz(500ml) 컵 확인' },
+        { en: 'Wipe boba counter spotless & check 3-tier cart (tape refills, scissors)', ko: '보바 카운터 깔끔 정리 · 3단 카트 테이프 리필 확인' }
       ],
       timerAction: 'boba',
-      feedTagEn: '🧊 Ice broken & pushed inside + 4-hr Boba timer checked',
-      feedTagKo: '🧊 얼음 깨기 & 안쪽 정리 + 4시간 보바 타이머 확인 완료'
+      feedTagEn: '🧋 Boba Cooler toppings, syrups & 4-hr timer checked',
+      feedTagKo: '🧋 보바 냉장고 토핑·시럽·4시간 타이머 확인'
     },
-    prep_rail: {
+
+    fridge_prep: {
       cast: 'skewer',
-      titleEn: '🍢 True 2-Door Prep Rail & 6-Color Skewers',
-      titleKo: '🍢 트루 냉장 프렙테이블 & 6색 꼬치',
+      equipImg: './assets/equip/fridge-prep-true.webp',
+      titleEn: 'True 2-Door Prep Fridge & 6-Color Skewers',
+      titleKo: '트루 2도어 프렙 냉장고 & 6색 꼬치',
       badgeEn: 'NO OVERFLOW · 2-HR DOUGH',
-      badgeKo: '과다프렙 금지 · 2시간 도우',
-      rulesEn: [
-        '6-Color Stick Code (Maxmark ink): Black=Half&Half · Blue=Whole Mozza · Yellow=Jumbo · Green=Plant-Based · Red=Chicken · Plain=Regular Beef.',
-        'Skewering QC: Keep every skewer neat, even, and STRAIGHT!',
-        'NO OVERFLOW: Only prep what fits cleanly in the top cold rail — do NOT stash extra skewers in the bottom fridge!',
-        'Dough Fermentation: Rest ~2 hours (1 scoop yeast ≈ 8g). Write BIG Initials + Date + Time on every tub!',
-        'Dynamic Par: Dough & Mozzarella = 3 Weekday / 5 Weekend · Diced Potato/Sweet Potato = 600g batches (chop if thawed!).',
-        'Cleaning: Pull out the removable metal rail divider bar and wash underneath. Keep lids closed on all cold tubs!'
-      ],
-      rulesKo: [
-        '6색 꼬치 코드(Maxmark): 검정=반반 · 파랑=통모짜 · 노랑=점보 · 초록=식물성 · 빨강=치킨 · 무색=기본비프.',
-        '꼬치 품질: 일정하고 반듯하게(스트레이트하게) 꽂기!',
-        '과다 프렙 금지: 상단 냉장 레일에 딱 맞게만 준비 — 하단 냉장고에 엑스트라 쑤셔넣지 말기!',
-        '도우 발효: 약 2시간 숙성(이스트 1스쿱 ≈ 8g). 모든 통에 이니셜+날짜+시간 크게 표기!',
-        '요일별 적정량: 도우·모짜 평일 3통 / 주말 5통 · 감자/고구마 600g(해동 시 바로 썰기).',
-        '청소: 프렙테이블 길쭉한 분리 바 빼서 세척 · 모든 냉장통 뚜껑 꼭 닫아두기!'
-      ],
+      badgeKo: '과다프렙 금지·2시간 도우',
       showColors: true,
+      stock: [
+        { en: '6-Color Corn Dog Skewers (Top Rail ONLY)', ko: '6색 핫도그 꼬치 (상단 레일에만)' },
+        { en: 'Cut Mozzarella Cheese Blocks (3 Wkdy / 5 Wknd)', ko: '모짜렐라 치즈 블록 (평일 3 / 주말 5)' },
+        { en: 'Corn Dog Dough Tubs (3 Wkdy / 5 Wknd · 2h Ferment)', ko: '핫도그 도우 통 (평일 3 / 주말 5 · 2시간)' },
+        { en: 'Diced Yellow Potatoes (600g tubs)', ko: '다진 감자 큐브 (600g 통)' },
+        { en: 'Diced Sweet Potatoes (600g tubs)', ko: '다진 고구마 큐브 (600g 통)' },
+        { en: 'Panko / Breadcrumbs & Batter Rail', ko: '빵가루(팽코) · 배터 레일' },
+        { en: 'Chicken Rice Container (Lid Kept in Front)', ko: '치킨라이스 통 (뚜껑 앞쪽 보관)' }
+      ],
+      checks: [
+        { en: 'NO extra skewers stuffed in bottom fridge!', ko: '하단 냉장고에 엑스트라 꼬치 쑤셔넣기 금지!' },
+        { en: 'Skewers neat, even & STRAIGHT (Maxmark 6-color code)', ko: '꼬치 반듯하게(스트레이트) 꽂기 · 6색 코드 준수' },
+        { en: 'BIG visible Initials + Date + Time on every Dough & Mozz tub', ko: '도우·모짜 통에 이니셜+날짜+시간 크게 표기' },
+        { en: 'Chop any thawed potatoes / sweet potatoes immediately', ko: '해동된 감자·고구마 있으면 바로 썰기' },
+        { en: 'Pull out & wash removable metal rail divider bar', ko: '프렙대 분리형 금속 바 빼서 세척하기' }
+      ],
       timerAction: 'dough',
-      feedTagEn: '🍢 Cold prep rail checked (Straight skewers · Dates labeled · No overflow)',
-      feedTagKo: '🍢 냉장 프렙 레일 확인 완료 (꼬치 정돈 · 날짜 표기 · 과다프렙 없음)'
+      feedTagEn: '🍢 True Prep Fridge checked (6 colors · Big dates · No overflow)',
+      feedTagKo: '🍢 트루 프렙 냉장고 확인 (6색 꼬치 · 날짜 크게 · 과다프렙 없음)'
     },
+
+    fridge_reachin: {
+      cast: 'sauce',
+      equipImg: './assets/equip/fridge-reachin.webp',
+      titleEn: 'Large Stainless Reach-In Kitchen Fridge',
+      titleKo: '대형 스텐 주방 냉장고 (소스·디럭스 프렙)',
+      badgeEn: '35–40°F · LEAK WATCH',
+      badgeKo: '냉장 온도·누수 주의',
+      leakButton: true,
+      stock: [
+        { en: 'Opened 1-Gal Kuma Sauce Refill (Labeled)', ko: '개봉 1갤런 쿠마 소스 (라벨 필수)' },
+        { en: 'Opened 1-Gal Extra Heavy Mayo & Soy Sauce', ko: '개봉 1갤런 마요네즈 · 간장' },
+        { en: 'Opened 1-Gal Honey Mustard · Buffalo Ranch · Prego · Ketchup · Relish', ko: '개봉 소스통 (허니머스타드·버팔로랜치·프레고·케첩·렐리시)' },
+        { en: 'Backup Squeeze Bottles: Alfredo · Sriracha Aioli · Yogurt · Sweet Sauce', ko: '여분 소스병 (알프레도·스리라차아이올리·요거트·스위트)' },
+        { en: '5 LB Grated Parmesan Cheese (Bulk Bag)', ko: '5LB 간 파마산 치즈 (대용량 백)' },
+        { en: 'Coleslaw (Prepped Tub) & Lettuce (Deluxe)', ko: '코울슬로 통 · 디럭스용 양상추' },
+        { en: 'Sliced Tomatoes & Sliced Cheddar/American Cheese', ko: '슬라이스 토마토 · 슬라이스 치즈' },
+        { en: 'Guacamole (In Prep Tub) & Milk', ko: '과카몰리 (프렙통 보관) · 우유' }
+      ],
+      checks: [
+        { en: 'Verify Upper & Lower Green LED Temps (35–40°F)', ko: '상/하단 녹색 LED 온도 확인 (35~40°F)' },
+        { en: 'ALL opened 1-gal jugs kept inside fridge & labeled', ko: '개봉한 1갤런 소스통 전부 냉장 보관 & 라벨 확인' },
+        { en: 'Keep fitted lids CLOSED on all cold prep tubs', ko: '모든 냉장 프렙통 뚜껑 꼭 닫아두기' },
+        { en: 'Check floor underneath for water leak/flooding (Alert Owner!)', ko: '하부 바닥 물 넘침/누수 확인 (발견 즉시 오너 신고!)' },
+        { en: 'Scrub HARD underneath fridge & shelves at close', ko: '마감 시 냉장고 밑·선반 밑 빡빡 닦기' }
+      ],
+      feedTagEn: '❄️ Large Reach-In Fridge temps, sauce labels & floor leak checked',
+      feedTagKo: '❄️ 대형 스텐 냉장고 온도·소스라벨·누수 확인'
+    },
+
+    fridge_freezer: {
+      cast: 'ice',
+      equipImg: './assets/equip/freezer-reachin.webp',
+      titleEn: 'Tall Stainless Reach-In Freezer',
+      titleKo: '스텐 업라이트 냉동고',
+      badgeEn: '≤ 0°F · FRY PULL PAR',
+      badgeKo: '0°F 이하 · 감자튀김 해동',
+      stock: [
+        { en: 'Ore-Ida Crispy Tater Tots / Crowns (Bottom Shelf)', ko: '테이터 탓츠 / 크라운 (하단)' },
+        { en: 'Frozen French Fries (Kitchen Pull — ~10 bags Wknd)', ko: '프렌치프라이 (주말 ~10봉 준비)' },
+        { en: 'Frozen Chicken Tenders & Sandwich Filets', ko: '냉동 치킨 텐더 · 샌드위치 패티' },
+        { en: 'Cheddar Cheese Backup', ko: '체다치즈 예비분' },
+        { en: 'Frozen Mandu (Dumplings)', ko: '냉동 만두' }
+      ],
+      checks: [
+        { en: 'Verify Green LED Freezer Temp (≤ 0°F)', ko: '녹색 LED 냉동 온도 확인 (0°F 이하)' },
+        { en: 'Check Weekend French Fry pull par (~10 bags)', ko: '주말 프렌치프라이 사전 수량 확인 (~10봉)' },
+        { en: 'Verify power plug & door gasket sealed tight', ko: '전원 플러그 및 문 밀폐 상태 확인' }
+      ],
+      feedTagEn: '🧊 Reach-In Freezer temp (≤0°F) & fry stock checked',
+      feedTagKo: '🧊 스텐 냉동고 온도 및 감자/치킨 재고 확인'
+    },
+
+    fridge_chest: {
+      cast: 'skewer',
+      equipImg: './assets/equip/freezer-chest.webp',
+      titleEn: 'White Chest Freezer (Back Storage)',
+      titleKo: '화이트 체스트 냉동고 (뒷창고)',
+      badgeEn: 'BULK FROZEN · 600g',
+      badgeKo: '대용량 냉동·600g',
+      stock: [
+        { en: 'Bulk Frozen French Fries Cases', ko: '대용량 냉동 프렌치프라이 박스' },
+        { en: 'Frozen Sweet Potatoes (2–3 bags/batch → 600g)', ko: '냉동 고구마 (배치당 2~3봉 → 600g)' },
+        { en: 'Bulk Diced / Chopped Potatoes (600g batches)', ko: '냉동 다진 감자 (600g 단위)' },
+        { en: 'Overflow Frozen Proteins / Corn Dog Backup', ko: '예비 냉동 육류 / 핫도그 백업' }
+      ],
+      checks: [
+        { en: 'Pull fries & potatoes ahead of weekend rush', ko: '주말 피크 전 감자·프라이 미리 꺼내두기' },
+        { en: 'Chop thawed sweet potatoes/potatoes into 600g portions', ko: '해동된 고구마·감자 600g씩 썰어 소분' },
+        { en: 'Keep ALL tubs & boxes OFF the floor — toss empties', ko: '모든 통/박스 바닥 직적재 금지 · 빈통 즉시 폐기' }
+      ],
+      feedTagEn: '🧊 White Chest Freezer stock & 600g prep pull checked',
+      feedTagKo: '🧊 화이트 체스트 냉동고 재고 및 600g 소분 확인'
+    },
+
+    boba_ice: {
+      cast: 'ice',
+      equipImg: './assets/equip/ice-machine.webp',
+      titleEn: 'Leased Commercial Ice Machine',
+      titleKo: '렌탈 제빙기 (얼음 격파 구역)',
+      badgeEn: 'BREAK ICE & PUSH INSIDE!',
+      badgeKo: '얼음 깨서 안쪽으로!',
+      stock: [
+        { en: 'Ice Bin Level (Broken & Pushed Inside)', ko: '얼음 잔량 (뭉침 깨고 안쪽으로 정리)' },
+        { en: 'Metal Ice Scoop (Stored Clean on Top)', ko: '금속 얼음 스쿱 (상단 청결 보관)' },
+        { en: 'Sam\'s White Forks & Portion Cups Tray on Top', ko: '상단 트레이: 샘스 포크 · 소분컵' }
+      ],
+      checks: [
+        { en: 'BREAK clumped ice & PUSH toward inside!', ko: '뭉친 얼음을 스쿱으로 깨서 안쪽으로 밀어넣기!' },
+        { en: 'Keep metal ice scoop outside the ice bin', ko: '스쿱은 얼음 속 말고 바깥/상단에 보관' },
+        { en: 'Leased sticker intact (ask Owner for vendor service if broken)', ko: '렌탈 스티커 확인 (고장 시 오너에게 업체 호출 요청)' },
+        { en: 'Floor & drain dry around ice machine', ko: '제빙기 주변 바닥·배수 건조 확인' }
+      ],
+      feedTagEn: '🧊 Ice broken & pushed inside + scoop/floor verified',
+      feedTagKo: '🧊 얼음 깨기 & 안쪽 정리 + 스쿱/바닥 확인 완료'
+    },
+
+    counter_oolong: {
+      cast: 'mop',
+      equipImg: './assets/equip/oolong-urn.webp',
+      titleEn: 'Stainless Oolong Tea Urn',
+      titleKo: '우롱티 스테인리스 디스펜서',
+      badgeEn: 'WASH RAG AT CLOSE!',
+      badgeKo: '마감 시 행주 손빨래!',
+      stock: [
+        { en: 'Freshly Brewed Oolong Tea Level', ko: '우롱티 잔량 및 신선도' },
+        { en: 'Loose Oolong Tea Leaves Backup', ko: '우롱티 찻잎 예비분' },
+        { en: 'Clean Folded Counter Rag under Spigot', ko: '노즐 아래 깨끗한 행주(랙)' }
+      ],
+      checks: [
+        { en: 'Check Oolong Tea brew level & temperature', ko: '우롱티 양 및 온도 체크' },
+        { en: 'Wipe spigot & drip area clean', ko: '꼭지 및 물받이 주변 닦기' },
+        { en: 'CLOSING RULE: Hand-wash & rinse counter rag before leaving!', ko: '마감 필수: 퇴근 전 우롱티 행주(랙) 꼭 빨아놓기!' }
+      ],
+      feedTagEn: '🍵 Oolong Tea urn checked & counter rag washed',
+      feedTagKo: '🍵 우롱티 디스펜서 확인 및 행주 세척 완료'
+    },
+
+    counter_pos: {
+      cast: 'sw',
+      equipImg: './assets/equip/pos-station.webp',
+      titleEn: 'POS Counter · Calendar · Printer · Wi-Fi · Safe',
+      titleKo: 'POS · 날짜 달력 · 프린터 · Wi-Fi · 급여금고',
+      badgeEn: 'FRONT COMMAND HUB',
+      badgeKo: '프론트 메인 허브',
+      stock: [
+        { en: 'Clover Screen + Feeling Tipsy Tip Jar + Purell', ko: 'Clover 화면 + 팁 병 + 손소독제' },
+        { en: 'Wooden Flip Desk Calendar (Set to TODAY!)', ko: '나무 날짜 블록 (오늘 날짜 확인!)' },
+        { en: 'Master Black Thermal Printer (DD + UE + POS + Kitchen)', ko: '메인 검정 통합 프린터 (배달+POS+주방)' },
+        { en: 'DoorDash Tablet · UberEats Tablet · Yealink Store Phone', ko: '도어대시/우버이츠 태블릿 · 매장 전화기' },
+        { en: 'T-Mobile Router/Modem (Blue vs White Cable Reset)', ko: 'T-Mobile 라우터/모뎀 (파란선/흰선)' },
+        { en: 'Office: Scotch Tape · Pens · Post-its · Sam\'s Receipt Rolls', ko: '사무: 테이프·볼펜·포스트잇·샘스 영수증 롤' },
+        { en: 'Under-Counter: Paycheck Safe · Lysol/Windex/Wood Oil · AA/AAA & Tools', ko: '하부: 급여 금고 · 청소약품(샘스) · AA/AAA·공구함' }
+      ],
+      checks: [
+        { en: 'Flip Wooden Desk Calendar to today\'s date!', ko: '나무 날짜 달력 오늘 날짜로 변경!' },
+        { en: 'Check receipt printer paper roll (clear any paper jam!)', ko: '영수증 프린터 용지/페이퍼잼 확인' },
+        { en: 'Verify T-Mobile Wi-Fi online (unplug 15s + check Blue cable if down)', ko: 'T-Mobile 인터넷 정상 확인 (끊김 시 재부팅)' },
+        { en: 'DoorDash & UberEats tablets charged & online', ko: '도어대시·우버이츠 태블릿 충전/접속 확인' },
+        { en: 'Check front/hallway Amazon & vendor delivery boxes', ko: '카운터·복도 택배/납품 박스 확인 및 정리' },
+        { en: 'Restock Boba Straws + Red Lid Plugs TOGETHER', ko: '보바 빨대 + 빨간 뚜껑 마개 세트 보충' }
+      ],
+      calendarAction: true,
+      feedTagEn: '💻 POS, calendar, receipt printer, Wi-Fi & deliveries checked',
+      feedTagKo: '💻 POS·달력·프린터·Wi-Fi·택배 확인 완료'
+    },
+
+    counter_kiosks: {
+      cast: 'fan',
+      titleEn: 'Self-Order Kiosks #1 & #2 (Adjacent)',
+      titleKo: '셀프 키오스크 #1 · #2 (나란히 배치)',
+      badgeEn: 'NEXT TO POS',
+      badgeKo: 'POS 바로 오른쪽',
+      kioskToggles: true,
+      stock: [
+        { en: 'Kiosk #1 Touch Screen & Tap Reader', ko: '키오스크 #1 터치화면 · 카드리더' },
+        { en: 'Kiosk #2 Touch Screen & Tap Reader', ko: '키오스크 #2 터치화면 · 카드리더' },
+        { en: 'Receipt Paper Rolls (Both K1 & K2)', ko: '영수증 용지 (키오1·2 모두)' }
+      ],
+      checks: [
+        { en: 'Wipe fingerprints off both screens', ko: '두 기기 화면 지문 닦기' },
+        { en: 'Verify no paper jam & test tap-to-order', ko: '용지 걸림 없음 및 터치 주문 정상 확인' }
+      ],
+      feedTagEn: '📱 Self Kiosks #1 & #2 screens & paper verified OK',
+      feedTagKo: '📱 키오스크 #1·#2 화면/용지 정상 확인'
+    },
+
+    counter_lemonade: {
+      cast: 'ice',
+      titleEn: '4-Tank Crathco Lemonade Machine',
+      titleKo: '4구 레모네이드 머신 (좌→우 4가지 맛)',
+      badgeEn: 'NEXT TO KIOSK #2',
+      badgeKo: '키오스크 2 오른쪽',
+      hallCycle: 'lemonade',
+      stock: [
+        { en: 'Tank 1 (Yellow): Mango Lemonade', ko: '1번 탱크(노랑): 망고 레모네이드' },
+        { en: 'Tank 2 (Pink): Strawberry Lemonade', ko: '2번 탱크(핑크): 딸기 레모네이드' },
+        { en: 'Tank 3 (Green): Kiwi Lemonade', ko: '3번 탱크(연두): 키위 레모네이드' },
+        { en: 'Tank 4 (Purple): Blueberry Lemonade', ko: '4번 탱크(보라): 블루베리 레모네이드' }
+      ],
+      checks: [
+        { en: 'Check all 4 tank liquid levels & chill temp', ko: '4개 탱크 잔량 및 냉각 확인' },
+        { en: 'Wipe stainless front, nozzles & drip grate', ko: '스텐 전면·노즐·물받이 닦기' },
+        { en: 'Sanitize tanks on weekly cleaning schedule', ko: '정기 청소 일정에 따라 탱크 세척' }
+      ],
+      feedTagEn: '🍋 4-Tank Lemonade (Mango·Berry·Kiwi·Blue) checked OK',
+      feedTagKo: '🍋 4구 레모네이드 4종 잔량/청결 확인 완료'
+    },
+
+    counter_water: {
+      cast: 'ice',
+      titleEn: 'Self-Serve Lemon Water Jug & Cups',
+      titleKo: '셀프 레몬 물통 · 종이컵 · 빨대',
+      badgeEn: 'NEXT TO OOLONG TEA',
+      badgeKo: '우롱티 바로 오른쪽',
+      hallCycle: 'water',
+      stock: [
+        { en: 'Clear Lemon Water Jug + Fresh Lemon Slices', ko: '투명 레몬 물통 + 생레몬 슬라이스' },
+        { en: '4L Clear Measuring Pitcher', ko: '4L 투명 계량 피처' },
+        { en: 'Water Cups & Lids + Regular/Boba Straws', ko: '물컵/뚜껑 + 일반·보바 빨대' },
+        { en: 'Red Cup-Lid Stopper Plugs (Paired with Straws!)', ko: '빨간 뚜껑 마개(꼭대기 · 빨대 세트!)' }
+      ],
+      checks: [
+        { en: 'Refill chilled lemon water & ice', ko: '시원한 레몬물 및 얼음 보충' },
+        { en: 'Restock cups, lids & counter napkins', ko: '물컵·뚜껑·냅킨 보충' },
+        { en: 'ALWAYS pair Boba Straws + Red Lid Plugs together', ko: '보바 빨대+빨간 마개 반드시 함께 채우기' }
+      ],
+      feedTagEn: '💧 Lemon Water jug, cups & straw+plug pair checked',
+      feedTagKo: '💧 레몬 물통·컵·빨대/빨간마개 세트 확인 완료'
+    },
+
+    counter_pickup: {
+      cast: 'sauce',
+      titleEn: 'Pickup Bar · Condiments · K-Pop TV',
+      titleKo: '픽업바 · 소스컵 · K-POP TV',
+      badgeEn: 'BOXWOOD PICKUP CORNER',
+      badgeKo: '박스우드 픽업 코너',
+      hallCycle: 'pickup',
+      stock: [
+        { en: '2oz Portion Cups (Marinara · Ranch · Honey Mustard · Sweet Chili)', ko: '2oz 소분컵 (마리나라·랜치·허니머스타드·스위트칠리)' },
+        { en: 'Condiment Packets (Ketchup · Mustard · Salt · Pepper)', ko: '소포장 (케첩·머스타드·소금·후추)' },
+        { en: '2-Cup & 4-Cup Drink Carriers (Warn: 4-cup bottom is flimsy!)', ko: '2구·4구 컵캐리어 (4구 바닥 약함 주의!)' },
+        { en: 'Corn Dog Paper Liners & To-Go Bags', ko: '핫도그 종이 라이너 · 포장봉투' },
+        { en: 'K-Pop TV + Sony 65" CRYS Bluetooth Audio (Vol 6–7)', ko: 'K-POP TV · 소니 블루투스 (65" CRYS, 볼륨 6~7)' }
+      ],
+      checks: [
+        { en: 'Refill condiment pans & napkins', ko: '소스·냅킨 통 보충' },
+        { en: 'Verify 2oz cup date labels (no stale dates!)', ko: '2oz 소스컵 날짜 라벨 확인' },
+        { en: 'Confirm Sony Bluetooth audio connected (Vol 6–7)', ko: '소니 블루투스 오디오 재생 확인 (볼륨 6~7)' }
+      ],
+      feedTagEn: '🌿 Pickup Bar condiments, carriers & K-Pop TV checked',
+      feedTagKo: '🌿 픽업바 소스·캐리어·K-POP TV 확인 완료'
+    },
+
+    counter_wc: {
+      cast: 'mop',
+      titleEn: 'Restroom Corridor & Overflow Storage',
+      titleKo: '화장실 및 복도 여분 창고',
+      badgeEn: 'UNISEX · WOMEN\'S OOO',
+      badgeKo: '공용 운영 · 여자화장실 고장',
+      hallCycle: 'restroom',
+      stock: [
+        { en: 'Unisex Working Restroom (TP · Soap · Towels)', ko: '공용 화장실 (휴지·비누·타월)' },
+        { en: 'Women\'s Restroom: OUT OF ORDER Sign', ko: '여자화장실: OUT OF ORDER 안내문' },
+        { en: 'Hallway Overflow: Karat Straws · Boba Cups · Flour · Macaroni', ko: '복도 여분: 빨대·버블티컵·밀가루·마카로니' },
+        { en: '2 High Chairs + Broom/Dustpan/Mop Corner', ko: '하이체어 2개 · 빗자루/쓰레받기 코너' }
+      ],
+      checks: [
+        { en: 'Restroom paper, soap & clean floor check', ko: '화장실 휴지·비누·바닥 청결 확인' },
+        { en: 'Unpack any vendor delivery boxes dropped in hallway!', ko: '복도에 놓인 택배/납품 박스 확인·정리!' },
+        { en: 'Store broom here (NOT behind customer sofa!)', ko: '빗자루는 소파 뒤 말고 여기 보관!' },
+        { en: 'Keep 2 high chairs neat & wipe clean', ko: '하이체어 2개 정돈 및 닦기' }
+      ],
+      feedTagEn: '🚻 Restroom, hallway deliveries & high chairs checked',
+      feedTagKo: '🚻 화장실·복도 택배·하이체어 확인 완료'
+    },
+
+    hood_fryers: {
+      cast: 'skewer',
+      titleEn: 'Hot Line: Hood, 3 Fryers, Steam & Flat-Top',
+      titleKo: '핫라인: 후드 · 튀김기 3대 · 스팀 · 철판',
+      badgeEn: '350°F · 375°F · 325°F',
+      badgeKo: '350°F · 375°F · 325°F',
+      stock: [
+        { en: 'Fryer #1 (Corn Dogs): 350°F + Batter Tub beside fryer', ko: '튀김기 #1 (핫도그): 350°F + 옆 반죽통' },
+        { en: 'Fryer #2 (Fries & Tater Tots): 375°F', ko: '튀김기 #2 (감자/탓츠): 375°F' },
+        { en: 'Fryer #3 (All Chicken): 375°F', ko: '튀김기 #3 (치킨 전용): 375°F' },
+        { en: 'Flat-Top Griddle: ALWAYS 325°F (NOT 350°!) + Butter Roller & Buns', ko: '철판: 무조건 325°F + 버터롤러·번' },
+        { en: '4-Well Steam Warmer (Mac & Cheese, Butter, Cheese Sauce)', ko: '4구 스팀 워머 (맥앤치즈·버터·치즈소스)' },
+        { en: 'Avantco Warmer: Setting 3 + Water Bath (Nutella ≠ Cheddar!)', ko: 'Avantco 워머: 다이얼 3 + 물 채움 (누텔라≠체다)' },
+        { en: '3-Unit Ramen Stove + Paper Oil Filters & Drain Unclogger Rod', ko: '라면 3구 + 오일 페이퍼필터·드레인 봉' }
+      ],
+      checks: [
+        { en: 'Verify fryer temps: Dogs 350°F · Fries 375°F · Chicken 375°F', ko: '튀김기 온도 확인: 핫도그 350 · 감자/치킨 375' },
+        { en: 'Flat-top set to 325°F & finished Mac & Cheese wrapped!', ko: '철판 325°F & 맥앤치즈 랩 밀봉 확인' },
+        { en: 'Avantco warmer at #3 with water filled', ko: 'Avantco 워머 3단 및 물 채움 확인' },
+        { en: '3 Red Digital Timers active · Exhaust Hood/Ansul (2026 tag)', ko: '빨간 타이머 3대 · 후드/소화기(26년 점검)' }
+      ],
+      feedTagEn: '🔥 Hot Line temps & warmers verified (350/375/325°F · #3)',
+      feedTagKo: '🔥 핫라인 온도/워머 확인 (350/375/325°F · 3단)'
+    },
+
     expo_sauce: {
       cast: 'sauce',
-      titleEn: '🧴 Expo Counter, Sauces & Topping Line',
-      titleKo: '🧴 엑스포 · 소스 · 토핑 라인',
+      titleEn: 'Expo Pass-Through, Sauces & Toppings',
+      titleKo: '엑스포 · 소스 · 토핑 라인',
       badgeEn: 'WASH BEFORE REFILL!',
       badgeKo: '리필 전 반드시 세척!',
-      rulesEn: [
-        'CRITICAL RULE: NEVER just top off squeeze bottles or dough tubs — WASH clean first, then refill & check off!',
-        'Sauce Line Par: Keep 2 Spicy Mayo + 1 Sweet Chili on the line (store extra Sweet Chili away).',
-        'Opened Sauce Jugs: Once opened, ALL 1-gal jugs (Mayo, Kuma, Soy, Honey Mustard, Alfredo) MUST go into the reach-in fridge with clear tape labels!',
-        'Plating Rule: Glaze/topping goes ONLY on Kuma Tot & Kuma Fry.',
-        'Parmesan Shaker Tip: Check which lid flap is open so giant clumps do not dump out!',
-        'Coating Pars: 3 Cheetos · 2 Doritos · Paper boats: 2 lb, 3 lb, 5 lb · Keep expo clutter-free (no random stashing!).',
-        'Expo Hub: Service bell, Sharpie, receipt printer & Kitchen CCTV mounted overhead.'
+      stock: [
+        { en: 'Line Bottles: 2 Spicy Mayo + 1 Sweet Chili (Extra stored away)', ko: '라인 소스병: 스파이시마요 2 + 스위트칠리 1' },
+        { en: 'Ketchup · Cheese Seasoning · Member\'s Mark Parmesan Shaker', ko: '케첩 · 치즈링 · 파마산 치즈통' },
+        { en: 'Coatings: Cheetos (Par 3) · Doritos (Par 2) · Sugar · Parsley (×2)', ko: '토핑: 치토스 3 · 도리토스 2 · 설탕 · 파슬리 2' },
+        { en: 'Paper Boats (2lb / 3lb / 5lb) · Checkered Liners · To-Go Boxes', ko: '보트(2/3/5lb) · 체크라이너 · 투고박스' },
+        { en: 'Service Bell · Sharpie · Ticket Printer · Kitchen CCTV', ko: '호출벨 · 샤피 · 주문 프린터 · 주방 CCTV' }
       ],
-      rulesKo: [
-        '필수 위생 규칙: 소스병·도우통 리필만 절대 금지! 반드시 씻고 말린 뒤 리필 후 체크!',
-        '소스 라인 배치: 스파이시 마요 2병 · 스위트 칠리 1병 유지.',
-        '개봉 소스 보관: 개봉한 1갤런 소스통은 모두 라벨 붙여서 냉장고 보관 필수!',
-        '플레이팅 규칙: 글레이즈/토핑은 쿠마 탓·쿠마 프라이에만 올리기.',
-        '파마산 팁: 큰 구멍 열려있지 않은지 뚜껑 방향 확인!',
-        '토핑 기준: 치토스 3 · 도리토스 2 · 보트 2lb/3lb/5lb · 엑스포 잡동사니 쌓아두지 말기.',
-        '엑스포 허브: 호출벨, 샤피, 영수증 프린터, 주방 CCTV 위치.'
+      checks: [
+        { en: 'WASH bottles & dough tubs BEFORE refilling — never top off!', ko: '병·도우통 세척 후 리필! (단순 덧채움 금지)' },
+        { en: 'Glaze/garnish goes ONLY on Kuma Tot & Kuma Fry', ko: '글레이즈는 쿠마 탓·쿠마 프라이에만 올리기' },
+        { en: 'Check Parmesan shaker lid flap (avoid clumps!)', ko: '파마산 통 뚜껑 구멍 방향 확인' },
+        { en: 'Clear random clutter from expo counter', ko: '엑스포 위 잡동사니 정리' }
       ],
-      feedTagEn: '🧴 Line bottles WASHED before refill (Spicy Mayo ×2 · Sweet Chili ×1)',
-      feedTagKo: '🧴 라인 소스병 세척 후 리필 완료 (스파이시마요 ×2 · 스위트칠리 ×1)'
+      feedTagEn: '🧴 Expo line bottles WASHED & pars checked (Mayo×2 · Chili×1)',
+      feedTagKo: '🧴 엑스포 소스병 세척 및 정량 확인 (마요2·칠리1)'
     },
-    thermostat: {
-      cast: 'fan',
-      titleEn: '🌡️ Honeywell ProSeries Thermostat SOP',
-      titleKo: '🌡️ Honeywell 온도조절기 필수 규칙',
-      badgeEn: 'FAN ALWAYS AUTO!',
-      badgeKo: '팬 무조건 AUTO!',
-      rulesEn: [
-        'Winter = HEAT (72°F) · Summer = COOL.',
-        'NEVER turn the thermostat OFF!',
-        'FAN MUST ALWAYS BE SET TO "AUTO" (never "Circ" or "On"!).',
-        'Verify screen at open and close — snap a quick check-in below.'
-      ],
-      rulesKo: [
-        '겨울 = Heat (72°F) · 여름 = Cool.',
-        '전원은 절대 OFF로 끄지 말 것!',
-        '팬(Fan)은 무조건 항상 AUTO (Circ / On 금지!).',
-        '오픈·마감 시 화면 확인 후 아래 체크 버튼 클릭.'
-      ],
-      feedTagEn: '🌡️ Honeywell Thermostat verified: 72°F + FAN AUTO (Not Off)',
-      feedTagKo: '🌡️ 온도조절기 확인 완료: 72°F + FAN AUTO'
-    },
-    switches_audio: {
+
+    boh_closing: {
       cast: 'sw',
-      titleEn: '💡 5-Switch Closing Lockout, Audio & Breaker',
-      titleKo: '💡 마감 5구 스위치 · 소니 오디오 · 두꺼비집',
-      badgeEn: 'TOP-RIGHT STAYS ON (-$3!)',
-      badgeKo: '우상단 ON 유지 (-$3 주의!)',
-      rulesEn: [
-        'CLOSING 5-SWITCH WALL PANEL: Turn the other 4 switches OFF (Down), and KEEP ONLY THE TOP-RIGHT SWITCH ON (Up)!',
-        'Warning: Do NOT flip the Top-Right switch off (-$3 penalty reminder from owner!).',
-        'Sony Bluetooth Receiver (65" CRYS): Press Bluetooth button once to reconnect store music · Ideal volume: 6–7.',
-        'Window OPEN Sign: Turn off BOTH ways — inline switch AND unplug/disconnect.',
-        'Electrical Breaker Panels: Latch is stiff — press with scissors/pointy tool, push in, and pull open with TWO hands.'
-      ],
-      rulesKo: [
-        '마감 5구 스위치 규칙: 나머지 4개는 모두 끄고(DOWN), 오른쪽 위 스위치 1개만 무조건 켜두기(UP)!',
-        '주의: 오른쪽 위 스위치 끄면 안 됨 (오너 -$3 경고 규칙!).',
-        '소니 블루투스 리시버 (65" CRYS): 블루투스 버튼 1회 눌러 연결 · 적정 볼륨 6~7.',
-        '창문 OPEN 네온사인: 인라인 스위치 끄기 + 전원 플러그 뽑기 둘 다 실행.',
-        '두꺼비집(차단기): 걸쇠가 빡빡하므로 가위 등으로 누른 뒤 양손으로 당겨 열기.'
-      ],
+      titleEn: 'Closing Controls: 5-Switch · Thermostat · Rags & Mops',
+      titleKo: '마감 컨트롤: 5구 스위치 · 온도조절기 · 행주/걸레',
+      badgeEn: 'TOP-RIGHT ON · 72° AUTO · WASH RAGS',
+      badgeKo: '우상단 ON · 72° AUTO · 행주세탁',
       showSwitches: true,
-      feedTagEn: '💡 Closing switches checked: Top-Right left ON, other 4 OFF + OPEN sign unplugged',
-      feedTagKo: '💡 마감 스위치 확인: 우상단 ON 유지 · 나머지 4개 OFF + OPEN 사인 분리'
-    },
-    dish_mop_rag: {
-      cast: 'mop',
-      titleEn: '🧽 Rags, Aprons, 2-Mop Rule, Dish & Cooler Leak',
-      titleKo: '🧽 행주·앞치마 손빨래 · 대걸레 분리 · 누수 신고',
-      badgeEn: 'NO CINTAS · WASH DAILY',
-      badgeKo: '신타스 중단 · 매일 손빨래',
-      rulesEn: [
-        'DAILY RAG & APRON WASH: Cintas service is INACTIVE right now! Conserve rags, keep clean rags at the end of the back wire shelf, and hand-wash ALL used rags & aprons EVERY night before leaving (including Oolong Tea urn rags!).',
-        'STRICT MOP SEPARATION: RED = Kitchen Mop ONLY · BLUE = Lobby/Hall Mop ONLY — NEVER cross-use! Degreaser sits beside mops.',
-        'PRE-CLOSE (1 Hour Before Close): Wash large plates/trays 1 hour before closing.',
-        'Chicken Drain Pans: Mild ×2, Levels 2/3/4 ×1 — ALWAYS separate the wire grate from the stainless pan and scrub both!',
-        'Boba Pots & Strainers: Scrub hard to clear sticky residue.',
-        'Deep Floor Scrub: Scrub HARD underneath coolers, wire shelves, and bread/bun rack. Keep ALL tubs OFF the floor!',
-        'Rice Cooker: Keep rice paddle submerged in its stainless water holder & change water regularly.',
-        'COOLER WATER LEAK ALERT: If water overflows/floods under the reach-in cooler, tap "Report Leak to Owner" IMMEDIATELY!'
-      ],
-      rulesKo: [
-        '매일 행주·앞치마 손빨래: 현재 신타스 중단 상태! 행주 아껴 쓰고, 깨끗한 행주는 뒷선반 끝 보관, 사용한 행주(우롱티 앞 포함)·앞치마는 퇴근 전 매일 손빨래!',
-        '대걸레 엄격 분리: 주방용 걸레와 홀/로비용 걸레 절대 혼용 금지! 옆에 디그리서 비치.',
-        '마감 1시간 전: 큰 접시·트레이 미리 설거지.',
-        '치킨 기름받이 팬: 순한맛 2개, 2·3·4단계 각 1개 — 철망과 팬 분리해 둘 다 빡빡 세척!',
-        '보바 냄비·거름망: 끈적한 찌꺼기 없게 빡빡 문질러 세척.',
-        '바닥 딥클린: 냉장고 밑·선반 밑·빵 밑까지 빡빡 닦기 · 모든 통 바닥 직적재 금지!',
-        '밥통 주걱: 스텐 물통에 항상 담그고 물 자주 갈아주기.',
-        '냉장고 밑 누수 경고: 물이 넘치면 즉시 오너에게 누수 신고!'
-      ],
       leakButton: true,
-      feedTagEn: '🧽 Rags & aprons hand-washed · Kitchen/Lobby mops separated · Under-cooler scrubbed',
-      feedTagKo: '🧽 행주·앞치마 손빨래 완료 · 주방/홀 걸레 분리 · 냉장고 하부 세척 완료'
+      stock: [
+        { en: 'Wall Switch Panel (5 Switches — KEEP TOP-RIGHT ON!)', ko: '5구 벽 스위치 (우상단만 ON 유지!)' },
+        { en: 'Honeywell Thermostat (72°F · Heat/Cool · Fan AUTO)', ko: 'Honeywell 온도조절기 (72°F · 팬 AUTO)' },
+        { en: 'Clean Rags (End of Back Wire Shelf) · Aprons (No Cintas!)', ko: '깨끗한 행주(뒷선반 끝) · 앞치마 (신타스 중단)' },
+        { en: 'Kitchen Mop (RED) & Lobby Mop (BLUE) + Degreaser', ko: '주방용(빨강) · 홀용(파랑) 대걸레 + 디그리서' },
+        { en: 'Chicken Drain Pans: Mild ×2, L2/L3/L4 ×1 (Separate Grates)', ko: '치킨 기름받이 팬 (순한×2, 2~4단계×1)' }
+      ],
+      checks: [
+        { en: 'Switch Panel: 4 switches OFF, TOP-RIGHT STAYS ON (-$3 alert!)', ko: '4개 끄고 오른쪽 위 1개만 켜두기 (-$3 주의!)' },
+        { en: 'Window OPEN sign: turn OFF switch AND unplug cord', ko: '창문 OPEN 사인 스위치 OFF + 플러그 분리' },
+        { en: 'Thermostat: 72°F · NEVER OFF · FAN ALWAYS AUTO', ko: '온도조절기 72°F · 전원 ON · 팬 무조건 AUTO' },
+        { en: 'Hand-wash ALL used rags & aprons every night before leaving!', ko: '퇴근 전 사용한 행주·앞치마 전부 손빨래!' },
+        { en: 'Keep Kitchen & Lobby mops strictly separate', ko: '주방용·홀용 대걸레 절대 혼용 금지' },
+        { en: 'Pre-wash large plates/trays 1 hr before close + separate chicken grates', ko: '마감 1시간 전 대형 트레이 세척 + 치킨 철망 분리 세척' },
+        { en: 'Submerge rice paddle in water holder & swap fresh water', ko: '밥주걱 스텐 물통 담금 및 물 교체' },
+        { en: 'Sony BT Audio (65" CRYS, Vol 6–7) · Breaker box needs 2 hands', ko: '소니 오디오(65" CRYS, 볼륨 6~7) · 두꺼비집 양손 열기' }
+      ],
+      feedTagEn: '💡 Closing checked: Top-Right ON · 72°F Auto · Rags washed · 2 Mops separated',
+      feedTagKo: '💡 마감 확인: 우상단 ON · 72° Auto · 행주세탁 · 걸레분리'
     },
-    foh_calendar: {
-      cast: 'skewer',
-      titleEn: '📅 Front Counter Calendar & Delivery Intake',
-      titleKo: '📅 카운터 날짜 블록 & 택배 입고 체크',
-      badgeEn: 'DAILY FRONT CHECK',
-      badgeKo: '매일 프론트 체크',
-      rulesEn: [
-        'Wooden Flip Calendar at POS: Flip to today\'s exact date every morning!',
-        'Amazon / Vendor Deliveries: Always inspect boxes dropped near the front counter or restroom hallway alcove and put stock away immediately.',
-        'Boba Straws + Red Lid Plugs: Always restock both together at front counter.'
-      ],
-      rulesKo: [
-        'POS 앞 나무 달력 블록: 매일 오픈 시 오늘 날짜로 꼭 변경!',
-        '아마존·벤더 배송 박스: 카운터 앞이나 화장실 복도에 놓인 박스 확인 후 즉시 정리.',
-        '보바 빨대 + 빨간 마개(꼭대기): 항상 세트로 함께 보충.'
-      ],
-      feedTagEn: '📅 Counter wooden calendar flipped to today + hallway deliveries checked',
-      feedTagKo: '📅 카운터 달력 오늘 날짜 변경 + 복도 택배 확인 완료'
-    },
-    foh_pos_wifi: {
-      cast: 'switch',
-      titleEn: '🖨️ POS Printer Paper-Jam & T-Mobile Wi-Fi Guide',
-      titleKo: '🖨️ 영수증 페이퍼잼 & T-Mobile 와이파이 복구',
-      badgeEn: 'TECH TROUBLESHOOTING',
-      badgeKo: '장비 장애 대응',
-      rulesEn: [
-        'Master Black Thermal Printer prints ALL orders combined: DoorDash + Uber Eats + Clover POS + Kitchen.',
-        'Frequent Paper Jam Fix: Pop lid, pull jammed loop straight out, reload Sam\'s Club thermal roll glossy-side down, close firmly & test print.',
-        'T-Mobile Internet Drops: Inspect Blue vs. White cables behind router/modem — unplug power for 15 sec, re-seat Blue WAN cable firmly, power back on.',
-        'Office Stock: Scotch tape, pens, Post-its & Sam\'s receipt rolls are kept right behind POS.'
-      ],
-      rulesKo: [
-        '메인 검정 프린터가 도어대시 + 우버이츠 + POS + 주방 주문 전체를 통합 출력합니다.',
-        '페이퍼잼 해결: 커버 열고 걸린 용지 제거 → 샘스클럽 영수증 용지 방향 맞춰 재장착.',
-        'T-Mobile 인터넷 끊김: 파란선·흰선 연결 확인 → 전원 15초 분리 후 재부팅.',
-        '비품: 스카치테이프, 볼펜, 포스트잇, 샘스 영수증 롤은 POS 바로 뒤에 보관.'
-      ],
-      feedTagEn: '🖨️ POS printer paper checked & T-Mobile Wi-Fi online',
-      feedTagKo: '🖨️ POS 프린터 용지 및 T-Mobile 인터넷 정상 확인'
-    },
-    foh_safe: {
-      cast: 'sw',
-      titleEn: '🔐 Under-Counter Paycheck Safe & Supplies',
-      titleKo: '🔐 카운터 하부 급여 금고 & 청소·공구 비품',
-      badgeEn: 'PAYCHECK PICKUP · SUPPLIES',
-      badgeKo: '급여 체크 · 하부 비품',
-      rulesEn: [
-        'Black Digital Safe: Staff pick up paychecks here (confirm pickup with owner).',
-        'Cleaning Bay (Sam\'s Club): Lysol, Windex, Old English Wood Oil (+ refills) for wood tables.',
-        'Tools & Batteries: AA / AAA batteries, cordless drill & toolbox under counter.',
-        'Restroom Status: Women\'s restroom is OUT OF ORDER — operating as Unisex; 2 high chairs & overflow cups/flour/macaroni in corridor.'
-      ],
-      rulesKo: [
-        '검정 디지털 금고: 직원 급여 체크(Paycheck) 수령 위치.',
-        '청소 약품(샘스클럽): 라이솔, 윈덱스, 올드잉글리시 우드오일(+리필).',
-        '공구함: AA/AAA 건전지, 전동드릴, 공구통 보관.',
-        '화장실 현황: 여자화장실 고장(OUT OF ORDER)으로 공용 운영 중 · 복도에 하이체어 2개 및 여분 컵/밀가루/마카로니 보관.'
-      ],
-      feedTagEn: '🔐 Paycheck safe / under-counter supplies checked',
-      feedTagKo: '🔐 카운터 하부 비품 및 급여 금고 확인'
-    },
+
     foh_hall: {
       cast: 'fan',
-      titleEn: '🪟 Hall Details: 3 Blinds, Lights, Outlets, Leak & Patio',
-      titleKo: '🪟 홀 세부사항: 블라인드 3개 · 조명 · 콘센트 · 누수',
+      titleEn: 'Hall Details: 3 Blinds, Lights, Outlets, Leak & Steps',
+      titleKo: '홀 세부사항: 블라인드 3개 · 조명 · 콘센트 · 누수',
       badgeEn: 'REAL STORE #342 FOH',
-      badgeKo: '실제 매장 #342 홀 디테일',
-      rulesEn: [
-        '3 Window Blinds (plus upper/lower): Staff often forgets! Pull blinds during afternoon glare.',
-        'Sofa Cleanup: NEVER leave broom leaning behind customer sofa — store broom in restroom alcove.',
-        '2 Tray-Return Stations: Keep red baskets & black trays cleared ("Please DO NOT Throw Trays Away" + "30% OFF Hot Dog Tuesday").',
-        '7 Table Napkin Dispensers: Rotate & refill across all tables · Jenga available in orange cubbies!',
-        'Ceiling Water Leak: Check plastic catch liner near front door during rain/thaw.',
-        'Lighting & Power: 2 pendant bulbs currently burnt out (needs replacement) · Wall outlets mounted low along black window pillars · CCTV cameras overhead.',
-        'Front Door & Steps: Door is heavy (apologize to guests!) & warn guests to watch concrete steps in snow/rain · 4-cup drink carriers have weak bottoms (handle with care!).'
-      ],
-      rulesKo: [
-        '창문 블라인드 3개(상/하): 오후 햇빛 강할 때 꼭 내리기!',
-        '소파 정리: 손님 소파 뒤에 빗자루 세워두지 말기 — 화장실 복도 코너에 보관.',
-        '트레이 반납대 2곳: 빨간 바구니·검정 트레이 수시 정리 ("트레이 버리지 마세요" + 화요일 핫도그 30% 할인).',
-        '냅킨통 7개 순환 보충 · 주황 수납장에 손님용 젠가(Jenga) 비치!',
-        '천장 누수: 비/눈 올 때 입구 앞 비닐 물받이 확인.',
-        '조명/콘센트: 고장난 전구 2개 교체 필요 · 창가 검정 기둥 하단에 충전 콘센트 · 상단 CCTV.',
-        '출입문·계단: 문이 무거움 + 눈/비 올 때 계단 미끄럼 주의 안내 · 4구 컵캐리어 바닥 약함 주의!'
-      ],
+      badgeKo: '실매장 #342 홀 디테일',
       leakButton: true,
-      feedTagEn: '🪟 3 blinds adjusted · Sofa clear · 2 tray stations & 7 napkin dispensers checked',
-      feedTagKo: '🪟 블라인드 3개 조정 · 소파 정리 · 트레이 반납대 2곳 및 냅킨통 7개 확인'
+      stock: [
+        { en: '3 Window Blinds (Upper & Lower)', ko: '창문 블라인드 3개 (상/하)' },
+        { en: '2 Tray-Return Stations ("DO NOT Throw Trays Away")', ko: '트레이 반납대 2곳' },
+        { en: '7 Table Napkin Dispensers + Orange Cubbies (Jenga!)', ko: '테이블 냅킨통 7개 + 주황 수납장(젠가)' },
+        { en: 'Ceiling Water Leak Catch Bin (Near Front Door)', ko: '천장 누수 물받이 (입구 근처)' },
+        { en: '2 Burnt-Out Pendant Bulbs + Low Window Outlets + CCTV', ko: '고장 전구 2개 · 창가 콘센트 · CCTV' }
+      ],
+      checks: [
+        { en: 'Adjust all 3 window blinds for sunlight/glare', ko: '햇빛 강할 때 블라인드 3개 조정' },
+        { en: 'Verify NO broom leaning behind customer sofa!', ko: '소파 뒤에 빗자루 방치 여부 확인' },
+        { en: 'Clear baskets/trays at both return stations & refill 7 napkin holders', ko: '반납대 2곳 정리 및 냅킨통 7개 보충' },
+        { en: 'Check ceiling leak bin & warn guests on icy steps / heavy door', ko: '누수 물받이 확인 · 무거운 문/미끄러운 계단 안내' }
+      ],
+      feedTagEn: '🪟 3 blinds, sofa, 2 tray stations & 7 napkin dispensers checked',
+      feedTagKo: '🪟 블라인드·소파·반납대 2곳·냅킨통 7개 확인'
     },
+
     vendors_temps: {
       cast: 'ice',
-      titleEn: '🛠️ Equipment Temps & Vendor Service Directory',
-      titleKo: '🛠️ 장비 적정 온도 & 수리/렌탈 업체 디렉토리',
+      titleEn: 'Equipment Temps & Vendor Service Directory',
+      titleKo: '장비 적정 온도 & 업체 서비스 안내',
       badgeEn: 'TAP-TO-REFERENCE',
-      badgeKo: '장비별 기준표',
-      rulesEn: [
-        '🔥 Corn Dog Fryer #1: 350°F  |  🍟 Fries Fryer #2: 375°F  |  🍗 Chicken Fryer #3: 375°F',
-        '🍳 Flat-Top Griddle: 325°F  |  🧀 Avantco Warmer: Setting 3 + Water Bath',
-        '🌡️ Honeywell Thermostat: 72°F Heat (Winter) / Cool (Summer) · Fan ALWAYS AUTO · Never OFF',
-        '🎵 Sony Bluetooth Receiver (65" CRYS): Press BT button once · Volume 6–7',
-        '🧊 Leased Ice Machine: Contact vendor listed on front machine sticker (ask Owner)',
-        '🌬️ Exhaust Hood & Fan Cleaning: Scheduled vendor (contact Owner for cleaning dispatch)',
-        '❄️ Reach-In Coolers & Freezers: Check upper & lower green LED temp displays daily; call Refrigeration repair via Owner if warm or leaking',
-        '🧻 Cintas Linen/Dispenser: Currently INACTIVE / Discontinued (hand-wash all rags & aprons daily!)'
+      badgeKo: '장비 기준표',
+      stock: [
+        { en: 'Corn Dog Fryer #1: 350°F | Fries #2: 375°F | Chicken #3: 375°F', ko: '핫도그 #1: 350°F | 감자 #2: 375°F | 치킨 #3: 375°F' },
+        { en: 'Flat-Top: 325°F | Avantco Warmer: Setting 3 + Water Bath', ko: '철판: 325°F | 워머: 3단 + 물 채움' },
+        { en: 'Thermostat: 72°F · Fan AUTO | Sony BT: 65" CRYS (Vol 6–7)', ko: '온도: 72°F AUTO | 소니 BT: 65" CRYS (6~7)' },
+        { en: 'Leased Ice Machine / Exhaust Hood Cleaning / Cooler Repair (Contact Owner)', ko: '제빙기/후드청소/냉장고 수리 업체 (오너 문의)' },
+        { en: 'Cintas Linen Service: INACTIVE (Hand-wash rags & aprons daily)', ko: '신타스(Cintas): 중단 (행주·앞치마 매일 손빨래)' }
       ],
-      rulesKo: [
-        '🔥 핫도그 튀김기 #1: 350°F  |  🍟 감자 튀김기 #2: 375°F  |  🍗 치킨 튀김기 #3: 375°F',
-        '🍳 플랫탑 철판: 325°F  |  🧀 Avantco 워머: 다이얼 3 + 물 채움',
-        '🌡️ Honeywell 온도조절기: 72°F 난방/냉방 · 팬 항상 AUTO · 절대 끄지 않기',
-        '🎵 소니 블루투스 (65" CRYS): BT 버튼 1회 · 볼륨 6~7',
-        '🧊 렌탈 제빙기: 기기 전면 스티커 업체 또는 오너에게 수리 요청',
-        '🌬️ 주방 후드·팬 청소 업체: 정기 청소 및 오너 연락처 통해 호출',
-        '❄️ 냉장·냉동고: 상/하단 녹색 LED 온도 매일 체크 · 이상/누수 시 오너에게 수리 요청',
-        '🧻 신타스(Cintas): 현재 서비스 중단 상태 (행주·앞치마 매일 손빨래 필수!)'
+      checks: [
+        { en: 'All fryer, griddle & warmer temps verified', ko: '튀김기·철판·워머 온도 정상 확인' },
+        { en: 'All fridge/freezer LED readouts verified', ko: '냉장/냉동고 LED 온도 정상 확인' }
       ],
       feedTagEn: '🛠️ Equipment temps & fridge displays verified OK',
-      feedTagKo: '🛠️ 전 장비 온도 및 냉장/냉동고 디스플레이 정상 확인'
+      feedTagKo: '🛠️ 전 장비 온도/디스플레이 정상 확인'
     }
   };
-  STATIONS.foh_pos_wifi.cast = 'sw';
 
   /* ── Quick Community Callout Presets ── */
   var QUICK_POSTS = [
-    { ico: '🧊', en: 'Ice broken & pushed inside ✓',         ko: '얼음 깨서 안쪽 정리 완료 ✓' },
-    { ico: '🧴', en: 'Washed bottle before refill ✓',        ko: '소스병 세척 후 리필 완료 ✓' },
-    { ico: '🌡️', en: 'Thermostat = 72°F Fan AUTO ✓',         ko: '온도조절기 72°F 팬 AUTO ✓' },
-    { ico: '💡', en: 'Top-Right Switch left ON ✓',           ko: '마감 우상단 스위치 ON 유지 ✓' },
-    { ico: '📅', en: 'Counter calendar flipped ✓',           ko: '카운터 날짜 변경 완료 ✓' },
-    { ico: '📦', en: 'Hallway delivery boxes unpacked ✓',    ko: '화장실 복도 택배 정리 완료 ✓' },
-    { ico: '🧽', en: 'All rags & aprons hand-washed ✓',      ko: '행주·앞치마 손빨래 완료 ✓' },
-    { ico: '🚨', en: 'URGENT: Water leak under cooler!',     ko: '긴급: 냉장고 밑 물 넘침/누수!' }
+    { ico: '🧊', en: 'Ice broken & pushed inside ✓',      ko: '얼음 깨서 안쪽 정리 완료 ✓' },
+    { ico: '🧴', en: 'Washed bottle before refill ✓',     ko: '소스병 세척 후 리필 완료 ✓' },
+    { ico: '🌡️', en: 'Thermostat = 72°F Fan AUTO ✓',      ko: '온도조절기 72°F 팬 AUTO ✓' },
+    { ico: '💡', en: 'Top-Right Switch left ON ✓',        ko: '마감 우상단 스위치 ON 유지 ✓' },
+    { ico: '📅', en: 'Counter calendar flipped ✓',        ko: '카운터 날짜 변경 완료 ✓' },
+    { ico: '📦', en: 'Hallway delivery boxes unpacked ✓', ko: '화장실 복도 택배 정리 완료 ✓' },
+    { ico: '🧽', en: 'All rags & aprons hand-washed ✓',   ko: '행주·앞치마 손빨래 완료 ✓' },
+    { ico: '🚨', en: 'URGENT: Water leak under cooler!',  ko: '긴급: 냉장고 밑 물 넘침/누수!' }
   ];
 
   /* ── Persistent State ── */
@@ -451,16 +624,17 @@
     var dow = new Date().getDay();
     var isWe = (dow === 0 || dow === 5 || dow === 6);
     return {
-      floorView: 'foh', // 'foh' | 'boh'
       parMode: isWe ? 'weekend' : 'weekday',
       bobaTimerEnd: 0,
       bobaBy: '',
       doughTimerEnd: 0,
       doughBy: '',
       doughLabel: '',
-      nowPlaying: 'K-Pop Store Mix · Vol 6',
+      nowPlaying: 'Sony 65" CRYS · Vol 6',
       calendarFlippedDate: '',
       washAudit: {},
+      stockState: {},
+      checkState: {},
       postRole: 'owner',
       feed: [
         {
@@ -468,8 +642,8 @@
           role: 'owner',
           author: 'Owner',
           at: Date.now() - 1800000,
-          textEn: 'Welcome to Store #342 Prep Community! Remember: Break & push ice inside, wash bottles BEFORE refilling, Fan ALWAYS Auto, and keep Top-Right switch ON at close!',
-          textKo: '스토어 #342 프렙 커뮤니티 오픈! 얼음 깨서 밀어넣기, 소스병 세척 후 리필, 팬 항상 AUTO, 마감 시 우상단 스위치 ON 유지 꼭 지켜주세요!',
+          textEn: 'Welcome to Store #342 Prep Community! Tap any of the 6 Fridges, Ice Machine, POS, or Oolong Tea to check stock & daily chores!',
+          textKo: '스토어 #342 프렙 커뮤니티! 6대 냉장고·제빙기·POS·우롱티를 탭해서 스탁과 체크리스트를 바로 확인하세요!',
           ack: false,
           urgent: false
         }
@@ -482,7 +656,10 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       var parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed || {});
+      var st = Object.assign(defaultState(), parsed || {});
+      if (!st.stockState || typeof st.stockState !== 'object') st.stockState = {};
+      if (!st.checkState || typeof st.checkState !== 'object') st.checkState = {};
+      return st;
     } catch (e) {
       return defaultState();
     }
@@ -494,6 +671,29 @@
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(opsState)); } catch (e) {}
+  }
+
+  function getStationProgress(key) {
+    var st = STATIONS[key];
+    if (!st) return { done: 0, total: 0, low: 0, stockDone: 0, stockTotal: 0 };
+    var stock = st.stock || [];
+    var checks = st.checks || [];
+    var sOk = 0, sLow = 0, cDone = 0;
+    for (var i = 0; i < stock.length; i++) {
+      var sv = opsState.stockState[key + '::' + i];
+      if (sv === 'ok') sOk++;
+      else if (sv === 'low') sLow++;
+    }
+    for (var j = 0; j < checks.length; j++) {
+      if (opsState.checkState[key + '::' + j]) cDone++;
+    }
+    return {
+      done: sOk + cDone,
+      total: stock.length + checks.length,
+      low: sLow,
+      stockDone: sOk,
+      stockTotal: stock.length
+    };
   }
 
   function fmtTimeShort(ts) {
@@ -523,55 +723,57 @@
     if (typeof window.showToast === 'function') window.showToast(msg);
   }
 
-  /* ── Inject Scoped v26 Comic CSS Once ── */
+  /* ── Inject Scoped v27 Unified Kitchen & Stock CSS Once ── */
   function injectStyles() {
-    if (document.getElementById('fk-v26-styles')) return;
+    if (document.getElementById('fk-v27-styles')) return;
     var s = document.createElement('style');
-    s.id = 'fk-v26-styles';
+    s.id = 'fk-v27-styles';
     s.textContent = [
-      '.kv26-view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}',
-      '.kv26-vtab{min-height:42px;border-radius:12px;border:2.5px solid #271C19;background:#FAF3E8;color:#271C19;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 3px 0 #271C19;transition:transform .1s;}',
-      '.kv26-vtab.active{background:linear-gradient(180deg,#EF4444 0%,#B91C1C 100%);color:#FFF;}',
-      '.kv26-vtab.boh.active{background:linear-gradient(180deg,#F97316 0%,#C2410C 100%);color:#FFF;}',
-      '.kv26-vtab:active{transform:translateY(2px);box-shadow:0 1px 0 #271C19;}',
+      /* Always-Visible Compact Kitchen & 6 Fridges/Freezers Zone */
+      '.kv27-kitchen-zone{background:linear-gradient(180deg,#E2E8F0 0%,#CBD5E1 100%);border-bottom:2.5px solid #271C19;padding:4px 5px 5px;position:relative;z-index:13;}',
+      '.kv27-kz-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px;padding:0 2px;}',
+      '.kv27-kz-title{font-size:9px;font-weight:900;color:#1E293B;letter-spacing:.02em;display:flex;align-items:center;gap:4px;}',
+      '.kv27-kz-count{font-size:8.5px;font-weight:900;background:#1E293B;color:#FEF08A;border-radius:99px;padding:1px 6px;}',
+      '.kv27-kz-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}',
+      '.kv27-kz-row + .kv27-kz-row{margin-top:4px;}',
+      '.kv27-ktile{position:relative;min-width:0;border:2px solid #271C19;border-radius:9px;background:#FFFFFF;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-family:inherit;box-shadow:0 2px 0 #271C19;transition:transform .1s;}',
+      '.kv27-ktile:active{transform:translateY(1px);box-shadow:0 1px 0 #271C19;}',
+      '.kv27-ktile.fridge{background:linear-gradient(180deg,#F0F9FF 0%,#FFFFFF 62%,#E0F2FE 100%);}',
+      '.kv27-ktile.warn{background:linear-gradient(180deg,#FEFCE8 0%,#FEF3C7 100%);}',
+      '.kv27-ktile.has-low{border-color:#DC2626;background:linear-gradient(180deg,#FEF2F2 0%,#FEE2E2 100%);}',
+      '.kv27-ktile.all-done{border-color:#15803D;background:linear-gradient(180deg,#F0FDF4 0%,#DCFCE7 100%);}',
+      '.kv27-ktile img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 1.5px 0 rgba(39,28,25,.22));}',
+      '.kv27-k-emoji{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;}',
+      '.kv27-k-name{font-size:8.5px;font-weight:900;color:#18181B;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}',
+      '.kv27-k-sub{font-size:7px;font-weight:800;color:#57534E;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}',
+      '.kv27-k-badge{position:absolute;top:2px;right:2px;font-size:7.5px;font-weight:900;line-height:1;padding:1.5px 3.5px;border-radius:99px;background:#FDE047;color:#18181B;border:1.2px solid #271C19;z-index:3;}',
+      '.kv27-k-badge.ok{background:#22C55E;color:#FFF;}',
+      '.kv27-k-badge.low{background:#EF4444;color:#FFF;animation:kv26Pulse 1s infinite;}',
 
-      '.kv26-foh-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding:7px;border-radius:12px;background:#FFF7ED;border:2px solid #271C19;}',
-      '.kv26-foh-pill{flex:1 1 auto;min-height:34px;padding:4px 8px;border-radius:9px;border:1.8px solid #271C19;background:#FFFFFF;color:#271C19;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 0 #271C19;}',
+      /* Slim FOH Quick Alert Strip below 4D dining hall */
+      '.kv26-foh-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding:6px;border-radius:12px;background:#FFF7ED;border:2px solid #271C19;}',
+      '.kv26-foh-pill{flex:1 1 auto;min-height:34px;padding:4px 7px;border-radius:9px;border:1.8px solid #271C19;background:#FFFFFF;color:#271C19;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 2px 0 #271C19;}',
       '.kv26-foh-pill.alert{background:#FEF2F2;border-color:#DC2626;color:#991B1B;}',
       '.kv26-foh-pill.ok{background:#ECFDF5;border-color:#15803D;color:#166534;}',
       '.kv26-foh-pill:active{transform:translateY(1px);}',
-
-      /* BOH 4D Comic Kitchen Blueprint */
-      '.kv26-boh-stage{border:3px solid #271C19;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#FFF8EB 0%,#F5E6CC 100%);box-shadow:0 5px 0 #271C19;}',
-      '.kv26-boh-hood{background:linear-gradient(180deg,#334155 0%,#1E293B 100%);color:#F8FAFC;padding:7px 10px;border-bottom:2.5px solid #271C19;display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;}',
-      '.kv26-boh-hood-title{font-size:12px;font-weight:900;display:flex;align-items:center;gap:5px;}',
-      '.kv26-boh-hood-pills{display:flex;gap:4px;flex-wrap:wrap;}',
-      '.kv26-temp-pill{background:#FDE047;color:#18181B;border:1.5px solid #18181B;border-radius:99px;padding:2px 6px;font-size:10px;font-weight:900;}',
-      '.kv26-boh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;}',
-      '.kv26-boh-card{position:relative;border:2.5px solid #271C19;border-radius:14px;background:#FFFFFF;padding:8px 8px 9px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #271C19;display:flex;flex-direction:column;gap:4px;transition:transform .1s;}',
-      '.kv26-boh-card:active{transform:translateY(2px);box-shadow:0 1px 0 #271C19;}',
-      '.kv26-boh-card.hot{background:linear-gradient(180deg,#FFF7ED 0%,#FFEDD5 100%);grid-column:span 2;}',
-      '.kv26-boh-card.warn-card{background:linear-gradient(180deg,#FEFCE8 0%,#FEF3C7 100%);}',
-      '.kv26-boh-card.danger-card{background:linear-gradient(180deg,#FEF2F2 0%,#FEE2E2 100%);}',
-      '.kv26-boh-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}',
-      '.kv26-boh-name{font-size:12.5px;font-weight:900;color:#18181B;line-height:1.2;}',
-      '.kv26-boh-badge{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:99px;background:#271C19;color:#FEF08A;white-space:nowrap;}',
-      '.kv26-boh-badge.over{background:#DC2626;color:#FFF;animation:kv26Pulse 1s infinite;}',
-      '.kv26-boh-hero{display:flex;align-items:center;gap:6px;margin-top:2px;}',
-      '.kv26-kuma-sprite{width:56px;height:56px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 0 rgba(39,28,25,.25));transition:transform .18s;}',
-      '.kv26-kuma-sprite.bob{transform:translateY(-2px) rotate(-2deg);}',
-      '.kv26-speech{position:relative;flex:1;min-width:0;background:#FFFBEB;border:2px solid #271C19;border-radius:10px;padding:5px 7px;font-size:10.5px;font-weight:900;color:#18181B;line-height:1.25;}',
-      '.kv26-boh-meta{font-size:10.5px;font-weight:800;color:#57534E;line-height:1.3;}',
 
       /* Prep Community Hub in #panel-prep */
       '.kv26-comm-wrap{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}',
       '.kv26-card{background:#FFFDF9;border:2.5px solid #271C19;border-radius:16px;padding:12px;box-shadow:0 4px 0 #271C19;}',
       '.kv26-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}',
-      '.kv26-card-title{font-size:15px;font-weight:900;color:#18181B;display:flex;align-items:center;gap:6px;}',
+      '.kv26-card-title{font-size:14.5px;font-weight:900;color:#18181B;display:flex;align-items:center;gap:6px;}',
       '.kv26-cast-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}',
       '.kv26-cast-btn{border:2px solid #271C19;border-radius:11px;background:#FFF7ED;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;box-shadow:0 2px 0 #271C19;}',
-      '.kv26-cast-btn img{width:42px;height:42px;object-fit:contain;}',
-      '.kv26-cast-btn span{font-size:9px;font-weight:900;color:#271C19;line-height:1.1;text-align:center;}',
+      '.kv26-cast-btn img{width:40px;height:40px;object-fit:contain;}',
+      '.kv26-cast-btn span{font-size:8.5px;font-weight:900;color:#271C19;line-height:1.1;text-align:center;}',
+      '.kv27-fridge-audit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}',
+      '.kv27-fa-btn{border:2px solid #271C19;border-radius:11px;background:#F0F9FF;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;box-shadow:0 2px 0 #271C19;position:relative;}',
+      '.kv27-fa-btn.has-low{background:#FEF2F2;border-color:#DC2626;}',
+      '.kv27-fa-btn.all-done{background:#F0FDF4;border-color:#15803D;}',
+      '.kv27-fa-btn img{width:42px;height:42px;object-fit:contain;}',
+      '.kv27-fa-name{font-size:10px;font-weight:900;color:#18181B;line-height:1.1;text-align:center;}',
+      '.kv27-fa-stat{font-size:9px;font-weight:800;color:#475569;}',
+
       '.kv26-par-toggle{display:inline-flex;border:2px solid #271C19;border-radius:10px;overflow:hidden;background:#FAF3E8;}',
       '.kv26-par-toggle button{border:none;background:transparent;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;color:#44403C;}',
       '.kv26-par-toggle button.active{background:#DC2626;color:#FFF;}',
@@ -581,7 +783,6 @@
       '.kv26-par-val{background:#FEF08A;border:1.5px solid #271C19;border-radius:7px;padding:1px 6px;font-size:11px;font-weight:900;color:#18181B;white-space:nowrap;}',
       '.kv26-par-note{font-size:10px;font-weight:700;color:#57534E;line-height:1.25;}',
 
-      /* Timers */
       '.kv26-timers{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
       '.kv26-timer-box{border:2px solid #271C19;border-radius:12px;background:#FFF7ED;padding:8px;display:flex;flex-direction:column;gap:5px;}',
       '.kv26-timer-box.over{background:#FEF2F2;border-color:#DC2626;}',
@@ -592,7 +793,6 @@
       '.kv26-sm-btn.primary{background:#DC2626;color:#FFF;}',
       '.kv26-sm-btn.ok{background:#16A34A;color:#FFF;}',
 
-      /* 2-Step Wash Audit */
       '.kv26-wash-list{display:flex;flex-direction:column;gap:6px;}',
       '.kv26-wash-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border:1.8px solid #E5D5BE;border-radius:10px;background:#FFF;}',
       '.kv26-wash-name{font-size:12px;font-weight:900;color:#18181B;}',
@@ -601,7 +801,6 @@
       '.kv26-wash-b.done{background:#16A34A;color:#FFF;}',
       '.kv26-wash-b:disabled{opacity:.42;cursor:not-allowed;}',
 
-      /* Community Feed */
       '.kv26-quick-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}',
       '.kv26-qpill{min-height:32px;padding:4px 8px;border-radius:99px;border:1.8px solid #271C19;background:#FFFBEB;font-family:inherit;font-size:11px;font-weight:900;color:#18181B;cursor:pointer;}',
       '.kv26-qpill.urgent{background:#FEE2E2;color:#991B1B;border-color:#DC2626;}',
@@ -618,18 +817,33 @@
       '.kv26-ref-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}',
       '.kv26-ref-bar .kv26-sm-btn{white-space:nowrap;padding:4px 4px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;gap:3px;}',
 
-      /* Station Detail Modal */
-      '.kv26-modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.68);z-index:265;display:none;align-items:flex-end;justify-content:center;padding:12px;}',
+      /* Station / Fridge Interactive Stock & Checklist Modal */
+      '.kv26-modal-bg{position:fixed;inset:0;background:rgba(24,24,27,.68);z-index:265;display:none;align-items:flex-end;justify-content:center;padding:10px;}',
       '.kv26-modal-bg.open{display:flex;}',
-      '.kv26-modal{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#FFFDF9;border:3px solid #271C19;border-radius:20px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);}',
-      '.kv26-m-hero{display:flex;align-items:center;gap:10px;background:#FFF7ED;border:2.5px solid #271C19;border-radius:14px;padding:10px;margin:8px 0;}',
-      '.kv26-m-hero img{width:84px;height:84px;object-fit:contain;flex-shrink:0;}',
-      '.kv26-m-rules{margin:8px 0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:#18181B;line-height:1.4;}',
-      '.kv26-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0;}',
-      '.kv26-color-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1.8px solid #E5D5BE;border-radius:10px;background:#FFF;font-size:11.5px;font-weight:800;}',
-      '.kv26-color-pill{padding:2px 7px;border-radius:99px;font-size:10px;font-weight:900;border:1.5px solid;}',
-      '.kv26-sw-diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border:2px solid #271C19;border-radius:12px;background:#F3F4F6;margin:8px 0;}',
-      '.kv26-sw-cell{border:2px solid #9CA3AF;border-radius:9px;padding:6px;text-align:center;font-size:11px;font-weight:900;background:#E5E7EB;color:#52525B;}',
+      '.kv26-modal{width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:#FFFDF9;border:3px solid #271C19;border-radius:20px;padding:13px;box-shadow:0 10px 30px rgba(0,0,0,.35);}',
+      '.kv26-m-hero{display:flex;align-items:center;gap:10px;background:#F0F9FF;border:2.5px solid #271C19;border-radius:14px;padding:8px 10px;margin:8px 0;}',
+      '.kv26-m-hero img.eq{width:70px;height:70px;object-fit:contain;flex-shrink:0;}',
+      '.kv26-m-hero img.cm{width:62px;height:62px;object-fit:contain;flex-shrink:0;}',
+      '.kv26-speech{background:#FFFBEB;border:2px solid #271C19;border-radius:10px;padding:5px 7px;font-size:10.5px;font-weight:900;color:#18181B;line-height:1.25;}',
+      '.kv27-sec-title{font-size:12px;font-weight:900;color:#991B1B;margin:10px 0 5px;display:flex;align-items:center;justify-content:space-between;}',
+      '.kv27-list{display:flex;flex-direction:column;gap:5px;}',
+      '.kv27-stock-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border:1.8px solid #CBD5E1;border-radius:10px;background:#FFFFFF;}',
+      '.kv27-stock-row.ok{background:#F0FDF4;border-color:#22C55E;}',
+      '.kv27-stock-row.low{background:#FEF2F2;border-color:#EF4444;}',
+      '.kv27-stock-lbl{font-size:11.5px;font-weight:800;color:#18181B;line-height:1.28;flex:1;min-width:0;}',
+      '.kv27-sbtns{display:flex;gap:4px;flex-shrink:0;}',
+      '.kv27-sbtn{min-height:30px;padding:2px 7px;border-radius:8px;border:1.8px solid #271C19;background:#FAF3E8;color:#271C19;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;}',
+      '.kv27-sbtn.ok.active{background:#16A34A;color:#FFF;}',
+      '.kv27-sbtn.low.active{background:#DC2626;color:#FFF;}',
+      '.kv27-chk-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;border:1.8px solid #D6C7B2;border-radius:10px;background:#FFF;color:#18181B;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;line-height:1.3;}',
+      '.kv27-chk-row.done{background:#F0FDF4;border-color:#16A34A;color:#166534;text-decoration:line-through;}',
+      '.kv27-chk-box{width:19px;height:19px;border-radius:5px;border:2px solid #271C19;background:#FFF;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;color:#16A34A;text-decoration:none;}',
+      '.kv27-chk-row.done .kv27-chk-box{background:#16A34A;color:#FFF;border-color:#166534;}',
+      '.kv26-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0;}',
+      '.kv26-color-row{display:flex;align-items:center;gap:5px;padding:5px 7px;border:1.8px solid #E5D5BE;border-radius:9px;background:#FFF;font-size:10.5px;font-weight:800;}',
+      '.kv26-color-pill{padding:2px 6px;border-radius:99px;font-size:9.5px;font-weight:900;border:1.5px solid;flex-shrink:0;}',
+      '.kv26-sw-diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;border:2px solid #271C19;border-radius:11px;background:#F3F4F6;margin:6px 0;}',
+      '.kv26-sw-cell{border:2px solid #9CA3AF;border-radius:8px;padding:5px;text-align:center;font-size:10px;font-weight:900;background:#E5E7EB;color:#52525B;}',
       '.kv26-sw-cell.keep-on{background:#FEF08A;border-color:#B45309;color:#991B1B;box-shadow:0 0 0 2px #DC2626;}',
       '.kv26-m-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}',
       '@keyframes kv26Pulse{0%,100%{opacity:1;}50%{opacity:.55;}}'
@@ -637,7 +851,7 @@
     document.head.appendChild(s);
   }
 
-  /* ── Ensure Station Detail Modal Exists ── */
+  /* ── Interactive Stock & Checklist Modal ── */
   function ensureModal() {
     var bg = document.getElementById('kumaV26Modal');
     if (!bg) {
@@ -667,7 +881,14 @@
     var inner = document.getElementById('kumaV26ModalInner');
     var cast = COMIC_CAST[st.cast] || COMIC_CAST.ice;
     var spriteSrc = animFrame % 2 === 0 ? cast.a : cast.b;
-    var rules = isEnMode() ? st.rulesEn : st.rulesKo;
+    var prog = getStationProgress(key);
+
+    var heroLeft = st.equipImg
+      ? '<img class="eq" src="' + st.equipImg + '" alt="" />'
+      : '<img class="cm" src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" />';
+    var heroRightSub = st.equipImg
+      ? '<img class="cm" src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:48px;height:48px;flex-shrink:0;" />'
+      : '';
 
     var colorsHtml = st.showColors ? (
       '<div class="kv26-color-grid">' +
@@ -690,183 +911,177 @@
       '</div>'
     ) : '';
 
-    var timerBtn = '';
-    if (st.timerAction === 'boba') {
-      timerBtn = '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'boba\')">⏱️ ' + t('4시간 보바 타이머 시작', 'Start 4-Hr Boba Timer') + '</button>';
-    } else if (st.timerAction === 'dough') {
-      timerBtn = '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'dough\')">⏱️ ' + t('2시간 도우 발효 타이머', 'Start 2-Hr Dough Timer') + '</button>';
-    }
+    var stockList = st.stock || [];
+    var stockHtml = stockList.length ? (
+      '<div class="kv27-sec-title"><span>📦 ' + t('보관 스탁 목록 (있음/부족 체크)', 'Required Stock Inside (OK / Low)') + '</span><span>' + prog.stockDone + '/' + prog.stockTotal + (prog.low ? ' · !' + prog.low + ' LOW' : '') + '</span></div>' +
+      '<div class="kv27-list">' +
+        stockList.map(function (it, idx) {
+          var v = opsState.stockState[key + '::' + idx] || '';
+          return '<div class="kv27-stock-row ' + v + '">' +
+            '<span class="kv27-stock-lbl">' + esc(t(it.ko, it.en)) + '</span>' +
+            '<span class="kv27-sbtns">' +
+              '<button type="button" class="kv27-sbtn ok ' + (v === 'ok' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'ok\')">OK ✓</button>' +
+              '<button type="button" class="kv27-sbtn low ' + (v === 'low' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'low\')">Low !</button>' +
+            '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>'
+    ) : '';
 
-    var leakBtn = st.leakButton
-      ? '<button type="button" class="kv26-sm-btn" style="background:#FEE2E2;color:#991B1B;border-color:#DC2626;" onclick="window.fkV26PostQuick(7);window.fkV26CloseModal();">🚨 ' + t('오너에게 누수 신고', 'Report Leak to Owner') + '</button>'
-      : '';
+    var checks = st.checks || [];
+    var checksHtml = checks.length ? (
+      '<div class="kv27-sec-title"><span>✅ ' + t('현장 점검 체크리스트', 'Station Checklist & SOPs') + '</span></div>' +
+      '<div class="kv27-list">' +
+        checks.map(function (ch, idx) {
+          var done = !!opsState.checkState[key + '::' + idx];
+          return '<button type="button" class="kv27-chk-row ' + (done ? 'done' : '') + '" onclick="window.fkV27ToggleCheck(\'' + key + '\',' + idx + ')">' +
+            '<span class="kv27-chk-box">' + (done ? '✓' : '') + '</span>' +
+            '<span>' + esc(t(ch.ko, ch.en)) + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>'
+    ) : '';
+
+    var extraBtns = '';
+    if (st.timerAction === 'boba') {
+      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'boba\')">⏱️ ' + t('4시간 보바 타이머', 'Start 4-Hr Boba Timer') + '</button>';
+    }
+    if (st.timerAction === 'dough') {
+      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'dough\')">⏱️ ' + t('2시간 도우 타이머', 'Start 2-Hr Dough Timer') + '</button>';
+    }
+    if (st.calendarAction) {
+      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26PostQuick(4);window.fkV26CloseModal();">📅 ' + t('달력 오늘로 변경 완료', 'Mark Calendar Flipped Today') + '</button>';
+    }
+    if (st.kioskToggles) {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 ' + t('키오1 상태 전환', 'Toggle K1 Status') + '</button>';
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk2\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 ' + t('키오2 상태 전환', 'Toggle K2 Status') + '</button>';
+    }
+    if (st.hallCycle === 'lemonade') {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleLemonadeMachine===\'function\')cycleLemonadeMachine();">🍋 ' + t('상태 전환', 'Cycle Status') + '</button>';
+    } else if (st.hallCycle === 'water') {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleWaterKiosk===\'function\')cycleWaterKiosk();">💧 ' + t('상태 전환', 'Cycle Status') + '</button>';
+    } else if (st.hallCycle === 'pickup') {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\')cycleHallStation(\'pickup\');">🌿 ' + t('상태 전환', 'Cycle Status') + '</button>';
+    } else if (st.hallCycle === 'restroom') {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleRestroomStatus===\'function\')cycleRestroomStatus();">🚻 ' + t('상태 전환', 'Cycle Status') + '</button>';
+    }
+    if (st.leakButton) {
+      extraBtns += '<button type="button" class="kv26-sm-btn" style="background:#FEE2E2;color:#991B1B;border-color:#DC2626;" onclick="window.fkV26PostQuick(7);window.fkV26CloseModal();">🚨 ' + t('오너에게 누수 신고', 'Report Leak to Owner') + '</button>';
+    }
+    if (prog.low > 0) {
+      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV27PostLowItems(\'' + key + '\')">📣 ' + t('부족 품목 피드 공유', 'Post Low Stock') + ' (' + prog.low + ')</button>';
+    }
 
     inner.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-        '<div style="font-size:16px;font-weight:900;color:#18181B;">' + esc(t(st.titleKo, st.titleEn)) + '</div>' +
+        '<div style="font-size:15px;font-weight:900;color:#18181B;line-height:1.25;">' + esc(t(st.titleKo, st.titleEn)) + '</div>' +
         '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal()" aria-label="Close">✕</button>' +
       '</div>' +
       '<div class="kv26-m-hero">' +
-        '<img src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="' + esc(t(cast.nameKo, cast.nameEn)) + '" />' +
-        '<div>' +
-          '<div style="font-size:11px;font-weight:900;color:#B91C1C;margin-bottom:4px;">' + esc(t(cast.nameKo, cast.nameEn)) + ' · ' + esc(t(st.badgeKo, st.badgeEn)) + '</div>' +
+        heroLeft +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;margin-bottom:4px;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
           '<div class="kv26-speech">"' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '"</div>' +
         '</div>' +
+        heroRightSub +
       '</div>' +
       colorsHtml +
       switchHtml +
-      '<ul class="kv26-m-rules">' +
-        rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
-      '</ul>' +
+      stockHtml +
+      checksHtml +
       '<div class="kv26-m-actions">' +
-        '<button type="button" class="kv26-sm-btn ok" onclick="window.fkV26VerifyStation(\'' + key + '\')">✅ ' + t('확인 완료 & 프렙 피드 공유', 'Verify & Post to Prep Feed') + '</button>' +
-        timerBtn +
-        leakBtn +
-        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal();if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙 커뮤니티 열기', 'Open Prep Community') + '</button>' +
+        '<button type="button" class="kv26-sm-btn ok" onclick="window.fkV27CheckAllStation(\'' + key + '\')">✅ ' + t('전체 확인 & 피드 공유', 'Check All & Post') + '</button>' +
+        extraBtns +
+        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal();if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙 커뮤니티', 'Prep Community') + '</button>' +
       '</div>';
 
     bg.classList.add('open');
   }
 
-  /* ── Render FOH/BOH Switcher + BOH Blueprint + FOH Interior Strip on Store Tab ── */
+  /* ── Render Always-Visible Compact Kitchen & 6 Fridges/Freezers Zone ── */
+  function renderKitchenZone() {
+    var mount = document.getElementById('kv27KitchenZone');
+    if (!mount) return;
+
+    var allTiles = KITCHEN_ROW_1.concat(KITCHEN_ROW_2);
+    var sumDone = 0, sumTotal = 0, sumLow = 0;
+    allTiles.forEach(function (tile) {
+      var p = getStationProgress(tile.key);
+      sumDone += p.done;
+      sumTotal += p.total;
+      sumLow += p.low;
+    });
+
+    function tileHtml(tile) {
+      var p = getStationProgress(tile.key);
+      var allDone = p.total > 0 && p.done === p.total && p.low === 0;
+      var cls = 'kv27-ktile';
+      if (tile.isFridge) cls += ' fridge';
+      if (tile.warn) cls += ' warn';
+      if (p.low > 0) cls += ' has-low';
+      else if (allDone) cls += ' all-done';
+
+      var badgeCls = 'kv27-k-badge';
+      var badgeTxt = p.done + '/' + p.total;
+      if (p.low > 0) {
+        badgeCls += ' low';
+        badgeTxt = '!' + p.low;
+      } else if (allDone) {
+        badgeCls += ' ok';
+        badgeTxt = '✓';
+      }
+
+      var art = tile.icoImg
+        ? '<img src="' + tile.icoImg + '" alt="' + esc(t(tile.labelKo, tile.labelEn)) + '" />'
+        : '<span class="kv27-k-emoji" aria-hidden="true">' + tile.emoji + '</span>';
+
+      return '<button type="button" class="' + cls + '" data-kv27-tile="' + tile.key + '" onclick="window.fkV26OpenStation(\'' + tile.key + '\')" title="' + esc(t(tile.labelKo, tile.labelEn)) + '">' +
+        '<span class="' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+        art +
+        '<span class="kv27-k-name">' + esc(t(tile.labelKo, tile.labelEn)) + '</span>' +
+        '<span class="kv27-k-sub">' + esc(t(tile.subKo, tile.subEn)) + '</span>' +
+      '</button>';
+    }
+
+    mount.innerHTML =
+      '<div class="kv27-kz-head">' +
+        '<span class="kv27-kz-title">🔥 ' + t('주방 · 냉장고 6대 (탭해서 스탁 & 체크)', 'KITCHEN & 6 FRIDGES (Tap Any for Stock)') + '</span>' +
+        '<span class="kv27-kz-count">' + (sumLow > 0 ? ('!' + sumLow + ' LOW · ') : '') + sumDone + '/' + sumTotal + '</span>' +
+      '</div>' +
+      '<div class="kv27-kz-row">' + KITCHEN_ROW_1.map(tileHtml).join('') + '</div>' +
+      '<div class="kv27-kz-row">' + KITCHEN_ROW_2.map(tileHtml).join('') + '</div>';
+  }
+
+  /* ── Render Slim FOH Quick-Alert Strip below 4D Store Stage ── */
   function renderStoreInteriorUpgrade() {
-    var quad = document.getElementById('quad-tables');
+    var oldTabs = document.getElementById('kv26FloorViewTabs');
+    if (oldTabs) oldTabs.remove();
+    var oldBoh = document.getElementById('kv26BohStage');
+    if (oldBoh) oldBoh.remove();
+
     var stage = document.getElementById('kuma3DStoreStage');
-    if (!quad || !stage) return;
-    var body = stage.parentElement;
-    if (!body) return;
+    if (!stage) return;
+    stage.style.display = '';
 
-    // 1. FOH / BOH Toggle Bar above #kuma3DStoreStage
-    var tabs = document.getElementById('kv26FloorViewTabs');
-    if (!tabs) {
-      tabs = document.createElement('div');
-      tabs.id = 'kv26FloorViewTabs';
-      tabs.className = 'kv26-view-tabs';
-      stage.parentElement.insertBefore(tabs, stage);
-    }
-    tabs.innerHTML =
-      '<button type="button" class="kv26-vtab ' + (opsState.floorView === 'foh' ? 'active' : '') + '" onclick="window.fkV26SetFloorView(\'foh\')">🏪 ' + t('홀 · 카운터 (FOH)', 'Front Hall (FOH)') + '</button>' +
-      '<button type="button" class="kv26-vtab boh ' + (opsState.floorView === 'boh' ? 'active' : '') + '" onclick="window.fkV26SetFloorView(\'boh\')">🔥 ' + t('주방 · 프렙 (BOH)', 'Kitchen & Prep (BOH)') + '</button>';
+    renderKitchenZone();
 
-    // 2. BOH 4D Comic Kitchen Container right after #kuma3DStoreStage
-    var boh = document.getElementById('kv26BohStage');
-    if (!boh) {
-      boh = document.createElement('div');
-      boh.id = 'kv26BohStage';
-      boh.className = 'kv26-boh-stage';
-      stage.insertAdjacentElement('afterend', boh);
-    }
-
-    // 3. FOH Realistic Interior Details Strip right after BOH container
     var fohStrip = document.getElementById('kv26FohStrip');
     if (!fohStrip) {
       fohStrip = document.createElement('div');
       fohStrip.id = 'kv26FohStrip';
       fohStrip.className = 'kv26-foh-strip';
-      boh.insertAdjacentElement('afterend', fohStrip);
+      stage.insertAdjacentElement('afterend', fohStrip);
     }
-
-    var showBoh = opsState.floorView === 'boh';
-    stage.style.display = showBoh ? 'none' : '';
-    boh.style.display = showBoh ? 'block' : 'none';
-    fohStrip.style.display = showBoh ? 'none' : 'flex';
-
-    // Populate FOH realistic detail buttons (straight from IMG_1929 & IMG_1930)
     var todayKey = new Date().toISOString().slice(0, 10);
     var calOk = opsState.calendarFlippedDate === todayKey;
     fohStrip.innerHTML =
-      '<button type="button" class="kv26-foh-pill ' + (calOk ? 'ok' : 'alert') + '" onclick="window.fkV26OpenStation(\'foh_calendar\')">📅 ' + (calOk ? t('달력 오늘 ✓', 'Date Today ✓') : t('달력 변경!', 'Flip Date!')) + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_pos_wifi\')">🖨️ ' + t('프린터·Wi-Fi', 'Printer·Wi-Fi') + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_safe\')">🔐 ' + t('급여금고·비품', 'Safe·Supplies') + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_hall\')">🪟 ' + t('블라인드3·누수·전구', 'Blinds·Leak·Outlets') + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'switches_audio\')">🎵 ' + esc(opsState.nowPlaying) + '</button>';
-
-    // Populate BOH 4D Comic Kitchen Blueprint
-    var bobaCd = fmtCountdown(opsState.bobaTimerEnd);
-    var doughCd = fmtCountdown(opsState.doughTimerEnd);
-    var bobaBadge = bobaCd ? (bobaCd.over ? 'OVERDUE ' + bobaCd.text : '⏱️ ' + bobaCd.text) : t('4시간 타이머', '4-Hr Timer');
-    var doughBadge = doughCd ? (doughCd.over ? 'READY ' + doughCd.text : '⏱️ ' + doughCd.text) : (opsState.parMode === 'weekend' ? t('주말 5통', 'Wknd Par 5') : t('평일 3통', 'Wkdy Par 3'));
-
-    function castImg(key) {
-      var c = COMIC_CAST[key];
-      return '<img class="kv26-kuma-sprite' + (animFrame % 2 ? ' bob' : '') + '" src="' + (animFrame % 2 ? c.b : c.a) + '" data-kv26-cast="' + key + '" alt="' + esc(t(c.nameKo, c.nameEn)) + '" />';
-    }
-
-    boh.innerHTML =
-      '<div class="kv26-boh-hood" onclick="window.fkV26OpenStation(\'hood_fryers\')">' +
-        '<div class="kv26-boh-hood-title">🌬️ ' + t('주방 후드 · 튀김기 3대 · 철판 · 스팀', 'EXHAUST HOOD · 3 FRYERS · FLAT-TOP · STEAM') + '</div>' +
-        '<div class="kv26-boh-hood-pills">' +
-          '<span class="kv26-temp-pill">Dogs 350°F</span>' +
-          '<span class="kv26-temp-pill">Fries/Chk 375°F</span>' +
-          '<span class="kv26-temp-pill">Grill 325°F</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="kv26-boh-grid">' +
-        '<button type="button" class="kv26-boh-card hot" onclick="window.fkV26OpenStation(\'hood_fryers\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🔥 ' + t('핫라인 (튀김기 #1·#2·#3 · 스팀 4구 · Avantco 3단 · 라면 3구)', 'Hot Line: 3 Fryers · 4-Well Steam · Avantco #3 · 3-Ramen') + '</span>' +
-            '<span class="kv26-boh-badge">' + t('탭해서 온도표', 'Tap Specs') + '</span>' +
-          '</div>' +
-          '<div class="kv26-boh-meta">' + t('3대 빨간 타이머 · 맥앤치즈 랩 필수 · 누텔라↔체다 혼동 주의 · 후드 청소 업체', '3 Red Timers · Wrap Mac & Cheese · Nutella vs Cheddar alert · Hood Vendor') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card" onclick="window.fkV26OpenStation(\'boba_ice\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🧊 ' + t('보바·제빙기', 'Boba & Ice') + '</span>' +
-            '<span class="kv26-boh-badge ' + (bobaCd && bobaCd.over ? 'over' : '') + '" id="kv26BohBobaBadge">' + esc(bobaBadge) + '</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('ice') + '<div class="kv26-speech">' + esc(t('얼음 깨서 안으로!!', 'BREAK & PUSH ICE!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('렌탈 제빙기 · 빨대+빨간마개 세트', 'Leased Ice · Straw+Red Plug') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card" onclick="window.fkV26OpenStation(\'prep_rail\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🍢 ' + t('트루 프렙대', 'True Prep Rail') + '</span>' +
-            '<span class="kv26-boh-badge ' + (doughCd && doughCd.over ? 'over' : '') + '" id="kv26BohDoughBadge">' + esc(doughBadge) + '</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('skewer') + '<div class="kv26-speech">' + esc(t('6색 꼬치 · 날짜 크게!', '6 COLORS · BIG DATE!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('하단 과다프렙 금지 · 2시간 도우', 'No bottom overflow · 2h Dough') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card" onclick="window.fkV26OpenStation(\'expo_sauce\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🧴 ' + t('엑스포·소스', 'Expo & Sauces') + '</span>' +
-            '<span class="kv26-boh-badge">' + t('세척후 리필', 'Wash First') + '</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('sauce') + '<div class="kv26-speech">' + esc(t('병 닦고 리필해!', 'WASH BEFORE REFILL!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('마요×2·칠리×1 · 치토스3·도리2', 'Mayo×2·Chili×1 · Cheet 3/Dor 2') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card warn-card" onclick="window.fkV26OpenStation(\'thermostat\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🌡️ ' + t('온도조절기', 'Thermostat') + '</span>' +
-            '<span class="kv26-boh-badge">72°F AUTO</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('fan') + '<div class="kv26-speech">' + esc(t('팬 항상 AUTO!', 'FAN ALWAYS AUTO!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('절대 OFF 금지 · 겨울 Heat', 'Never OFF · Heat/Cool') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card danger-card" onclick="window.fkV26OpenStation(\'switches_audio\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">💡 ' + t('마감 스위치', '5 Switches') + '</span>' +
-            '<span class="kv26-boh-badge">-$3 ALERT</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('sw') + '<div class="kv26-speech">' + esc(t('우상단만 ON!!', 'TOP-RIGHT ON!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('소니 65" CRYS · 두꺼비집 양손', 'Sony 65" CRYS · 2-Hand Panel') + '</div>' +
-        '</button>' +
-
-        '<button type="button" class="kv26-boh-card" onclick="window.fkV26OpenStation(\'dish_mop_rag\')">' +
-          '<div class="kv26-boh-top">' +
-            '<span class="kv26-boh-name">🧽 ' + t('행주·걸레·누수', 'Rags · 2 Mops') + '</span>' +
-            '<span class="kv26-boh-badge">' + t('매일 세탁', 'Wash Daily') + '</span>' +
-          '</div>' +
-          '<div class="kv26-boh-hero">' + castImg('mop') + '<div class="kv26-speech">' + esc(t('행주 빨래 · 걸레 분리!', 'WASH RAGS · 2 MOPS!')) + '</div></div>' +
-          '<div class="kv26-boh-meta">' + t('신타스 중단 · 치킨팬 분리세척', 'No Cintas · Cooler Leak Pin') + '</div>' +
-        '</button>' +
-      '</div>';
+      '<button type="button" class="kv26-foh-pill ' + (calOk ? 'ok' : 'alert') + '" onclick="window.fkV26OpenStation(\'counter_pos\')">📅 ' + (calOk ? t('달력 오늘 ✓', 'Date OK ✓') : t('달력 변경!', 'Flip Date!')) + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_hall\')">🪟 ' + t('블라인드3·누수', 'Blinds·Leak') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'boh_closing\')">🎵 ' + esc(opsState.nowPlaying) + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'vendors_temps\')">🛠️ ' + t('온도·업체', 'Temps·Vendors') + '</button>';
   }
 
-  /* ── Render Owner <-> Staff Prep Community Hub inside #panel-prep ── */
+  /* ── Render Owner <-> Crew Prep Community Hub inside #panel-prep ── */
   function renderPrepCommunity() {
     var panel = document.getElementById('panel-prep');
     if (!panel) return;
@@ -888,39 +1103,66 @@
     var isWe = opsState.parMode === 'weekend';
 
     mount.innerHTML =
-      /* Card 1: Comic Nano Banana Prep Cast & Reference Shortcuts */
+      /* Card 1: 6 Fridges & Freezers Stock Status (One-Tap Jump) */
       '<div class="kv26-card">' +
         '<div class="kv26-card-head">' +
-          '<div class="kv26-card-title">🎭 ' + t('쿠마 코믹 프렙·정리 가이드 (탭해서 보기)', 'Comic Kuma Prep & Chore Cast (Tap Any)') + '</div>' +
+          '<div class="kv26-card-title">🧊 ' + t('냉장·냉동고 6대 스탁 현황 (탭해서 점검)', '6 Fridges & Freezers Stock Audit') + '</div>' +
+        '</div>' +
+        '<div class="kv27-fridge-audit">' +
+          FRIDGE_KEYS.map(function (fk) {
+            var st = STATIONS[fk];
+            var p = getStationProgress(fk);
+            var allDone = p.total > 0 && p.done === p.total && p.low === 0;
+            var cls = 'kv27-fa-btn' + (p.low > 0 ? ' has-low' : (allDone ? ' all-done' : ''));
+            var shortName = {
+              fridge_chest:   t('화이트냉동', 'Chest Frz'),
+              fridge_freezer: t('스텐냉동고', 'Reach Frz'),
+              fridge_reachin: t('대형냉장고', 'Large Fridge'),
+              fridge_prep:    t('트루프렙대', 'True Prep'),
+              fridge_boba:    t('보바냉장고', 'Boba Cooler'),
+              fridge_drink:   t('음료냉장고', 'Drink Fridge')
+            }[fk];
+            return '<button type="button" class="' + cls + '" onclick="window.fkV26OpenStation(\'' + fk + '\')">' +
+              '<img src="' + st.equipImg + '" alt="" />' +
+              '<span class="kv27-fa-name">' + esc(shortName) + '</span>' +
+              '<span class="kv27-fa-stat">' + (p.low > 0 ? ('!' + p.low + ' LOW') : (p.stockDone + '/' + p.stockTotal + ' OK')) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+
+      /* Card 2: Comic Nano Banana Prep Cast */
+      '<div class="kv26-card">' +
+        '<div class="kv26-card-head">' +
+          '<div class="kv26-card-title">🎭 ' + t('쿠마 코믹 프렙·정리 가이드', 'Comic Kuma Prep & Chore Cast') + '</div>' +
         '</div>' +
         '<div class="kv26-cast-strip">' +
           [
             ['boba_ice', 'ice'],
-            ['prep_rail', 'skewer'],
+            ['fridge_prep', 'skewer'],
             ['expo_sauce', 'sauce'],
-            ['thermostat', 'fan'],
-            ['switches_audio', 'sw'],
-            ['dish_mop_rag', 'mop']
+            ['boh_closing', 'fan'],
+            ['counter_pos', 'sw'],
+            ['counter_oolong', 'mop']
           ].map(function (pair) {
-            var stKey = pair[0];
             var c = COMIC_CAST[pair[1]];
-            return '<button type="button" class="kv26-cast-btn" onclick="window.fkV26OpenStation(\'' + stKey + '\')">' +
+            return '<button type="button" class="kv26-cast-btn" onclick="window.fkV26OpenStation(\'' + pair[0] + '\')">' +
               '<img src="' + (animFrame % 2 ? c.b : c.a) + '" data-kv26-cast="' + c.id + '" alt="' + esc(t(c.nameKo, c.nameEn)) + '" />' +
               '<span>' + esc(t(c.tagKo, c.tagEn)) + '</span>' +
             '</button>';
           }).join('') +
         '</div>' +
         '<div class="kv26-ref-bar" style="margin-top:8px;">' +
-          '<button type="button" class="kv26-sm-btn" onclick="window.fkV26OpenStation(\'prep_rail\')">🎨 ' + t('6색 꼬치표', '6-Color Sticks') + '</button>' +
+          '<button type="button" class="kv26-sm-btn" onclick="window.fkV26OpenStation(\'fridge_prep\')">🎨 ' + t('6색 꼬치표', '6-Color Sticks') + '</button>' +
           '<button type="button" class="kv26-sm-btn" onclick="window.fkV26OpenStation(\'vendors_temps\')">🌡️ ' + t('온도·업체표', 'Temps·Vendors') + '</button>' +
-          '<button type="button" class="kv26-sm-btn" onclick="window.fkV26OpenStation(\'foh_pos_wifi\')">🛠️ ' + t('프린터·Wi-Fi', 'Printer·Wi-Fi') + '</button>' +
+          '<button type="button" class="kv26-sm-btn" onclick="window.fkV26OpenStation(\'counter_pos\')">🖨️ ' + t('POS·Wi-Fi', 'POS·Wi-Fi') + '</button>' +
         '</div>' +
       '</div>' +
 
-      /* Card 2: Owner <-> Crew Prep Community Feed */
+      /* Card 3: Owner <-> Crew Prep Community Feed */
       '<div class="kv26-card">' +
         '<div class="kv26-card-head">' +
-          '<div class="kv26-card-title">💬 ' + t('오너 ↔ 크루 프렙 커뮤니티 (인수인계 보드)', 'Owner ↔ Crew Prep Community Board') + '</div>' +
+          '<div class="kv26-card-title">💬 ' + t('오너 ↔ 크루 프렙 커뮤니티', 'Owner ↔ Crew Prep Community') + '</div>' +
           '<div class="kv26-par-toggle">' +
             '<button type="button" class="' + (opsState.postRole === 'owner' ? 'active' : '') + '" onclick="window.fkV26SetPostRole(\'owner\')">👑 ' + t('오너', 'Owner') + '</button>' +
             '<button type="button" class="' + (opsState.postRole === 'crew' ? 'active' : '') + '" onclick="window.fkV26SetPostRole(\'crew\')">🧑‍🍳 ' + t('크루', 'Crew') + '</button>' +
@@ -932,7 +1174,7 @@
           }).join('') +
         '</div>' +
         '<div class="kv26-composer">' +
-          '<input type="text" id="kv26FeedInput" placeholder="' + esc(t('프렙 필요 품목, 날짜 라벨, 인수인계 메모 남기기...', 'Post prep note, low item, or shift handoff...')) + '" onkeydown="if(event.key===\'Enter\')window.fkV26PostCustom()" />' +
+          '<input type="text" id="kv26FeedInput" placeholder="' + esc(t('프렙 필요 품목, 날짜 라벨, 인수인계 메모...', 'Post prep note, low item, or shift handoff...')) + '" onkeydown="if(event.key===\'Enter\')window.fkV26PostCustom()" />' +
           '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26PostCustom()">' + t('등록', 'Post') + '</button>' +
         '</div>' +
         '<div class="kv26-feed-list">' +
@@ -952,10 +1194,10 @@
         '</div>' +
       '</div>' +
 
-      /* Card 3: Live 4-Hr Boba & 2-Hr Dough Timers + Dynamic Weekday/Weekend Par */
+      /* Card 4: Live 4-Hr Boba & 2-Hr Dough Timers + Dynamic Weekday/Weekend Par */
       '<div class="kv26-card">' +
         '<div class="kv26-card-head">' +
-          '<div class="kv26-card-title">⏱️ ' + t('실시간 배치 타이머 & 요일별 적정량(Par)', 'Live Batch Timers & Dynamic Par') + '</div>' +
+          '<div class="kv26-card-title">⏱️ ' + t('실시간 배치 타이머 & 요일별 적정량(Par)', 'Live Timers & Dynamic Par') + '</div>' +
           '<div class="kv26-par-toggle">' +
             '<button type="button" class="' + (!isWe ? 'active' : '') + '" onclick="window.fkV26SetParMode(\'weekday\')">' + t('평일', 'Weekday') + '</button>' +
             '<button type="button" class="' + (isWe ? 'active' : '') + '" onclick="window.fkV26SetParMode(\'weekend\')">' + t('주말', 'Weekend') + '</button>' +
@@ -963,7 +1205,7 @@
         '</div>' +
         '<div class="kv26-timers" style="margin-bottom:10px;">' +
           '<div class="kv26-timer-box ' + (bobaCd && bobaCd.over ? 'over' : '') + '">' +
-            '<div class="kv26-timer-lbl">🧋 ' + t('4시간 보바·음료 타이머', '4-Hr Boba Batch Timer') + '</div>' +
+            '<div class="kv26-timer-lbl">🧋 ' + t('4시간 보바·음료 타이머', '4-Hr Boba Timer') + '</div>' +
             '<div class="kv26-timer-val" id="kv26BobaTimerVal">' + (bobaCd ? esc(bobaCd.text) : '04:00:00') + '</div>' +
             '<div class="kv26-timer-sub">' + (opsState.bobaBy ? (t('담당: ', 'By: ') + esc(opsState.bobaBy)) : t('4시간마다 교체 필수!', 'Replace every 4 hrs!')) + '</div>' +
             '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'boba\')">▶ ' + t('4시간 시작/리셋', 'Start / Reset 4h') + '</button>' +
@@ -986,10 +1228,10 @@
         '</div>' +
       '</div>' +
 
-      /* Card 4: 2-Step "Wash Before Refill" Hygiene Audit */
+      /* Card 5: 2-Step "Wash Before Refill" Hygiene Audit */
       '<div class="kv26-card">' +
         '<div class="kv26-card-head">' +
-          '<div class="kv26-card-title">🧴 ' + t('2단계 위생 체크: 세척 후 리필 인증', '2-Step Hygiene: Wash BEFORE Refill') + '</div>' +
+          '<div class="kv26-card-title">🧴 ' + t('2단계 위생 체크: 세척 후 리필 인증', '2-Step: Wash BEFORE Refill') + '</div>' +
           '<button type="button" class="kv26-sm-btn" onclick="window.fkV26ResetWash()">' + t('초기화', 'Reset') + '</button>' +
         '</div>' +
         '<div class="kv26-wash-list">' +
@@ -1008,19 +1250,34 @@
   }
 
   /* ── Public Action Handlers ── */
-  window.fkV26SetFloorView = function (mode) {
-    opsState.floorView = (mode === 'boh') ? 'boh' : 'foh';
-    saveState();
-    renderStoreInteriorUpgrade();
-  };
-
   window.fkV26OpenStation = openStationModal;
   window.fkV26CloseModal = closeStationModal;
 
-  window.fkV26VerifyStation = function (key) {
+  window.fkV27SetStock = function (key, idx, val) {
+    var sk = key + '::' + idx;
+    if (opsState.stockState[sk] === val) delete opsState.stockState[sk];
+    else opsState.stockState[sk] = val;
+    saveState();
+    renderKitchenZone();
+    renderPrepCommunity();
+    if (activeModalKey === key) openStationModal(key);
+  };
+
+  window.fkV27ToggleCheck = function (key, idx) {
+    var ck = key + '::' + idx;
+    opsState.checkState[ck] = !opsState.checkState[ck];
+    saveState();
+    renderKitchenZone();
+    renderPrepCommunity();
+    if (activeModalKey === key) openStationModal(key);
+  };
+
+  window.fkV27CheckAllStation = function (key) {
     var st = STATIONS[key];
     if (!st) return;
-    if (key === 'foh_calendar') {
+    (st.stock || []).forEach(function (_, i) { opsState.stockState[key + '::' + i] = 'ok'; });
+    (st.checks || []).forEach(function (_, j) { opsState.checkState[key + '::' + j] = true; });
+    if (key === 'counter_pos') {
       opsState.calendarFlippedDate = new Date().toISOString().slice(0, 10);
     }
     opsState.feed.unshift({
@@ -1038,14 +1295,42 @@
     closeStationModal();
     renderStoreInteriorUpgrade();
     renderPrepCommunity();
-    toast(t('✅ 프렙 커뮤니티에 확인 완료를 기록했습니다!', '✅ Verified & posted to Prep Community!'));
+    toast(t('✅ 전체 확인 & 프렙 피드 공유 완료!', '✅ All checked & posted to Prep Feed!'));
+  };
+
+  window.fkV27PostLowItems = function (key) {
+    var st = STATIONS[key];
+    if (!st) return;
+    var lowsEn = [], lowsKo = [];
+    (st.stock || []).forEach(function (it, i) {
+      if (opsState.stockState[key + '::' + i] === 'low') {
+        lowsEn.push(it.en);
+        lowsKo.push(it.ko);
+      }
+    });
+    if (!lowsEn.length) return;
+    opsState.feed.unshift({
+      id: 'low-' + Date.now(),
+      role: opsState.postRole,
+      author: opsState.postRole === 'crew' ? 'Crew' : 'Owner',
+      at: Date.now(),
+      textEn: '⚠️ LOW in ' + st.titleEn + ': ' + lowsEn.join(', '),
+      textKo: '⚠️ 부족 [' + st.titleKo + ']: ' + lowsKo.join(', '),
+      ack: false,
+      urgent: true
+    });
+    opsState.feed = opsState.feed.slice(0, 30);
+    saveState();
+    closeStationModal();
+    renderPrepCommunity();
+    toast(t('📣 부족 품목을 프렙 커뮤니티에 올렸습니다!', '📣 Low stock items posted to Prep Community!'));
   };
 
   window.fkV26SetParMode = function (mode) {
     opsState.parMode = (mode === 'weekend') ? 'weekend' : 'weekday';
     saveState();
     renderPrepCommunity();
-    renderStoreInteriorUpgrade();
+    renderKitchenZone();
   };
 
   window.fkV26SetPostRole = function (role) {
@@ -1141,7 +1426,6 @@
     opsState.feed = opsState.feed.slice(0, 30);
     saveState();
     renderPrepCommunity();
-    renderStoreInteriorUpgrade();
   };
 
   window.fkV26ToggleWash = function (id, step) {
@@ -1185,7 +1469,7 @@
     if (activeModalKey) openStationModal(activeModalKey);
   };
 
-  /* ── Animate Nano Banana 2-Frame Sprites + Tick Live Timers ── */
+  /* ── Animate Nano Banana 2-Frame Comic Kuma Sprites + Tick Live Timers ── */
   setInterval(function () {
     animFrame = (animFrame + 1) % 2;
     document.querySelectorAll('img[data-kv26-cast]').forEach(function (img) {
@@ -1193,30 +1477,19 @@
       var c = COMIC_CAST[k];
       if (!c) return;
       img.src = animFrame === 0 ? c.a : c.b;
-      img.classList.toggle('bob', animFrame === 1);
     });
   }, 680);
 
   setInterval(function () {
     var bEl = document.getElementById('kv26BobaTimerVal');
     var dEl = document.getElementById('kv26DoughTimerVal');
-    var bBadge = document.getElementById('kv26BohBobaBadge');
-    var dBadge = document.getElementById('kv26BohDoughBadge');
     var bCd = fmtCountdown(opsState.bobaTimerEnd);
     var dCd = fmtCountdown(opsState.doughTimerEnd);
     if (bEl && bCd) bEl.textContent = bCd.text;
     if (dEl && dCd) dEl.textContent = dCd.text;
-    if (bBadge && bCd) {
-      bBadge.textContent = bCd.over ? 'OVERDUE ' + bCd.text : '⏱️ ' + bCd.text;
-      bBadge.classList.toggle('over', bCd.over);
-    }
-    if (dBadge && dCd) {
-      dBadge.textContent = dCd.over ? 'READY ' + dCd.text : '⏱️ ' + dCd.text;
-      dBadge.classList.toggle('over', dCd.over);
-    }
   }, 1000);
 
-  /* ── Hook into Existing Renderers Non-Destructively ── */
+  /* ── Non-Destructive Hook into Existing Renderers ── */
   function wrapFn(name) {
     var orig = window[name];
     if (typeof orig !== 'function' || orig.__fkV26Wrapped) return;
