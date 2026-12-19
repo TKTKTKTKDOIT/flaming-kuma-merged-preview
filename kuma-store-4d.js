@@ -11,6 +11,7 @@
   var THREE = window.THREE;
   var LAYOUT_KEY = 'fk_v31_layout_v1';
   var OPEN_SIGNS_KEY = 'fk_v31_open_signs_v1';
+  var CONTROLS_KEY = 'fk_v33_controls_v1';
 
   var WALK_URLS = [
     './assets/npc/staff-walk-1.webp',
@@ -51,9 +52,9 @@
     stationDots: {},
     staffActors: [],
     customerActors: [],
-    lights: {},
     particles: null,
     particleData: [],
+    lights: {},
     holoRing: null,
     holoCone: null,
     holoTargetActor: null,
@@ -63,8 +64,10 @@
     textures: {},
     texLoader: null,
     animTick: 0,
-    // v31 Single Movable Items & Move Mode
+    // v31/v33 Single Movable Items & Move Mode
     moveMode: false,
+    lockFixed: true,
+    touring: false,
     movables: {},
     movableHits: [],
     selectedId: null,
@@ -72,18 +75,25 @@
     moveGrid: null,
     selectRing: null,
     savedLayout: {},
-    // v31 3 Real OPEN Signs
+    // v33 3 Yellow OPEN Signs + 3 Interactive Blinds + 2 Lockable Doors
     openSignMeshes: {},
     openSignState: { 1: true, 2: true, 3: true },
-    corridorCount: 0
+    blindState: { 1: false, 2: false, 3: false },
+    blindObjs: {},
+    doorState: { front: true, side: false },
+    doorObjs: {},
+    walls: {},
+    corridorCount: 0,
+    chairCount: 0
   };
 
   var PRESETS = {
     all:      { t: [-0.15, 0.5, -0.35], az: 0.04, po: 0.56, dist: 22.0, fitW: 14.3 },
     hall:     { t: [0.4,   0.4,  3.1],  az: 0.08, po: 0.68, dist: 14.2, fitW: 11.8 },
-    counter:  { t: [0.5,   0.8, -1.1],  az: 0.06, po: 0.80, dist: 11.8, fitW: 11.4 },
+    counter:  { t: [0.6,   0.8, -1.2],  az: 2.95, po: 0.72, dist: 11.5, fitW: 10.6 },
     kitchen:  { t: [-0.05, 0.35, -5.25], az: 0.03, po: 0.42, dist: 12.0, fitW: 13.2 },
-    restroom: { t: [-5.65, 0.45, -0.15], az: 0.12, po: 0.56, dist: 9.0,  fitW: 4.9 }
+    sink:     { t: [-5.1,  0.65, -5.2], az: 1.25, po: 0.62, dist: 9.2,  fitW: 7.5 },
+    restroom: { t: [-5.45, 0.45,  0.15], az: 0.22, po: 0.56, dist: 10.6, fitW: 5.8 }
   };
 
   var TABLE_SPECS = [
@@ -150,12 +160,23 @@
         }
       }
     } catch (e) {}
+    try {
+      var ct = localStorage.getItem(CONTROLS_KEY);
+      if (ct) {
+        var cp = JSON.parse(ct);
+        if (cp && cp.blinds) state.blindState = { 1: !!cp.blinds[1], 2: !!cp.blinds[2], 3: !!cp.blinds[3] };
+        if (cp && cp.doors) state.doorState = { front: cp.doors.front !== false, side: !!cp.doors.side };
+      }
+    } catch (e) {}
   }
   function saveLayout() {
     try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(state.savedLayout)); } catch (e) {}
   }
   function saveOpenSigns() {
     try { localStorage.setItem(OPEN_SIGNS_KEY, JSON.stringify(state.openSignState)); } catch (e) {}
+  }
+  function saveControls() {
+    try { localStorage.setItem(CONTROLS_KEY, JSON.stringify({ blinds: state.blindState, doors: state.doorState })); } catch (e) {}
   }
 
   function injectStyles() {
@@ -171,15 +192,15 @@
       '.kv30-stage-shell.move-on{border-color:#22D3EE;box-shadow:0 0 0 2px rgba(34,211,238,.55),0 12px 30px rgba(0,0,0,.5);}',
       '.kv30-canvas-wrap{position:absolute;inset:0;}',
       '.kv30-canvas-wrap canvas{width:100%!important;height:100%!important;display:block;outline:none;}',
-      /* Slim floating game HUD */
-      '.kv30-hud-top{position:absolute;top:7px;left:7px;right:7px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:4px;pointer-events:none;}',
-      '.kv30-hud-pills{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2.5px;border-radius:999px;background:rgba(11,18,30,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);}',
+      /* Slim floating 2-row game HUD (prevents 390px clipping!) */
+      '.kv30-hud-top{position:absolute;top:7px;left:7px;right:7px;z-index:12;display:flex;flex-direction:column;align-items:stretch;gap:4px;pointer-events:none;}',
+      '.kv30-hud-pills{display:flex;align-items:center;justify-content:space-between;gap:2px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;padding:2.5px;border-radius:999px;background:rgba(11,18,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);}',
       '.kv30-hud-pills::-webkit-scrollbar{display:none;}',
       '.kv30-pill{border:none;background:transparent;color:#E5E7EB;font-size:9.5px;font-weight:900;padding:4px 5.5px;border-radius:999px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:1.5px;transition:transform .14s,background .18s;}',
       '.kv30-pill:active{transform:scale(.94);}',
       '.kv30-pill.active{background:linear-gradient(135deg,#EA580C,#B91C1C);color:#FFF;box-shadow:0 2px 8px rgba(234,88,12,.45);}',
-      '.kv30-hud-right{display:flex;align-items:center;gap:2.5px;pointer-events:auto;flex-shrink:0;}',
-      '.kv30-icon-chip{border:1px solid rgba(255,255,255,.22);background:rgba(11,18,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-size:9.5px;font-weight:900;height:26px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;gap:2px;cursor:pointer;white-space:nowrap;}',
+      '.kv30-hud-right{display:flex;align-items:center;justify-content:flex-end;gap:3px;pointer-events:auto;flex-shrink:0;}',
+      '.kv30-icon-chip{border:1px solid rgba(255,255,255,.22);background:rgba(11,18,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#FFF;font-size:9.5px;font-weight:900;height:26px;padding:0 7px;border-radius:999px;display:inline-flex;align-items:center;gap:2px;cursor:pointer;white-space:nowrap;}',
       '.kv30-icon-chip.move-active{background:linear-gradient(135deg,#0891B2,#0284C7);border-color:#67E8F9;color:#ECFEFF;box-shadow:0 0 12px rgba(34,211,238,.6);}',
       '.kv30-icon-chip.alert{background:rgba(185,28,28,.92);border-color:#FCA5A5;animation:kv30AlertPulse 1.6s infinite;}',
       '@keyframes kv30AlertPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}50%{box-shadow:0 0 0 6px rgba(239,68,68,0);}}',
@@ -198,7 +219,7 @@
       '.kv30-crew-mini img{width:20px;height:20px;border-radius:999px;object-fit:cover;background:#FFF7ED;}',
       '.kv30-crew-mini.active{border-color:#FACC15;box-shadow:0 0 10px rgba(34,211,238,.7);background:rgba(14,116,144,.85);}',
       '.kv30-reset-btn{pointer-events:auto;border:1px solid rgba(255,255,255,.22);background:rgba(11,18,30,.8);color:#FFF;width:30px;height:30px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}',
-      '.kv30-tip-pill{position:absolute;top:40px;left:50%;transform:translateX(-50%);z-index:11;font-size:9.5px;font-weight:800;color:#FEF3C7;background:rgba(15,20,28,.7);border:1px solid rgba(255,255,255,.16);padding:3px 9px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s;}',
+      '.kv30-tip-pill{position:absolute;top:68px;left:50%;transform:translateX(-50%);z-index:11;font-size:9px;font-weight:800;color:#FEF3C7;background:rgba(15,20,28,.75);border:1px solid rgba(255,255,255,.16);padding:3px 9px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s;}',
       /* Sci-Fi Hologram Staff Info Overlay */
       '.kv30-holo-wrap{position:absolute;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px 10px 46px;background:radial-gradient(circle at 50% 62%,rgba(34,211,238,.16),rgba(5,12,22,.44) 65%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}',
       '.kv30-holo-wrap.open{display:flex;animation:kv30HoloIn .26s cubic-bezier(.16,1.12,.3,1);}',
@@ -361,24 +382,43 @@
   function makeOpenSignTexture(isOn, num) {
     var c = document.createElement('canvas'); c.width = 256; c.height = 128;
     var ctx = c.getContext('2d');
-    ctx.fillStyle = isOn ? '#0A0D16' : '#1E242E';
+    ctx.fillStyle = isOn ? '#1A1608' : '#1E242E';
     ctx.fillRect(0, 0, 256, 128);
-    ctx.strokeStyle = isOn ? '#38BDF8' : '#475569';
+    ctx.strokeStyle = isOn ? '#FACC15' : '#475569';
     ctx.lineWidth = 10;
     roundRect(ctx, 10, 10, 236, 108, 22); ctx.stroke();
     if (isOn) {
-      ctx.shadowColor = '#EF4444'; ctx.shadowBlur = 18;
-      ctx.fillStyle = '#FF3B30';
+      ctx.shadowColor = '#FACC15'; ctx.shadowBlur = 24;
+      ctx.fillStyle = '#FEF08A';
     } else {
       ctx.fillStyle = '#475569';
     }
-    ctx.font = '900 64px sans-serif';
+    ctx.font = '900 66px sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('OPEN', 128, 66);
+    ctx.fillText('OPEN', 128, 62);
     ctx.shadowBlur = 0;
-    ctx.fillStyle = isOn ? '#7DD3FC' : '#64748B';
-    ctx.font = '900 16px sans-serif';
-    ctx.fillText('#' + num + (isOn ? ' ON' : ' OFF'), 128, 104);
+    ctx.fillStyle = isOn ? '#FDE047' : '#64748B';
+    ctx.font = '900 17px sans-serif';
+    ctx.fillText('#' + num + (isOn ? ' YELLOW ON' : ' OFF'), 128, 102);
+    return new THREE.CanvasTexture(c);
+  }
+
+  function makeSignCardTexture(title, sub, bgColor, textColor, borderColor) {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 140;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = bgColor || '#FEF2F2';
+    ctx.fillRect(0, 0, 256, 140);
+    ctx.strokeStyle = borderColor || '#DC2626';
+    ctx.lineWidth = 10;
+    roundRect(ctx, 6, 6, 244, 128, 18); ctx.stroke();
+    ctx.fillStyle = textColor || '#991B1B';
+    ctx.font = '900 32px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(title, 128, sub ? 54 : 70);
+    if (sub) {
+      ctx.font = '800 22px sans-serif';
+      ctx.fillText(sub, 128, 96);
+    }
     return new THREE.CanvasTexture(c);
   }
 
@@ -522,9 +562,11 @@
       labelKo: opts.labelKo || id, labelEn: opts.labelEn || id,
       kind: opts.kind || 'prop',
       stationKey: opts.stationKey || null,
+      fixed: !!opts.fixed,
       bounce: 0
     };
     if (opts.kind === 'corridor') state.corridorCount++;
+    if (opts.kind === 'chair') state.chairCount++;
     state.scene.add(group);
     return group;
   }
@@ -532,14 +574,14 @@
   function buildChair(matSeat, matLeg, x, z, rotY) {
     var g = new THREE.Group();
     g.position.set(x, 0, z); g.rotation.y = rotY;
-    var seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.06, 0.44), matSeat);
-    seat.position.y = 0.46; seat.castShadow = true; seat.receiveShadow = true; g.add(seat);
-    var back = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.44, 0.06), matSeat);
-    back.position.set(0, 0.72, -0.19); back.castShadow = true; g.add(back);
-    var legGeo = new THREE.CylinderGeometry(0.025, 0.02, 0.46, 6);
-    [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]].forEach(function (lp) {
+    var seat = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.06, 0.42), matSeat);
+    seat.position.y = 0.45; seat.castShadow = true; seat.receiveShadow = true; g.add(seat);
+    var back = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.42, 0.06), matSeat);
+    back.position.set(0, 0.70, -0.18); back.castShadow = true; g.add(back);
+    var legGeo = new THREE.CylinderGeometry(0.024, 0.02, 0.45, 6);
+    [[-0.17, -0.16], [0.17, -0.16], [-0.17, 0.16], [0.17, 0.16]].forEach(function (lp) {
       var leg = new THREE.Mesh(legGeo, matLeg);
-      leg.position.set(lp[0], 0.23, lp[1]); leg.castShadow = true; g.add(leg);
+      leg.position.set(lp[0], 0.225, lp[1]); leg.castShadow = true; g.add(leg);
     });
     return g;
   }
@@ -560,11 +602,23 @@
       leg.position.set(p[0], 0.36, p[1]); leg.castShadow = true; g.add(leg);
     });
 
+    // Separate ALL 28 chairs into individual world-space movable items!
     var chairs = [];
     if (spec.seats === 6) [-0.68, 0, 0.68].forEach(function (cx) { chairs.push([cx, -spec.d * 0.56, 0], [cx, spec.d * 0.56, Math.PI]); });
     else if (spec.seats === 4) [-0.4, 0.4].forEach(function (cx) { chairs.push([cx, -spec.d * 0.58, 0], [cx, spec.d * 0.58, Math.PI]); });
     else chairs.push([0, -spec.d * 0.58, 0], [0, spec.d * 0.58, Math.PI]);
-    chairs.forEach(function (cs) { g.add(buildChair(chairMat, metalMat, cs[0], cs[1], cs[2])); });
+    chairs.forEach(function (cs, ci) {
+      var ch = buildChair(chairMat, metalMat, 0, 0, 0);
+      registerMovable('chair_' + spec.id + '_' + (ci + 1), ch, {
+        defX: Number((spec.x + cs[0]).toFixed(2)),
+        defZ: Number((spec.z + cs[1]).toFixed(2)),
+        defRotY: cs[2],
+        baseY: 0,
+        kind: 'chair',
+        labelKo: spec.kind + ' 의자 #' + (ci + 1),
+        labelEn: spec.kind + ' Chair #' + (ci + 1)
+      });
+    });
 
     var propsG = new THREE.Group(); propsG.position.y = 0.82;
     var tray = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.04, 0.36), new THREE.MeshStandardMaterial({ color: 0xB91C1C, roughness: 0.5 }));
@@ -641,7 +695,7 @@
     dot.position.set(0, h + 0.28, 0); g.add(dot);
     state.stationDots[key] = dot;
 
-    registerMovable(key, g, { defX: x, defZ: z, baseY: 0, kind: 'kitchen', stationKey: key, labelKo: labelKo, labelEn: labelEn });
+    registerMovable(key, g, { defX: x, defZ: z, baseY: 0, kind: 'kitchen', fixed: true, stationKey: key, labelKo: labelKo, labelEn: labelEn });
     return g;
   }
 
@@ -758,7 +812,9 @@
     front.position.z = 0.045; tagHit(front, 'opensign', num); g.add(front);
     var back = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 0.48), faceMat);
     back.position.z = -0.045; back.rotation.y = Math.PI; tagHit(back, 'opensign', num); g.add(back);
-    state.openSignMeshes[num] = { group: g, mat: faceMat };
+    var glow = new THREE.PointLight(0xFACC15, isOn ? 0.78 : 0, 4.4);
+    glow.position.set(0, 0, 0.25); g.add(glow);
+    state.openSignMeshes[num] = { group: g, mat: faceMat, light: glow };
     registerMovable('open_sign_' + num, g, {
       defX: x, defZ: z, defRotY: rotY, baseY: y, kind: 'opensign',
       labelKo: labelKo, labelEn: labelEn
@@ -773,9 +829,115 @@
     var on = !!state.openSignState[n];
     state.openSignMeshes[n].mat.map = makeOpenSignTexture(on, n);
     state.openSignMeshes[n].mat.needsUpdate = true;
+    if (state.openSignMeshes[n].light) state.openSignMeshes[n].light.intensity = on ? 0.78 : 0;
     try {
       if (typeof showToast === 'function') {
-        showToast('OPEN #' + n + (on ? tr(' ON (켜짐)', ' ON') : tr(' OFF (꺼짐 · 플러그 확인!)', ' OFF (unplug check!)')));
+        showToast('OPEN #' + n + (on ? tr(' 🟡 노란불 ON!', ' 🟡 YELLOW ON!') : tr(' OFF (꺼짐 · 플러그 확인!)', ' OFF (unplug check!)')));
+      }
+    } catch (e) {}
+  }
+
+  function buildBlind(num, x, yTop, z, width, rotY) {
+    var g = new THREE.Group();
+    g.position.set(x, yTop, z); g.rotation.y = rotY;
+    var val = new THREE.Mesh(new THREE.BoxGeometry(width, 0.20, 0.16), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 }));
+    tagHit(val, 'blind', num); g.add(val);
+    var curGeo = new THREE.BoxGeometry(width - 0.12, 1.72, 0.06);
+    curGeo.translate(0, -0.86, 0);
+    var curMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.75, transparent: true, opacity: 0.88 });
+    var curtain = new THREE.Mesh(curGeo, curMat);
+    curtain.position.set(0, -0.08, 0);
+    var isDown = !!state.blindState[num];
+    curtain.scale.y = isDown ? 1.0 : 0.12;
+    tagHit(curtain, 'blind', num); g.add(curtain);
+    var badge = makeLabelSprite(isDown ? '🪟↓' : '☀️↑', isDown ? 'rgba(30,41,59,0.92)' : 'rgba(202,138,4,0.9)', '#FEF9C3');
+    badge.scale.set(0.62, 0.22, 1); badge.position.set(0, 0.22, 0.12);
+    tagHit(badge, 'blind', num); g.add(badge);
+    state.blindObjs[num] = { group: g, curtain: curtain, badge: badge, curScale: curtain.scale.y };
+    state.scene.add(g);
+  }
+
+  function toggleBlind(num) {
+    var n = Number(num);
+    if (!state.blindObjs[n]) return;
+    state.blindState[n] = !state.blindState[n];
+    saveControls();
+    var isDown = !!state.blindState[n];
+    var b = state.blindObjs[n];
+    if (b.badge) {
+      b.badge.material.map = makeLabelSprite(isDown ? '🪟↓' : '☀️↑', isDown ? 'rgba(30,41,59,0.92)' : 'rgba(202,138,4,0.9)', '#FEF9C3').material.map;
+      b.badge.material.needsUpdate = true;
+    }
+    try {
+      if (typeof showToast === 'function') {
+        showToast(tr('블라인드 #' + n + (isDown ? ' 내림 🪟' : ' 올림 ☀️'), 'Blind #' + n + (isDown ? ' LOWERED' : ' RAISED')));
+      }
+    } catch (e) {}
+  }
+
+  function buildDoor(which, x, z, rotY) {
+    var isLocked = (which === 'front') ? !state.doorState.front : !!state.doorState.side;
+    var g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY;
+    var postMat = new THREE.MeshStandardMaterial({ color: 0x18181B, metalness: 0.7 });
+    [-0.58, 0.58].forEach(function (px) {
+      var post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.02, 0.12), postMat);
+      post.position.set(px, 1.01, 0); g.add(post);
+    });
+    var pivot = new THREE.Group(); pivot.position.set(-0.54, 0, 0);
+    var leaf = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.94, 0.06), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.42, roughness: 0.1 }));
+    leaf.position.set(0.53, 0.97, 0); tagHit(leaf, 'door', which); pivot.add(leaf);
+    var bar = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.07, 0.09), new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.8 }));
+    bar.position.set(0.53, 0.95, 0.06); tagHit(bar, 'door', which); pivot.add(bar);
+    pivot.rotation.y = (which === 'front' && !isLocked) ? 0.36 : 0;
+    g.add(pivot);
+    var lblTxt = (which === 'side')
+      ? (isLocked ? '🔒 LOCKED ✓' : '🔓 락하세요!')
+      : (isLocked ? '🔒 LOCKED' : '🔓 OPEN');
+    var lblBg = (which === 'side')
+      ? (isLocked ? 'rgba(21,128,61,0.92)' : 'rgba(185,28,28,0.95)')
+      : (isLocked ? 'rgba(185,28,28,0.92)' : 'rgba(14,116,144,0.92)');
+    var badge = makeLabelSprite(lblTxt, lblBg, '#FEF9C3');
+    badge.scale.set(1.22, 0.32, 1); badge.position.set(0, 2.26, 0.08);
+    tagHit(badge, 'door', which); g.add(badge);
+    state.doorObjs[which] = { group: g, pivot: pivot, badge: badge, curRot: pivot.rotation.y };
+    state.scene.add(g);
+  }
+
+  function toggleDoorLock(which) {
+    if (!state.doorObjs[which]) return;
+    if (which === 'front') state.doorState.front = !state.doorState.front;
+    else state.doorState.side = !state.doorState.side;
+    saveControls();
+    var isLocked = (which === 'front') ? !state.doorState.front : !!state.doorState.side;
+    var lblTxt = (which === 'side')
+      ? (isLocked ? '🔒 LOCKED ✓' : '🔓 락하세요!')
+      : (isLocked ? '🔒 LOCKED' : '🔓 OPEN');
+    var lblBg = (which === 'side')
+      ? (isLocked ? 'rgba(21,128,61,0.92)' : 'rgba(185,28,28,0.95)')
+      : (isLocked ? 'rgba(185,28,28,0.92)' : 'rgba(14,116,144,0.92)');
+    var dObj = state.doorObjs[which];
+    if (dObj.badge) {
+      dObj.badge.material.map = makeLabelSprite(lblTxt, lblBg, '#FEF9C3').material.map;
+      dObj.badge.material.needsUpdate = true;
+    }
+    try {
+      if (typeof showToast === 'function') {
+        if (which === 'side') showToast(isLocked ? tr('🔒 소파 옆 EXIT 문 잠금 완료!', '🔒 Side Exit LOCKED!') : tr('⚠️ 소파 옆 EXIT 문 열림 — 반드시 락하세요!', '⚠️ Side Exit UNLOCKED — Lock it!'));
+        else showToast(isLocked ? tr('🔒 정문 잠금 (LOCKED)', '🔒 Front Door LOCKED') : tr('🔓 정문 오픈 (OPEN)', '🔓 Front Door OPEN'));
+      }
+    } catch (e) {}
+  }
+
+  function toggleFixedLock() {
+    state.lockFixed = !state.lockFixed;
+    var btn = document.getElementById('kv33LockBtn');
+    if (btn) {
+      btn.textContent = state.lockFixed ? tr('🔒고정', '🔒Lock') : tr('🔓전체', '🔓All');
+      btn.classList.toggle('done', !state.lockFixed);
+    }
+    try {
+      if (typeof showToast === 'function') {
+        showToast(state.lockFixed ? tr('🔒 고정장비(냉장고·TV·싱크) 잠금 ON', '🔒 Fixed gear locked') : tr('🔓 고정장비(냉장고·TV·싱크)까지 이동 가능!', '🔓 All fixed gear unlocked!'));
       }
     } catch (e) {}
   }
@@ -827,7 +989,7 @@
     selRing.rotation.x = -Math.PI / 2; selRing.position.y = 0.05; selRing.visible = false;
     scene.add(selRing); state.selectRing = selRing;
 
-    // ── Perimeter & Feature Walls ──
+    // ── Perimeter & Feature Walls (Tracked for Smart 360° Auto-Cutaway!) ──
     var backWall = new THREE.Mesh(new THREE.BoxGeometry(13.8, 2.55, 0.24), new THREE.MeshStandardMaterial({ map: makeBackWallTexture(), roughness: 0.72 }));
     backWall.position.set(-0.15, 1.275, -3.28); backWall.castShadow = true; backWall.receiveShadow = true; scene.add(backWall);
 
@@ -842,16 +1004,13 @@
     westCorr.position.set(-6.95, 0.875, -0.5); scene.add(westCorr);
     var westGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.9, 5.2), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.22, roughness: 0.1 }));
     westGlass.position.set(-6.95, 1.0, 4.6); scene.add(westGlass);
-    // Mullion + Blind #3 on West window
     var mullMat = new THREE.MeshStandardMaterial({ color: 0x18181B, metalness: 0.6 });
     [2.0, 4.6, 7.1].forEach(function (mz) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.05, 0.12), mullMat);
       m.position.set(-6.95, 1.02, mz); scene.add(m);
     });
-    var blind3 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 2.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    blind3.position.set(-6.90, 1.98, 4.6); scene.add(blind3);
 
-    // South Storefront Glass Wall + 2 Window Blinds (low rail cutaway look)
+    // South Storefront Glass Wall (with gap for Front Main Lockable Door at X=-1.15)
     var sGlassL = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.35, 0.08), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.18 }));
     sGlassL.position.set(-4.55, 0.72, 7.12); scene.add(sGlassL);
     var sGlassR = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.35, 0.08), new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.18 }));
@@ -860,13 +1019,17 @@
       var mp = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.05, 0.14), mullMat);
       mp.position.set(mx, 1.02, 7.12); scene.add(mp);
     });
-    // Bottom storefront brick sill
     var sill = new THREE.Mesh(new THREE.BoxGeometry(13.8, 0.22, 0.24), new THREE.MeshStandardMaterial({ color: 0x8C3D2B, roughness: 0.85 }));
     sill.position.set(-0.15, 0.11, 7.12); scene.add(sill);
-    var blind1 = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.22, 0.16), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    blind1.position.set(-4.55, 1.98, 7.06); scene.add(blind1);
-    var blind2 = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.22, 0.16), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-    blind2.position.set(3.2, 1.98, 7.06); scene.add(blind2);
+
+    // 3 Interactive Storefront Blinds (Tap to Lower / Raise!)
+    buildBlind(1, -4.55, 1.98, 7.02, 4.4, 0);
+    buildBlind(2,  3.20, 1.98, 7.02, 6.4, 0);
+    buildBlind(3, -6.84, 1.98, 4.60, 2.4, Math.PI / 2);
+
+    // 2 Interactive Lockable Doors (Front Main + Side Exit near Sofa!)
+    buildDoor('front', -1.15, 7.12, 0);
+    buildDoor('side',  -6.92, 2.80, Math.PI / 2);
 
     // East Wall (Boxwood Green + Coral-Red Display Shelf Wall)
     var eastWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.1, 14.8), outerMat);
@@ -874,7 +1037,10 @@
     var eastGreen = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.0, 3.6), new THREE.MeshStandardMaterial({ map: makeBoxwoodTexture(), roughness: 0.9 }));
     eastGreen.position.set(6.58, 1.0, -0.8); scene.add(eastGreen);
 
-    // Coral-Red Merch Display Shelf (Single Movable!)
+    // Store wall refs for Smart 360° Auto-Cutaway in animate()
+    state.walls = { north: northWall, westBack: westBack, westCorr: westCorr, east: eastWall, eastGreen: eastGreen, divider: backWall };
+
+    // Coral-Red Merch Display Shelf (Single Movable + Oreo/Cup/To-Go Box decor!)
     var shelfG = new THREE.Group();
     var shBack = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.95, 2.4), new THREE.MeshStandardMaterial({ color: 0xDC554E, roughness: 0.55 }));
     shBack.position.y = 0.98; shBack.castShadow = true; shelfG.add(shBack);
@@ -882,65 +1048,95 @@
       var plank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 2.3), new THREE.MeshStandardMaterial({ color: 0xB91C1C }));
       plank.position.set(-0.08, sy, 0); shelfG.add(plank);
     });
-    [0xFACC15, 0xFFFBEB, 0xFB923C].forEach(function (bc, bi) {
+    [0x2563EB, 0xFFFBEB, 0xFB923C].forEach(function (bc, bi) {
       var box = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.26, 0.24), new THREE.MeshStandardMaterial({ color: bc }));
-      box.position.set(-0.14, 0.68 + (bi % 2) * 0.52, -0.7 + bi * 0.7); shelfG.add(box);
+      box.position.set(-0.14, 0.68 + (bi % 2) * 0.52, -0.7 + bi * 0.7); tagHit(box, 'station', 'cart_boba_supplies'); shelfG.add(box);
     });
-    registerMovable('item_east_shelf', shelfG, { defX: 6.32, defZ: 2.35, baseY: 0, kind: 'prop', labelKo: '레드 진열 선반', labelEn: 'Red Display Shelf' });
+    registerMovable('item_east_shelf', shelfG, { defX: 6.32, defZ: 2.35, baseY: 0, kind: 'prop', stationKey: 'cart_boba_supplies', labelKo: '레드 진열 선반', labelEn: 'Red Display Shelf' });
 
-    // Black 3-Tier Supply Cart by East Boxwood Wall (Single Movable!)
+    // Black 3-Tier Pickup Supply Cart by East Boxwood Wall (Single Movable!)
     var cartG = new THREE.Group();
     [0.2, 0.62, 1.05].forEach(function (cy) {
       var sh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.70), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
-      sh.position.y = cy; sh.castShadow = true; cartG.add(sh);
+      sh.position.y = cy; sh.castShadow = true; tagHit(sh, 'station', 'cart_boba_supplies'); cartG.add(sh);
     });
     [[-0.19, -0.31], [0.19, -0.31], [-0.19, 0.31], [0.19, 0.31]].forEach(function (cp) {
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.10, 6), new THREE.MeshStandardMaterial({ color: 0x64748B }));
       post.position.set(cp[0], 0.55, cp[1]); cartG.add(post);
     });
-    registerMovable('item_east_cart', cartG, { defX: 6.18, defZ: 0.48, baseY: 0, kind: 'prop', labelKo: '3단 카트', labelEn: '3-Tier Cart' });
+    // Cup tub + napkin stack + tape box on black cart
+    var cTub = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 0.32), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, transparent: true, opacity: 0.78 }));
+    cTub.position.set(0, 1.16, -0.14); tagHit(cTub, 'station', 'cart_boba_supplies'); cartG.add(cTub);
+    var cTape = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.12, 0.18), new THREE.MeshStandardMaterial({ color: 0x16A34A }));
+    cTape.position.set(0, 1.14, 0.18); cartG.add(cTape);
+    registerMovable('item_east_cart', cartG, { defX: 6.18, defZ: 0.48, baseY: 0, kind: 'prop', stationKey: 'cart_boba_supplies', labelKo: '픽업 검정 3단 카트', labelEn: 'Pickup Black Cart' });
 
-    // ── NARROW WEST CORRIDOR PARTITION WALL (Clean 1.85m cutaway between Tan Sofa & Corridor to WC!) ──
+    // Brown 3-Tier Wood Boba Cart (4L Pitcher, Post-it, Scissors, Scotch Tape Refills!)
+    var wCart = new THREE.Group();
+    [0.2, 0.58, 0.96].forEach(function (cy) {
+      var sh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.66), new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.65 }));
+      sh.position.y = cy; sh.castShadow = true; tagHit(sh, 'station', 'cart_boba_supplies'); wCart.add(sh);
+    });
+    [[-0.19, -0.29], [0.19, -0.29], [-0.19, 0.29], [0.19, 0.29]].forEach(function (cp) {
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.02, 6), new THREE.MeshStandardMaterial({ color: 0x78350F }));
+      post.position.set(cp[0], 0.51, cp[1]); wCart.add(post);
+    });
+    var wPitch = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.08, 0.24, 10), new THREE.MeshStandardMaterial({ color: 0xE0F2FE, transparent: true, opacity: 0.72 }));
+    wPitch.position.set(-0.08, 1.10, -0.12); wCart.add(wPitch);
+    var wPostit = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.12), new THREE.MeshStandardMaterial({ color: 0xFACC15 }));
+    wPostit.position.set(0.10, 1.02, 0.16); wCart.add(wPostit);
+    var wScotch = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.10, 0.16), new THREE.MeshStandardMaterial({ color: 0x15803D }));
+    wScotch.position.set(-0.08, 1.03, 0.16); wCart.add(wScotch);
+    registerMovable('cart_boba_wood', wCart, { defX: 5.75, defZ: -2.42, baseY: 0, kind: 'prop', stationKey: 'cart_boba_supplies', labelKo: '보바 우드 3단 카트', labelEn: 'Boba Wood Cart' });
+
+    // ── NARROW WEST CORRIDOR PARTITION WALL (Clean 1.85m cutaway between Tan Sofa & Corridor!) ──
     var partWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.85, 2.35), new THREE.MeshStandardMaterial({ map: makeCorridorMuralTexture(), roughness: 0.68 }));
     partWall.position.set(-4.65, 0.925, -0.18); partWall.castShadow = true; partWall.receiveShadow = true; scene.add(partWall);
-    // Clean Corridor Entrance Sign (mounted high on partition corner, not blocking items)
     var corrSign = makeLabelSprite('🚻 WC 복도', 'rgba(15,23,42,0.9)', '#FDE047');
-    corrSign.scale.set(0.95, 0.25, 1); corrSign.position.set(-5.78, 1.82, -1.32); tagHit(corrSign, 'station', 'counter_wc'); scene.add(corrSign);
+    corrSign.scale.set(0.95, 0.25, 1); corrSign.position.set(-5.78, 1.84, -1.42); tagHit(corrSign, 'station', 'counter_wc'); scene.add(corrSign);
 
-    // ── Clean, Detailed Cutaway Restroom (WC) at North End of Narrow Corridor ──
-    var wcG = new THREE.Group(); wcG.position.set(-5.80, 0, -2.35);
-    var wcFloor = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.06, 1.75), new THREE.MeshStandardMaterial({ color: 0xE7DBC8 }));
+    // ── DUAL RESTROOMS: #1 Working Unisex WC (North) + #2 Broken OUT OF ORDER Women's WC Storage ──
+    var wcG = new THREE.Group(); wcG.position.set(-5.80, 0, -2.45);
+    var wcFloor = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.06, 1.65), new THREE.MeshStandardMaterial({ color: 0xE7DBC8 }));
     wcFloor.position.y = 0.03; tagHit(wcFloor, 'station', 'counter_wc'); wcG.add(wcFloor);
     var wcBack = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.50, 0.14), new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.7 }));
-    wcBack.position.set(0, 0.75, -0.82); tagHit(wcBack, 'station', 'counter_wc'); wcG.add(wcBack);
-    var wcRightWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.50, 1.75), new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.7 }));
+    wcBack.position.set(0, 0.75, -0.78); tagHit(wcBack, 'station', 'counter_wc'); wcG.add(wcBack);
+    var wcRightWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.50, 1.65), new THREE.MeshStandardMaterial({ color: 0x6B2729, roughness: 0.7 }));
     wcRightWall.position.set(1.02, 0.75, 0); wcG.add(wcRightWall);
-    // Wood-framed mirror + Black Paper Towel (LEFT) + White Hand Soap (RIGHT) + Wall Sink
     var wcMirrorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.64, 0.04), new THREE.MeshStandardMaterial({ color: 0x92400E, roughness: 0.6 }));
-    wcMirrorFrame.position.set(-0.22, 1.05, -0.74); wcG.add(wcMirrorFrame);
+    wcMirrorFrame.position.set(-0.22, 1.05, -0.70); wcG.add(wcMirrorFrame);
     var wcMirror = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.56, 0.05), new THREE.MeshStandardMaterial({ color: 0xBAE6FD, metalness: 0.9, roughness: 0.1 }));
-    wcMirror.position.set(-0.22, 1.05, -0.73); wcG.add(wcMirror);
+    wcMirror.position.set(-0.22, 1.05, -0.69); wcG.add(wcMirror);
     var wcTowel = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.30, 0.10), new THREE.MeshStandardMaterial({ color: 0x111827 }));
-    wcTowel.position.set(-0.72, 0.98, -0.71); wcG.add(wcTowel); // LEFT of mirror
+    wcTowel.position.set(-0.72, 0.98, -0.67); wcG.add(wcTowel);
     var wcSoap = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.22, 0.08), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
-    wcSoap.position.set(0.20, 0.98, -0.72); wcG.add(wcSoap); // RIGHT of mirror
+    wcSoap.position.set(0.20, 0.98, -0.68); wcG.add(wcSoap);
     var wcSink = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.32), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
-    wcSink.position.set(-0.22, 0.58, -0.58); wcG.add(wcSink);
+    wcSink.position.set(-0.22, 0.58, -0.54); wcG.add(wcSink);
     var wcFaucet = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 8), new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.85 }));
-    wcFaucet.position.set(-0.22, 0.70, -0.68); wcG.add(wcFaucet);
-    // Toilet + Stainless Grab Bars + TP Shelf + Step Trash Can
+    wcFaucet.position.set(-0.22, 0.70, -0.64); wcG.add(wcFaucet);
     var wcToilet = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.40, 0.48), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
-    wcToilet.position.set(0.56, 0.20, 0.18); wcG.add(wcToilet);
+    wcToilet.position.set(0.56, 0.20, 0.16); wcG.add(wcToilet);
     var wcTank = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.42, 0.16), new THREE.MeshStandardMaterial({ color: 0xFFFFFF }));
-    wcTank.position.set(0.56, 0.48, -0.02); wcG.add(wcTank);
+    wcTank.position.set(0.56, 0.48, -0.04); wcG.add(wcTank);
     var grabBar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.65), new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.85 }));
-    grabBar.position.set(0.92, 0.68, 0.18); wcG.add(grabBar);
+    grabBar.position.set(0.92, 0.68, 0.16); wcG.add(grabBar);
     var wcTrash = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.34, 10), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.7 }));
-    wcTrash.position.set(-0.74, 0.18, -0.45); wcG.add(wcTrash);
-    // Tan wood WC door hinged neatly on left frame, open cleanly without colliding
+    wcTrash.position.set(-0.74, 0.18, -0.42); wcG.add(wcTrash);
     var wcDoor = new THREE.Mesh(new THREE.BoxGeometry(0.70, 1.48, 0.05), new THREE.MeshStandardMaterial({ color: 0xC4A747, roughness: 0.6 }));
-    wcDoor.position.set(-0.62, 0.74, 0.88); wcDoor.rotation.y = -0.35; tagHit(wcDoor, 'station', 'counter_wc'); wcG.add(wcDoor);
+    wcDoor.position.set(-0.62, 0.74, 0.82); wcDoor.rotation.y = -0.35; tagHit(wcDoor, 'station', 'counter_wc'); wcG.add(wcDoor);
     scene.add(wcG);
+
+    // #2 Broken Women's Restroom (OUT OF ORDER — IMG_1929 00:12–00:22, wooden door + sign + Karat storage box!)
+    var wc2G = new THREE.Group(); wc2G.position.set(-5.78, 0, -1.52);
+    var wc2Door = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.52, 0.06), new THREE.MeshStandardMaterial({ color: 0xB89B3E, roughness: 0.62 }));
+    wc2Door.position.set(0.56, 0.76, 0); tagHit(wc2Door, 'station', 'counter_wc'); wc2G.add(wc2Door);
+    var oooTex = makeSignCardTexture('OUT OF', 'ORDER 🚫', '#FEF2F2', '#B91C1C', '#DC2626');
+    var oooCard = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.30), new THREE.MeshBasicMaterial({ map: oooTex }));
+    oooCard.position.set(0.56, 1.04, 0.04); tagHit(oooCard, 'station', 'counter_wc'); wc2G.add(oooCard);
+    var kBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.36), new THREE.MeshStandardMaterial({ color: 0xC69C6D, roughness: 0.85 }));
+    kBox.position.set(0.56, 0.18, 0.24); tagHit(kBox, 'station', 'counter_wc'); wc2G.add(kBox);
+    scene.add(wc2G);
 
     // ── Build ALL 12 Single Corridor Items Beside Sofa! ──
     buildCorridorItems();
@@ -963,14 +1159,17 @@
     c2.position.set(0, 0.30, -0.08); c2.rotation.x = 0.15; cb.add(c2);
     registerMovable('item_chalkboard', cb, { defX: -3.92, defZ: -1.35, baseY: 0, kind: 'prop', labelKo: 'A-프레임 메뉴판', labelEn: 'Chalkboard Sign' });
 
-    // ── 3 Overhead TV Menu Boards + Properly Scaled Neon Logo on Back Wall ──
+    // ── 3 Overhead TV Menu Boards (Individually Movable + Fixed-Lockable!) + Neon Logo ──
     var tvImgs = ['./assets/menus/board-corndog.webp', './assets/menus/board-sandwich.webp', './assets/menus/board-side-drink.webp'];
+    var tvNames = [['메뉴 TV #1 (핫도그)', 'Menu TV #1'], ['메뉴 TV #2 (샌드위치)', 'Menu TV #2'], ['메뉴 TV #3 (사이드·음료)', 'Menu TV #3']];
     [-3.15, 0.0, 3.15].forEach(function (tx, i) {
+      var tvG = new THREE.Group();
       var bezel = new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.38, 0.12), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
-      bezel.position.set(tx, 2.52, -3.02); bezel.rotation.x = 0.16;
+      bezel.rotation.x = 0.16;
       var screen = new THREE.Mesh(new THREE.PlaneGeometry(2.50, 1.24), new THREE.MeshBasicMaterial({ map: loadTex(tvImgs[i]) }));
       screen.position.set(0, 0, 0.07); tagHit(screen, 'tv', i); tagHit(bezel, 'tv', i);
-      bezel.add(screen); scene.add(bezel);
+      bezel.add(screen); tvG.add(bezel);
+      registerMovable('tv_' + (i + 1), tvG, { defX: tx, defZ: -3.02, baseY: 2.52, kind: 'tv', fixed: true, labelKo: tvNames[i][0], labelEn: tvNames[i][1] });
     });
     var neonLogo = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex('./kumamainlogo2-transparent.png'), transparent: true }));
     neonLogo.scale.set(0.86, 0.86, 1); neonLogo.position.set(-5.05, 1.98, -3.06); scene.add(neonLogo);
@@ -1042,6 +1241,52 @@
     });
     registerMovable('eq_pickup_tray', pkG, { defX: 5.45, defZ: -1.12, baseY: 1.13, kind: 'counter', stationKey: 'counter_pickup', labelKo: '픽업·2oz 소스', labelEn: 'Pickup & 2oz Cups' });
 
+    // ── Inner Counter FOH Staff Line (Z = -1.62 to -2.72, visible from 180° rear '안쪽' view!) ──
+    var innerShelf = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, metalness: 0.3 }));
+    innerShelf.position.set(1.2, 0.46, -2.80); innerShelf.castShadow = true; innerShelf.receiveShadow = true; scene.add(innerShelf);
+    var innerTop = new THREE.Mesh(new THREE.BoxGeometry(6.9, 0.05, 0.68), steelMat);
+    innerTop.position.set(1.2, 0.94, -2.80); innerTop.receiveShadow = true; scene.add(innerTop);
+
+    // 6 Individual Syrup Pump Bottles (Single Movables!)
+    var syrupCols = [
+      ['syrup_mango',   '망고 시럽',   'Mango Syrup',   0xF59E0B, -1.65],
+      ['syrup_berry',   '딸기 시럽',   'Berry Syrup',   0xEC4899, -1.32],
+      ['syrup_kiwi',    '키위 시럽',   'Kiwi Syrup',    0x84CC16, -0.99],
+      ['syrup_blue',    '블루 시럽',   'Blue Syrup',    0x38BDF8, -0.66],
+      ['syrup_vanilla', '바닐라 시럽', 'Vanilla Syrup', 0xFEF3C7, -0.33],
+      ['syrup_sugar',   '슈가 시럽',   'Sugar Syrup',   0xD97706,  0.00]
+    ];
+    syrupCols.forEach(function (sy) {
+      var sg = new THREE.Group();
+      var sb = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.072, 0.30, 10), new THREE.MeshStandardMaterial({ color: sy[3], roughness: 0.2 }));
+      sb.position.y = 0.15; sb.castShadow = true; tagHit(sb, 'station', 'cart_boba_supplies'); sg.add(sb);
+      var sp = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.10, 6), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+      sp.position.y = 0.34; sg.add(sp);
+      var spz = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.08), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+      spz.position.set(0, 0.38, 0.04); sg.add(spz);
+      registerMovable(sy[0], sg, { defX: sy[4], defZ: -1.62, baseY: 1.13, kind: 'counter', stationKey: 'cart_boba_supplies', labelKo: sy[1], labelEn: sy[2] });
+    });
+
+    // Boba Cups, Carriers, Straws/Stoppers, Brown Sugar, Matcha, Electric Whisk, Blender, Warmer, Bags, Safe
+    function makeInnerItem(id, x, z, baseY, geo, col, labelKo, labelEn, stKey) {
+      var ig = new THREE.Group();
+      var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: 0.35 }));
+      m.position.y = (geo.parameters && geo.parameters.height) ? geo.parameters.height / 2 : 0.16;
+      m.castShadow = true; tagHit(m, 'station', stKey || 'cart_boba_supplies'); ig.add(m);
+      registerMovable(id, ig, { defX: x, defZ: z, baseY: baseY, kind: 'counter', stationKey: stKey || 'cart_boba_supplies', labelKo: labelKo, labelEn: labelEn });
+    }
+    makeInnerItem('foh_boba_cups',   0.52, -2.78, 0.96, new THREE.CylinderGeometry(0.11, 0.08, 0.42, 10), 0xE0F2FE, '보바 컵 스택', 'Boba Cup Stack');
+    makeInnerItem('foh_carriers',    0.96, -2.78, 0.96, new THREE.BoxGeometry(0.32, 0.24, 0.26), 0xC69C6D, '컵캐리어', 'Cup Carriers');
+    makeInnerItem('foh_straws',      1.42, -2.78, 0.96, new THREE.CylinderGeometry(0.10, 0.10, 0.32, 10), 0xFCA5A5, '보바 빨대·레드스토퍼', 'Straws & Stoppers');
+    makeInnerItem('foh_brown_sugar', 1.88, -2.78, 0.96, new THREE.CylinderGeometry(0.11, 0.11, 0.28, 10), 0x78350F, '브라운슈가 통', 'Brown Sugar');
+    makeInnerItem('foh_matcha',      2.28, -2.78, 0.96, new THREE.CylinderGeometry(0.10, 0.10, 0.24, 10), 0x4D7C0F, '말차 파우더', 'Matcha Powder');
+    makeInnerItem('foh_whisk',       2.66, -2.78, 0.96, new THREE.CylinderGeometry(0.04, 0.05, 0.30, 8), 0xCBD5E1, '전동 휘스크', 'Electric Whisk');
+    makeInnerItem('foh_blender',     3.12, -2.78, 0.96, new THREE.BoxGeometry(0.28, 0.44, 0.28), 0x1E293B, '블렌더', 'Blender');
+    makeInnerItem('foh_warmer',      3.62, -2.78, 0.96, new THREE.CylinderGeometry(0.18, 0.16, 0.32, 12), 0xDC2626, '펄 워머', 'Boba Warmer');
+    makeInnerItem('foh_plastic_bags',4.12, -2.78, 0.96, new THREE.BoxGeometry(0.32, 0.36, 0.14), 0xF8FAFC, '비닐봉투 걸이', 'Plastic Bags');
+    makeInnerItem('foh_safe',       -1.75, -2.78, 0.96, new THREE.BoxGeometry(0.46, 0.34, 0.38), 0x111827, '금고·급여봉투', 'Cash Safe', 'counter_pos');
+
+
     // ── 3 Single Movable Floor Mats ──
     var mainMat = new THREE.Group();
     var mm = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.025, 1.32), new THREE.MeshStandardMaterial({ map: makeMatTexture('FLAMING KUMA', true), roughness: 0.95 }));
@@ -1070,26 +1315,73 @@
       dr.position.set(dx, 0.012, -5.45); scene.add(dr);
     });
 
-    // 1. 3-Compartment Stainless Wash Sink + Gooseneck Faucet (West Kitchen Wall)
+    // 1. Open-Leg 3-Compartment Stainless Wash Sink (fixed:true) + 3 White Rolling Bins CLEARLY VISIBLE UNDER SINK!
     var sinkG = new THREE.Group();
-    var sinkBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.88, 1.85), steelMat);
-    sinkBody.position.y = 0.44; sinkBody.castShadow = true; tagHit(sinkBody, 'station', 'boh_closing'); sinkG.add(sinkBody);
-    var sinkBack = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.32, 1.85), steelMat);
-    sinkBack.position.set(-0.34, 1.02, 0); sinkG.add(sinkBack);
+    // Upper stainless tub (raised so legs open cleanly underneath!)
+    var sinkTub = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.34, 1.88), steelMat);
+    sinkTub.position.set(0, 0.78, 0); sinkTub.castShadow = true; tagHit(sinkTub, 'station', 'boh_closing'); sinkG.add(sinkTub);
+    // 4 Open Stainless Corner Legs
+    [[-0.32, -0.86], [0.32, -0.86], [-0.32, 0.86], [0.32, 0.86]].forEach(function (lp) {
+      var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.62, 6), steelMat);
+      leg.position.set(lp[0], 0.31, lp[1]); sinkG.add(leg);
+    });
+    var sinkBack = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.30, 1.88), steelMat);
+    sinkBack.position.set(-0.34, 1.08, 0); sinkG.add(sinkBack);
     [-0.52, 0, 0.52].forEach(function (bz) {
       var basin = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.04, 0.44), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 }));
-      basin.position.set(0.04, 0.885, bz); sinkG.add(basin);
+      basin.position.set(0.04, 0.955, bz); sinkG.add(basin);
     });
     var faucetP = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.42, 8), steelMat);
-    faucetP.position.set(-0.26, 1.08, 0); sinkG.add(faucetP);
+    faucetP.position.set(-0.26, 1.14, 0); sinkG.add(faucetP);
     var faucetSpout = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 0.03), steelMat);
-    faucetSpout.position.set(-0.14, 1.26, 0); sinkG.add(faucetSpout);
-    registerMovable('kit_3sink', sinkG, { defX: -6.32, defZ: -5.42, baseY: 0, kind: 'kitchen', stationKey: 'boh_closing', labelKo: '3구 스텐 싱크대', labelEn: '3-Comp Wash Sink' });
+    faucetSpout.position.set(-0.14, 1.32, 0); sinkG.add(faucetSpout);
+    var sinkBadge = makeLabelSprite('3-COMP SINK', 'rgba(15,23,42,0.88)', '#7DD3FC');
+    sinkBadge.scale.set(0.88, 0.22, 1); sinkBadge.position.set(0.18, 1.48, 0); sinkG.add(sinkBadge);
+    registerMovable('kit_3sink', sinkG, { defX: -6.32, defZ: -5.42, baseY: 0, kind: 'kitchen', fixed: true, stationKey: 'boh_closing', labelKo: '3구 스텐 싱크대', labelEn: '3-Comp Wash Sink' });
+
+    // 3 White Rolling Bins CLEARLY UNDER THE 3-COMP SINK (Individually Movable!)
+    function makeRollingBin(id, x, z, lidCol, lbl, labelKo, labelEn) {
+      var bg = new THREE.Group();
+      var body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.46), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.35 }));
+      body.position.y = 0.25; body.castShadow = true; tagHit(body, 'station', 'kit_dry_mixer'); bg.add(body);
+      var lid = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.06, 0.48), new THREE.MeshStandardMaterial({ color: lidCol, roughness: 0.3 }));
+      lid.position.y = 0.48; tagHit(lid, 'station', 'kit_dry_mixer'); bg.add(lid);
+      [[-0.14, -0.15], [0.14, -0.15], [-0.14, 0.15], [0.14, 0.15]].forEach(function (wp) {
+        var wh = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.04, 8), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+        wh.rotation.z = Math.PI / 2; wh.position.set(wp[0], 0.04, wp[1]); bg.add(wh);
+      });
+      var bLbl = makeLabelSprite(lbl, 'rgba(15,23,42,0.88)', '#FEF08A');
+      bLbl.scale.set(0.56, 0.17, 1); bLbl.position.set(0.24, 0.34, 0); bg.add(bLbl);
+      registerMovable(id, bg, { defX: x, defZ: z, baseY: 0, kind: 'kitchen', stationKey: 'kit_dry_mixer', labelKo: labelKo, labelEn: labelEn });
+    }
+    makeRollingBin('bin_sink_starch', -6.08, -5.94, 0x38BDF8, 'Starch', '싱크밑 감자전분통', 'Under-Sink Starch Bin');
+    makeRollingBin('bin_sink_flour',  -6.08, -5.42, 0xF59E0B, 'Flour',  '싱크밑 밀가루통',   'Under-Sink Flour Bin');
+    makeRollingBin('bin_sink_sugar',  -6.08, -4.90, 0xF472B6, 'Sugar',  '싱크밑 설탕통',     'Under-Sink Sugar Bin');
+
+    // Frying Oil (35lb Yellow Jug) RIGHT BESIDE DELIVERY!
+    var oilG = new THREE.Group();
+    var oilJug = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.56, 0.34), new THREE.MeshStandardMaterial({ color: 0xFACC15, roughness: 0.32 }));
+    oilJug.position.y = 0.28; oilJug.castShadow = true; tagHit(oilJug, 'station', 'kit_dry_mixer'); oilG.add(oilJug);
+    var oilCap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 8), new THREE.MeshStandardMaterial({ color: 0xDC2626 }));
+    oilCap.position.set(0.08, 0.60, 0); oilG.add(oilCap);
+    var oilLbl = makeLabelSprite('🛢 OIL 35lb', 'rgba(133,77,14,0.92)', '#FEF08A');
+    oilLbl.scale.set(0.72, 0.20, 1); oilLbl.position.set(0, 0.80, 0); tagHit(oilLbl, 'station', 'kit_dry_mixer'); oilG.add(oilLbl);
+    registerMovable('kit_frying_oil', oilG, { defX: -5.85, defZ: -3.82, baseY: 0, kind: 'kitchen', stationKey: 'kit_dry_mixer', labelKo: '프라이 오일 (배달옆)', labelEn: 'Frying Oil (by Delivery)' });
 
     // 2. Back Row Cold Storage: White Chest Freezer, Upright Freezer, Reach-In Fridge
     buildFridge3D('fridge_chest',   -4.75, -6.72, 1.65, 0.94, 0.95, 0xFFFFFF, 'lid', false, '화이트 체스트냉동고', 'Chest Freezer');
     buildFridge3D('fridge_freezer', -2.95, -6.72, 1.18, 2.05, 0.98, 0xCBD5E1, 'single', false, '스텐 냉동고', 'Upright Freezer');
     buildFridge3D('fridge_reachin', -1.15, -6.72, 1.82, 2.05, 0.98, 0xCBD5E1, 'double', false, '대형 주방냉장고', 'Reach-In Fridge');
+
+    // To-Go Box & Sandwich Box ON TOP of Reach-In Fridge (baseY = 2.06!)
+    var tgG = new THREE.Group();
+    var tgBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.42, 0.56), new THREE.MeshStandardMaterial({ color: 0xD6A77A, roughness: 0.8 }));
+    tgBox.position.y = 0.21; tgBox.castShadow = true; tagHit(tgBox, 'station', 'cart_boba_supplies'); tgG.add(tgBox);
+    registerMovable('box_top_togo', tgG, { defX: -1.52, defZ: -6.72, baseY: 2.06, kind: 'kitchen', stationKey: 'cart_boba_supplies', labelKo: '냉장고 위 투고박스', labelEn: 'Top To-Go Box' });
+    var swG = new THREE.Group();
+    var swBox = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.36, 0.52), new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.72 }));
+    swBox.position.y = 0.18; swBox.castShadow = true; tagHit(swBox, 'station', 'cart_boba_supplies'); swG.add(swBox);
+    registerMovable('box_top_sandwich', swG, { defX: -0.76, defZ: -6.72, baseY: 2.06, kind: 'kitchen', stationKey: 'cart_boba_supplies', labelKo: '냉장고 위 샌드위치박스', labelEn: 'Top Sandwich Box' });
 
     // 3. Detailed Hot Line: Exhaust Hood + Baffle Filters + Ansul + 3 Fryers + Griddle + 4-Well Steam + Ramen
     var hotG = new THREE.Group();
@@ -1158,9 +1450,9 @@
     });
     var hotDot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), new THREE.MeshBasicMaterial({ color: 0xFB923C }));
     hotDot.position.set(0.25, 2.86, 0.1); hotG.add(hotDot); state.stationDots['hood_fryers'] = hotDot;
-    registerMovable('hood_fryers', hotG, { defX: 1.95, defZ: -6.68, baseY: 0, kind: 'kitchen', stationKey: 'hood_fryers', labelKo: '핫라인·튀김기3·철판', labelEn: 'Hot Line & Fryers' });
+    registerMovable('hood_fryers', hotG, { defX: 1.95, defZ: -6.68, baseY: 0, kind: 'kitchen', fixed: true, stationKey: 'hood_fryers', labelKo: '핫라인·튀김기3·철판', labelEn: 'Hot Line & Fryers' });
 
-    // 4. Back-Right Wire Storage Rack (Supply Boxes + Folded Clean Rags) + Red/Blue Mops
+    // 4. Back-Right Wire Storage Rack (Supply Boxes + Folded Clean Rags) + Stand Dough Mixer + 4 Flour/Rice Sacks!
     var rackG = new THREE.Group();
     [0.24, 0.82, 1.40, 1.92].forEach(function (ry) {
       var sh = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.04, 0.62), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.78 }));
@@ -1170,7 +1462,6 @@
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.98, 6), darkSteel);
       post.position.set(rp[0], 0.99, rp[1]); rackG.add(post);
     });
-    // Stacked boxes + Clean folded rags stack at end of shelf
     var rBox1 = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.34, 0.42), new THREE.MeshStandardMaterial({ color: 0xC69C6D }));
     rBox1.position.set(-0.34, 0.43, 0); rackG.add(rBox1);
     var rBox2 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.32, 0.42), new THREE.MeshStandardMaterial({ color: 0xB88B5A }));
@@ -1182,7 +1473,48 @@
     tagHit(rBox1, 'station', 'boh_closing'); tagHit(rags, 'station', 'boh_closing');
     registerMovable('kit_wire_rack', rackG, { defX: 5.55, defZ: -6.82, baseY: 0, kind: 'kitchen', stationKey: 'boh_closing', labelKo: '뒷선반·깨끗한 행주', labelEn: 'Wire Rack & Rags' });
 
-    // 5-Switch Panel (Top-Right ON Green LED) + Honeywell Thermostat (72F AUTO) + Red/Blue Mops
+    // Stand Commercial Dough Mixer
+    var mxG = new THREE.Group();
+    var mxBase = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.14, 0.56), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.6 }));
+    mxBase.position.y = 0.07; mxBase.castShadow = true; tagHit(mxBase, 'station', 'kit_dry_mixer'); mxG.add(mxBase);
+    var mxCol = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.72, 0.24), new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.7 }));
+    mxCol.position.set(0, 0.44, -0.14); mxG.add(mxCol);
+    var mxHead = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.20, 0.48), new THREE.MeshStandardMaterial({ color: 0x94A3B8, metalness: 0.7 }));
+    mxHead.position.set(0, 0.80, 0.02); mxG.add(mxHead);
+    var mxBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.32, 12), steelMat);
+    mxBowl.position.set(0, 0.34, 0.12); tagHit(mxBowl, 'station', 'kit_dry_mixer'); mxG.add(mxBowl);
+    var mxLbl = makeLabelSprite('MIXER', 'rgba(15,23,42,0.9)', '#FDE047');
+    mxLbl.scale.set(0.58, 0.18, 1); mxLbl.position.set(0, 1.06, 0); mxG.add(mxLbl);
+    registerMovable('kit_dough_mixer', mxG, { defX: 5.55, defZ: -5.75, baseY: 0, kind: 'kitchen', stationKey: 'kit_dry_mixer', labelKo: '도우 믹서기', labelEn: 'Dough Mixer' });
+
+    // 4 50-lb Flour & Rice Sacks (Single Movables!)
+    [
+      ['sack_ap_flour',    4.58, -6.12, 0xF5EFE6, 'AP Flour',   '중력분 밀가루 50lb', 'AP Flour 50lb'],
+      ['sack_pizza_flour', 4.58, -5.58, 0xFEE2E2, 'Pizza Flr',  '피자 밀가루 50lb',  'Pizza Flour 50lb'],
+      ['sack_rice',        5.04, -6.12, 0xE0F2FE, 'Rice',       '일반 쌀포대 50lb',  'White Rice 50lb'],
+      ['sack_sweet_rice',  5.04, -5.58, 0xFEF3C7, 'Sweet Rice', '찹쌀 포대 50lb',    'Sweet Rice 50lb']
+    ].forEach(function (sk) {
+      var sg = new THREE.Group();
+      var sb = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.44, 0.28), new THREE.MeshStandardMaterial({ color: sk[3], roughness: 0.9 }));
+      sb.position.y = 0.22; sb.castShadow = true; tagHit(sb, 'station', 'kit_dry_mixer'); sg.add(sb);
+      var sl = makeLabelSprite(sk[4], 'rgba(30,41,59,0.88)', '#F8FAFC');
+      sl.scale.set(0.52, 0.15, 1); sl.position.set(0, 0.56, 0); sg.add(sl);
+      registerMovable(sk[0], sg, { defX: sk[1], defZ: sk[2], baseY: 0, kind: 'kitchen', stationKey: 'kit_dry_mixer', labelKo: sk[5], labelEn: sk[6] });
+    });
+
+    // Breaker Box (fixed:true) + Sony 65" CRYS Box + 5-Switch Panel + Thermostat + Red/Blue Mops
+    var brkG = new THREE.Group();
+    var brkBox = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.88, 0.14), new THREE.MeshStandardMaterial({ color: 0x64748B, metalness: 0.65 }));
+    brkBox.position.y = 0.44; tagHit(brkBox, 'station', 'boh_closing'); brkG.add(brkBox);
+    var brkWarn = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.16), new THREE.MeshBasicMaterial({ color: 0xFACC15 }));
+    brkWarn.position.set(0, 0.56, 0.08); brkG.add(brkWarn);
+    registerMovable('kit_breaker', brkG, { defX: 6.42, defZ: -4.95, baseY: 1.05, kind: 'kitchen', fixed: true, stationKey: 'boh_closing', labelKo: '두꺼비집 (차단기)', labelEn: 'Breaker Box' });
+
+    var sonyBox = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.78, 1.32), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.65 }));
+    sonyBox.position.set(6.50, 1.28, -6.55); scene.add(sonyBox);
+    var sonyLbl = makeLabelSprite('65" CRYS', 'rgba(15,23,42,0.92)', '#93C5FD');
+    sonyLbl.scale.set(0.68, 0.20, 1); sonyLbl.position.set(6.36, 1.72, -6.55); scene.add(sonyLbl);
+
     var swBoard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.68, 0.10), new THREE.MeshStandardMaterial({ color: 0x334155 }));
     swBoard.position.set(4.52, 1.55, -7.36); tagHit(swBoard, 'station', 'boh_closing');
     var swOnLed = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.05), new THREE.MeshBasicMaterial({ color: 0x4ADE80 }));
@@ -1198,6 +1530,20 @@
       var mHead = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.18), new THREE.MeshStandardMaterial({ color: mp[1] }));
       mHead.position.set(6.42, 0.12, -6.15 + mp[0]); scene.add(mHead);
     });
+
+    // Kitchen Utensils Station (Magnetic Knife Strip + Utensil Crock + Rice Cooker & Paddle!)
+    var utG = new THREE.Group();
+    var utBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.88, 0.62), steelMat);
+    utBase.position.y = 0.44; utBase.castShadow = true; tagHit(utBase, 'station', 'kit_utensils'); utG.add(utBase);
+    var rc = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.24, 12), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.3 }));
+    rc.position.set(-0.18, 1.00, 0); tagHit(rc, 'station', 'kit_utensils'); utG.add(rc);
+    var crock = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.20, 10), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+    crock.position.set(0.20, 0.98, 0); tagHit(crock, 'station', 'kit_utensils'); utG.add(crock);
+    var kStrip = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.06, 0.04), new THREE.MeshStandardMaterial({ color: 0x1E293B }));
+    kStrip.position.set(0, 1.48, -0.26); tagHit(kStrip, 'station', 'kit_utensils'); utG.add(kStrip);
+    var utLbl = makeLabelSprite('✂️ TOOLS', 'rgba(15,23,42,0.9)', '#FDE047');
+    utLbl.scale.set(0.64, 0.18, 1); utLbl.position.set(0, 1.72, 0); tagHit(utLbl, 'station', 'kit_utensils'); utG.add(utLbl);
+    registerMovable('kit_utensils', utG, { defX: 3.92, defZ: -6.78, baseY: 0, kind: 'kitchen', stationKey: 'kit_utensils', labelKo: '주방도구·칼걸이·밥솥', labelEn: 'Utensils & Rice Cooker' });
 
     // 5. Front Kitchen Prep & Service Row (Z = -4.32, right behind TVs)
     // True 2-Door Prep Fridge with White Cutting Board + 6-Color Skewer Top Rail!
@@ -1551,6 +1897,12 @@
         var mid = hits[0].object.userData.movableId;
         var mv = state.movables[mid];
         if (mv) {
+          if (mv.fixed && state.lockFixed) {
+            try { if (typeof showToast === 'function') showToast(tr('🔒 고정장비 잠금 중! 상단 [🔓전체]를 누르세요.', '🔒 Fixed gear locked! Tap [🔓All] to move.')); } catch (err) {}
+            state.selectedId = mid;
+            updateMoveBarLabel();
+            return;
+          }
           state.selectedId = mid;
           state.draggingItem = mv;
           state.dragPlane.set(new THREE.Vector3(0, 1, 0), -mv.baseY);
@@ -1591,8 +1943,27 @@
     }
 
     state.dragStart = { x: pt.clientX, y: pt.clientY };
-    state.goalOrbit.az = Math.max(-0.78, Math.min(0.78, state.goalOrbit.az - mx * 0.0065));
-    state.goalOrbit.po = Math.max(0.48, Math.min(1.15, state.goalOrbit.po - my * 0.0055));
+    // Unlimited 360° orbit!
+    state.goalOrbit.az = state.goalOrbit.az - mx * 0.0072;
+    state.goalOrbit.po = Math.max(0.38, Math.min(1.18, state.goalOrbit.po - my * 0.0055));
+  }
+
+  function rotate90() {
+    state.touring = false;
+    var tb = document.getElementById('kv33TourBtn');
+    if (tb) tb.classList.remove('move-active');
+    state.goalOrbit.az += Math.PI / 2;
+  }
+
+  function toggleTour() {
+    state.touring = !state.touring;
+    var tb = document.getElementById('kv33TourBtn');
+    if (tb) tb.classList.toggle('move-active', state.touring);
+    try {
+      if (typeof showToast === 'function') {
+        showToast(state.touring ? tr('🚶 360° 자동 매장 투어 시작!', '🚶 360° Auto-Tour ON') : tr('⏸ 자동 투어 정지', '⏸ Auto-Tour OFF'));
+      }
+    } catch (e) {}
   }
 
   function onPointerUp(e) {
@@ -1629,11 +2000,13 @@
     var sh = state.raycaster.intersectObjects(staffObjs, true);
     if (sh.length > 0) { openHologram(sh[0].object.userData.hitId); return; }
 
-    // 2. OPEN Signs / Stations / Fridges / TVs
+    // 2. OPEN Signs / Blinds / Doors / Stations / Fridges / TVs
     var stHits = state.raycaster.intersectObjects(state.stationHits, true);
     if (stHits.length > 0) {
       var obj = stHits[0].object;
       if (obj.userData.hitKind === 'opensign') { toggleOpenSign(obj.userData.hitId); return; }
+      if (obj.userData.hitKind === 'blind') { toggleBlind(obj.userData.hitId); return; }
+      if (obj.userData.hitKind === 'door') { toggleDoorLock(obj.userData.hitId); return; }
       if (obj.userData.hitKind === 'tv') { if (typeof openTvMenuModal === 'function') openTvMenuModal(obj.userData.hitId); return; }
       var sKey = obj.userData.hitId;
       if (state.fridgeDoors[sKey]) {
@@ -1754,6 +2127,10 @@
     var dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0.016;
     state.lastTs = ts; state.elapsed += dt; state.animTick += dt;
 
+    if (state.touring && !state.dragging && !state.moveMode) {
+      state.goalOrbit.az += dt * 0.36;
+    }
+
     var k = Math.min(1, dt * 6.5);
     state.orbit.az += (state.goalOrbit.az - state.orbit.az) * k;
     state.orbit.po += (state.goalOrbit.po - state.orbit.po) * k;
@@ -1769,6 +2146,46 @@
       state.camTarget.z + Math.cos(state.orbit.az) * sinP * state.orbit.dist
     );
     state.camera.lookAt(state.camTarget.x, state.camTarget.y, state.camTarget.z);
+
+    // Smart 360° Wall Auto-Cutaway (lower walls facing camera so interior stays visible from every angle!)
+    if (state.walls) {
+      var sAz = Math.sin(state.orbit.az), cAz = Math.cos(state.orbit.az);
+      var wk = Math.min(1, dt * 7.5);
+      function lerpWall(mesh, hide) {
+        if (!mesh) return;
+        if (mesh.userData.origY === undefined) mesh.userData.origY = mesh.position.y;
+        var tgt = hide ? 0.14 : 1.0;
+        mesh.scale.y += (tgt - mesh.scale.y) * wk;
+        mesh.position.y = mesh.userData.origY * mesh.scale.y;
+        mesh.visible = mesh.scale.y > 0.18 || !hide;
+      }
+      lerpWall(state.walls.north, cAz < -0.25);
+      lerpWall(state.walls.westBack, sAz < -0.35);
+      lerpWall(state.walls.westCorr, sAz < -0.45);
+      lerpWall(state.walls.east, sAz > 0.35);
+      lerpWall(state.walls.eastGreen, sAz > 0.35);
+      lerpWall(state.walls.divider, cAz < -0.25);
+    }
+
+    // Smooth Interactive Blind Interpolation (scale.y 0.12 ↔ 1.0)
+    Object.keys(state.blindObjs).forEach(function (bk) {
+      var b = state.blindObjs[bk];
+      var tgtS = state.blindState[bk] ? 1.0 : 0.12;
+      if (Math.abs(b.curScale - tgtS) > 0.002) {
+        b.curScale += (tgtS - b.curScale) * Math.min(1, dt * 6.0);
+        b.curtain.scale.y = b.curScale;
+      }
+    });
+
+    // Smooth Front Door Swing Interpolation
+    if (state.doorObjs.front) {
+      var df = state.doorObjs.front;
+      var tgtR = state.doorState.front ? 0.36 : 0;
+      if (Math.abs(df.curRot - tgtR) > 0.002) {
+        df.curRot += (tgtR - df.curRot) * Math.min(1, dt * 6.5);
+        df.pivot.rotation.y = df.curRot;
+      }
+    }
 
     var ph = getSafePhase(); if (ph !== state.currentPhase) applyPhaseMood(ph);
 
@@ -1910,22 +2327,26 @@
       '<div id="kv30CanvasWrap" class="kv30-canvas-wrap"></div>' +
       '<div class="kv30-hud-top">' +
         '<div class="kv30-hud-pills">' +
-          '<button type="button" class="kv30-pill active" data-zone="all" onclick="window.fkV30.focusZone(\'all\')">🏠 ' + tr('전체', 'All') + '</button>' +
-          '<button type="button" class="kv30-pill" data-zone="hall" onclick="window.fkV30.focusZone(\'hall\')">🪑 ' + tr('홀', 'Hall') + '</button>' +
-          '<button type="button" class="kv30-pill" data-zone="counter" onclick="window.fkV30.focusZone(\'counter\')">🧾 ' + tr('카운터', 'POS') + '</button>' +
-          '<button type="button" class="kv30-pill" data-zone="kitchen" onclick="window.fkV30.focusZone(\'kitchen\')">🔥 ' + tr('주방', 'Kit') + '</button>' +
+          '<button type="button" class="kv30-pill active" data-zone="all" onclick="window.fkV30.focusZone(\'all\')">🏠' + tr('전체', 'All') + '</button>' +
+          '<button type="button" class="kv30-pill" data-zone="hall" onclick="window.fkV30.focusZone(\'hall\')">🪑' + tr('홀', 'Hall') + '</button>' +
+          '<button type="button" class="kv30-pill" data-zone="counter" onclick="window.fkV30.focusZone(\'counter\')">🧋' + tr('안쪽', 'Bar') + '</button>' +
+          '<button type="button" class="kv30-pill" data-zone="kitchen" onclick="window.fkV30.focusZone(\'kitchen\')">🔥' + tr('주방', 'Kit') + '</button>' +
+          '<button type="button" class="kv30-pill" data-zone="sink" onclick="window.fkV30.focusZone(\'sink\')">🚰' + tr('싱크', 'Sink') + '</button>' +
           '<button type="button" class="kv30-pill" data-zone="restroom" onclick="window.fkV30.focusZone(\'restroom\')">🚪' + tr('복도', 'WC') + '</button>' +
         '</div>' +
         '<div class="kv30-hud-right">' +
-          '<button type="button" class="kv30-icon-chip" id="kv31MoveBtn" onclick="window.fkV30.toggleMoveMode()" title="Move single items">✋ ' + tr('이동', 'Move') + '</button>' +
+          '<button type="button" class="kv30-icon-chip" onclick="window.fkV30.rotate90()" title="Rotate 90°">↻90°</button>' +
+          '<button type="button" class="kv30-icon-chip" id="kv31MoveBtn" onclick="window.fkV30.toggleMoveMode()" title="Move single items">✋' + tr('이동', 'Move') + '</button>' +
+          '<button type="button" class="kv30-icon-chip" id="kv33TourBtn" onclick="window.fkV30.toggleTour()" title="360° Auto-Tour">🚶</button>' +
           '<button type="button" class="kv30-icon-chip" onclick="if(typeof cycleStorePhasePreview===\'function\')cycleStorePhasePreview();" title="4D Lighting">🌗</button>' +
           '<button type="button" class="kv30-icon-chip" id="kv30AlertChip" onclick="window.fkV30.focusZone(\'kitchen\')">✓</button>' +
         '</div>' +
       '</div>' +
-      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('✋ 이동 탭 → 모든 싱글아이템 드래그 · 회전 가능', '✋ Move mode → Drag & rotate any single item') + '</div>' +
+      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('360° 회전 · 블라인드/문/노란 OPEN사인 탭! · ✋ 이동모드 의자28개 개별이동', '360° orbit · Tap blinds/doors/yellow OPEN signs · ✋ Move chairs & items') + '</div>' +
       '<div id="kv30HoloOverlay" class="kv30-holo-wrap" onclick="window.fkV30.closeHologram()"></div>' +
       '<div id="kv31MoveBar" class="kv31-move-bar">' +
         '<span id="kv31MoveName" class="kv31-mb-name">' + tr('✋ 아이템을 드래그하세요', '✋ Drag any item') + '</span>' +
+        '<button type="button" class="kv31-mb-btn" id="kv33LockBtn" onclick="window.fkV30.toggleFixedLock()">' + tr('🔒고정', '🔒Lock') + '</button>' +
         '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.rotateSelectedItem()">↻ 90°</button>' +
         '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.resetSelectedItem()">↺</button>' +
         '<button type="button" class="kv31-mb-btn rst" onclick="window.fkV30.resetItemLayout()">' + tr('전체초기화', 'Reset All') + '</button>' +
@@ -1997,11 +2418,19 @@
     resetItemLayout: resetItemLayout,
     toggleOpenSign: toggleOpenSign,
     getOpenSignState: function () { return Object.assign({}, state.openSignState); },
+    rotate90: rotate90,
+    toggleTour: toggleTour,
+    toggleBlind: toggleBlind,
+    getBlindState: function () { return Object.assign({}, state.blindState); },
+    toggleDoorLock: toggleDoorLock,
+    getDoorState: function () { return Object.assign({}, state.doorState); },
+    toggleFixedLock: toggleFixedLock,
     getMovableCount: function () { return Object.keys(state.movables).length; },
     getDebugInfo: function () {
       return {
         inited: state.inited, hasCanvas: !!state.canvas,
         tables: Object.keys(state.tableMeshes).length,
+        chairs: state.chairCount,
         fridges: Object.keys(state.fridgeDoors).length,
         staff: state.staffActors.length,
         customers: state.customerActors.length,
@@ -2009,6 +2438,12 @@
         corridorItems: state.corridorCount,
         openSigns: Object.keys(state.openSignMeshes).length,
         openSignState: Object.assign({}, state.openSignState),
+        blinds: Object.keys(state.blindObjs).length,
+        blindState: Object.assign({}, state.blindState),
+        doors: Object.keys(state.doorObjs).length,
+        doorState: Object.assign({}, state.doorState),
+        lockFixed: state.lockFixed,
+        touring: state.touring,
         moveMode: state.moveMode,
         zone: state.currentZone,
         holoOpen: !!state.activeCrewId
@@ -2037,6 +2472,7 @@
           state.fridgeDoors = {}; state.stationDots = {}; state.staffActors = [];
           state.customerActors = []; state.movables = {}; state.movableHits = [];
           state.openSignMeshes = {}; state.corridorCount = 0;
+          state.chairCount = 0; state.blindObjs = {}; state.doorObjs = {}; state.walls = {};
           mount();
         } else if (state.inited) {
           syncTablesAndStatus();

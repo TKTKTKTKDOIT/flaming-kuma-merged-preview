@@ -159,9 +159,9 @@
         { en: 'Sprite 12oz Can', ko: '스프라이트 12oz 캔' },
         { en: 'Pure Life Water Bottle', ko: '생수 페트병' },
         { en: 'Mango Hab Sauce Bottle', ko: '망고하바네로 소스' },
-        { en: 'BBQ Sauce Bottle', ko: 'BBQ 소스' },
+        { en: 'BBQ Sauce Bottle', ko: 'BBQ 소스', invId: 'bbq-sauce' },
         { en: 'Parm Garlic Sauce Bottle', ko: '파마산갈릭 소스' },
-        { en: 'Buffalo Sauce Bottle', ko: '버팔로 소스' },
+        { en: 'Buffalo Sauce Bottle', ko: '버팔로 소스', invId: 'buffalo-sauce' },
         { en: 'Fresh Parmesan Cheese', ko: '생 파마산 치즈' },
         { en: 'Chopped Bacon Tub', ko: '베이컨 찹' },
         { en: '2oz Relish Portion Cup', ko: '2oz 렐리시 컵' },
@@ -181,16 +181,21 @@
       equipImg: './assets/equip/fridge-boba.webp',
       titleEn: 'Boba Bar Undercounter Cooler & Topping Rail',
       titleKo: '보바바 하부 냉장고 & 토핑 레일',
-      badgeEn: 'FRUIT · MILK · 4-HR',
-      badgeKo: '과일·우유·4시간',
+      badgeEn: '12 SINGLE ITEMS · 4-HR',
+      badgeKo: '싱글 12종 · 4시간',
       stock: [
-        { en: 'Frozen Mango (Wrapped Pan)', ko: '냉동 망고 (랩 보관)' },
-        { en: 'Frozen Strawberry (Wrapped Pan)', ko: '냉동 딸기 (랩 보관)' },
-        { en: 'Blueberries (Wrapped Pan)', ko: '블루베리 (랩 보관)' },
-        { en: 'Milk (Boba / Milk Tea)', ko: '우유 (버블티/밀크티)' },
-        { en: 'Taro Base (Large Batch + Small Bottle)', ko: '타로 베이스 (대용량 통 + 소형 작업통)' },
-        { en: 'Yogurt Sauce (Labeled Squeeze Bottle)', ko: '요거트 소스 (라벨 병)' },
-        { en: 'Syrups: Mango · Berry · Kiwi · Blueberry · Vanilla · Sugar', ko: '시럽류 (망고·딸기·키위·블루베리·바닐라·설탕)' }
+        { en: 'Frozen Mango', ko: '냉동 망고', invId: 'frozen-fruit' },
+        { en: 'Frozen Strawberry', ko: '냉동 딸기', invId: 'frozen-fruit' },
+        { en: 'Blueberries', ko: '블루베리', invId: 'frozen-fruit' },
+        { en: 'Whole Milk 1Gal', ko: '우유 1갤런', invId: 'whole-milk' },
+        { en: 'Taro Base Bottle', ko: '타로 베이스 병', invId: 'taro-powder' },
+        { en: 'Yogurt Sauce', ko: '요거트 소스' },
+        { en: 'Mango Syrup', ko: '망고 시럽', invId: 'fruit-syrups' },
+        { en: 'Strawberry Syrup', ko: '딸기 시럽', invId: 'fruit-syrups' },
+        { en: 'Kiwi Syrup', ko: '키위 시럽', invId: 'fruit-syrups' },
+        { en: 'Blueberry Syrup', ko: '블루베리 시럽', invId: 'fruit-syrups' },
+        { en: 'Vanilla Syrup', ko: '바닐라 시럽', invId: 'fruit-syrups' },
+        { en: 'Sugar Syrup', ko: '슈가 시럽', invId: 'fruit-syrups' }
       ],
       checks: [
         { en: '4-Hr Boba/Drink batch timer reset & logged', ko: '보바/음료 4시간 타이머 리셋 및 기록' },
@@ -199,8 +204,8 @@
         { en: 'Wipe boba counter spotless & check 3-tier cart (tape refills, scissors)', ko: '보바 카운터 깔끔 정리 · 3단 카트 테이프 리필 확인' }
       ],
       timerAction: 'boba',
-      feedTagEn: '🧋 Boba Cooler toppings, syrups & 4-hr timer checked',
-      feedTagKo: '🧋 보바 냉장고 토핑·시럽·4시간 타이머 확인'
+      feedTagEn: '🧋 Boba Cooler toppings, 6 single syrups & 4-hr timer checked',
+      feedTagKo: '🧋 보바 냉장고 토핑·싱글시럽 6종·4시간 타이머 확인'
     },
 
     fridge_prep: {
@@ -212,12 +217,12 @@
       badgeKo: '과다프렙 금지·2시간 도우',
       showColors: true,
       stock: [
-        { en: '6-Color Corn Dog Skewers (Top Rail ONLY)', ko: '6색 핫도그 꼬치 (상단 레일에만)' },
-        { en: 'Cut Mozzarella Cheese Blocks (3 Wkdy / 5 Wknd)', ko: '모짜렐라 치즈 블록 (평일 3 / 주말 5)' },
-        { en: 'Corn Dog Dough Tubs (3 Wkdy / 5 Wknd · 2h Ferment)', ko: '핫도그 도우 통 (평일 3 / 주말 5 · 2시간)' },
+        { en: '6-Color Corn Dog Skewers (Top Rail ONLY)', ko: '6색 핫도그 꼬치 (상단 레일에만)', invId: 'corndog-sticks' },
+        { en: 'Cut Mozzarella Cheese Blocks (3 Wkdy / 5 Wknd)', ko: '모짜렐라 치즈 블록 (평일 3 / 주말 5)', invId: 'mozzarella' },
+        { en: 'Corn Dog Dough Tubs (3 Wkdy / 5 Wknd · 2h Ferment)', ko: '핫도그 도우 통 (평일 3 / 주말 5 · 2시간)', invId: 'corndog-mix' },
         { en: 'Diced Yellow Potatoes (600g tubs)', ko: '다진 감자 큐브 (600g 통)' },
-        { en: 'Diced Sweet Potatoes (600g tubs)', ko: '다진 고구마 큐브 (600g 통)' },
-        { en: 'Panko / Breadcrumbs & Batter Rail', ko: '빵가루(팽코) · 배터 레일' },
+        { en: 'Diced Sweet Potatoes (600g tubs)', ko: '다진 고구마 큐브 (600g 통)', invId: 'sweet-potato' },
+        { en: 'Panko / Breadcrumbs & Batter Rail', ko: '빵가루(팽코) · 배터 레일', invId: 'panko' },
         { en: 'Chicken Rice Container (Lid Kept in Front)', ko: '치킨라이스 통 (뚜껑 앞쪽 보관)' }
       ],
       checks: [
@@ -236,21 +241,23 @@
       cast: 'sauce',
       equipImg: './assets/equip/fridge-reachin.webp',
       titleEn: 'Large Stainless Reach-In Kitchen Fridge',
-      titleKo: '대형 스텐 주방 냉장고 (소스·디럭스 프렙)',
+      titleKo: '대형 스텐 주방 냉장고 (싱글 12종)',
       badgeEn: '35–40°F · LEAK WATCH',
       badgeKo: '냉장 온도·누수 주의',
       leakButton: true,
       stock: [
         { en: '1-Gal Kuma Sauce Jug', ko: '1갤런 쿠마 소스' },
-        { en: '1-Gal Heavy Mayo Jug', ko: '1갤런 마요네즈' },
-        { en: '1-Gal Soy Sauce Jug', ko: '1갤런 간장' },
+        { en: '1-Gal Heavy Mayo Jug', ko: '1갤런 마요네즈', invId: 'mayo-heavy' },
+        { en: '1-Gal Soy Sauce Jug', ko: '1갤런 간장', invId: 'soy-sauce' },
         { en: '2oz Honey Mustard Cup', ko: '허니머스타드 2oz' },
         { en: 'Alfredo Squeeze Bottle', ko: '알프레도 소스병' },
         { en: '5 LB Grated Parmesan', ko: '5LB 파마산 치즈' },
         { en: 'Coleslaw Prep Tub', ko: '코울슬로 프렙통' },
         { en: 'Fresh Lettuce Head', ko: '양상추 (디럭스용)' },
         { en: 'Sliced Tomatoes', ko: '슬라이스 토마토' },
-        { en: 'Cheddar Cheese Slices', ko: '체다치즈 슬라이스' }
+        { en: 'Cheddar Cheese Slices', ko: '체다치즈 슬라이스', invId: 'cheddar-sauce' },
+        { en: '1-Gal Ranch Jug', ko: '1갤런 랜치 드레싱', invId: 'ranch-dressing' },
+        { en: '1-Gal Ketchup Jug', ko: '1갤런 케첩' }
       ],
       checks: [
         { en: 'Verify Upper & Lower Green LED Temps (35–40°F)', ko: '상/하단 녹색 LED 온도 확인 (35~40°F)' },
@@ -259,8 +266,8 @@
         { en: 'Check floor underneath for water leak/flooding (Alert Owner!)', ko: '하부 바닥 물 넘침/누수 확인 (발견 즉시 오너 신고!)' },
         { en: 'Scrub HARD underneath fridge & shelves at close', ko: '마감 시 냉장고 밑·선반 밑 빡빡 닦기' }
       ],
-      feedTagEn: '❄️ Large Reach-In Fridge temps, sauce labels & floor leak checked',
-      feedTagKo: '❄️ 대형 스텐 냉장고 온도·소스라벨·누수 확인'
+      feedTagEn: '❄️ Large Reach-In Fridge temps, 12 single items & leak checked',
+      feedTagKo: '❄️ 대형 스텐 냉장고 온도·싱글 12종·누수 확인'
     },
 
     fridge_freezer: {
@@ -268,14 +275,15 @@
       equipImg: './assets/equip/freezer-reachin.webp',
       titleEn: 'Tall Stainless Reach-In Freezer',
       titleKo: '스텐 업라이트 냉동고',
-      badgeEn: '≤ 0°F · FRY PULL PAR',
-      badgeKo: '0°F 이하 · 감자튀김 해동',
+      badgeEn: '≤ 0°F · 6 SINGLE ITEMS',
+      badgeKo: '0°F 이하 · 싱글 6종',
       stock: [
-        { en: 'Frozen French Fries Bag', ko: '프렌치프라이 봉지' },
+        { en: 'Frozen French Fries Bag', ko: '프렌치프라이 봉지', invId: 'french-fries' },
         { en: 'Crispy Tater Tots Bag', ko: '테이터 탓츠 봉지' },
-        { en: 'Frozen Chicken Tender', ko: '냉동 치킨 텐더' },
+        { en: 'Frozen Chicken Tender', ko: '냉동 치킨 텐더', invId: 'chicken-tender' },
         { en: 'Cheddar Cheese Pack', ko: '체다치즈 예비분' },
-        { en: 'Frozen Mandu Pack', ko: '냉동 만두' }
+        { en: 'Frozen Mandu Pack', ko: '냉동 만두' },
+        { en: 'Chicken Patty Pack', ko: '치킨 패티', invId: 'chicken-tender' }
       ],
       checks: [
         { en: 'Verify Green LED Freezer Temp (≤ 0°F)', ko: '녹색 LED 냉동 온도 확인 (0°F 이하)' },
@@ -283,7 +291,7 @@
         { en: 'Verify power plug & door gasket sealed tight', ko: '전원 플러그 및 문 밀폐 상태 확인' }
       ],
       feedTagEn: '🧊 Reach-In Freezer temp (≤0°F) & fry stock checked',
-      feedTagKo: '🧊 스텐 냉동고 온도 및 감자/치킨 재고 확인'
+      feedTagKo: '🧊 스텐 냉동고 온도 및 감자/치킨/패티 재고 확인'
     },
 
     fridge_chest: {
@@ -291,13 +299,15 @@
       equipImg: './assets/equip/freezer-chest.webp',
       titleEn: 'White Chest Freezer (Back Storage)',
       titleKo: '화이트 체스트 냉동고 (뒷창고)',
-      badgeEn: 'BULK FROZEN · 600g',
-      badgeKo: '대용량 냉동·600g',
+      badgeEn: 'BULK FROZEN · 6 SINGLE',
+      badgeKo: '대용량 냉동 · 싱글 6종',
       stock: [
-        { en: 'Bulk French Fries Case', ko: '벌크 프렌치프라이' },
-        { en: 'Frozen Sweet Potato Bag', ko: '냉동 고구마' },
+        { en: 'Bulk French Fries Case', ko: '벌크 프렌치프라이', invId: 'french-fries' },
+        { en: 'Frozen Sweet Potato Bag', ko: '냉동 고구마', invId: 'sweet-potato' },
         { en: 'Diced Potato Bag (600g)', ko: '다진 감자 (600g)' },
-        { en: 'Bulk Tater Tots Case', ko: '예비 테이터 탓츠' }
+        { en: 'Bulk Tater Tots Case', ko: '예비 테이터 탓츠' },
+        { en: 'Beef Sausage Pack', ko: '비프 소시지', invId: 'beef-sausage' },
+        { en: 'Bulk Mozzarella Blocks', ko: '모짜렐라 블록', invId: 'mozzarella' }
       ],
       checks: [
         { en: 'Pull fries & potatoes ahead of weekend rush', ko: '주말 피크 전 감자·프라이 미리 꺼내두기' },
@@ -305,7 +315,7 @@
         { en: 'Keep ALL tubs & boxes OFF the floor — toss empties', ko: '모든 통/박스 바닥 직적재 금지 · 빈통 즉시 폐기' }
       ],
       feedTagEn: '🧊 White Chest Freezer stock & 600g prep pull checked',
-      feedTagKo: '🧊 화이트 체스트 냉동고 재고 및 600g 소분 확인'
+      feedTagKo: '🧊 화이트 체스트 냉동고 재고 및 소시지/모짜 확인'
     },
 
     boba_ice: {
@@ -615,6 +625,107 @@
       ],
       feedTagEn: '🛠️ Equipment temps & fridge displays verified OK',
       feedTagKo: '🛠️ 전 장비 온도/디스플레이 정상 확인'
+    },
+
+    cart_boba_supplies: {
+      cast: 'ice',
+      titleEn: 'Boba, Cart & Packaging Supplies (20)',
+      titleKo: '보바·포장·카트 싱글 아이템 (20종)',
+      badgeEn: 'ALL SINGLE CARTOON ICONS',
+      badgeKo: '원터치 재고연동 · 20종',
+      iconGrid: true,
+      stock: [
+        { img: './assets/items/single-syrup-mango.webp',    en: 'Mango Syrup',    ko: '망고 시럽',      invId: 'fruit-syrups' },
+        { img: './assets/items/single-syrup-berry.webp',    en: 'Berry Syrup',    ko: '딸기 시럽',      invId: 'fruit-syrups' },
+        { img: './assets/items/single-syrup-kiwi.webp',     en: 'Kiwi Syrup',     ko: '키위 시럽',      invId: 'fruit-syrups' },
+        { img: './assets/items/single-syrup-blue.webp',     en: 'Blue Syrup',     ko: '블루 시럽',      invId: 'fruit-syrups' },
+        { img: './assets/items/single-syrup-vanilla.webp',  en: 'Vanilla Syrup',  ko: '바닐라 시럽',    invId: 'fruit-syrups' },
+        { img: './assets/items/single-syrup-sugar.webp',    en: 'Sugar Syrup',    ko: '슈가 시럽',      invId: 'fruit-syrups' },
+        { img: './assets/items/single-brown-sugar.webp',    en: 'Brown Sugar',    ko: '브라운슈가',     invId: 'tapioca-boba' },
+        { img: './assets/items/single-black-sugar.webp',    en: 'Black Sugar',    ko: '흑설탕',         invId: 'tapioca-boba' },
+        { img: './assets/items/single-matcha.webp',         en: 'Matcha',         ko: '말차 파우더',    invId: 'matcha-powder' },
+        { img: './assets/items/single-electric-whisk.webp', en: 'Elec Whisk',     ko: '전동 휘스크' },
+        { img: './assets/items/single-boba-cup.webp',       en: 'Boba Cup',       ko: '보바 컵',        invId: 'boba-cups-lids' },
+        { img: './assets/items/single-boba-lid.webp',       en: 'Boba Lid',       ko: '보바 뚜껑',      invId: 'boba-cups-lids' },
+        { img: './assets/items/single-boba-straw.webp',     en: 'Boba Straw',     ko: '보바 빨대',      invId: 'boba-straws' },
+        { img: './assets/items/single-red-stopper.webp',    en: 'Red Stopper',    ko: '레드 하트마개',  invId: 'boba-straws' },
+        { img: './assets/items/single-cup-carrier.webp',    en: 'Cup Carrier',    ko: '컵캐리어',       invId: 'cup-carriers' },
+        { img: './assets/items/single-plastic-bag.webp',    en: 'Plastic Bag',    ko: '비닐봉투',       invId: 'customer-bags' },
+        { img: './assets/items/single-cup2oz-empty.webp',   en: 'Empty 2oz Cup',  ko: '빈 2oz 컵',      invId: 'sauce-cups-2oz' },
+        { img: './assets/items/single-lid2oz.webp',         en: '2oz Lid',        ko: '2oz 뚜껑',       invId: 'sauce-cups-2oz' },
+        { img: './assets/items/single-cup3oz-empty.webp',   en: 'Empty 3oz Cup',  ko: '빈 3oz 컵',      invId: 'sauce-cups-2oz' },
+        { img: './assets/items/single-lid3oz.webp',         en: '3oz Lid',        ko: '3oz 뚜껑',       invId: 'sauce-cups-2oz' }
+      ],
+      checks: [
+        { en: 'Pair Boba Straws + Red Heart Stoppers together', ko: '보바 빨대와 레드 하트마개 세트 보충' },
+        { en: 'Separate empty 2oz / 3oz cups & matching lids', ko: '빈 2oz·3oz 컵과 뚜껑 각각 구분 정리' },
+        { en: 'Wipe syrup pump nozzles & restock carriers/bags', ko: '시럽 펌프 노즐 닦기 및 캐리어·봉투 보충' }
+      ],
+      feedTagEn: '🧋 Boba, Syrup & Packaging Cart (20 single items) checked',
+      feedTagKo: '🧋 보바·시럽·포장 카트 싱글 20종 확인 완료'
+    },
+
+    kit_dry_mixer: {
+      cast: 'skewer',
+      titleEn: 'Kitchen Dry Goods, Dough Mixer & Frying Oil',
+      titleKo: '주방 드라이·도우믹서·프라이오일·싱크밑 통',
+      badgeEn: 'AP + PIZZA FLR + SWEET RICE · 2H',
+      badgeKo: '반죽레시피 · 2시간 발효',
+      iconGrid: true,
+      timerAction: 'dough',
+      recipeNoteKo: '🥖 도우 레시피: 중력분(AP) + 피자 밀가루 + 찹쌀가루 → 믹서 반죽 후 2시간 발효 (이니셜+날짜+시간!)',
+      recipeNoteEn: '🥖 Dough Recipe: AP Flour + Pizza Flour + Sweet Rice → Mix & Ferment 2h (Label Initials+Date+Time!)',
+      stock: [
+        { img: './assets/items/single-frying-oil.webp',    en: 'Frying Oil 35lb',  ko: '프라이오일(배달옆)', invId: 'fryer-oil' },
+        { img: './assets/items/single-dough-mixer.webp',   en: 'Dough Mixer',      ko: '도우 믹서기',        invId: 'corndog-mix' },
+        { img: './assets/items/single-ap-flour.webp',      en: 'AP Flour 50lb',    ko: '중력분 50lb',        invId: 'ap-flour' },
+        { img: './assets/items/single-pizza-flour.webp',   en: 'Pizza Flour 50lb', ko: '피자밀가루 50lb',    invId: 'corndog-mix' },
+        { img: './assets/items/single-rice.webp',          en: 'White Rice 50lb',  ko: '일반 쌀 50lb' },
+        { img: './assets/items/single-sweet-rice.webp',    en: 'Sweet Rice 50lb',  ko: '찹쌀 50lb' },
+        { img: './assets/items/single-potato-starch.webp', en: 'Starch Bin',       ko: '싱크밑 전분통',      invId: 'potato-starch' },
+        { img: './assets/items/single-sugar-bin.webp',     en: 'Sugar Bin',        ko: '싱크밑 설탕통' },
+        { img: './assets/items/single-oil-filter.webp',    en: 'Oil Filter',       ko: '오일 필터페이퍼',    invId: 'oil-filter-paper' },
+        { img: './assets/items/single-togo-box.webp',      en: 'To-Go Box',        ko: '투고박스(냉장고위)', invId: 'customer-bags' },
+        { img: './assets/items/single-sandwich-box.webp',  en: 'Sandwich Box',     ko: '샌드위치박스(위)',   invId: 'grease-paper' },
+        { img: './assets/items/single-paper-boat.webp',    en: 'Paper Boat',       ko: '페이퍼 보트',        invId: 'grease-paper' }
+      ],
+      checks: [
+        { en: 'Keep Frying Oil 35lb stocked right beside delivery area', ko: '배달 수령 구역 옆 프라이 오일 35lb 잔량 확인' },
+        { en: 'Verify 3 rolling bins neatly under 3-comp sink (Starch/Flour/Sugar)', ko: '3구 싱크대 밑 바퀴통 3개(전분·밀가루·설탕) 정리' },
+        { en: 'Keep To-Go & Sandwich boxes stacked on TOP of Reach-In Fridge', ko: '대형 냉장고 위 투고·샌드위치 박스 정돈 확인' }
+      ],
+      feedTagEn: '🛢️ Kitchen dry goods, dough mixer, oil & 3 under-sink bins checked',
+      feedTagKo: '🛢️ 주방 드라이·도우믹서·프라이오일·싱크밑 통 3개 확인 완료'
+    },
+
+    kit_utensils: {
+      cast: 'sauce',
+      titleEn: 'Kitchen Utensils, Scoops & Cart Tools',
+      titleKo: '주방도구·가위·집게·스쿱·카트용품',
+      badgeEn: '12 SINGLE TOOLS',
+      badgeKo: '싱글 도구 12종',
+      iconGrid: true,
+      stock: [
+        { img: './assets/items/single-scissors.webp',    en: 'Scissors',     ko: '가위' },
+        { img: './assets/items/single-tongs.webp',       en: 'Tongs',        ko: '집게' },
+        { img: './assets/items/single-ice-scoop.webp',   en: 'Ice Scoop',    ko: '얼음 스쿱' },
+        { img: './assets/items/single-flour-scoop.webp', en: 'Flour Scoop',  ko: '밀가루 스쿱' },
+        { img: './assets/items/single-long-spoon.webp',  en: 'Long Spoon',   ko: '긴 숟가락' },
+        { img: './assets/items/single-spoon.webp',       en: 'Spoon',        ko: '스푼' },
+        { img: './assets/items/single-knife-strip.webp', en: 'Knife Strip',  ko: '자석 칼걸이' },
+        { img: './assets/items/single-rice-paddle.webp', en: 'Rice Paddle',  ko: '밥주걱(물통)' },
+        { img: './assets/items/single-postit.webp',      en: 'Post-it',      ko: '포스트잇' },
+        { img: './assets/items/single-tape-refill.webp', en: 'Tape Refill',  ko: '테이프 심 교체' },
+        { img: './assets/items/single-pitcher-4l.webp',  en: '4L Pitcher',   ko: '4L 계량피처' },
+        { img: './assets/items/single-gloves.webp',      en: 'Gloves',       ko: '니트릴 장갑' }
+      ],
+      checks: [
+        { en: 'Keep rice paddle submerged in clean water holder', ko: '밥주걱 물통에 담그고 신선한 물로 교체' },
+        { en: 'Sanitize scissors, tongs, scoops & return to knife strip/crock', ko: '가위·집게·스쿱 세척 후 칼걸이·통에 제자리 보관' },
+        { en: 'Check Scotch tape refills & Post-it stack on wood cart', ko: '우드 카트 테이프 심·포스트잇 잔량 확인' }
+      ],
+      feedTagEn: '✂️ Kitchen utensils, scoops & cart tools (12) checked',
+      feedTagKo: '✂️ 주방도구·스쿱·카트용품 12종 확인 완료'
     }
   };
 
@@ -917,10 +1028,20 @@
       '.kv30-item-slot.low .gi-lbl{background:#DC2626;color:#FFF;border-color:#FCA5A5;}',
       '.kv30-item-slot.land{animation:kv30LandBounce .42s cubic-bezier(.22,1.5,.36,1)!important;}',
       '.kv31-open-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0;}',
-      '.kv31-open-tile{border:2px solid #475569;border-radius:12px;background:#0F172A;color:#94A3B8;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;font-size:9px;font-weight:900;}',
-      '.kv31-open-tile .o-led{font-size:11px;font-weight:900;letter-spacing:.6px;padding:1px 7px;border-radius:6px;border:1.5px solid #334155;background:#1E293B;color:#64748B;}',
-      '.kv31-open-tile.on{border-color:#EF4444;background:radial-gradient(circle at 50% 35%,#3B0712,#0F172A);color:#FEF2F2;box-shadow:0 0 12px rgba(239,68,68,.42);}',
-      '.kv31-open-tile.on .o-led{color:#FF6B6B;border-color:#38BDF8;background:#0B1220;text-shadow:0 0 8px #EF4444;box-shadow:0 0 8px rgba(56,189,248,.55);}',
+      '.kv31-open-tile{border:2px solid #475569;border-radius:12px;background:#0F172A;color:#94A3B8;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;font-size:9px;font-weight:900;transition:all .15s;}',
+      '.kv31-open-tile img.o-ico{width:34px;height:34px;object-fit:contain;}',
+      '.kv31-open-tile .o-led{font-size:10.5px;font-weight:900;letter-spacing:.6px;padding:1px 7px;border-radius:6px;border:1.5px solid #334155;background:#1E293B;color:#64748B;}',
+      '.kv31-open-tile.on{border-color:#FACC15;background:radial-gradient(circle at 50% 35%,#422006,#0F172A);color:#FEF9C3;box-shadow:0 0 14px rgba(250,204,21,.55);}',
+      '.kv31-open-tile.on .o-led{color:#FEF08A;border-color:#FACC15;background:#1C1917;text-shadow:0 0 8px #FACC15;box-shadow:0 0 8px rgba(250,204,21,.55);}',
+      '.kv33-ctrl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0;}',
+      '.kv33-ctrl-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}',
+      '.kv33-ctrl-btn{border:2px solid #475569;border-radius:11px;background:#F8FAFC;color:#1E293B;padding:7px 5px;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;line-height:1.15;}',
+      '.kv33-ctrl-btn.on{background:#FEF9C3;border-color:#CA8A04;color:#713F12;}',
+      '.kv33-ctrl-btn.ok{background:#DCFCE7;border-color:#16A34A;color:#14532D;}',
+      '.kv33-ctrl-btn.warn{background:#FEE2E2;border-color:#DC2626;color:#991B1B;animation:kv30LowPulse 1.4s ease-in-out infinite;}',
+      '.kv33-ooo-card{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:7px 0;border:2.5px solid #DC2626;border-radius:13px;background:#FEF2F2;color:#991B1B;}',
+      '.kv33-ooo-card img{width:46px;height:46px;object-fit:contain;flex-shrink:0;}',
+      '.kv33-recipe-note{background:#FEF3C7;border:2px solid #D97706;border-radius:11px;padding:6px 8px;margin:6px 0;font-size:10.5px;font-weight:900;color:#78350F;line-height:1.3;}',
       '@keyframes kv30ItemFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-2.8px);}}',
       '@keyframes kv30LowPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}50%{box-shadow:0 0 12px 3px rgba(239,68,68,.75);}}',
       '@keyframes kv30LandBounce{0%{transform:translate(-50%,-50%) scale(.72,1.25);}45%{transform:translate(-50%,-50%) scale(1.22,.82);}75%{transform:translate(-50%,-50%) scale(.94,1.08);}100%{transform:translate(-50%,-50%) scale(1,1);}}',
@@ -1012,13 +1133,18 @@
       shape: 'wide', doorMode: 'double',
       kuma: './assets/btn-kuma/btn-12-boba.webp',
       chips: [
-        { x: 34, y: 34, img: './assets/items/item-mango.webp', ko: '망고', en: 'Mango' },
-        { x: 50, y: 34, img: './assets/items/item-strawberry.webp', ko: '딸기', en: 'Berry' },
-        { x: 66, y: 34, img: './assets/items/item-blueberry.webp', ko: '블루베리', en: 'Blue' },
-        { x: 35, y: 57, img: './assets/items/item-milk.webp', ko: '우유', en: 'Milk' },
-        { x: 59, y: 57, img: './assets/items/item-taro.webp', ko: '타로', en: 'Taro' },
-        { x: 35, y: 74, img: './assets/props/cup2oz-yogurt.webp', ko: '요거트', en: 'Yogurt' },
-        { x: 63, y: 74, img: './assets/items/item-syrups.webp', ko: '시럽류', en: 'Syrups' }
+        { x: 26, y: 30, img: './assets/items/item-mango.webp',          ko: '망고',    en: 'Mango' },
+        { x: 42, y: 30, img: './assets/items/item-strawberry.webp',     ko: '딸기',    en: 'Berry' },
+        { x: 58, y: 30, img: './assets/items/item-blueberry.webp',      ko: '블루베리', en: 'Blue' },
+        { x: 74, y: 30, img: './assets/items/single-milk-gal.webp',     ko: '우유1G',  en: 'Milk 1G' },
+        { x: 26, y: 52, img: './assets/items/single-taro-btl.webp',     ko: '타로',    en: 'Taro' },
+        { x: 42, y: 52, img: './assets/props/cup2oz-yogurt.webp',       ko: '요거트',  en: 'Yogurt' },
+        { x: 58, y: 52, img: './assets/items/single-syrup-mango.webp',  ko: '망고시럽', en: 'Mango Syr' },
+        { x: 74, y: 52, img: './assets/items/single-syrup-berry.webp',  ko: '딸기시럽', en: 'Berry Syr' },
+        { x: 26, y: 74, img: './assets/items/single-syrup-kiwi.webp',   ko: '키위시럽', en: 'Kiwi Syr' },
+        { x: 42, y: 74, img: './assets/items/single-syrup-blue.webp',   ko: '블루시럽', en: 'Blue Syr' },
+        { x: 58, y: 74, img: './assets/items/single-syrup-vanilla.webp',ko: '바닐라',  en: 'Vanilla' },
+        { x: 74, y: 74, img: './assets/items/single-syrup-sugar.webp',  ko: '슈가시럽', en: 'Sugar Syr' }
       ]
     },
     fridge_prep: {
@@ -1040,16 +1166,18 @@
       shape: 'tall', doorMode: 'double',
       kuma: './assets/btn-kuma/btn-11-thermo.webp',
       chips: [
-        { x: 34, y: 28, img: './assets/items/single-kuma-gal.webp', ko: '쿠마1G', en: 'Kuma 1G' },
-        { x: 48, y: 28, img: './assets/items/single-mayo-gal.webp', ko: '마요1G', en: 'Mayo 1G' },
-        { x: 62, y: 28, img: './assets/items/single-soy-gal.webp', ko: '간장1G', en: 'Soy 1G' },
-        { x: 34, y: 43, img: './assets/props/cup2oz-honeymustard.webp', ko: '머스타드', en: 'H.Must' },
-        { x: 48, y: 43, img: './assets/props/sauce-alfredo.webp', ko: '알프레도', en: 'Alfredo' },
-        { x: 62, y: 43, img: './assets/items/item-parm.webp', ko: '5LB파마', en: 'Parm5lb' },
-        { x: 34, y: 58, img: './assets/items/item-slaw.webp', ko: '코울슬로', en: 'Slaw' },
-        { x: 48, y: 58, img: './assets/items/single-lettuce.webp', ko: '양상추', en: 'Lettuce' },
-        { x: 62, y: 58, img: './assets/items/single-tomato.webp', ko: '토마토', en: 'Tomato' },
-        { x: 48, y: 73, img: './assets/items/single-cheddar.webp', ko: '체다치즈', en: 'Cheddar' }
+        { x: 34, y: 25, img: './assets/items/single-kuma-gal.webp',    ko: '쿠마1G',  en: 'Kuma 1G' },
+        { x: 48, y: 25, img: './assets/items/single-mayo-gal.webp',    ko: '마요1G',  en: 'Mayo 1G' },
+        { x: 62, y: 25, img: './assets/items/single-soy-gal.webp',     ko: '간장1G',  en: 'Soy 1G' },
+        { x: 34, y: 41, img: './assets/props/cup2oz-honeymustard.webp',ko: '머스타드', en: 'H.Must' },
+        { x: 48, y: 41, img: './assets/props/sauce-alfredo.webp',      ko: '알프레도', en: 'Alfredo' },
+        { x: 62, y: 41, img: './assets/items/item-parm.webp',          ko: '5LB파마', en: 'Parm5lb' },
+        { x: 34, y: 57, img: './assets/items/item-slaw.webp',          ko: '코울슬로', en: 'Slaw' },
+        { x: 48, y: 57, img: './assets/items/single-lettuce.webp',     ko: '양상추',  en: 'Lettuce' },
+        { x: 62, y: 57, img: './assets/items/single-tomato.webp',      ko: '토마토',  en: 'Tomato' },
+        { x: 34, y: 73, img: './assets/items/single-cheddar.webp',     ko: '체다치즈', en: 'Cheddar' },
+        { x: 48, y: 73, img: './assets/items/single-ranch-gal.webp',   ko: '랜치1G',  en: 'Ranch 1G' },
+        { x: 62, y: 73, img: './assets/items/single-ketchup-gal.webp', ko: '케첩1G',  en: 'Ketchup' }
       ]
     },
     fridge_freezer: {
@@ -1057,11 +1185,12 @@
       shape: 'tall', doorMode: 'single',
       kuma: './assets/btn-kuma/btn-05-ice.webp',
       chips: [
-        { x: 47, y: 29, img: './assets/items/item-fries.webp', ko: '감자튀김', en: 'Fries' },
-        { x: 47, y: 43, img: './assets/items/item-tots.webp', ko: '탓츠', en: 'Tots' },
-        { x: 47, y: 57, img: './assets/items/single-tender.webp', ko: '텐더', en: 'Tender' },
-        { x: 38, y: 72, img: './assets/items/single-cheddar.webp', ko: '체다', en: 'Cheddar' },
-        { x: 56, y: 72, img: './assets/items/single-mandu.webp', ko: '만두', en: 'Mandu' }
+        { x: 38, y: 29, img: './assets/items/item-fries.webp',        ko: '감자튀김', en: 'Fries' },
+        { x: 56, y: 29, img: './assets/items/item-tots.webp',         ko: '탓츠',    en: 'Tots' },
+        { x: 38, y: 50, img: './assets/items/single-tender.webp',     ko: '텐더',    en: 'Tender' },
+        { x: 56, y: 50, img: './assets/items/single-cheddar.webp',    ko: '체다',    en: 'Cheddar' },
+        { x: 38, y: 72, img: './assets/items/single-mandu.webp',      ko: '만두',    en: 'Mandu' },
+        { x: 56, y: 72, img: './assets/items/single-chix-patty.webp', ko: '치킨패티', en: 'ChixPatty' }
       ]
     },
     fridge_chest: {
@@ -1069,10 +1198,12 @@
       shape: 'wide', doorMode: 'lid',
       kuma: './assets/btn-kuma/btn-05-ice.webp',
       chips: [
-        { x: 33, y: 55, img: './assets/items/item-fries.webp', ko: '벌크감자', en: 'Bulk Fry' },
-        { x: 47, y: 62, img: './assets/items/item-sweetpotato.webp', ko: '고구마', en: 'SwPot' },
-        { x: 59, y: 62, img: './assets/items/item-potato.webp', ko: '다진감자', en: 'Diced' },
-        { x: 70, y: 58, img: './assets/items/item-tots.webp', ko: '예비탓츠', en: 'Tots' }
+        { x: 32, y: 46, img: './assets/items/item-fries.webp',          ko: '벌크감자', en: 'Bulk Fry' },
+        { x: 50, y: 46, img: './assets/items/item-sweetpotato.webp',    ko: '고구마',   en: 'SwPot' },
+        { x: 68, y: 46, img: './assets/items/item-potato.webp',         ko: '다진감자', en: 'Diced' },
+        { x: 32, y: 66, img: './assets/items/item-tots.webp',           ko: '예비탓츠', en: 'Tots' },
+        { x: 50, y: 66, img: './assets/items/single-beef-sausage.webp', ko: '비프소시지', en: 'Beef Ssg' },
+        { x: 68, y: 66, img: './assets/items/item-mozz.webp',           ko: '모짜블록', en: 'Mozz Blk' }
       ]
     }
   };
@@ -1110,7 +1241,10 @@
     counter_wc: './assets/btn-kuma/btn-06-cleaning.webp',
     hood_fryers: './assets/btn-kuma/btn-01-chef.webp',
     expo_sauce: './assets/btn-kuma/btn-04-alarm.webp',
-    boh_closing: './assets/btn-kuma/btn-09-sleepy.webp'
+    boh_closing: './assets/btn-kuma/btn-09-sleepy.webp',
+    cart_boba_supplies: './assets/btn-kuma/btn-12-boba.webp',
+    kit_dry_mixer: './assets/btn-kuma/btn-01-chef.webp',
+    kit_utensils: './assets/btn-kuma/btn-06-cleaning.webp'
   };
 
   var RESTROOM_PINS = [
@@ -1181,6 +1315,22 @@
     }
   }
 
+  /* ── v33 1-Tap Auto-Sync to Inventory Tab (flaming_kuma_inventory_v1) ── */
+  function syncInvFromStock(key, idx, nextStatus) {
+    try {
+      var st = STATIONS[key];
+      var item = st && st.stock && st.stock[idx];
+      if (!item || !item.invId || typeof setInvQtyDirect !== 'function') return;
+      var par = 2;
+      if (typeof INV_ITEMS !== 'undefined' && Array.isArray(INV_ITEMS)) {
+        var found = INV_ITEMS.find(function (x) { return x.id === item.invId; });
+        if (found && found.par) par = found.par;
+      }
+      if (nextStatus === 'low') setInvQtyDirect(item.invId, 0);
+      else if (nextStatus === 'ok') setInvQtyDirect(item.invId, par);
+    } catch (e) {}
+  }
+
   /* Game-item parabolic flying arc from Restock Tray into Fridge Shelf Slot */
   window.fkV30FlyItemToSlot = function (key, idx, sourceEl) {
     var fMeta = FRIDGE_OPEN_META[key];
@@ -1189,6 +1339,7 @@
     var sk = key + '::' + idx;
     var nextOk = function () {
       opsState.stockState[sk] = 'ok';
+      syncInvFromStock(key, idx, 'ok');
       saveState();
       renderKitchenZone();
       renderPrepCommunity();
@@ -1251,6 +1402,7 @@
     }
     var next = cur === 'ok' ? 'low' : 'ok';
     opsState.stockState[sk] = next;
+    syncInvFromStock(key, idx, next);
     saveState();
     renderKitchenZone();
     renderPrepCommunity();
@@ -1360,7 +1512,7 @@
     } else if (key === 'expo_sauce') {
       var expoPick = ['spicymayo', 'ranch', 'sweetchili', 'kuma', 'buffalo', 'honeymustard'];
       specialVisualHtml = '<div class="kv30-wash-flow"><span>🧼 1. ' + t('세척', 'WASH') + '</span><span>➜</span><span>🧴 2. ' + t('리필', 'REFILL') + '</span><span>✨</span></div>' +
-        '<div class="kv30-visual-grid">' + expoPick.map(function (id) {
+        '<div class="kv30-vgrid-4">' + expoPick.map(function (id) {
           var c = TWO_OZ_CUPS.find(function (x) { return x.id === id; });
           var v = opsState.stockState['cup2oz::' + id] || 'ok';
           return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV30ToggleCup2oz(\'' + id + '\',this)">' +
@@ -1368,7 +1520,18 @@
             '<img src="' + c.img + '" alt="" />' +
             '<span class="vt-lbl">' + esc(t(c.ko, c.en)) + '</span>' +
           '</button>';
-        }).join('') + '</div>';
+        }).join('') +
+        '<button type="button" class="kv30-vtile ' + (opsState.stockState['cup2oz::guac'] || 'ok') + '" onclick="window.fkV30ToggleCup2oz(\'guac\',this)">' +
+          '<span class="vt-st">' + ((opsState.stockState['cup2oz::guac'] || 'ok') === 'ok' ? '✓' : '!') + '</span>' +
+          '<img src="./assets/items/single-guac.webp" alt="" />' +
+          '<span class="vt-lbl">' + esc(t('과카몰리', 'Guac')) + '</span>' +
+        '</button>' +
+        '<button type="button" class="kv30-vtile ' + (opsState.stockState['cup2oz::sriracha'] || 'ok') + '" onclick="window.fkV30ToggleCup2oz(\'sriracha\',this)">' +
+          '<span class="vt-st">' + ((opsState.stockState['cup2oz::sriracha'] || 'ok') === 'ok' ? '✓' : '!') + '</span>' +
+          '<img src="./assets/items/single-sriracha.webp" alt="" />' +
+          '<span class="vt-lbl">' + esc(t('스리라차', 'Sriracha')) + '</span>' +
+        '</button>' +
+        '</div>';
     } else if (key === 'counter_lemonade') {
       var tks = [
         { idx: 0, ico: '🥭', ko: '망고', en: 'Mango', col: 'linear-gradient(180deg,#FDE047,#EAB308)' },
@@ -1402,10 +1565,41 @@
           '<span class="g-lbl">' + esc(t(g.ko, g.en)) + (v === 'ok' ? ' ✓' : '') + '</span>' +
         '</button>';
       }).join('') + '</div>';
+    } else if (st.iconGrid) {
+      var recHtml = st.recipeNoteKo
+        ? '<div class="kv33-recipe-note">' + esc(t(st.recipeNoteKo, st.recipeNoteEn)) + '</div>'
+        : '';
+      specialVisualHtml = recHtml +
+        '<div class="kv27-sec-title"><span>✨ ' + t('싱글 아이템 (탭 = ✓/! · 재고 자동연동)', 'Tap Single Icons (Auto-Sync Inventory)') + '</span><span>' + (st.stock || []).length + '종</span></div>' +
+        '<div class="kv30-vgrid-4">' + (st.stock || []).map(function (it, idx) {
+          var v = opsState.stockState[key + '::' + idx] || '';
+          return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')">' +
+            '<span class="vt-st">' + (v === 'ok' ? '✓' : (v === 'low' ? '!' : '')) + '</span>' +
+            '<img src="' + (it.img || './assets/props/cup2oz-kuma.webp') + '" alt="" />' +
+            '<span class="vt-lbl">' + esc(t(it.ko, it.en)) + '</span>' +
+          '</button>';
+        }).join('') + '</div>';
     } else if (!fMeta && !st.restroomScene && !st.showSwitches && !st.showColors) {
-      // Visual icon tile grid for POS / Kiosk / Ice / Oolong / Water
+      // Visual icon tile grid for POS / Kiosk / Ice / Oolong / Water / Hall
+      var hallCtrlHtml = '';
+      if (key === 'foh_hall') {
+        var bSt = (window.fkV30 && window.fkV30.getBlindState) ? window.fkV30.getBlindState() : { 1: false, 2: false, 3: false };
+        var dSt = (window.fkV30 && window.fkV30.getDoorState) ? window.fkV30.getDoorState() : { front: true, side: false };
+        hallCtrlHtml =
+          '<div class="kv27-sec-title"><span>🪟 ' + t('블라인드 3개 (탭 = 내림/올림)', '3 Window Blinds (Tap)') + '</span></div>' +
+          '<div class="kv33-ctrl-grid">' + [1, 2, 3].map(function (n) {
+            var dn = !!bSt[n];
+            return '<button type="button" class="kv33-ctrl-btn ' + (dn ? 'on' : '') + '" onclick="window.fkV33ToggleBlind(' + n + ')">' +
+              '<span>' + (dn ? '🪟↓' : '☀️↑') + '</span><span>#' + n + ' ' + (dn ? t('내림', 'Down') : t('올림', 'Up')) + '</span></button>';
+          }).join('') + '</div>' +
+          '<div class="kv27-sec-title"><span>🚪 ' + t('출입문 잠금 (2곳)', '2 Lockable Doors') + '</span></div>' +
+          '<div class="kv33-ctrl-grid two">' +
+            '<button type="button" class="kv33-ctrl-btn ' + (dSt.front ? 'ok' : 'warn') + '" onclick="window.fkV33ToggleDoor(\'front\')"><span>' + (dSt.front ? '🔓 OPEN' : '🔒 LOCKED') + '</span><span>' + t('정문 (Main)', 'Front Door') + '</span></button>' +
+            '<button type="button" class="kv33-ctrl-btn ' + (dSt.side ? 'ok' : 'warn') + '" onclick="window.fkV33ToggleDoor(\'side\')"><span>' + (dSt.side ? '🔒 LOCKED ✓' : '🔓 락하세요!') + '</span><span>' + t('소파 옆 EXIT', 'Side EXIT') + '</span></button>' +
+          '</div>';
+      }
       var quickIcons = ['💻','📅','🖨️','📶','📱','🧊','🍵','💧','🥤','🧻','🔔','⚡'];
-      specialVisualHtml = '<div class="kv30-visual-grid">' + (st.stock || []).map(function (it, idx) {
+      specialVisualHtml = hallCtrlHtml + '<div class="kv30-visual-grid">' + (st.stock || []).map(function (it, idx) {
         var v = opsState.stockState[key + '::' + idx] || '';
         var shortTxt = t(it.ko, it.en).split('(')[0].trim().slice(0, 11);
         return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')">' +
@@ -1432,7 +1626,14 @@
           '<img src="' + st.restroomScene + '" alt="' + esc(t(st.titleKo, st.titleEn)) + '" />' +
           pinsHtml +
         '</div>' +
-        '<div class="kv29-fridge-bar" style="margin-bottom:4px;"><span>' + t('📍 타월(왼) · 핸드솝(오른) · 핀 탭=체크', '📍 Towels(L) · Soap(R) · Tap pins') + '</span></div>';
+        '<div class="kv29-fridge-bar" style="margin-bottom:4px;"><span>' + t('📍 타월(왼) · 핸드솝(오른) · 핀 탭=체크', '📍 Towels(L) · Soap(R) · Tap pins') + '</span></div>' +
+        '<div class="kv33-ooo-card">' +
+          '<img src="./assets/items/single-out-of-order.webp" alt="OUT OF ORDER" />' +
+          '<div style="font-size:11px;font-weight:900;line-height:1.3;">' +
+            '<div>🚫 ' + t('고장난 여자화장실 (OUT OF ORDER)', 'Broken Women\'s WC (OUT OF ORDER)') + '</div>' +
+            '<div style="font-size:9.5px;color:#7F1D1D;margin-top:2px;">' + t('출입 금지 · 문 앞 Karat 컵 박스 보관 중', 'Closed · Karat cup storage box placed outside') + '</div>' +
+          '</div>' +
+        '</div>';
     }
 
     var colorsHtml = st.showColors ? (
@@ -1449,20 +1650,35 @@
     var switchHtml = '';
     if (st.showSwitches) {
       var osState = (window.fkV30 && window.fkV30.getOpenSignState) ? window.fkV30.getOpenSignState() : { 1: true, 2: true, 3: true };
+      var dSt2 = (window.fkV30 && window.fkV30.getDoorState) ? window.fkV30.getDoorState() : { front: true, side: false };
+      var bSt2 = (window.fkV30 && window.fkV30.getBlindState) ? window.fkV30.getBlindState() : { 1: false, 2: false, 3: false };
       var openTiles = [
         { num: 1, ko: '정면 좌창', en: 'Front-L' },
         { num: 2, ko: '정면 우창', en: 'Front-R' },
         { num: 3, ko: '서쪽 옆창', en: 'West Side' }
       ].map(function (o) {
         var isOn = osState[o.num] !== false;
+        var ico = isOn ? './assets/items/single-open-on.webp' : './assets/items/single-open-off.webp';
         return '<button type="button" class="kv31-open-tile ' + (isOn ? 'on' : '') + '" onclick="window.fkV31ToggleOpenSign(' + o.num + ')">' +
-          '<span class="o-led">' + (isOn ? 'OPEN' : 'OFF') + '</span>' +
-          '<span>💡 #' + o.num + ' ' + esc(t(o.ko, o.en)) + '</span>' +
+          '<img class="o-ico" src="' + ico + '" alt="OPEN" />' +
+          '<span class="o-led">' + (isOn ? '🟡 ON' : 'OFF') + '</span>' +
+          '<span>#' + o.num + ' ' + esc(t(o.ko, o.en)) + '</span>' +
         '</button>';
       }).join('');
       switchHtml =
-        '<div class="kv27-sec-title"><span>💡 ' + t('매장 OPEN 사인 3개 (탭=ON/OFF)', '3 OPEN Signs (Tap ON/OFF)') + '</span></div>' +
+        '<div class="kv27-sec-title"><span>🟡 ' + t('매장 OPEN 사인 3개 (노란 LED · 탭 ON/OFF)', '3 Yellow OPEN Signs (Tap ON/OFF)') + '</span></div>' +
         '<div class="kv31-open-grid">' + openTiles + '</div>' +
+        '<div class="kv27-sec-title"><span>🚪 ' + t('출입문 잠금 체크', 'Door Locks') + '</span></div>' +
+        '<div class="kv33-ctrl-grid two">' +
+          '<button type="button" class="kv33-ctrl-btn ' + (dSt2.front ? 'ok' : 'warn') + '" onclick="window.fkV33ToggleDoor(\'front\')"><span>' + (dSt2.front ? '🔓 OPEN' : '🔒 LOCKED') + '</span><span>' + t('정문 (Main)', 'Front Door') + '</span></button>' +
+          '<button type="button" class="kv33-ctrl-btn ' + (dSt2.side ? 'ok' : 'warn') + '" onclick="window.fkV33ToggleDoor(\'side\')"><span>' + (dSt2.side ? '🔒 LOCKED ✓' : '🔓 락하세요!') + '</span><span>' + t('소파 옆 EXIT', 'Side EXIT') + '</span></button>' +
+        '</div>' +
+        '<div class="kv27-sec-title"><span>🪟 ' + t('창문 블라인드 3개', '3 Window Blinds') + '</span></div>' +
+        '<div class="kv33-ctrl-grid">' + [1, 2, 3].map(function (n) {
+          var dn = !!bSt2[n];
+          return '<button type="button" class="kv33-ctrl-btn ' + (dn ? 'on' : '') + '" onclick="window.fkV33ToggleBlind(' + n + ')">' +
+            '<span>' + (dn ? '🪟↓' : '☀️↑') + '</span><span>#' + n + ' ' + (dn ? t('내림', 'Down') : t('올림', 'Up')) + '</span></button>';
+        }).join('') + '</div>' +
         '<div class="kv26-sw-diagram">' +
           '<div class="kv26-sw-cell">⬇️ ' + t('좌상단 OFF', 'Top-L OFF') + '</div>' +
           '<div class="kv26-sw-cell keep-on" style="grid-column:span 2;">⬆️ ' + t('우상단 ON! (-$3)', 'TOP-R ON! (-$3)') + '</div>' +
@@ -1470,8 +1686,9 @@
           '<div class="kv26-sw-cell">⬇️ ' + t('하단2 OFF', 'Bot2 OFF') + '</div>' +
           '<div class="kv26-sw-cell">⬇️ ' + t('하단3 OFF', 'Bot3 OFF') + '</div>' +
         '</div>' +
-        '<div class="kv30-visual-grid">' +
+        '<div class="kv30-vgrid-4">' +
           '<div class="kv30-vtile ok"><span class="vt-ico">🌡️</span><span class="vt-lbl">72°F AUTO</span></div>' +
+          '<div class="kv30-vtile"><img src="./assets/items/single-breaker-box.webp" alt="" /><span class="vt-lbl">' + t('두꺼비집', 'Breaker') + '</span></div>' +
           '<div class="kv30-vtile"><span class="vt-ico">🟥</span><span class="vt-lbl">' + t('주방 걸레', 'Kit Mop') + '</span></div>' +
           '<div class="kv30-vtile"><span class="vt-ico">🟦</span><span class="vt-lbl">' + t('홀 걸레', 'Hall Mop') + '</span></div>' +
         '</div>';
@@ -1636,6 +1853,20 @@
     if (activeModalKey === 'boh_closing') openStationModal('boh_closing', true);
   };
 
+  window.fkV33ToggleBlind = function (num) {
+    if (window.fkV30 && window.fkV30.toggleBlind) {
+      window.fkV30.toggleBlind(num);
+    }
+    if (activeModalKey === 'boh_closing' || activeModalKey === 'foh_hall') openStationModal(activeModalKey, true);
+  };
+
+  window.fkV33ToggleDoor = function (which) {
+    if (window.fkV30 && window.fkV30.toggleDoorLock) {
+      window.fkV30.toggleDoorLock(which);
+    }
+    if (activeModalKey === 'boh_closing' || activeModalKey === 'foh_hall') openStationModal(activeModalKey, true);
+  };
+
   /* ── Render Always-Visible Compact Kitchen & 6 Fridges/Freezers Zone ── */
   function renderKitchenZone() {
     var mount = document.getElementById('kv27KitchenZone');
@@ -1719,9 +1950,12 @@
     var calOk = opsState.calendarFlippedDate === todayKey;
     fohStrip.innerHTML =
       '<button type="button" class="kv26-foh-pill ' + (calOk ? 'ok' : 'alert') + '" onclick="window.fkV26OpenStation(\'counter_pos\')">📅 ' + (calOk ? t('달력 오늘 ✓', 'Date OK ✓') : t('달력 변경!', 'Flip Date!')) + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_hall\')">🪟 ' + t('블라인드3·누수', 'Blinds·Leak') + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'boh_closing\')">🎵 ' + esc(opsState.nowPlaying) + '</button>' +
-      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'vendors_temps\')">🛠️ ' + t('온도·업체', 'Temps·Vendors') + '</button>';
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'cart_boba_supplies\')">🧋 ' + t('보바·포장(20)', 'Boba·Pack(20)') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'kit_dry_mixer\')">🛢️ ' + t('드라이·오일', 'Dry·Oil') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'kit_utensils\')">✂️ ' + t('주방도구', 'Tools') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'foh_hall\')">🪟 ' + t('블라인드·문', 'Blinds·Doors') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'boh_closing\')">🟡 ' + t('OPEN·마감', 'OPEN·Close') + '</button>' +
+      '<button type="button" class="kv26-foh-pill" onclick="window.fkV26OpenStation(\'vendors_temps\')">🛠️ ' + t('온도·업체', 'Temps') + '</button>';
   }
 
   /* ── Render Owner <-> Crew Prep Community Hub inside #panel-prep ── */
@@ -1900,7 +2134,10 @@
   window.fkV27SetStock = function (key, idx, val) {
     var sk = key + '::' + idx;
     if (opsState.stockState[sk] === val) delete opsState.stockState[sk];
-    else opsState.stockState[sk] = val;
+    else {
+      opsState.stockState[sk] = val;
+      syncInvFromStock(key, idx, val);
+    }
     saveState();
     renderKitchenZone();
     renderPrepCommunity();

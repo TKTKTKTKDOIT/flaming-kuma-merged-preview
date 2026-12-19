@@ -47,10 +47,11 @@ window.KUMA_DATA = {
     {
       "id": "cintas",
       "ico": "🧻",
-      "name": "Cintas (위생)",
-      "nameEn": "Cintas (Hygiene)",
-      "routeKo": "수시 위생서비스",
-      "routeEn": "Hygiene Service"
+      "name": "Cintas (중단·손빨래)",
+      "nameEn": "Cintas (Inactive)",
+      "routeKo": "사용 중단 · 행주 손빨래",
+      "routeEn": "Inactive · Hand-Wash Rags",
+      "inactive": true
     },
     {
       "id": "amazon",
