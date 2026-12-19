@@ -3,15 +3,14 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v28';
+const CACHE_NAME = 'flaming-kuma-pwa-v29';
 const APP_SHELL = [
   './',
   './index.html',
   './kuma-data.js?v=4',
   './kuma-features.js?v=5',
-  './barcode-scanner.js?v=2',
   './role-mode.js?v=8',
-  './kuma-ops-v26.js?v=2',
+  './kuma-ops-v26.js?v=3',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
@@ -61,6 +60,10 @@ const APP_SHELL = [
   './assets/npc/skewer-chef-b.webp',
   './assets/npc/rag-mop-a.webp',
   './assets/npc/rag-mop-b.webp',
+  './assets/npc/seat-eat-a.webp',
+  './assets/npc/seat-eat-b.webp',
+  './assets/npc/seat-drink-a.webp',
+  './assets/npc/seat-drink-b.webp',
   './assets/equip/fridge-drink.webp',
   './assets/equip/fridge-prep-true.webp',
   './assets/equip/fridge-reachin.webp',
@@ -70,6 +73,24 @@ const APP_SHELL = [
   './assets/equip/ice-machine.webp',
   './assets/equip/oolong-urn.webp',
   './assets/equip/pos-station.webp',
+  './assets/fridge-open/drink.webp',
+  './assets/fridge-open/boba.webp',
+  './assets/fridge-open/prep.webp',
+  './assets/fridge-open/reachin.webp',
+  './assets/fridge-open/freezer.webp',
+  './assets/fridge-open/chest.webp',
+  './assets/restroom/restroom.webp',
+  './assets/props/sauce-spicymayo.webp',
+  './assets/props/sauce-sweetchili.webp',
+  './assets/props/sauce-ketchup.webp',
+  './assets/props/sauce-mangohab.webp',
+  './assets/props/sauce-bbq.webp',
+  './assets/props/sauce-parmgarlic.webp',
+  './assets/props/sauce-buffalo.webp',
+  './assets/props/sauce-alfredo.webp',
+  './assets/props/sauce-yogurt.webp',
+  './assets/props/skewers.webp',
+  './assets/props/relish-cups.webp',
   './assets/menus/board-corndog.webp',
   './assets/menus/board-sandwich.webp',
   './assets/menus/board-side-drink.webp'

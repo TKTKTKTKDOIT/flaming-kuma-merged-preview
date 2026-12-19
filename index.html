@@ -4987,6 +4987,225 @@
     font-weight: 600;
   }
 
+
+  /* ── v29 CHICAGO SKYLINE + LOGO BAND + RESTROOM + 3D TABLES + CARPETS + PROPS ── */
+  .kv29-wall-band {
+    position: relative; width: 100%; overflow: hidden;
+    border-bottom: 2.5px solid #271C19; background: #181211; z-index: 14;
+  }
+  .kv29-skyline-wrap {
+    position: relative; width: 100%; height: 28px; overflow: hidden;
+  }
+  .kv29-skyline-svg { width: 100%; height: 100%; display: block; }
+  .kv29-sky-tag {
+    position: absolute; right: 6px; top: 3px; font-size: 7px; font-weight: 900;
+    color: #FEF08A; letter-spacing: 0.14em; text-shadow: 0 1px 2px #000;
+    background: rgba(24,18,17,0.6); padding: 0 4px; border-radius: 3px;
+  }
+  .kv29-logo-band {
+    width: 100%; height: 16px; overflow: hidden;
+    background: linear-gradient(90deg, #B91C1C 0%, #DC2626 50%, #B91C1C 100%);
+    border-top: 1.5px solid #FDE047;
+    display: flex; align-items: center;
+  }
+  .kv29-logo-track {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    justify-content: space-around; padding: 0 4px; white-space: nowrap;
+  }
+  .kv29-logo-track span {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 7px; font-weight: 900; color: #FFF7ED; letter-spacing: 0.08em;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.45);
+  }
+  .kv29-logo-track img { width: 11px; height: 11px; object-fit: contain; }
+
+  /* Video-exact upper tier adjustments (no WC sign; tappable glass drink fridge) */
+  .kv22-u-mural { flex: 0 0 9.5%; }
+  .kv22-u-center { flex: 0 0 67.5%; }
+  .kv29-glass-fridge {
+    border: 1.8px solid #271C19; border-radius: 5px; padding: 1px 3px; margin: 0;
+    background: linear-gradient(180deg, #E0F2FE 0%, #FFFFFF 55%, #BAE6FD 100%);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    height: 22px; min-width: 24px; box-shadow: 0 1.5px 0 #271C19;
+  }
+  .kv29-glass-fridge:active { transform: scale(0.93); }
+  .kv29-glass-fridge img { width: 16px; height: 18px; object-fit: contain; }
+
+  /* Video-exact counter order widths: Sofa | POS | K1 | Lemon4 | K2 | corner | Oolong | Water | Pickup */
+  .kv22-st.s-sofa   { flex: 0 0 9%; }
+  .kv22-st.s-pos    { flex: 0 0 13%; border-left: 1.5px solid #271C19; }
+  .kv22-st.s-k1     { flex: 0 0 9.2%; }
+  .kv22-st.s-lem    { flex: 0 0 15%; border-right: 0; }
+  .kv22-st.s-k2     { flex: 0 0 9.2%; border-right: 2px solid #271C19; }
+  .kv29-corner-gap {
+    flex: 0 0 2.6%;
+    background: repeating-linear-gradient(135deg, #271C19 0 2px, #3F3F46 2px 5px);
+    border-right: 1.5px solid #271C19;
+  }
+  .kv22-st.s-oolong { flex: 0 0 12.5%; }
+  .kv22-st.s-water  { flex: 0 0 11.5%; }
+  .kv22-st.s-pickup { flex: 1; }
+
+  /* West-wall Restroom Room Block & Corridor (IMG_1865 00:45-00:57) */
+  .kv29-restroom {
+    position: absolute; left: 3%; top: 20.5%; width: 12.5%; height: 21%; z-index: 6;
+    border: 2.2px solid #271C19; border-radius: 7px; padding: 2px 1px 3px;
+    background: linear-gradient(180deg, #F5E6D3 0% 42%, #6D3B32 42% 100%);
+    box-shadow: 2px 3px 0 rgba(39,28,25,0.38);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    cursor: pointer; font-family: inherit; transition: transform 0.1s ease;
+  }
+  .kv29-restroom:active { transform: scale(0.95); }
+  .kv29-restroom.st-alert { border-color: #DC2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.45), 2px 3px 0 #7F1D1D; }
+  .kv29-restroom.st-warn  { border-color: #D97706; }
+  .kv29-wc-corridor {
+    position: absolute; top: -11px; left: 18%; width: 64%; height: 10px;
+    background: #D6D3D1; border: 1.5px dashed #78716C; border-bottom: 0;
+    border-radius: 3px 3px 0 0; pointer-events: none;
+  }
+  .kv29-wc-badge {
+    font-size: 7px; font-weight: 900; padding: 0 4px; border-radius: 4px;
+    background: #FEF08A; color: #271C19; border: 1.4px solid #271C19; line-height: 1.3;
+  }
+  .kv29-wc-mini { display: flex; align-items: center; gap: 2px; font-size: 11px; line-height: 1; }
+  .kv29-wc-mini i { font-style: normal; }
+  .kv29-wc-lbl {
+    font-size: 6.5px; font-weight: 900; color: #FFFDF8; background: rgba(39,28,25,0.72);
+    padding: 1px 3px; border-radius: 4px; white-space: nowrap;
+  }
+
+  /* Enlarged Kuma Logo Front-of-Counter Carpet (IMG_1865 00:30) */
+  .kuma-3d-mat {
+    left: 24% !important; bottom: auto !important; top: 1.5% !important;
+    width: 34% !important; height: 15% !important;
+    border-radius: 9px !important; border: 2.5px solid #18181B !important;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 3px, transparent 3px 6px),
+      linear-gradient(180deg, #27272A 0%, #1F2024 60%, #18181B 100%) !important;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.32), inset 0 0 0 2px rgba(255,255,255,0.12) !important;
+    flex-direction: row !important; gap: 6px !important; z-index: 2 !important;
+  }
+  .kuma-3d-mat img { width: 32px !important; height: 32px !important; opacity: 0.92; filter: drop-shadow(0 1px 0 rgba(255,255,255,0.2)); }
+  .kuma-3d-mat span { font-size: 9px !important; color: #FEF08A !important; letter-spacing: 0.08em !important; }
+  /* Push runner mat lower so it frames the main walkway without colliding with the big counter mat */
+  .kv22-runner {
+    left: 31% !important; top: 20% !important; width: 16% !important; height: 7% !important;
+    opacity: 0.72;
+  }
+  .kv22-runner span { font-size: 6px !important; }
+
+  /* Two Kuma Logo Door Mats (Main Door #342 + West Side Door) */
+  .kv29-doormat {
+    position: absolute; z-index: 3; pointer-events: none;
+    border-radius: 6px; border: 2px solid #09090B;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 2px, transparent 2px 4px),
+      #27272A;
+    box-shadow: inset 0 0 0 1.5px rgba(250,204,21,0.35), 0 2px 6px rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .kv29-doormat img { width: 16px; height: 16px; object-fit: contain; opacity: 0.92; }
+  .kv29-doormat span { font-size: 6.5px; font-weight: 900; color: #FEF08A; letter-spacing: 0.04em; }
+  .kv29-doormat.main { left: 32%; bottom: 3.4%; width: 14%; height: 9%; }
+  .kv29-doormat.side { left: 3.8%; top: 3.5%; width: 12%; height: 9.5%; flex-direction: column; gap: 1px; }
+  .kv29-doormat.side img { width: 15px; height: 15px; }
+  .kv29-doormat.side span { font-size: 5.5px; }
+
+  /* 3D Perspective Tables & Seated Eating/Drinking Kuma Bears */
+  .kuma-3d-stage.mode-3d .kuma-tbl-node {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    padding: 0 !important; overflow: visible !important;
+    transform-style: preserve-3d;
+  }
+  .kuma-3d-stage.mode-3d .kuma-tbl-node::before,
+  .kuma-3d-stage.mode-3d .kuma-tbl-node::after { display: none !important; }
+  .tbl-top-face {
+    position: relative; z-index: 4; width: 100%; height: 82%;
+    border-radius: 10px; border: 2.2px solid #271C19;
+    background:
+      repeating-linear-gradient(90deg, rgba(120,53,15,0.12) 0 5px, transparent 5px 12px),
+      linear-gradient(180deg, #FDE68A 0%, #F5B971 52%, #D98A3C 100%);
+    box-shadow: 0 6px 0 #7C4419, 0 10px 16px rgba(39,28,25,0.34);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    transition: transform 0.1s ease;
+  }
+  .kuma-3d-stage.mode-3d .kuma-tbl-node.t-occupied .tbl-top-face {
+    background: linear-gradient(160deg, #FF6B6B 0%, #DC2626 70%, #B91C1C 100%);
+    box-shadow: 0 6px 0 #7F1D1D, 0 11px 18px rgba(220,38,38,0.42);
+    color: #FFFFFF;
+  }
+  .kuma-3d-stage.mode-3d .kuma-tbl-node.t-dirty .tbl-top-face {
+    background: linear-gradient(160deg, #FEF08A 0%, #FACC15 100%);
+    box-shadow: 0 6px 0 #A16207, 0 10px 14px rgba(202,138,4,0.34);
+    color: #713F12;
+  }
+  .tbl-legs {
+    position: absolute; left: 14%; right: 14%; bottom: 0; height: 18%;
+    display: flex; justify-content: space-between; pointer-events: none; z-index: 2;
+  }
+  .tbl-legs i {
+    display: block; width: 4px; height: 100%; border-radius: 0 0 2px 2px;
+    background: linear-gradient(180deg, #52525B 0%, #18181B 100%);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.35);
+  }
+  .tbl-chair-back {
+    position: absolute; top: -11px; width: 16px; height: 12px; border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%);
+    border: 1.6px solid #271C19; z-index: 1; pointer-events: none;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.22);
+  }
+  .tbl-chair-back.c1 { left: 50%; transform: translateX(-50%); }
+  .kuma-tbl-node.sz-4 .tbl-chair-back.c1,
+  .kuma-tbl-node.sz-6 .tbl-chair-back.c1 { left: 28%; transform: translateX(-50%); }
+  .tbl-chair-back.c2 { left: 72%; transform: translateX(-50%); }
+  .tbl-food-props {
+    position: absolute; top: -5px; right: 2px; font-size: 10px; line-height: 1;
+    filter: drop-shadow(0 1.5px 1px rgba(0,0,0,0.35)); z-index: 6; pointer-events: none;
+  }
+  /* Seated Kuma bear positioned behind the far edge of the table with realistic overlap */
+  .tbl-npc-seat.seat-far {
+    position: absolute !important; left: 50% !important; right: auto !important;
+    bottom: 62% !important; top: auto !important;
+    height: 44px !important; width: auto !important; z-index: 3 !important;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 3px 2px rgba(39,28,25,0.38));
+    animation: kv29SeatBob 1.15s ease-in-out infinite !important;
+    clip-path: inset(0 0 18% 0);
+  }
+  .kuma-tbl-node.sz-6 .tbl-npc-seat.seat-far { height: 52px !important; }
+  .kuma-tbl-node.sz-4 .tbl-npc-seat.seat-far { height: 48px !important; }
+  @keyframes kv29SeatBob {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+    50%      { transform: translateX(-50%) translateY(-3px) rotate(2deg); }
+  }
+  /* 2D clean flat fallback */
+  .kuma-3d-stage.mode-2d .tbl-legs,
+  .kuma-3d-stage.mode-2d .tbl-chair-back,
+  .kuma-3d-stage.mode-2d .tbl-food-props { display: none !important; }
+  .kuma-3d-stage.mode-2d .tbl-top-face { height: 100%; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+
+  /* Sauce Rack Bottle Prop Sprites */
+  .kb-prop-wrap {
+    position: relative; width: 100%; height: 64px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+  }
+  .kb-prop-img {
+    height: 54px; width: auto; max-width: 100%; object-fit: contain;
+    filter: drop-shadow(0 2px 2px rgba(39,28,25,0.28));
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  .kuma-bottle-btn.st-low .kb-prop-img { opacity: 0.7; filter: drop-shadow(0 0 6px rgba(220,38,38,0.6)); }
+  .kb-level-bar {
+    width: 78%; height: 5px; border-radius: 99px; background: #E5E7EB;
+    border: 1px solid #271C19; overflow: hidden; display: block;
+  }
+  .kb-level-bar i { display: block; height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tbl-npc-seat.seat-far { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -5103,12 +5322,10 @@
             </div>
           </div>
           <div class="store-info-pills">
-            <a href="tel:7657700167" class="store-phone-pill"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-btn-ico sm" /> (765) 770-0167</a>
             <button type="button" class="store-live-pill" id="homeLiveShiftPill" onclick="openTabById('schedule')"><img src="./kumamainlogo2-transparent.png" alt="" class="kuma-sched-ico" /> 오늘 근무</button>
           </div>
         </div>
         <div class="facade-v8-info">
-          <span class="store-addr-txt">📍 342 E State St, West Lafayette, IN 47906</span>
           <span class="store-addr-txt" data-ko="🕒 오전 11:00 – 오후 10:00" data-en="🕒 11:00 AM – 10:00 PM">🕒 오전 11:00 – 오후 10:00</span>
         </div>
       </div>
@@ -5333,8 +5550,6 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:#FAF6F0;border:1.5px solid #E5D9C7;margin-bottom:12px;">
           <strong style="font-size:15.5px;">🐻 Flaming Kuma #342</strong>
-          <span style="font-size:14px;font-weight:700;color:#3F3F46;">📍 342 E State St, West Lafayette, IN 47906</span>
-          <a href="tel:7657700167" style="font-size:14.5px;font-weight:900;color:var(--kuma-crimson);text-decoration:none;">📞 (765) 770-0167</a>
         </div>
         <div id="settingsQuickActions"></div>
       </div>
@@ -5468,6 +5683,9 @@
   window.FK_DISABLE_LOGIN_SCREEN = true;
   // Non-destructive feature toggle: false = Bilingual Korean / English enabled
   window.FK_ENGLISH_ONLY = false;
+  // v29: Hide store phone/address and disable barcode scanner (reversible)
+  window.FK_HIDE_STORE_CONTACT = true;
+  window.FK_DISABLE_BARCODE = true;
 
   let isEn = !!window.FK_ENGLISH_ONLY;
   let isOwner = true;
@@ -6042,7 +6260,7 @@
     const zoneTitle = zf === 'kitchen'
       ? (isEn ? ' (Kitchen)' : ' (🔥 주방)')
       : (zf === 'hall' ? (isEn ? ' (Hall & Bar)' : ' (🏪 홀·음료바)') : '');
-    const header = (isEn ? '[Flaming Kuma #342 Order List' : '[Flaming Kuma #342 발주 목록') + zoneTitle + ']\n📍 342 E State St, West Lafayette, IN 47906 · 📞 (765) 770-0167';
+    const header = (isEn ? '[Flaming Kuma #342 Order List' : '[Flaming Kuma #342 발주 목록') + zoneTitle + ']';
     lines.push(header);
     vendors.forEach(v => {
       const lows = INV_ITEMS.filter(it => it.vendor === v.id && (zf === 'all' || it.zone === zf) && isItemLow(it));
@@ -7577,7 +7795,7 @@
     const fmt = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
     const lines = [
       `[Flaming Kuma #342 (${fmt(dates[0])} ~ ${fmt(dates[6])})]`,
-      '342 E State St, West Lafayette, IN 47906 · (765) 770-0167'
+      'Flaming Kuma #342'
     ];
     for (let d = 0; d < 7; d++) {
       const dayShifts = scheduleShifts.filter(s => s.day === d).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
@@ -9408,11 +9626,11 @@
 
   const SAUCE_PREP_STORAGE_KEY = 'flaming_kuma_sauce_prep_v1';
   const KUMA_SAUCES = [
-    { id: 'kuma', ko: '쿠마소스', en: 'Kuma', color: '#EA580C', grad: 'linear-gradient(180deg, #FB923C 0%, #EA580C 55%, #C2410C 100%)' },
-    { id: 'spicy_mayo', ko: '스파이시마요', en: 'Spicy Mayo', color: '#FB923C', grad: 'linear-gradient(180deg, #FDBA74 0%, #FB923C 60%, #EA580C 100%)' },
-    { id: 'yogurt', ko: '요거트소스', en: 'Yogurt', color: '#E2E8F0', grad: 'linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 55%, #CBD5E1 100%)' },
-    { id: 'sriracha_aioli', ko: '스리라차 알리올리', en: 'Sriracha Aioli', color: '#EF4444', grad: 'linear-gradient(180deg, #F87171 0%, #EF4444 55%, #B91C1C 100%)' },
-    { id: 'sweet_soy', ko: '스윗간장', en: 'Sweet Soy', color: '#451A03', grad: 'linear-gradient(180deg, #78350F 0%, #451A03 60%, #271002 100%)' }
+    { id: 'kuma', ko: '쿠마소스', en: 'Kuma', img: './assets/props/sauce-mangohab.webp', color: '#EA580C', grad: 'linear-gradient(180deg, #FB923C 0%, #EA580C 55%, #C2410C 100%)' },
+    { id: 'spicy_mayo', ko: '스파이시마요', en: 'Spicy Mayo', img: './assets/props/sauce-spicymayo.webp', color: '#FB923C', grad: 'linear-gradient(180deg, #FDBA74 0%, #FB923C 60%, #EA580C 100%)' },
+    { id: 'yogurt', ko: '요거트소스', en: 'Yogurt', img: './assets/props/sauce-yogurt.webp', color: '#E2E8F0', grad: 'linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 55%, #CBD5E1 100%)' },
+    { id: 'sriracha_aioli', ko: '스리라차 알리올리', en: 'Sriracha Aioli', img: './assets/props/sauce-buffalo.webp', color: '#EF4444', grad: 'linear-gradient(180deg, #F87171 0%, #EF4444 55%, #B91C1C 100%)' },
+    { id: 'sweet_soy', ko: '스윗간장', en: 'Sweet Soy', img: './assets/props/sauce-bbq.webp', color: '#451A03', grad: 'linear-gradient(180deg, #78350F 0%, #451A03 60%, #271002 100%)' }
   ];
 
   function loadSaucePrepState() {
@@ -9587,18 +9805,18 @@
   };
   // Exact real-store #342 waypoint graph (feet % inside floor canvas, anchored to 9-station counter)
   const NPC_NODES = {
-    E: [39, 93], M1: [39, 71], M2: [39, 55], M3: [42, 34],
-    WC: [5, 13], SOFA: [14, 14], POS: [25, 14], K1: [36, 14], K2: [46, 14], LEM: [58, 14], OOLONG: [71, 14], WAT: [82, 14], PICKUP: [94, 14],
+    E: [39, 92], M1: [39, 71], M2: [39, 55], M3: [42, 34],
+    WC: [10, 32], SOFA: [11, 14], POS: [24, 14], K1: [35, 14], LEM: [46, 14], K2: [57, 14], OOLONG: [72, 14], WAT: [82, 14], PICKUP: [93, 14],
     W1: [18, 30], W2: [18, 66], E1: [76, 33], E2: [76, 58], E3: [59, 64],
     T6_L: [48, 34], T4_L: [76, 31], T2_1: [78, 59], T4_B: [75, 71],
-    T2_2: [68, 71], T2_3: [52, 71], T2_4: [25, 71], T2_5: [18, 76], T2_6: [36, 54], T6_B: [18, 49]
+    T2_2: [68, 71], T2_3: [52, 71], T2_4: [25, 71], T2_5: [18, 76], T2_6: [36, 54], T6_B: [21, 50]
   };
   const NPC_EDGES = [
-    ['E', 'M1'], ['M1', 'M2'], ['M2', 'M3'], ['M3', 'K1'], ['M3', 'POS'], ['M3', 'K2'],
-    ['WC', 'SOFA'], ['SOFA', 'POS'], ['POS', 'K1'], ['K1', 'K2'], ['K2', 'LEM'], ['LEM', 'OOLONG'], ['OOLONG', 'WAT'], ['WAT', 'PICKUP'],
-    ['WC', 'W1'], ['SOFA', 'W1'], ['POS', 'W1'], ['W1', 'M3'], ['W1', 'T6_B'], ['T6_B', 'W2'],
+    ['E', 'M1'], ['M1', 'M2'], ['M2', 'M3'], ['M3', 'K1'], ['M3', 'POS'], ['M3', 'LEM'], ['M3', 'K2'],
+    ['SOFA', 'POS'], ['POS', 'K1'], ['K1', 'LEM'], ['LEM', 'K2'], ['K2', 'OOLONG'], ['OOLONG', 'WAT'], ['WAT', 'PICKUP'],
+    ['WC', 'W1'], ['WC', 'SOFA'], ['SOFA', 'W1'], ['POS', 'W1'], ['W1', 'M3'], ['W1', 'T6_B'], ['T6_B', 'W2'],
     ['W2', 'T2_5'], ['W2', 'T2_4'], ['T2_4', 'M1'], ['W2', 'M1'], ['M2', 'T2_6'], ['W1', 'T2_6'],
-    ['LEM', 'E1'], ['OOLONG', 'E1'], ['WAT', 'E1'], ['PICKUP', 'E1'], ['E1', 'T4_L'], ['E1', 'E2'], ['E2', 'T2_1'],
+    ['K2', 'E1'], ['OOLONG', 'E1'], ['WAT', 'E1'], ['PICKUP', 'E1'], ['E1', 'T4_L'], ['E1', 'E2'], ['E2', 'T2_1'],
     ['E2', 'T4_B'], ['E2', 'E3'], ['E3', 'T2_2'], ['E3', 'T2_3'], ['T2_3', 'M1'], ['M2', 'E3'],
     ['M3', 'T6_L'], ['T6_L', 'M2'], ['T6_L', 'E3']
   ];
@@ -9673,8 +9891,9 @@
   function npcMake(type, role, nodeKey, extra) {
     const p = NPC_NODES[nodeKey] || NPC_NODES.E;
     const n = Object.assign({
-      id: ++npcSeq, type, role, x: p[0], y: p[1], path: [], state: 'idle', timer: npcRand(0.3, 1.4),
-      frame: 0, frameT: 0, facing: Math.random() < 0.5 ? 1 : -1, pose: 0, el: null, img: null, bubble: null,
+      id: ++npcSeq, type, role, x: p[0], y: p[1], path: [], state: 'idle', timer: npcRand(0.8, 2.2),
+      frame: 0, frameT: 0, facing: Math.random() < 0.5 ? 1 : -1, flipAt: 0, speedMul: npcRand(0.85, 1.15),
+      walkDist: 0, walkProg: 0, offX: 0, pose: 0, el: null, img: null, bubble: null,
       bubbleUntil: 0, hidden: false, inWC: false, dest: null, tableId: null, last: {}
     }, extra || {});
     npcList.push(n);
@@ -9763,7 +9982,8 @@
   function npcPaint(n, now) {
     if (!n.el) return;
     const L = n.last;
-    const xs = n.x.toFixed(2), ys = n.y.toFixed(2);
+    const drawX = Math.max(4, Math.min(96, n.x + (n.offX || 0)));
+    const xs = drawX.toFixed(2), ys = n.y.toFixed(2);
     if (L.x !== xs) { n.el.style.left = xs + '%'; L.x = xs; }
     if (L.y !== ys) { n.el.style.top = ys + '%'; L.y = ys; n.el.style.zIndex = String(Math.round(n.y) + 2); }
     const walking = n.state === 'walk' && !npcReduced();
@@ -9919,31 +10139,58 @@
     if (dest === n.dest && dest !== 'WAT') dest = 'M2';
     npcGo(n, dest);
   }
+  function npcCatmullPt(p0, p1, p2, p3, t) {
+    const t2 = t * t, t3 = t2 * t;
+    return [
+      0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+      0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+    ];
+  }
   function npcStep(n, dt) {
+    const now = performance.now();
     if (n.state === 'walk') {
       if (!n.path.length) { npcArrive(n); return; }
       const tgt = NPC_NODES[n.path[0]];
+      const nextPt = n.path.length > 1 ? NPC_NODES[n.path[1]] : tgt;
       const dx = tgt[0] - n.x, dy = tgt[1] - n.y;
       const d = Math.hypot(dx, dy);
-      const step = (NPC_SPEED[n.type] || 10) * dt;
-      if (Math.abs(dx) > 0.05) n.facing = dx > 0 ? 1 : -1;
+      const baseSpd = (NPC_SPEED[n.type] || 10) * (n.speedMul || 1);
+      // Ease-in/out near destination node
+      const ease = Math.min(1, Math.max(0.45, d / 9));
+      const spd = baseSpd * (n.path.length === 1 ? ease : 1);
+      const step = spd * dt;
+      // 120ms facing flip hysteresis to prevent jitter
+      if (Math.abs(dx) > 0.35) {
+        const wantFace = dx > 0 ? 1 : -1;
+        if (wantFace !== n.facing && now - (n.flipAt || 0) > 120) {
+          n.facing = wantFace;
+          n.flipAt = now;
+        }
+      }
       if (d <= step) {
         n.x = tgt[0]; n.y = tgt[1];
         n.path.shift();
-        if (!n.path.length) { npcArrive(n); return; }
+        if (!n.path.length) { n.timer = npcRand(1.5, 4.0); npcArrive(n); return; }
       } else {
-        n.x += dx / d * step;
-        n.y += dy / d * step;
+        // Gentle Catmull-Rom curve blend toward next waypoint for natural corners
+        const u = Math.min(1, step / Math.max(0.01, d));
+        const cr = npcCatmullPt([n.x, n.y], [n.x, n.y], tgt, nextPt, u);
+        n.x = cr[0]; n.y = cr[1];
       }
       if (NPC_WALK_ANIM[n.type]) {
-        n.frameT += dt;
-        if (n.frameT > 0.21) { n.frameT = 0; n.pose = n.pose ? 0 : 1; }
+        n.frameT += dt * (spd / 10);
+        if (n.frameT > 0.22) { n.frameT = 0; n.pose = n.pose ? 0 : 1; }
       } else {
         n.pose = 0;
       }
       return;
     }
+    // Natural idle pause: occasional look left/right
     n.timer -= dt;
+    if (n.state === 'idle' && Math.random() < dt * 0.45 && now - (n.flipAt || 0) > 900) {
+      n.facing = -n.facing;
+      n.flipAt = now;
+    }
     if (n.timer <= 0) {
       n.pose = 0;
       n.state = 'idle';
@@ -9968,6 +10215,17 @@
     npcLastT = t;
     npcCleanedTables.forEach(id => { if (floorState.tables[id] !== 'dirty') npcCleanedTables.delete(id); });
     npcList.slice().forEach(n => npcStep(n, dt));
+    // Simple lateral separation so walking bears don't stack on top of each other
+    const vis = npcList.filter(m => !m.hidden);
+    for (let i = 0; i < vis.length; i++) {
+      let push = 0;
+      for (let j = 0; j < i; j++) {
+        const dx = vis[i].x - vis[j].x, dy = vis[i].y - vis[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 4.5) push += (dx >= 0 ? 1 : -1) * Math.min(3.0, (4.5 - dist) * 0.85);
+      }
+      vis[i].offX = vis[i].offX * 0.82 + Math.max(-3.0, Math.min(3.0, push)) * 0.18;
+    }
     npcEnsureLayer();
     npcList.forEach(n => npcPaint(n, t));
     npcUpdateCount();
@@ -10012,6 +10270,15 @@
       npcSay(hit, npcLine(hit.type), 2100);
       npcFlash(hit);
     });
+    let seatFrame = 0;
+    setInterval(() => {
+      if (document.hidden || activeTabId !== 'store' || npcReduced()) return;
+      seatFrame = seatFrame ? 0 : 1;
+      document.querySelectorAll('.tbl-npc-seat[data-sa]').forEach(img => {
+        const nextSrc = img.getAttribute(seatFrame ? 'data-sb' : 'data-sa');
+        if (nextSrc && img.getAttribute('src') !== nextSrc) img.setAttribute('src', nextSrc);
+      });
+    }, 760);
     setInterval(() => {
       if (activeTabId !== 'store') return;
       if (getStorePhase() !== storeRenderedPhase) { renderVirtualStoreBoard(); return; }
@@ -10133,9 +10400,9 @@
       // 서쪽 창가 아래 2인 (west_zoom.jpg 중앙)
       { id: 'T2_5', label: 'T2', sz: 2, capKo: '2인 · 서쪽창가', capEn: '2P · W Win', style: 'left:4%;top:68%;width:12.5%;height:17%;' },
       // 서쪽 중앙 홀 2인 (화장실·소파 맞은편 · restroom_zoom.jpg)
-      { id: 'T2_6', label: 'T2', sz: 2, capKo: '2인 · 중앙홀', capEn: '2P · W Hall', style: 'left:20%;top:45%;width:13%;height:17%;' },
+      { id: 'T2_6', label: 'T2', sz: 2, capKo: '2인 · 중앙홀', capEn: '2P · W Hall', style: 'left:31.5%;top:46%;width:13%;height:16%;' },
       // 서쪽 창가 위 2인 (보조 출입문 옆 · ext_sidedoor.jpg)
-      { id: 'T6_B', label: 'T2', sz: 2, capKo: '2인 · 보조문옆', capEn: '2P · Side Door', style: 'left:4%;top:41%;width:12.5%;height:17%;' },
+      { id: 'T6_B', label: 'T2', sz: 2, capKo: '2인 · 보조문옆', capEn: '2P · Side Door', style: 'left:16.5%;top:46%;width:12.5%;height:16%;' },
     ];
     let occCount = 0, dirtyCount = 0, openCount = 0;
     tableDefs.forEach(t => {
@@ -10280,14 +10547,18 @@
                 const stLbl = lv === 'full' ? (isEn ? '100%' : '가득') : (lv === 'half' ? (isEn ? '50%' : '절반') : (isEn ? 'Refill' : '보충'));
                 return `
                   <button type="button" class="kuma-bottle-btn ${stCls}" data-sauce-id="${sc.id}" onclick="cycleSauceBottle('${sc.id}')" title="${isEn ? sc.en : sc.ko}">
-                    <div class="kb-shell">
-                      <span class="kb-nozzle" aria-hidden="true"></span>
-                      <span class="kb-cap" aria-hidden="true"></span>
-                      <div class="kb-body">
-                        <div class="kb-fill" style="height:${fillPct}%;background:${sc.grad};"></div>
-                        <span class="kb-gloss" aria-hidden="true"></span>
-                        <span class="kb-sticker" aria-hidden="true"><img src="./kumamainlogo2-transparent.png" alt="" /></span>
+                    <div class="kb-prop-wrap">
+                      <img src="${sc.img}" alt="" class="kb-prop-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                      <div class="kb-shell" style="display:none;">
+                        <span class="kb-nozzle" aria-hidden="true"></span>
+                        <span class="kb-cap" aria-hidden="true"></span>
+                        <div class="kb-body">
+                          <div class="kb-fill" style="height:${fillPct}%;background:${sc.grad};"></div>
+                          <span class="kb-gloss" aria-hidden="true"></span>
+                          <span class="kb-sticker" aria-hidden="true"><img src="./kumamainlogo2-transparent.png" alt="" /></span>
+                        </div>
                       </div>
+                      <span class="kb-level-bar" aria-hidden="true"><i style="width:${fillPct}%;background:${sc.color};"></i></span>
                     </div>
                     <span class="kb-name">${isEn ? sc.en : sc.ko}</span>
                     <span class="kb-state">${stLbl}</span>
@@ -10332,7 +10603,38 @@
             </div>
           </div>
           <div class="kuma-3d-stage ${storeTable3DMode ? 'mode-3d' : 'mode-2d'}" id="kuma3DStoreStage" data-phase="${phase}">
-            <!-- Tier 0: Compact 3 Overhead TV Menu Board Screens (Tap any TV to view full menu!) -->
+            <!-- Tier 0: ALWAYS-VISIBLE Back-of-House Kitchen & 6 Fridges/Freezers Zone (above TVs!) -->
+            <div id="kv27KitchenZone" class="kv27-kitchen-zone"></div>
+
+            <!-- Tier 0.5: Chicago Skyline Silhouette Soffit + Repeating Flaming Kuma Logo Wall Band -->
+            <div class="kv29-wall-band" aria-hidden="true">
+              <div class="kv29-skyline-wrap">
+                <svg class="kv29-skyline-svg" viewBox="0 0 600 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="kv29FlameGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#991B1B"/>
+                      <stop offset="55%" stop-color="#EA580C"/>
+                      <stop offset="100%" stop-color="#FACC15"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="44" fill="url(#kv29FlameGrad)"/>
+                  <path d="M0,44 L0,30 L18,30 L18,22 L30,22 L30,32 L46,32 L46,16 L60,16 L60,30 L78,30 L78,24 L92,24 L92,34 L108,34 L108,18 L120,18 L120,10 L134,10 L134,18 L146,18 L146,30 L166,30 L166,14 L182,14 L182,3 L184,3 L184,12 L192,12 L192,6 L194,6 L194,12 L202,12 L202,22 L212,22 L212,32 L230,32 L230,20 L252,20 L252,28 L268,28 L268,14 L276,14 L276,10 L288,10 L288,14 L296,14 L296,29 L316,29 L316,18 L328,18 L328,13 L338,13 L338,5 L340,5 L340,13 L348,13 L348,26 L366,26 L366,22 L386,22 L386,32 L404,32 L404,17 L418,17 L418,12 L428,12 L428,17 L438,17 L438,28 L456,28 L456,11 L460,11 L460,3 L462,3 L462,11 L472,11 L472,3 L474,3 L474,11 L478,11 L478,28 L496,28 L496,19 L514,19 L514,31 L532,31 L532,21 L548,21 L548,15 L562,15 L562,28 L578,28 L578,23 L600,23 L600,44 Z" fill="#181211" opacity="0.88"/>
+                </svg>
+                <span class="kv29-sky-tag">CHICAGO</span>
+              </div>
+              <div class="kv29-logo-band">
+                <div class="kv29-logo-track">
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                  <span><img src="./kumamainlogo2-transparent.png" alt="" /> FLAMING KUMA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tier 1: 3 Overhead TV Menu Board Screens (directly above the counter!) -->
             <div class="kv22-tv-canopy" id="kv22MenuScreens">
               <button type="button" class="kv22-tv-btn tv1" id="kv22Tv1" onclick="openTvMenuModal(0)" title="${isEn ? 'TV #1 Corn Dogs Menu — Tap to enlarge' : 'TV #1 핫도그 메뉴판 — 탭하면 크게 보기'}">
                 <img src="./assets/menus/board-corndog.webp" alt="Corn Dogs TV Menu" loading="lazy" />
@@ -10348,14 +10650,8 @@
               </button>
             </div>
 
-            <!-- Tier 0.5: ALWAYS-VISIBLE Compact Real Kitchen & 6 Fridges/Freezers Zone (populated by kuma-ops-v26.js) -->
-            <div id="kv27KitchenZone" class="kv27-kitchen-zone"></div>
-
-            <!-- Tier 1: Slim North Neon Divider Strip (Kitchen Pass | Neon Sign | OPEN + K-Pop TV) -->
+            <!-- Tier 1.5: Back Wall Strip (Mural | Pass | FLAMING KUMA Neon | Glass Drink Fridge | OPEN + K-Pop TV) -->
             <div class="kv22-upper">
-              <div class="kv22-u-wc" aria-hidden="true">
-                <span class="kv22-wc-sign">WC</span>
-              </div>
               <div class="kv22-u-mural" aria-hidden="true">
                 <img src="./kumamainlogo2-transparent.png" alt="" />
               </div>
@@ -10366,7 +10662,9 @@
                     <img src="./kumamainlogo2-transparent.png" alt="Kuma" class="n-bear" />
                     <img src="./assets/brand/wordmark.webp" alt="FLAMING KUMA" class="n-word" />
                   </div>
-                  <span class="kv22-fridge" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <button type="button" class="kv29-glass-fridge" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('fridge_drink');" title="${isEn ? 'Open Drink Fridge' : '음료 냉장고 문 열기'}">
+                    <img src="./assets/equip/fridge-drink.webp" alt="Drink Fridge" />
+                  </button>
                 </div>
               </div>
               <div class="kv22-u-right">
@@ -10378,13 +10676,8 @@
               </div>
             </div>
 
-            <!-- Tier 2: Exact 9-Station Front Counter (WC | Sofa | POS | K1 | K2 | Lemon 4 | Oolong | Water | Pick) -->
+            <!-- Tier 2: Video-Exact Front Counter (Sofa | POS | K1 | Lemon 4 | K2 | corner | Oolong | Water | Pickup) -->
             <div class="kv22-counter-row">
-              <button type="button" class="kv22-st s-wc ${stClsOf(wcSt, 'clean')}" id="kv22Restroom" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_wc');else cycleRestroomStatus();" title="${isEn ? 'Restroom & Corridor Storage' : '화장실 및 복도 창고'}">
-                <span class="kv22-dot"></span>
-                <span class="kv22-wc-ico" aria-hidden="true">🚻</span>
-                <span class="kv22-st-lbl">${isEn ? 'WC' : '화장실'}</span>
-              </button>
               <button type="button" class="kv22-st s-sofa" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('foh_hall');else tapWaitingSofa();" title="${isEn ? 'Waiting Sofa & Hall Details' : '대기 소파 · 홀 세부사항'}">
                 <span class="kv22-sofa-art" aria-hidden="true"><i></i><i></i></span>
                 <span class="kv22-st-lbl">${isEn ? 'Sofa' : '소파'}</span>
@@ -10399,12 +10692,7 @@
                 <span class="kv22-kiosk-art" aria-hidden="true"><span class="kv22-kiosk-top"></span><span class="kv22-kiosk-bot"></span></span>
                 <span class="kv22-st-lbl">${isEn ? 'K1' : '키오1'}</span>
               </button>
-              <button type="button" class="kv22-st s-counter s-k2 ${stClsOf(kiosk2St, 'check')}" id="kv22Kiosk2" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_kiosks');else cycleHallStation('kiosk2');" title="${isEn ? 'Self Kiosk #2 (Next to Kiosk #1)' : '셀프 키오스크 #2 (키오스크 1 바로 옆)'}">
-                <span class="kv22-dot"></span>
-                <span class="kv22-kiosk-art" aria-hidden="true"><span class="kv22-kiosk-top"></span><span class="kv22-kiosk-bot"></span></span>
-                <span class="kv22-st-lbl">${isEn ? 'K2' : '키오2'}</span>
-              </button>
-              <button type="button" class="kv22-st s-counter s-lem ${stClsOf(lemSt, 'clean')}" id="kv22Lemonade" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_lemonade');else cycleLemonadeMachine();" title="${isEn ? '4-Tank Lemonade (Mango · Berry · Kiwi · Blue)' : '4구 레모네이드 머신 (망고·딸기·키위·블루베리)'}">
+              <button type="button" class="kv22-st s-counter s-lem ${stClsOf(lemSt, 'clean')}" id="kv22Lemonade" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_lemonade');else cycleLemonadeMachine();" title="${isEn ? '4-Tank Lemonade (Between K1 & K2)' : '4구 레모네이드 머신 (키오1·2 사이)'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-lem-art" aria-hidden="true">
                   <span class="kv22-lem-tanks">
@@ -10417,6 +10705,12 @@
                 </span>
                 <span class="kv22-st-lbl">${isEn ? 'Lemon 4' : '레몬4구'}</span>
               </button>
+              <button type="button" class="kv22-st s-counter s-k2 ${stClsOf(kiosk2St, 'check')}" id="kv22Kiosk2" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_kiosks');else cycleHallStation('kiosk2');" title="${isEn ? 'Self Kiosk #2 (Right of Lemonade)' : '셀프 키오스크 #2 (레모네이드 오른쪽)'}">
+                <span class="kv22-dot"></span>
+                <span class="kv22-kiosk-art" aria-hidden="true"><span class="kv22-kiosk-top"></span><span class="kv22-kiosk-bot"></span></span>
+                <span class="kv22-st-lbl">${isEn ? 'K2' : '키오2'}</span>
+              </button>
+              <span class="kv29-corner-gap" aria-hidden="true" title="Corner"></span>
               <button type="button" class="kv22-st s-oolong" id="kv22Oolong" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_oolong');" title="${isEn ? 'Oolong Tea Urn & Rag Rule' : '우롱티 디스펜서 · 행주 규칙'}">
                 <span class="kv22-dot"></span>
                 <img src="./assets/equip/oolong-urn.webp" class="kv22-equip-ico" alt="Oolong Tea" />
@@ -10427,7 +10721,7 @@
                 <span class="kv22-water-art" aria-hidden="true"><span class="kv22-jug"></span><span class="kv22-cups"></span></span>
                 <span class="kv22-st-lbl">${isEn ? 'Water' : '물통'}</span>
               </button>
-              <button type="button" class="kv22-st s-pickup ${stClsOf(pickupSt, 'refill')}" id="kv22Pickup" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pickup');else cycleHallStation('pickup');" title="${isEn ? 'Pickup Bar · Condiments · K-Pop TV' : '픽업바 · 소스컵 · K-POP TV'}">
+              <button type="button" class="kv22-st s-pickup ${stClsOf(pickupSt, 'refill')}" id="kv22Pickup" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pickup');else cycleHallStation('pickup');" title="${isEn ? 'Boxwood Pickup Bar · Condiments · K-Pop TV' : '박스우드 픽업바 · 소스컵 · K-POP TV'}">
                 <span class="kv22-dot"></span>
                 <span class="kv22-pickup-badge" aria-hidden="true">PICKUP</span>
                 <span class="kv22-st-lbl">${isEn ? 'Pick' : '픽업'}</span>
@@ -10445,18 +10739,34 @@
                 <div class="kv22-east-shelf" aria-hidden="true" title="Red Display Shelf"></div>
                 <div class="kv22-east-boxwood" aria-hidden="true" title="Green Boxwood Wall"></div>
                 <div class="kv22-west-sidedoor" aria-hidden="true" title="Side Door"></div>
+                <div class="kv29-doormat side" aria-hidden="true">
+                  <img src="./kumamainlogo2-transparent.png" alt="" />
+                  <span>KUMA</span>
+                </div>
+                <button type="button" class="kv29-restroom ${stClsOf(wcSt, 'clean')}" id="kv29Restroom" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_wc');else cycleRestroomStatus();" title="${isEn ? 'Restroom Interior (Tap for sink, mirror, towels, soap)' : '화장실 내부 보기 (타월·핸드솝·거울·싱크대)'}">
+                  <span class="kv29-wc-corridor" aria-hidden="true"></span>
+                  <span class="kv29-wc-badge">WC</span>
+                  <span class="kv29-wc-mini" aria-hidden="true"><i>🚽</i><i>🚰</i></span>
+                  <span class="kv29-wc-lbl">${isEn ? 'Restroom' : '화장실'}</span>
+                </button>
                 <div class="kv22-west-glass" aria-hidden="true" title="West Glass Window"></div>
                 <div class="kv22-south-glass" aria-hidden="true" title="South Glass Window"></div>
                 <div class="kv22-pillar" aria-hidden="true"></div>
-                <div class="kuma-floor-watermark" aria-hidden="true" style="left:41%;top:50%;opacity:0.15;">
+                <div class="kuma-floor-watermark" aria-hidden="true" style="left:46%;top:57%;opacity:0.20;">
                   <img src="./kumamainlogo2-transparent.png" alt="" class="wm-bear" />
                   <img src="./assets/brand/wordmark.webp" alt="" class="wm-word" />
                 </div>
+                <!-- Enlarged Kuma Logo Front-of-Counter Carpet (from IMG_1865 00:30) -->
                 <div class="kuma-3d-mat" aria-hidden="true">
+                  <img src="./kumamainlogo2-transparent.png" alt="" />
+                  <span>FLAMING KUMA</span>
+                </div>
+                <!-- Front Door #342 Kuma Logo Mat -->
+                <div class="kv29-doormat main" aria-hidden="true">
                   <img src="./kumamainlogo2-transparent.png" alt="" />
                   <span>#342</span>
                 </div>
-                ${tableDefs.map(t => {
+                ${tableDefs.map((t, idx) => {
                   const st = floorState.tables[t.id] || 'open';
                   const cls = st === 'occupied' ? 't-occupied' : (st === 'dirty' ? 't-dirty' : '');
                   const stIcon = st === 'occupied'
@@ -10467,17 +10777,27 @@
                     : (st === 'dirty' ? (isEn ? '✨ Wipe' : '✨ 정리') : (isEn ? 'Open' : '빈자리'));
                   const zm = t.style.match(/top:([\d.]+)%.*height:([\d.]+)%/);
                   const zIdx = zm ? Math.round(parseFloat(zm[1]) + parseFloat(zm[2])) : 10;
-                  const tIdx = NPC_TABLE_IDS.indexOf(t.id);
-                  const seatType = NPC_SEAT_TYPES[(tIdx < 0 ? 0 : tIdx) % NPC_SEAT_TYPES.length];
-                  const seatSide = (t.id === 'T2_5' || t.id === 'T6_B') ? 'side-R flip' : 'side-L';
-                  const seat = st === 'occupied'
-                    ? `<img src="${KUMA_NPC_SPRITES[seatType][0]}" alt="" class="tbl-npc-seat ${seatSide} ${npcPendingSeats.has(t.id) ? 'arriving' : ''}" draggable="false" />`
+                  const useDrink = idx % 2 === 1;
+                  const sa = useDrink ? './assets/npc/seat-drink-a.webp' : './assets/npc/seat-eat-a.webp';
+                  const sb = useDrink ? './assets/npc/seat-drink-b.webp' : './assets/npc/seat-eat-b.webp';
+                  const delay = (idx * 0.23).toFixed(2);
+                  const seatFar = st === 'occupied'
+                    ? `<img src="${sa}" data-sa="${sa}" data-sb="${sb}" alt="" class="tbl-npc-seat seat-far ${npcPendingSeats.has(t.id) ? 'arriving' : ''}" style="animation-delay:${delay}s;" draggable="false" />`
+                    : '';
+                  const foodProps = st === 'occupied'
+                    ? `<span class="tbl-food-props" aria-hidden="true">${useDrink ? '🍋' : '🌭'}${t.sz >= 4 ? ' 🍟' : ''}</span>`
                     : '';
                   return `
                     <button type="button" class="kuma-tbl-node sz-${t.sz} ${cls}" data-tbl="${t.id}" style="${t.style}z-index:${zIdx};" onclick="cycleTableStatus('${t.id}')" title="${t.label} (${isEn ? t.capEn : t.capKo})">
-                      ${seat}
-                      <span class="tbl-ico-row">${stIcon}<span class="tbl-id-txt">${t.label}</span></span>
-                      <span class="tbl-st-txt">${stLabel}</span>
+                      <span class="tbl-chair-back c1" aria-hidden="true"></span>
+                      ${t.sz >= 4 ? '<span class="tbl-chair-back c2" aria-hidden="true"></span>' : ''}
+                      ${seatFar}
+                      <span class="tbl-top-face">
+                        ${foodProps}
+                        <span class="tbl-ico-row">${stIcon}<span class="tbl-id-txt">${t.label}</span></span>
+                        <span class="tbl-st-txt">${stLabel}</span>
+                      </span>
+                      <span class="tbl-legs" aria-hidden="true"><i></i><i></i></span>
                     </button>
                   `;
                 }).join('')}
@@ -11734,8 +12054,8 @@
   }
 </script>
 <script src="./kuma-features.js?v=5"></script>
-<script src="./barcode-scanner.js?v=2"></script>
+<!-- barcode scanner disabled v29; restore: barcode-scanner.js -->
 <script src="./role-mode.js?v=8"></script>
-<script src="./kuma-ops-v26.js?v=2"></script>
+<script src="./kuma-ops-v26.js?v=3"></script>
 </body>
 </html>

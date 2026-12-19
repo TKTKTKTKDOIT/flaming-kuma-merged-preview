@@ -376,10 +376,10 @@
 
     counter_kiosks: {
       cast: 'fan',
-      titleEn: 'Self-Order Kiosks #1 & #2 (Adjacent)',
-      titleKo: '셀프 키오스크 #1 · #2 (나란히 배치)',
-      badgeEn: 'NEXT TO POS',
-      badgeKo: 'POS 바로 오른쪽',
+      titleEn: 'Self-Order Kiosks #1 & #2 (Lemonade Between)',
+      titleKo: '셀프 키오스크 #1 · #2 (사이에 레모네이드)',
+      badgeEn: 'POS → K1 → LEMON → K2',
+      badgeKo: 'POS → K1 → 레몬 → K2',
       kioskToggles: true,
       stock: [
         { en: 'Kiosk #1 Touch Screen & Tap Reader', ko: '키오스크 #1 터치화면 · 카드리더' },
@@ -397,9 +397,9 @@
     counter_lemonade: {
       cast: 'ice',
       titleEn: '4-Tank Crathco Lemonade Machine',
-      titleKo: '4구 레모네이드 머신 (좌→우 4가지 맛)',
-      badgeEn: 'NEXT TO KIOSK #2',
-      badgeKo: '키오스크 2 오른쪽',
+      titleKo: '4구 레모네이드 머신 (K1·K2 사이 중앙)',
+      badgeEn: 'BETWEEN K1 & K2',
+      badgeKo: '키오스크 1·2 사이',
       hallCycle: 'lemonade',
       stock: [
         { en: 'Tank 1 (Yellow): Mango Lemonade', ko: '1번 탱크(노랑): 망고 레모네이드' },
@@ -463,25 +463,30 @@
 
     counter_wc: {
       cast: 'mop',
-      titleEn: 'Restroom Corridor & Overflow Storage',
-      titleKo: '화장실 및 복도 여분 창고',
-      badgeEn: 'UNISEX · WOMEN\'S OOO',
-      badgeKo: '공용 운영 · 여자화장실 고장',
+      restroomScene: './assets/restroom/restroom.webp',
+      titleEn: 'Restroom Interior & Corridor Storage',
+      titleKo: '화장실 내부 디테일 & 복도 창고',
+      badgeEn: 'WEST CORRIDOR · UNISEX',
+      badgeKo: '좌측 복도 · 공용 화장실',
       hallCycle: 'restroom',
       stock: [
-        { en: 'Unisex Working Restroom (TP · Soap · Towels)', ko: '공용 화장실 (휴지·비누·타월)' },
-        { en: 'Women\'s Restroom: OUT OF ORDER Sign', ko: '여자화장실: OUT OF ORDER 안내문' },
-        { en: 'Hallway Overflow: Karat Straws · Boba Cups · Flour · Macaroni', ko: '복도 여분: 빨대·버블티컵·밀가루·마카로니' },
-        { en: '2 High Chairs + Broom/Dustpan/Mop Corner', ko: '하이체어 2개 · 빗자루/쓰레받기 코너' }
+        { en: 'Paper Towel Dispenser (Left of Mirror)', ko: '페이퍼 타월 디스펜서 (거울 왼쪽)' },
+        { en: 'Wall Hand Soap Dispenser (Right of Mirror)', ko: '핸드 솝 디스펜서 (거울 오른쪽)' },
+        { en: 'Toilet Paper Rolls & Refill Box (Shelf Rack)', ko: '휴지 롤 · 타월 리필 박스 (선반대)' },
+        { en: 'Step Trash Can & Trash Liners', ko: '스텐 페달 휴지통 · 쓰레기 봉투' },
+        { en: 'Toilet Seat Covers & Air Freshener', ko: '변기 시트커버 · 방향제' }
       ],
       checks: [
-        { en: 'Restroom paper, soap & clean floor check', ko: '화장실 휴지·비누·바닥 청결 확인' },
-        { en: 'Unpack any vendor delivery boxes dropped in hallway!', ko: '복도에 놓인 택배/납품 박스 확인·정리!' },
-        { en: 'Store broom here (NOT behind customer sofa!)', ko: '빗자루는 소파 뒤 말고 여기 보관!' },
-        { en: 'Keep 2 high chairs neat & wipe clean', ko: '하이체어 2개 정돈 및 닦기' }
+        { en: 'Refill black paper towel dispenser (left of mirror)', ko: '거울 왼쪽 검정 페이퍼타월 보충' },
+        { en: 'Refill wall hand soap dispenser (right of mirror)', ko: '거울 오른쪽 핸드솝 보충' },
+        { en: 'Wipe wavy wood-frame mirror & porcelain sink', ko: '우드 프레임 거울 · 벽걸이 세면대 닦기' },
+        { en: 'Empty steel step trash can & replace liner', ko: '스텐 페달 휴지통 비우기 및 봉투 교체' },
+        { en: 'Mop beige tile floor & check floor drain', ko: '베이지 타일 바닥 물걸레질 · 바닥 배수구 확인' },
+        { en: 'Check stainless grab bars & baby changing station', ko: '스테인리스 안전바 · 기저귀 교환대 확인' },
+        { en: 'Restock TP rolls on shelf & keep corridor tidy', ko: '선반대 휴지 보충 · 복도/하이체어 정리' }
       ],
-      feedTagEn: '🚻 Restroom, hallway deliveries & high chairs checked',
-      feedTagKo: '🚻 화장실·복도 택배·하이체어 확인 완료'
+      feedTagEn: '🚻 Restroom (towels, soap, mirror, sink, TP, trash, drain) checked',
+      feedTagKo: '🚻 화장실 내부 (타월·핸드솝·거울·세면대·휴지·배수구) 확인 완료'
     },
 
     hood_fryers: {
@@ -846,6 +851,49 @@
       '.kv26-sw-cell{border:2px solid #9CA3AF;border-radius:8px;padding:5px;text-align:center;font-size:10px;font-weight:900;background:#E5E7EB;color:#52525B;}',
       '.kv26-sw-cell.keep-on{background:#FEF08A;border-color:#B45309;color:#991B1B;box-shadow:0 0 0 2px #DC2626;}',
       '.kv26-m-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}',
+      /* v29 Open-Door Fridge Stage (3D CSS Doors + Cold Mist + Shelf Chips) */
+      '.kv29-fridge-wrap{margin:8px 0;display:flex;flex-direction:column;gap:6px;}',
+      '.kv29-fridge-stage{position:relative;width:100%;max-width:340px;margin:0 auto;border-radius:14px;overflow:hidden;border:3px solid #271C19;background:#0F172A;perspective:900px;box-shadow:0 5px 0 #271C19,0 10px 22px rgba(15,23,42,.32);}',
+      '.kv29-fridge-stage.tall{aspect-ratio:3/4;max-width:290px;}',
+      '.kv29-fridge-stage.wide{aspect-ratio:4/3;max-width:360px;}',
+      '.kv29-fridge-img{width:100%;height:100%;object-fit:cover;display:block;}',
+      '.kv29-chips-layer{position:absolute;inset:0;pointer-events:none;z-index:2;}',
+      '.kv29-chip{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #271C19;border-radius:99px;background:rgba(255,255,255,.93);color:#18181B;padding:2px 6px;font-family:inherit;font-size:9.5px;font-weight:900;line-height:1.15;display:inline-flex;align-items:center;gap:3px;cursor:pointer;max-width:44%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .3s ease .45s,transform .12s ease,background .15s;}',
+      '.kv29-fridge-stage.open .kv29-chip{opacity:1;}',
+      '.kv29-chip:active{transform:translate(-50%,-50%) scale(.93);}',
+      '.kv29-chip img.cp-thumb{width:16px;height:16px;object-fit:contain;flex-shrink:0;}',
+      '.kv29-chip span.cp-txt{overflow:hidden;text-overflow:ellipsis;}',
+      '.kv29-chip.ok{background:#DCFCE7;border-color:#15803D;color:#14532D;}',
+      '.kv29-chip.low{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;animation:kv26Pulse 1s infinite;}',
+      '.kv29-door{position:absolute;top:0;bottom:0;z-index:5;transition:transform .9s cubic-bezier(.2,.8,.2,1);backface-visibility:hidden;background:linear-gradient(135deg,#E2E8F0 0%,#94A3B8 46%,#CBD5E1 52%,#64748B 100%);border:2.5px solid #1E293B;box-shadow:inset 0 0 18px rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;pointer-events:none;}',
+      '.kv29-door::after{content:"";position:absolute;top:36%;bottom:36%;width:7px;border-radius:99px;background:linear-gradient(180deg,#F8FAFC,#475569);border:1.5px solid #0F172A;box-shadow:0 2px 4px rgba(0,0,0,.35);}',
+      '.kv29-door.l{left:0;width:50.2%;transform-origin:left center;transform:rotateY(0deg);}',
+      '.kv29-door.l::after{right:9px;}',
+      '.kv29-door.r{right:0;width:50.2%;transform-origin:right center;transform:rotateY(0deg);}',
+      '.kv29-door.r::after{left:9px;}',
+      '.kv29-door.single{left:0;right:0;width:100%;transform-origin:left center;transform:rotateY(0deg);}',
+      '.kv29-door.single::after{right:14px;}',
+      '.kv29-door.glass{background:linear-gradient(135deg,rgba(224,242,254,.82) 0%,rgba(186,230,253,.52) 48%,rgba(255,255,255,.78) 52%,rgba(125,211,252,.6) 100%);border:8px solid #334155;}',
+      '.kv29-door.lid{left:0;right:0;top:0;bottom:0;width:100%;transform-origin:top center;transform:rotateX(0deg);background:linear-gradient(180deg,#FFFFFF 0%,#E2E8F0 75%,#CBD5E1 100%);}',
+      '.kv29-door.lid::after{top:auto;bottom:14px;left:35%;right:35%;width:auto;height:9px;}',
+      '.kv29-door-tag{background:rgba(15,23,42,.82);color:#FEF08A;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:99px;border:1.5px solid #FDE047;letter-spacing:.03em;}',
+      '.kv29-fridge-stage.open .kv29-door.l,.kv29-fridge-stage.open .kv29-door.single{transform:rotateY(-108deg);}',
+      '.kv29-fridge-stage.open .kv29-door.r{transform:rotateY(108deg);}',
+      '.kv29-fridge-stage.open .kv29-door.lid{transform:rotateX(102deg);}',
+      '.kv29-mist{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,rgba(224,242,254,.72) 0%,rgba(255,255,255,.36) 45%,rgba(255,255,255,0) 76%);opacity:0;transition:opacity 1.1s ease-out;}',
+      '.kv29-fridge-stage.open .kv29-mist{animation:kv29MistFade 1.5s ease-out forwards;}',
+      '@keyframes kv29MistFade{0%{opacity:.95;transform:scale(.96) translateY(6px);}100%{opacity:0;transform:scale(1.08) translateY(-14px);}}',
+      '.kv29-fridge-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px;font-size:10.5px;font-weight:900;color:#334155;}',
+      '.kv29-stock-row.flash{outline:2.5px solid #F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.35);}',
+      /* v29 Visual Restroom Scene & Pins */
+      '.kv29-wc-stage{position:relative;width:100%;max-width:380px;margin:8px auto;border-radius:14px;overflow:hidden;border:3px solid #271C19;box-shadow:0 5px 0 #271C19;}',
+      '.kv29-wc-stage img{width:100%;display:block;}',
+      '.kv29-wc-pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #271C19;border-radius:99px;background:rgba(255,253,249,.94);color:#18181B;padding:2px 6px;font-family:inherit;font-size:9px;font-weight:900;line-height:1.15;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.35);z-index:4;}',
+      '.kv29-wc-pin.ok{background:#DCFCE7;border-color:#15803D;color:#14532D;}',
+      '.kv29-wc-pin.low{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;}',
+      '.kv29-wc-pin:active{transform:translate(-50%,-50%) scale(.92);}',
+      '.kv29-skewer-prop{width:20px;height:20px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 0 rgba(0,0,0,.22));}',
+      '@media (prefers-reduced-motion:reduce){.kv29-door,.kv29-chip,.kv29-mist{transition:none!important;animation:none!important;}.kv29-fridge-stage.open .kv29-door{display:none;}}',
       '@keyframes kv26Pulse{0%,100%{opacity:1;}50%{opacity:.55;}}'
     ].join('\n');
     document.head.appendChild(s);
@@ -867,21 +915,148 @@
     return bg;
   }
 
-  function closeStationModal() {
+  /* ── v29 Open-Door Fridge Visual Config (Mapped to Real Shelf Positions) ── */
+  var FRIDGE_OPEN_META = {
+    fridge_drink: {
+      img: './assets/fridge-open/drink.webp',
+      shape: 'tall', doorMode: 'single-glass',
+      chips: [
+        { x: 38, y: 27, ico: '🥤', ko: '코카콜라', en: 'Coke' },
+        { x: 26, y: 44, ico: '🥫', ko: '다이어트콜라', en: 'Diet' },
+        { x: 54, y: 44, ico: '💚', ko: '스프라이트', en: 'Sprite' },
+        { x: 40, y: 76, ico: '💧', ko: '생수', en: 'Water' },
+        { x: 46, y: 61, ico: '🧀', ko: '파마산', en: 'Parm' },
+        { x: 58, y: 66, ico: '🥓', ko: '베이컨', en: 'Bacon' },
+        { x: 22, y: 58, ico: '🧴', ko: '소스4종', en: '4 Sauces', thumb: './assets/props/sauce-mangohab.webp' },
+        { x: 64, y: 55, ico: '🥒', ko: '렐리시컵', en: 'Relish', thumb: './assets/props/relish-cups.webp' }
+      ]
+    },
+    fridge_boba: {
+      img: './assets/fridge-open/boba.webp',
+      shape: 'wide', doorMode: 'double',
+      chips: [
+        { x: 35, y: 25, ico: '🥭', ko: '망고', en: 'Mango' },
+        { x: 50, y: 25, ico: '🍓', ko: '딸기', en: 'Berry' },
+        { x: 65, y: 25, ico: '🫐', ko: '블루베리', en: 'Blue' },
+        { x: 37, y: 50, ico: '🥛', ko: '우유', en: 'Milk' },
+        { x: 55, y: 49, ico: '🟣', ko: '타로', en: 'Taro' },
+        { x: 68, y: 54, ico: '🤍', ko: '요거트', en: 'Yogurt', thumb: './assets/props/sauce-yogurt.webp' },
+        { x: 50, y: 73, ico: '🧃', ko: '시럽류', en: 'Syrups' }
+      ]
+    },
+    fridge_prep: {
+      img: './assets/fridge-open/prep.webp',
+      shape: 'wide', doorMode: 'double',
+      chips: [
+        { x: 26, y: 34, ico: '🍢', ko: '6색꼬치', en: 'Skewers', thumb: './assets/props/skewers.webp' },
+        { x: 27, y: 58, ico: '🧀', ko: '모짜', en: 'Mozz' },
+        { x: 44, y: 65, ico: '🥣', ko: '도우통', en: 'Dough' },
+        { x: 46, y: 20, ico: '🥔', ko: '감자', en: 'Potato' },
+        { x: 67, y: 24, ico: '🍠', ko: '고구마', en: 'SwPot' },
+        { x: 62, y: 40, ico: '🍞', ko: '빵가루', en: 'Panko' },
+        { x: 29, y: 78, ico: '🍚', ko: '치킨라이스', en: 'Rice' }
+      ]
+    },
+    fridge_reachin: {
+      img: './assets/fridge-open/reachin.webp',
+      shape: 'tall', doorMode: 'double',
+      chips: [
+        { x: 32, y: 32, ico: '🧡', ko: '쿠마소스', en: 'Kuma' },
+        { x: 45, y: 39, ico: '🥫', ko: '마요·간장', en: 'Mayo/Soy' },
+        { x: 62, y: 32, ico: '🍯', ko: '소스통', en: '1Gal' },
+        { x: 37, y: 48, ico: '🧴', ko: '여분병', en: 'Bottles', thumb: './assets/props/sauce-alfredo.webp' },
+        { x: 64, y: 47, ico: '🧀', ko: '5LB파마산', en: 'Parm5lb' },
+        { x: 35, y: 63, ico: '🥬', ko: '코울·양상추', en: 'Slaw' },
+        { x: 54, y: 63, ico: '🍅', ko: '토마토·치즈', en: 'Tom/Chz' },
+        { x: 66, y: 71, ico: '🥑', ko: '과카·우유', en: 'Guac' }
+      ]
+    },
+    fridge_freezer: {
+      img: './assets/fridge-open/freezer.webp',
+      shape: 'tall', doorMode: 'single',
+      chips: [
+        { x: 52, y: 83, ico: '🥔', ko: '탓츠', en: 'Tots' },
+        { x: 57, y: 24, ico: '🍟', ko: '감자튀김', en: 'Fries' },
+        { x: 57, y: 40, ico: '🍗', ko: '텐더·패티', en: 'Chicken' },
+        { x: 60, y: 54, ico: '🧀', ko: '체다예비', en: 'Cheddar' },
+        { x: 56, y: 68, ico: '🥟', ko: '만두', en: 'Mandu' }
+      ]
+    },
+    fridge_chest: {
+      img: './assets/fridge-open/chest.webp',
+      shape: 'wide', doorMode: 'lid',
+      chips: [
+        { x: 32, y: 54, ico: '🍟', ko: '벌크감자', en: 'Bulk Fry' },
+        { x: 46, y: 58, ico: '🍠', ko: '고구마', en: 'SwPot' },
+        { x: 58, y: 54, ico: '🥔', ko: '다진감자', en: 'Diced' },
+        { x: 70, y: 64, ico: '📦', ko: '예비박스', en: 'Backup' }
+      ]
+    }
+  };
+
+  var RESTROOM_PINS = [
+    { kind: 'stock', idx: 0, x: 33, y: 38, ko: '🧻 페이퍼타월', en: 'Towels' },
+    { kind: 'stock', idx: 1, x: 61, y: 40, ko: '🧼 핸드솝', en: 'Soap' },
+    { kind: 'check', idx: 2, x: 49, y: 27, ko: '🪞 거울', en: 'Mirror' },
+    { kind: 'check', idx: 2, x: 46, y: 58, ko: '🚰 싱크대', en: 'Sink' },
+    { kind: 'stock', idx: 2, x: 59, y: 76, ko: '🧻 휴지선반', en: 'TP Shelf' },
+    { kind: 'stock', idx: 4, x: 78, y: 62, ko: '🚽 변기', en: 'Toilet' },
+    { kind: 'stock', idx: 3, x: 87, y: 82, ko: '🗑️ 휴지통', en: 'Trash' },
+    { kind: 'check', idx: 5, x: 78, y: 48, ko: '🤝 안전바', en: 'Grab Bar' }
+  ];
+
+  var closingTimer = null;
+
+  function prefersReducedMotion() {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  function closeStationModal(instant) {
     var bg = document.getElementById('kumaV26Modal');
+    var stage = bg ? bg.querySelector('.kv29-fridge-stage') : null;
+    if (closingTimer) { clearTimeout(closingTimer); closingTimer = null; }
+    if (!instant && stage && stage.classList.contains('open') && !prefersReducedMotion()) {
+      stage.classList.remove('open');
+      closingTimer = setTimeout(function () {
+        if (bg) bg.classList.remove('open');
+        activeModalKey = null;
+        closingTimer = null;
+      }, 480);
+      return;
+    }
     if (bg) bg.classList.remove('open');
     activeModalKey = null;
   }
 
-  function openStationModal(key) {
+  window.fkV29TapChip = function (key, idx) {
+    var sk = key + '::' + idx;
+    var cur = opsState.stockState[sk] || '';
+    var next = cur === '' ? 'ok' : (cur === 'ok' ? 'low' : '');
+    if (!next) delete opsState.stockState[sk];
+    else opsState.stockState[sk] = next;
+    saveState();
+    renderKitchenZone();
+    renderPrepCommunity();
+    if (activeModalKey === key) openStationModal(key, true);
+    var row = document.getElementById('kv29-sr-' + idx);
+    if (row) {
+      row.classList.add('flash');
+      setTimeout(function () { row.classList.remove('flash'); }, 900);
+    }
+  };
+
+  function openStationModal(key, skipDoorAnim) {
     var st = STATIONS[key];
     if (!st) return;
+    if (closingTimer) { clearTimeout(closingTimer); closingTimer = null; }
     activeModalKey = key;
     var bg = ensureModal();
     var inner = document.getElementById('kumaV26ModalInner');
     var cast = COMIC_CAST[st.cast] || COMIC_CAST.ice;
     var spriteSrc = animFrame % 2 === 0 ? cast.a : cast.b;
     var prog = getStationProgress(key);
+    var fMeta = FRIDGE_OPEN_META[key] || null;
+    var reduced = prefersReducedMotion();
 
     var heroLeft = st.equipImg
       ? '<img class="eq" src="' + st.equipImg + '" alt="" />'
@@ -889,6 +1064,59 @@
     var heroRightSub = st.equipImg
       ? '<img class="cm" src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:48px;height:48px;flex-shrink:0;" />'
       : '';
+
+    var fridgeStageHtml = '';
+    if (fMeta) {
+      var doorHtml = fMeta.doorMode === 'lid'
+        ? '<div class="kv29-door lid"><span class="kv29-door-tag">' + t('뚜껑 열기 ❄️', 'OPENING LID ❄️') + '</span></div>'
+        : (fMeta.doorMode === 'single' || fMeta.doorMode === 'single-glass'
+          ? '<div class="kv29-door single ' + (fMeta.doorMode === 'single-glass' ? 'glass' : '') + '"><span class="kv29-door-tag">' + t('문 열기 ❄️', 'OPENING ❄️') + '</span></div>'
+          : '<div class="kv29-door l"></div><div class="kv29-door r"></div>');
+      var chipsHtml = (st.stock || []).map(function (it, idx) {
+        var c = fMeta.chips[idx] || { x: 50, y: 20 + (idx * 10) % 65, ico: '📦', ko: it.ko.slice(0, 6), en: it.en.slice(0, 8) };
+        var v = opsState.stockState[key + '::' + idx] || '';
+        var thumb = c.thumb ? '<img class="cp-thumb" src="' + c.thumb + '" alt="" />' : '<span>' + c.ico + '</span>';
+        return '<button type="button" class="kv29-chip ' + v + '" style="left:' + c.x + '%;top:' + c.y + '%;" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')" title="' + esc(t(it.ko, it.en)) + '">' +
+          thumb + '<span class="cp-txt">' + esc(t(c.ko, c.en)) + (v === 'ok' ? ' ✓' : (v === 'low' ? ' !' : '')) + '</span>' +
+        '</button>';
+      }).join('');
+      var openCls = (skipDoorAnim || reduced) ? ' open' : '';
+      fridgeStageHtml =
+        '<div class="kv29-fridge-wrap">' +
+          '<div class="kv29-fridge-stage ' + fMeta.shape + openCls + '" id="kv29FridgeStage">' +
+            '<img class="kv29-fridge-img" src="' + fMeta.img + '" alt="' + esc(t(st.titleKo, st.titleEn)) + '" />' +
+            '<div class="kv29-chips-layer">' + chipsHtml + '</div>' +
+            '<div class="kv29-mist" aria-hidden="true"></div>' +
+            doorHtml +
+          '</div>' +
+          '<div class="kv29-fridge-bar">' +
+            '<span>' + t('🧊 칩을 탭하면 있음/부족이 전환돼요', '🧊 Tap any chip inside to toggle OK/Low') + '</span>' +
+            '<button type="button" class="kv26-sm-btn" style="min-height:28px;font-size:10px;padding:2px 8px;" onclick="window.fkV26CloseModal()">' + t('문 닫기', 'Close Doors') + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var restroomHtml = '';
+    if (st.restroomScene) {
+      var pinsHtml = RESTROOM_PINS.map(function (p) {
+        var stCls = '';
+        if (p.kind === 'stock') {
+          stCls = opsState.stockState[key + '::' + p.idx] || '';
+        } else {
+          stCls = opsState.checkState[key + '::' + p.idx] ? 'ok' : '';
+        }
+        var handler = p.kind === 'stock'
+          ? 'window.fkV29TapChip(\'' + key + '\',' + p.idx + ')'
+          : 'window.fkV27ToggleCheck(\'' + key + '\',' + p.idx + ')';
+        return '<button type="button" class="kv29-wc-pin ' + stCls + '" style="left:' + p.x + '%;top:' + p.y + '%;" onclick="' + handler + '">' + esc(t(p.ko, p.en)) + (stCls === 'ok' ? ' ✓' : (stCls === 'low' ? ' !' : '')) + '</button>';
+      }).join('');
+      restroomHtml =
+        '<div class="kv29-wc-stage">' +
+          '<img src="' + st.restroomScene + '" alt="' + esc(t(st.titleKo, st.titleEn)) + '" />' +
+          pinsHtml +
+        '</div>' +
+        '<div class="kv29-fridge-bar" style="margin-bottom:6px;"><span>' + t('📍 타월(거울 왼쪽) · 핸드솝(거울 오른쪽) · 각 핀을 탭해 체크하세요', '📍 Towels (Left) · Soap (Right) · Tap pins to check') + '</span></div>';
+    }
 
     var colorsHtml = st.showColors ? (
       '<div class="kv26-color-grid">' +
@@ -917,7 +1145,7 @@
       '<div class="kv27-list">' +
         stockList.map(function (it, idx) {
           var v = opsState.stockState[key + '::' + idx] || '';
-          return '<div class="kv27-stock-row ' + v + '">' +
+          return '<div class="kv27-stock-row ' + v + '" id="kv29-sr-' + idx + '">' +
             '<span class="kv27-stock-lbl">' + esc(t(it.ko, it.en)) + '</span>' +
             '<span class="kv27-sbtns">' +
               '<button type="button" class="kv27-sbtn ok ' + (v === 'ok' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'ok\')">OK ✓</button>' +
@@ -972,19 +1200,28 @@
       extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV27PostLowItems(\'' + key + '\')">📣 ' + t('부족 품목 피드 공유', 'Post Low Stock') + ' (' + prog.low + ')</button>';
     }
 
+    var heroHtml = (fMeta || st.restroomScene)
+      ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">' +
+          '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
+          '<div style="display:flex;align-items:center;gap:5px;"><img src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:28px;height:28px;object-fit:contain;" /><span style="font-size:10px;font-weight:800;color:#57534E;">' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '</span></div>' +
+        '</div>'
+      : '<div class="kv26-m-hero">' +
+          heroLeft +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;margin-bottom:4px;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
+            '<div class="kv26-speech">"' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '"</div>' +
+          '</div>' +
+          heroRightSub +
+        '</div>';
+
     inner.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
         '<div style="font-size:15px;font-weight:900;color:#18181B;line-height:1.25;">' + esc(t(st.titleKo, st.titleEn)) + '</div>' +
         '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal()" aria-label="Close">✕</button>' +
       '</div>' +
-      '<div class="kv26-m-hero">' +
-        heroLeft +
-        '<div style="flex:1;min-width:0;">' +
-          '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;margin-bottom:4px;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
-          '<div class="kv26-speech">"' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '"</div>' +
-        '</div>' +
-        heroRightSub +
-      '</div>' +
+      heroHtml +
+      fridgeStageHtml +
+      restroomHtml +
       colorsHtml +
       switchHtml +
       stockHtml +
@@ -992,10 +1229,16 @@
       '<div class="kv26-m-actions">' +
         '<button type="button" class="kv26-sm-btn ok" onclick="window.fkV27CheckAllStation(\'' + key + '\')">✅ ' + t('전체 확인 & 피드 공유', 'Check All & Post') + '</button>' +
         extraBtns +
-        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal();if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙 커뮤니티', 'Prep Community') + '</button>' +
+        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal(true);if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙 커뮤니티', 'Prep Community') + '</button>' +
       '</div>';
 
     bg.classList.add('open');
+    if (fMeta && !skipDoorAnim && !reduced) {
+      setTimeout(function () {
+        var stg = document.getElementById('kv29FridgeStage');
+        if (stg) stg.classList.add('open');
+      }, 60);
+    }
   }
 
   /* ── Render Always-Visible Compact Kitchen & 6 Fridges/Freezers Zone ── */
@@ -1035,7 +1278,12 @@
         ? '<img src="' + tile.icoImg + '" alt="' + esc(t(tile.labelKo, tile.labelEn)) + '" />'
         : '<span class="kv27-k-emoji" aria-hidden="true">' + tile.emoji + '</span>';
 
+      var extraProp = tile.key === 'fridge_prep'
+        ? '<img src="./assets/props/skewers.webp" class="kv29-skewer-prop" style="position:absolute;top:2px;left:2px;width:16px;height:16px;" alt="" />'
+        : '';
+
       return '<button type="button" class="' + cls + '" data-kv27-tile="' + tile.key + '" onclick="window.fkV26OpenStation(\'' + tile.key + '\')" title="' + esc(t(tile.labelKo, tile.labelEn)) + '">' +
+        extraProp +
         '<span class="' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
         art +
         '<span class="kv27-k-name">' + esc(t(tile.labelKo, tile.labelEn)) + '</span>' +
@@ -1045,7 +1293,7 @@
 
     mount.innerHTML =
       '<div class="kv27-kz-head">' +
-        '<span class="kv27-kz-title">🔥 ' + t('주방 · 냉장고 6대 (탭해서 스탁 & 체크)', 'KITCHEN & 6 FRIDGES (Tap Any for Stock)') + '</span>' +
+        '<span class="kv27-kz-title">🔥 ' + t('주방 · 냉장고 6대 (문 열림 스탁 체크)', 'KITCHEN & 6 FRIDGES (Tap to Open Doors)') + ' <img src="./assets/props/skewers.webp" class="kv29-skewer-prop" alt="" /></span>' +
         '<span class="kv27-kz-count">' + (sumLow > 0 ? ('!' + sumLow + ' LOW · ') : '') + sumDone + '/' + sumTotal + '</span>' +
       '</div>' +
       '<div class="kv27-kz-row">' + KITCHEN_ROW_1.map(tileHtml).join('') + '</div>' +
@@ -1260,7 +1508,7 @@
     saveState();
     renderKitchenZone();
     renderPrepCommunity();
-    if (activeModalKey === key) openStationModal(key);
+    if (activeModalKey === key) openStationModal(key, true);
   };
 
   window.fkV27ToggleCheck = function (key, idx) {
@@ -1269,7 +1517,7 @@
     saveState();
     renderKitchenZone();
     renderPrepCommunity();
-    if (activeModalKey === key) openStationModal(key);
+    if (activeModalKey === key) openStationModal(key, true);
   };
 
   window.fkV27CheckAllStation = function (key) {
@@ -1466,7 +1714,7 @@
     injectStyles();
     renderStoreInteriorUpgrade();
     renderPrepCommunity();
-    if (activeModalKey) openStationModal(activeModalKey);
+    if (activeModalKey) openStationModal(activeModalKey, true);
   };
 
   /* ── Animate Nano Banana 2-Frame Comic Kuma Sprites + Tick Live Timers ── */

@@ -2619,10 +2619,10 @@ window.KUMA_DATA = {
   "CREW_VIP": [],
   "STORE_INFO": {
     "name": "Flaming Kuma #342",
-    "address": "342 E State St, West Lafayette, IN 47906",
-    "addressShort": "342 E State St, West Lafayette",
-    "phone": "(765) 770-0167",
-    "phoneRaw": "7657700167",
+    "address": "",
+    "addressShort": "",
+    "phone": "",
+    "phoneRaw": "",
     "hoursKo": "오전 11:00 – 오후 10:00",
     "hoursEn": "11:00 AM – 10:00 PM"
   },
