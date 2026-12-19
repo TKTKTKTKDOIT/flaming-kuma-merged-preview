@@ -5581,7 +5581,7 @@
 
 <div class="inv-modal-backdrop" id="teamCallModal" onclick="if(event.target===this)closeTeamCallModal()">
   <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="teamCallModalTitle">
-    <h3 id="teamCallModalTitle">🔔 현장 팀원 호출 · 연락</h3>
+    <h3 id="teamCallModalTitle" style="display:flex;align-items:center;gap:8px;"><img src="./assets/btn-kuma/btn-04-alarm.webp" alt="" style="width:32px;height:32px;object-fit:contain;" /><span>현장 팀원 호출 · 연락</span></h3>
     <div id="teamCallModalBody"></div>
   </div>
 </div>
@@ -5615,7 +5615,7 @@
 </div>
 <div class="inv-modal-backdrop" id="crewTraitModal" onclick="if(event.target===this)closeCrewTraitModal()">
   <div class="inv-modal sched-form-modal" role="dialog" aria-modal="true" aria-labelledby="crewTraitModalTitle">
-    <h3 id="crewTraitModalTitle" style="display:flex;align-items:center;gap:8px;font-size:18px;">⚡ 능력치 · 재미 태그 편집</h3>
+    <h3 id="crewTraitModalTitle" style="display:flex;align-items:center;gap:8px;font-size:18px;"><img src="./assets/btn-kuma/btn-08-trophy.webp" alt="" style="width:34px;height:34px;object-fit:contain;" /><span>능력치 · 재미 태그 편집</span></h3>
     <div id="crewTraitModalBody"></div>
   </div>
 </div>
@@ -5692,19 +5692,19 @@
   let activeTabId = 'store';
 
   const OWNER_TABS = [
-    { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
-    { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
-    { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
-    { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
+    { id: 'store',    icoImg: './assets/btn-kuma/btn-07-pos.webp',      ko: '매장',   en: 'Store' },
+    { id: 'schedule', icoImg: './assets/btn-kuma/btn-03-clockin.webp',  ko: '시간표', en: 'Schedule' },
+    { id: 'prep',     icoImg: './assets/btn-kuma/btn-01-chef.webp',     ko: '프렙',   en: 'Prep' },
+    { id: 'orders',   icoImg: './assets/btn-kuma/btn-02-delivery.webp', ko: '재고',   en: 'Stock' },
     // Temporarily hidden per user request (all #panel-recipes data/photos preserved):
     // { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
 
   const STAFF_TABS = [
-    { id: 'store',    icoImg: './kumamainlogo2-transparent.png', ko: '매장',   en: 'Store' },
-    { id: 'schedule', icoImg: './kumamainlogo2-transparent.png', ko: '시간표', en: 'Schedule' },
-    { id: 'prep',     icoImg: './kumamainlogo2-transparent.png', ko: '프렙',   en: 'Prep' },
-    { id: 'orders',   icoImg: './kumamainlogo2-transparent.png', ko: '재고',   en: 'Stock' },
+    { id: 'store',    icoImg: './assets/btn-kuma/btn-07-pos.webp',      ko: '매장',   en: 'Store' },
+    { id: 'schedule', icoImg: './assets/btn-kuma/btn-03-clockin.webp',  ko: '시간표', en: 'Schedule' },
+    { id: 'prep',     icoImg: './assets/btn-kuma/btn-01-chef.webp',     ko: '프렙',   en: 'Prep' },
+    { id: 'orders',   icoImg: './assets/btn-kuma/btn-02-delivery.webp', ko: '재고',   en: 'Stock' },
     // Temporarily hidden per user request (all #panel-recipes data/photos preserved):
     // { id: 'recipes',  icoImg: './assets/icons/k-corndog-potato.webp', ko: '메뉴', en: 'Menu' },
   ];
@@ -10566,6 +10566,33 @@
                 `;
               }).join('')}
             </div>
+            <div style="margin-top:9px;padding-top:8px;border-top:1.5px dashed #E5D5BE;">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:900;color:#9A3412;margin-bottom:6px;">
+                <span>🥫 ${isEn ? '2oz Sauce Cups (Tap Popup)' : '2oz 소스통 12종 (스파이시마요·랜치 등)'}</span>
+                <button type="button" style="border:1.5px solid #271C19;background:#FEF3C7;color:#9A3412;font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:99px;cursor:pointer;" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pickup');">${isEn ? 'Open ›' : '관리 ›'}</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;">
+                ${[
+                  ['spicymayo','스파이시','Mayo','./assets/props/cup2oz-spicymayo.webp'],
+                  ['ranch','랜치','Ranch','./assets/props/cup2oz-ranch.webp'],
+                  ['honeymustard','허니머스','H.Must','./assets/props/cup2oz-honeymustard.webp'],
+                  ['sweetchili','스위트칠','Chili','./assets/props/cup2oz-sweetchili.webp'],
+                  ['marinara','마리나라','Mari','./assets/props/cup2oz-marinara.webp'],
+                  ['kuma','쿠마','Kuma','./assets/props/cup2oz-kuma.webp'],
+                  ['buffalo','버팔로','Buff','./assets/props/cup2oz-buffalo.webp'],
+                  ['bbq','BBQ','BBQ','./assets/props/cup2oz-bbq.webp'],
+                  ['relish','렐리시','Relish','./assets/props/cup2oz-relish.webp'],
+                  ['giardiniera','잘디니','Giard','./assets/props/cup2oz-giardiniera.webp'],
+                  ['cheese','치즈','Cheese','./assets/props/cup2oz-cheese.webp'],
+                  ['yogurt','요거트','Yogurt','./assets/props/cup2oz-yogurt.webp']
+                ].map(([id,ko,en,src]) => `
+                  <button type="button" onclick="if(window.fkV26OpenStation)window.fkV26OpenStation('counter_pickup');" style="border:1.5px solid #E5D5BE;background:#FFF;border-radius:9px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;">
+                    <img src="${src}" alt="${isEn ? en : ko}" style="width:30px;height:30px;object-fit:contain;" />
+                    <span style="font-size:7.5px;font-weight:900;color:#271C19;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${isEn ? en : ko}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
         <div class="quad-foot">
@@ -12056,6 +12083,8 @@
 <script src="./kuma-features.js?v=5"></script>
 <!-- barcode scanner disabled v29; restore: barcode-scanner.js -->
 <script src="./role-mode.js?v=8"></script>
-<script src="./kuma-ops-v26.js?v=3"></script>
+<script src="./three.min.js"></script>
+<script src="./kuma-ops-v26.js?v=4"></script>
+<script src="./kuma-store-4d.js?v=1"></script>
 </body>
 </html>

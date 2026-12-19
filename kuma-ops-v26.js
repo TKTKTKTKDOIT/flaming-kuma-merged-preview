@@ -893,7 +893,63 @@
       '.kv29-wc-pin.low{background:#FEE2E2;border-color:#DC2626;color:#7F1D1D;}',
       '.kv29-wc-pin:active{transform:translate(-50%,-50%) scale(.92);}',
       '.kv29-skewer-prop{width:20px;height:20px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 1px 0 rgba(0,0,0,.22));}',
-      '@media (prefers-reduced-motion:reduce){.kv29-door,.kv29-chip,.kv29-mist{transition:none!important;animation:none!important;}.kv29-fridge-stage.open .kv29-door{display:none;}}',
+      /* v30 Game-Item Moving Fridge Inventory & Visual-First Popups */
+      '.kv30-item-slot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:52px;height:52px;padding:2px;border:2px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(15,23,42,.38);backdrop-filter:blur(2px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .32s ease .42s,transform .16s ease,border-color .18s,background .18s;z-index:3;}',
+      '.kv29-fridge-stage.tall .kv30-item-slot{width:44px;height:44px;border-radius:10px;}',
+      '.kv29-fridge-stage.tall .kv30-item-slot img.gi{width:34px;height:34px;}',
+      '.kv29-fridge-stage.open .kv30-item-slot{opacity:1;}',
+      '.kv30-item-slot img.gi{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:kv30ItemFloat 2.9s ease-in-out infinite;}',
+      '.kv30-item-slot .gi-lbl{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);color:#F8FAFC;font-size:7.5px;font-weight:900;padding:1px 4px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.28);}',
+      '.kv30-item-slot.ok{border-color:#4ADE80;background:rgba(22,101,52,.36);box-shadow:0 0 10px rgba(74,222,128,.45);}',
+      '.kv30-item-slot.ok .gi-lbl{background:#166534;color:#DCFCE7;border-color:#4ADE80;}',
+      '.kv30-item-slot.low{border:2px dashed #FCA5A5;background:rgba(185,28,28,.28);animation:kv30LowPulse 1.15s ease-in-out infinite;}',
+      '.kv30-item-slot.low img.gi{opacity:.38;filter:grayscale(.45) drop-shadow(0 0 6px #EF4444);animation:none;}',
+      '.kv30-item-slot.low .gi-lbl{background:#DC2626;color:#FFF;border-color:#FCA5A5;}',
+      '.kv30-item-slot.land{animation:kv30LandBounce .42s cubic-bezier(.22,1.5,.36,1)!important;}',
+      '@keyframes kv30ItemFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-2.8px);}}',
+      '@keyframes kv30LowPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}50%{box-shadow:0 0 12px 3px rgba(239,68,68,.75);}}',
+      '@keyframes kv30LandBounce{0%{transform:translate(-50%,-50%) scale(.72,1.25);}45%{transform:translate(-50%,-50%) scale(1.22,.82);}75%{transform:translate(-50%,-50%) scale(.94,1.08);}100%{transform:translate(-50%,-50%) scale(1,1);}}',
+      '.kv30-tray{display:flex;gap:6px;overflow-x:auto;padding:7px 8px;background:linear-gradient(180deg,#1E293B,#0F172A);border:2px solid #334155;border-radius:12px;scrollbar-width:none;align-items:center;}',
+      '.kv30-tray::-webkit-scrollbar{display:none;}',
+      '.kv30-tray-lbl{font-size:9px;font-weight:900;color:#7DD3FC;white-space:nowrap;writing-mode:horizontal-tb;padding-right:4px;border-right:1px solid #334155;flex-shrink:0;}',
+      '.kv30-tray-btn{flex-shrink:0;width:46px;padding:3px 2px;border-radius:10px;border:1.5px solid #475569;background:rgba(255,255,255,.08);color:#F8FAFC;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;}',
+      '.kv30-tray-btn.need{border-color:#FCA5A5;background:rgba(220,38,38,.28);box-shadow:0 0 8px rgba(239,68,68,.4);}',
+      '.kv30-tray-btn img{width:28px;height:28px;object-fit:contain;}',
+      '.kv30-tray-btn span{font-size:7px;font-weight:900;max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+      '.kv30-flyer{position:fixed;z-index:9999;pointer-events:none;width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(56,189,248,.9));transform:translate(-50%,-50%);}',
+      '.kv30-spark{position:fixed;z-index:9999;pointer-events:none;font-size:14px;transform:translate(-50%,-50%);transition:transform .55s ease-out,opacity .55s ease-out;}',
+      '.kv30-pop-txt{position:fixed;z-index:9999;pointer-events:none;font-size:12px;font-weight:900;color:#4ADE80;text-shadow:0 2px 6px rgba(0,0,0,.85);background:rgba(6,78,59,.9);border:1.5px solid #4ADE80;padding:2px 7px;border-radius:99px;transform:translate(-50%,-50%);transition:transform .7s ease-out,opacity .7s ease-out;}',
+      /* Visual icon-first popup grids */
+      '.kv30-kuma-head{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:2.5px solid #271C19;border-radius:14px;padding:7px 9px;margin:7px 0;}',
+      '.kv30-kuma-head img.bk{width:46px;height:46px;object-fit:contain;flex-shrink:0;}',
+      '.kv30-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0;}',
+      '.kv30-vgrid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0;}',
+      '.kv30-vtile{border:2px solid #CBD5E1;border-radius:13px;background:#FFF;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:inherit;position:relative;transition:transform .12s,background .15s,border-color .15s;}',
+      '.kv30-vtile:active{transform:scale(.92);}',
+      '.kv30-vtile.ok{background:#F0FDF4;border-color:#16A34A;box-shadow:0 2px 0 #16A34A;}',
+      '.kv30-vtile.low{background:#FEF2F2;border-color:#DC2626;box-shadow:0 2px 0 #DC2626;animation:kv26Pulse 1.1s infinite;}',
+      '.kv30-vtile img{width:42px;height:42px;object-fit:contain;}',
+      '.kv30-vtile .vt-ico{font-size:26px;line-height:1;}',
+      '.kv30-vtile .vt-lbl{font-size:9.5px;font-weight:900;color:#18181B;text-align:center;line-height:1.15;}',
+      '.kv30-vtile .vt-st{position:absolute;top:3px;right:4px;font-size:9px;font-weight:900;}',
+      '.kv30-vgrid-4 .kv30-vtile img{width:38px;height:38px;}',
+      '.kv30-vgrid-4 .kv30-vtile .vt-lbl{font-size:8.5px;}',
+      '.kv30-tank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0;}',
+      '.kv30-tank{position:relative;height:106px;border:2.5px solid #271C19;border-radius:14px;background:#F1F5F9;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 2px;}',
+      '.kv30-tank .liq{position:absolute;left:0;right:0;bottom:0;transition:height .35s cubic-bezier(.2,.9,.3,1);opacity:.88;}',
+      '.kv30-tank .t-txt{position:relative;z-index:2;font-size:9px;font-weight:900;color:#18181B;background:rgba(255,255,255,.88);padding:1px 5px;border-radius:99px;}',
+      '.kv30-tank .t-ico{position:relative;z-index:2;font-size:22px;margin-bottom:2px;}',
+      '.kv30-temp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0;}',
+      '.kv30-gauge{border:2.5px solid #271C19;border-radius:13px;background:linear-gradient(180deg,#1E293B,#0F172A);color:#F8FAFC;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit;}',
+      '.kv30-gauge.ok{background:linear-gradient(180deg,#14532D,#064E3B);border-color:#22C55E;}',
+      '.kv30-gauge .g-num{font-size:14px;font-weight:900;color:#FACC15;}',
+      '.kv30-gauge .g-lbl{font-size:9px;font-weight:800;color:#E2E8F0;text-align:center;}',
+      '.kv30-wash-flow{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px;border:2px dashed #38BDF8;border-radius:12px;background:#F0F9FF;margin:6px 0;font-size:11px;font-weight:900;color:#0C4A6E;}',
+      '.kv30-details{margin-top:9px;border:1.8px solid #E2E8F0;border-radius:12px;background:#F8FAFC;padding:5px 8px;}',
+      '.kv30-details summary{cursor:pointer;font-size:11px;font-weight:900;color:#475569;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:2px 0;}',
+      '.kv30-details summary::-webkit-details-marker{display:none;}',
+      '.kv30-details[open] summary{margin-bottom:6px;border-bottom:1px solid #CBD5E1;padding-bottom:5px;}',
+      '@media (prefers-reduced-motion:reduce){.kv29-door,.kv29-chip,.kv29-mist,.kv30-item-slot,.kv30-item-slot img.gi{transition:none!important;animation:none!important;}.kv29-fridge-stage.open .kv29-door{display:none;}}',
       '@keyframes kv26Pulse{0%,100%{opacity:1;}50%{opacity:.55;}}'
     ].join('\n');
     document.head.appendChild(s);
@@ -915,83 +971,125 @@
     return bg;
   }
 
-  /* ── v29 Open-Door Fridge Visual Config (Mapped to Real Shelf Positions) ── */
+  /* ── v30 1:1 Empty-Shelf Fridge Visual Config (Movable Game-Item Sprites on Exact Real Shelves) ── */
   var FRIDGE_OPEN_META = {
     fridge_drink: {
       img: './assets/fridge-open/drink.webp',
       shape: 'tall', doorMode: 'single-glass',
+      kuma: './assets/btn-kuma/btn-12-boba.webp',
       chips: [
-        { x: 38, y: 27, ico: '🥤', ko: '코카콜라', en: 'Coke' },
-        { x: 26, y: 44, ico: '🥫', ko: '다이어트콜라', en: 'Diet' },
-        { x: 54, y: 44, ico: '💚', ko: '스프라이트', en: 'Sprite' },
-        { x: 40, y: 76, ico: '💧', ko: '생수', en: 'Water' },
-        { x: 46, y: 61, ico: '🧀', ko: '파마산', en: 'Parm' },
-        { x: 58, y: 66, ico: '🥓', ko: '베이컨', en: 'Bacon' },
-        { x: 22, y: 58, ico: '🧴', ko: '소스4종', en: '4 Sauces', thumb: './assets/props/sauce-mangohab.webp' },
-        { x: 64, y: 55, ico: '🥒', ko: '렐리시컵', en: 'Relish', thumb: './assets/props/relish-cups.webp' }
+        { x: 39, y: 27, img: './assets/items/item-coke.webp', ko: '코카콜라', en: 'Coke' },
+        { x: 39, y: 39, img: './assets/items/item-diet.webp', ko: '다이어트', en: 'Diet' },
+        { x: 56, y: 39, img: './assets/items/item-sprite.webp', ko: '스프라이트', en: 'Sprite' },
+        { x: 46, y: 74, img: './assets/items/item-water.webp', ko: '생수', en: 'Water' },
+        { x: 39, y: 63, img: './assets/items/item-parm.webp', ko: '파마산', en: 'Parm' },
+        { x: 56, y: 63, img: './assets/items/item-bacon.webp', ko: '베이컨', en: 'Bacon' },
+        { x: 38, y: 51, img: './assets/props/sauce-mangohab.webp', ko: '소스4종', en: '4 Sauces' },
+        { x: 57, y: 51, img: './assets/props/cup2oz-relish.webp', ko: '2oz렐리시', en: '2oz Relish' }
       ]
     },
     fridge_boba: {
       img: './assets/fridge-open/boba.webp',
       shape: 'wide', doorMode: 'double',
+      kuma: './assets/btn-kuma/btn-12-boba.webp',
       chips: [
-        { x: 35, y: 25, ico: '🥭', ko: '망고', en: 'Mango' },
-        { x: 50, y: 25, ico: '🍓', ko: '딸기', en: 'Berry' },
-        { x: 65, y: 25, ico: '🫐', ko: '블루베리', en: 'Blue' },
-        { x: 37, y: 50, ico: '🥛', ko: '우유', en: 'Milk' },
-        { x: 55, y: 49, ico: '🟣', ko: '타로', en: 'Taro' },
-        { x: 68, y: 54, ico: '🤍', ko: '요거트', en: 'Yogurt', thumb: './assets/props/sauce-yogurt.webp' },
-        { x: 50, y: 73, ico: '🧃', ko: '시럽류', en: 'Syrups' }
+        { x: 34, y: 34, img: './assets/items/item-mango.webp', ko: '망고', en: 'Mango' },
+        { x: 50, y: 34, img: './assets/items/item-strawberry.webp', ko: '딸기', en: 'Berry' },
+        { x: 66, y: 34, img: './assets/items/item-blueberry.webp', ko: '블루베리', en: 'Blue' },
+        { x: 35, y: 57, img: './assets/items/item-milk.webp', ko: '우유', en: 'Milk' },
+        { x: 59, y: 57, img: './assets/items/item-taro.webp', ko: '타로', en: 'Taro' },
+        { x: 35, y: 74, img: './assets/props/cup2oz-yogurt.webp', ko: '요거트', en: 'Yogurt' },
+        { x: 63, y: 74, img: './assets/items/item-syrups.webp', ko: '시럽류', en: 'Syrups' }
       ]
     },
     fridge_prep: {
       img: './assets/fridge-open/prep.webp',
       shape: 'wide', doorMode: 'double',
+      kuma: './assets/btn-kuma/btn-01-chef.webp',
       chips: [
-        { x: 26, y: 34, ico: '🍢', ko: '6색꼬치', en: 'Skewers', thumb: './assets/props/skewers.webp' },
-        { x: 27, y: 58, ico: '🧀', ko: '모짜', en: 'Mozz' },
-        { x: 44, y: 65, ico: '🥣', ko: '도우통', en: 'Dough' },
-        { x: 46, y: 20, ico: '🥔', ko: '감자', en: 'Potato' },
-        { x: 67, y: 24, ico: '🍠', ko: '고구마', en: 'SwPot' },
-        { x: 62, y: 40, ico: '🍞', ko: '빵가루', en: 'Panko' },
-        { x: 29, y: 78, ico: '🍚', ko: '치킨라이스', en: 'Rice' }
+        { x: 31, y: 34, img: './assets/props/skewers.webp', ko: '6색꼬치', en: 'Skewers' },
+        { x: 33, y: 57, img: './assets/items/item-mozz.webp', ko: '모짜', en: 'Mozz' },
+        { x: 33, y: 74, img: './assets/items/item-dough.webp', ko: '도우통', en: 'Dough' },
+        { x: 48, y: 34, img: './assets/items/item-potato.webp', ko: '감자', en: 'Potato' },
+        { x: 64, y: 34, img: './assets/items/item-sweetpotato.webp', ko: '고구마', en: 'SwPot' },
+        { x: 63, y: 57, img: './assets/items/item-panko.webp', ko: '빵가루', en: 'Panko' },
+        { x: 63, y: 74, img: './assets/items/item-rice.webp', ko: '치킨라이스', en: 'Rice' }
       ]
     },
     fridge_reachin: {
       img: './assets/fridge-open/reachin.webp',
       shape: 'tall', doorMode: 'double',
+      kuma: './assets/btn-kuma/btn-11-thermo.webp',
       chips: [
-        { x: 32, y: 32, ico: '🧡', ko: '쿠마소스', en: 'Kuma' },
-        { x: 45, y: 39, ico: '🥫', ko: '마요·간장', en: 'Mayo/Soy' },
-        { x: 62, y: 32, ico: '🍯', ko: '소스통', en: '1Gal' },
-        { x: 37, y: 48, ico: '🧴', ko: '여분병', en: 'Bottles', thumb: './assets/props/sauce-alfredo.webp' },
-        { x: 64, y: 47, ico: '🧀', ko: '5LB파마산', en: 'Parm5lb' },
-        { x: 35, y: 63, ico: '🥬', ko: '코울·양상추', en: 'Slaw' },
-        { x: 54, y: 63, ico: '🍅', ko: '토마토·치즈', en: 'Tom/Chz' },
-        { x: 66, y: 71, ico: '🥑', ko: '과카·우유', en: 'Guac' }
+        { x: 38, y: 33, img: './assets/items/item-gallon-sauce.webp', ko: '쿠마소스', en: 'Kuma 1G' },
+        { x: 58, y: 33, img: './assets/props/sauce-spicymayo.webp', ko: '마요·간장', en: 'Mayo/Soy' },
+        { x: 38, y: 47, img: './assets/props/cup2oz-honeymustard.webp', ko: '머스타드', en: 'H.Must' },
+        { x: 58, y: 47, img: './assets/props/sauce-alfredo.webp', ko: '여분병', en: 'Bottles' },
+        { x: 38, y: 60, img: './assets/items/item-parm.webp', ko: '5LB파마산', en: 'Parm5lb' },
+        { x: 58, y: 60, img: './assets/items/item-slaw.webp', ko: '코울·양상추', en: 'Slaw' },
+        { x: 38, y: 74, img: './assets/items/item-tomato-cheese.webp', ko: '토마토·치즈', en: 'Tom/Chz' },
+        { x: 58, y: 74, img: './assets/items/item-milk.webp', ko: '과카·우유', en: 'Guac/Milk' }
       ]
     },
     fridge_freezer: {
       img: './assets/fridge-open/freezer.webp',
       shape: 'tall', doorMode: 'single',
+      kuma: './assets/btn-kuma/btn-05-ice.webp',
       chips: [
-        { x: 52, y: 83, ico: '🥔', ko: '탓츠', en: 'Tots' },
-        { x: 57, y: 24, ico: '🍟', ko: '감자튀김', en: 'Fries' },
-        { x: 57, y: 40, ico: '🍗', ko: '텐더·패티', en: 'Chicken' },
-        { x: 60, y: 54, ico: '🧀', ko: '체다예비', en: 'Cheddar' },
-        { x: 56, y: 68, ico: '🥟', ko: '만두', en: 'Mandu' }
+        { x: 47, y: 75, img: './assets/items/item-tots.webp', ko: '탓츠', en: 'Tots' },
+        { x: 47, y: 32, img: './assets/items/item-fries.webp', ko: '감자튀김', en: 'Fries' },
+        { x: 47, y: 46, img: './assets/items/item-chicken.webp', ko: '텐더·패티', en: 'Chicken' },
+        { x: 47, y: 60, img: './assets/items/item-mozz.webp', ko: '체다예비', en: 'Cheddar' },
+        { x: 60, y: 75, img: './assets/items/item-chicken.webp', ko: '만두', en: 'Mandu' }
       ]
     },
     fridge_chest: {
       img: './assets/fridge-open/chest.webp',
       shape: 'wide', doorMode: 'lid',
+      kuma: './assets/btn-kuma/btn-05-ice.webp',
       chips: [
-        { x: 32, y: 54, ico: '🍟', ko: '벌크감자', en: 'Bulk Fry' },
-        { x: 46, y: 58, ico: '🍠', ko: '고구마', en: 'SwPot' },
-        { x: 58, y: 54, ico: '🥔', ko: '다진감자', en: 'Diced' },
-        { x: 70, y: 64, ico: '📦', ko: '예비박스', en: 'Backup' }
+        { x: 33, y: 55, img: './assets/items/item-fries.webp', ko: '벌크감자', en: 'Bulk Fry' },
+        { x: 47, y: 62, img: './assets/items/item-sweetpotato.webp', ko: '고구마', en: 'SwPot' },
+        { x: 59, y: 62, img: './assets/items/item-potato.webp', ko: '다진감자', en: 'Diced' },
+        { x: 70, y: 58, img: './assets/items/item-tots.webp', ko: '예비박스', en: 'Backup' }
       ]
     }
+  };
+
+  /* ── 12 Nano Banana 2oz Sauce Portion Cups ── */
+  var TWO_OZ_CUPS = [
+    { id: 'spicymayo',    img: './assets/props/cup2oz-spicymayo.webp',    ko: '스파이시마요', en: 'Spicy Mayo' },
+    { id: 'ranch',        img: './assets/props/cup2oz-ranch.webp',        ko: '랜치',       en: 'Ranch' },
+    { id: 'honeymustard', img: './assets/props/cup2oz-honeymustard.webp', ko: '허니머스타드', en: 'Honey Must' },
+    { id: 'sweetchili',   img: './assets/props/cup2oz-sweetchili.webp',   ko: '스위트칠리',  en: 'Sweet Chili' },
+    { id: 'marinara',     img: './assets/props/cup2oz-marinara.webp',     ko: '마리나라',   en: 'Marinara' },
+    { id: 'kuma',         img: './assets/props/cup2oz-kuma.webp',         ko: '쿠마소스',   en: 'Kuma' },
+    { id: 'buffalo',      img: './assets/props/cup2oz-buffalo.webp',      ko: '버팔로',     en: 'Buffalo' },
+    { id: 'bbq',          img: './assets/props/cup2oz-bbq.webp',          ko: 'BBQ',        en: 'BBQ' },
+    { id: 'relish',       img: './assets/props/cup2oz-relish.webp',       ko: '렐리시',     en: 'Relish' },
+    { id: 'giardiniera',  img: './assets/props/cup2oz-giardiniera.webp',  ko: '잘디니에라', en: 'Giardiniera' },
+    { id: 'cheese',       img: './assets/props/cup2oz-cheese.webp',       ko: '체다치즈',   en: 'Cheese' },
+    { id: 'yogurt',       img: './assets/props/cup2oz-yogurt.webp',       ko: '요거트',     en: 'Yogurt' }
+  ];
+
+  var STATION_KUMA = {
+    fridge_drink: './assets/btn-kuma/btn-12-boba.webp',
+    fridge_boba: './assets/btn-kuma/btn-12-boba.webp',
+    fridge_prep: './assets/btn-kuma/btn-01-chef.webp',
+    fridge_reachin: './assets/btn-kuma/btn-11-thermo.webp',
+    fridge_freezer: './assets/btn-kuma/btn-05-ice.webp',
+    fridge_chest: './assets/btn-kuma/btn-05-ice.webp',
+    boba_ice: './assets/btn-kuma/btn-05-ice.webp',
+    counter_oolong: './assets/btn-kuma/btn-12-boba.webp',
+    counter_pos: './assets/btn-kuma/btn-07-pos.webp',
+    counter_kiosks: './assets/btn-kuma/btn-07-pos.webp',
+    counter_lemonade: './assets/btn-kuma/btn-12-boba.webp',
+    counter_water: './assets/btn-kuma/btn-05-ice.webp',
+    counter_pickup: './assets/btn-kuma/btn-02-delivery.webp',
+    counter_wc: './assets/btn-kuma/btn-06-cleaning.webp',
+    hood_fryers: './assets/btn-kuma/btn-01-chef.webp',
+    expo_sauce: './assets/btn-kuma/btn-04-alarm.webp',
+    boh_closing: './assets/btn-kuma/btn-09-sleepy.webp'
   };
 
   var RESTROOM_PINS = [
@@ -1028,20 +1126,138 @@
     activeModalKey = null;
   }
 
+  function spawnSparkles(x, y, labelTxt) {
+    var icons = ['❄️', '✨', '⭐', '💧'];
+    for (var i = 0; i < 8; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'kv30-spark';
+      sp.textContent = icons[i % icons.length];
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      document.body.appendChild(sp);
+      var ang = (Math.PI * 2 * i) / 8;
+      var dist = 28 + Math.random() * 24;
+      (function (el, dx, dy) {
+        requestAnimationFrame(function () {
+          el.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1.2)';
+          el.style.opacity = '0';
+        });
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 580);
+      })(sp, Math.cos(ang) * dist, Math.sin(ang) * dist);
+    }
+    if (labelTxt) {
+      var pop = document.createElement('div');
+      pop.className = 'kv30-pop-txt';
+      pop.textContent = labelTxt;
+      pop.style.left = x + 'px';
+      pop.style.top = (y - 12) + 'px';
+      document.body.appendChild(pop);
+      requestAnimationFrame(function () {
+        pop.style.transform = 'translate(-50%, -44px) scale(1.06)';
+        pop.style.opacity = '0';
+      });
+      setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 720);
+    }
+  }
+
+  /* Game-item parabolic flying arc from Restock Tray into Fridge Shelf Slot */
+  window.fkV30FlyItemToSlot = function (key, idx, sourceEl) {
+    var fMeta = FRIDGE_OPEN_META[key];
+    var chipMeta = fMeta && fMeta.chips[idx];
+    var slotEl = document.getElementById('kv30-slot-' + idx);
+    var sk = key + '::' + idx;
+    var nextOk = function () {
+      opsState.stockState[sk] = 'ok';
+      saveState();
+      renderKitchenZone();
+      renderPrepCommunity();
+      if (window.fkV30 && window.fkV30.refresh3D) window.fkV30.refresh3D();
+      if (activeModalKey === key) {
+        openStationModal(key, true);
+        var landed = document.getElementById('kv30-slot-' + idx);
+        if (landed) landed.classList.add('land');
+      }
+    };
+
+    if (!chipMeta || !slotEl || !sourceEl || prefersReducedMotion()) {
+      nextOk();
+      return;
+    }
+
+    var sr = sourceEl.getBoundingClientRect();
+    var trR = slotEl.getBoundingClientRect();
+    var x0 = sr.left + sr.width / 2, y0 = sr.top + sr.height / 2;
+    var x2 = trR.left + trR.width / 2, y2 = trR.top + trR.height / 2;
+    var x1 = (x0 + x2) / 2 + (x0 < x2 ? -35 : 35);
+    var y1 = Math.min(y0, y2) - 70;
+
+    var flyer = document.createElement('img');
+    flyer.src = chipMeta.img || './assets/props/cup2oz-kuma.webp';
+    flyer.className = 'kv30-flyer';
+    flyer.style.left = x0 + 'px';
+    flyer.style.top = y0 + 'px';
+    document.body.appendChild(flyer);
+
+    var t0 = performance.now();
+    var dur = 440;
+    function step(now) {
+      var u = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - u, 2.2);
+      var bx = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * x1 + e * e * x2;
+      var by = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * y1 + e * e * y2;
+      flyer.style.left = bx + 'px';
+      flyer.style.top = by + 'px';
+      flyer.style.transform = 'translate(-50%,-50%) scale(' + (1 + Math.sin(u * Math.PI) * 0.35) + ') rotate(' + (Math.sin(u * Math.PI * 2) * 14) + 'deg)';
+      if (u < 1) {
+        requestAnimationFrame(step);
+      } else {
+        if (flyer.parentNode) flyer.parentNode.removeChild(flyer);
+        spawnSparkles(x2, y2, '+1 FULL ✨');
+        nextOk();
+      }
+    }
+    requestAnimationFrame(step);
+  };
+
   window.fkV29TapChip = function (key, idx) {
     var sk = key + '::' + idx;
     var cur = opsState.stockState[sk] || '';
-    var next = cur === '' ? 'ok' : (cur === 'ok' ? 'low' : '');
-    if (!next) delete opsState.stockState[sk];
-    else opsState.stockState[sk] = next;
+    // If empty or low inside fridge, trigger bouncy game-item refill flight from tray!
+    var trayBtn = document.getElementById('kv30-tray-' + idx);
+    if ((cur === '' || cur === 'low') && trayBtn && FRIDGE_OPEN_META[key]) {
+      window.fkV30FlyItemToSlot(key, idx, trayBtn);
+      return;
+    }
+    var next = cur === 'ok' ? 'low' : 'ok';
+    opsState.stockState[sk] = next;
     saveState();
     renderKitchenZone();
     renderPrepCommunity();
-    if (activeModalKey === key) openStationModal(key, true);
-    var row = document.getElementById('kv29-sr-' + idx);
-    if (row) {
-      row.classList.add('flash');
-      setTimeout(function () { row.classList.remove('flash'); }, 900);
+    if (window.fkV30 && window.fkV30.refresh3D) window.fkV30.refresh3D();
+    if (activeModalKey === key) {
+      openStationModal(key, true);
+      var el = document.getElementById('kv30-slot-' + idx);
+      if (el) {
+        el.classList.add('land');
+        var rc = el.getBoundingClientRect();
+        spawnSparkles(rc.left + rc.width / 2, rc.top + rc.height / 2, next === 'ok' ? 'OK ✓' : 'LOW !');
+      }
+    }
+  };
+
+  window.fkV30ToggleCup2oz = function (cupId, el) {
+    var k = 'cup2oz::' + cupId;
+    var cur = opsState.stockState[k] || 'ok';
+    var next = cur === 'ok' ? 'low' : 'ok';
+    opsState.stockState[k] = next;
+    saveState();
+    if (el) {
+      el.classList.toggle('ok', next === 'ok');
+      el.classList.toggle('low', next === 'low');
+      var stEl = el.querySelector('.vt-st');
+      if (stEl) stEl.textContent = next === 'ok' ? '✓' : '!';
+      var r = el.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, next === 'ok' ? 'FULL ✓' : 'LOW !');
     }
   };
 
@@ -1057,29 +1273,34 @@
     var prog = getStationProgress(key);
     var fMeta = FRIDGE_OPEN_META[key] || null;
     var reduced = prefersReducedMotion();
+    var btnKuma = STATION_KUMA[key] || './assets/btn-kuma/btn-01-chef.webp';
 
-    var heroLeft = st.equipImg
-      ? '<img class="eq" src="' + st.equipImg + '" alt="" />'
-      : '<img class="cm" src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" />';
-    var heroRightSub = st.equipImg
-      ? '<img class="cm" src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:48px;height:48px;flex-shrink:0;" />'
-      : '';
-
+    /* ── 1:1 Authentic Empty-Shelf Fridge Stage + Floating Movable Game Items + Restock Tray ── */
     var fridgeStageHtml = '';
     if (fMeta) {
       var doorHtml = fMeta.doorMode === 'lid'
-        ? '<div class="kv29-door lid"><span class="kv29-door-tag">' + t('뚜껑 열기 ❄️', 'OPENING LID ❄️') + '</span></div>'
+        ? '<div class="kv29-door lid"><span class="kv29-door-tag">' + t('뚜껑 열기 ❄️', 'OPEN LID ❄️') + '</span></div>'
         : (fMeta.doorMode === 'single' || fMeta.doorMode === 'single-glass'
-          ? '<div class="kv29-door single ' + (fMeta.doorMode === 'single-glass' ? 'glass' : '') + '"><span class="kv29-door-tag">' + t('문 열기 ❄️', 'OPENING ❄️') + '</span></div>'
+          ? '<div class="kv29-door single ' + (fMeta.doorMode === 'single-glass' ? 'glass' : '') + '"><span class="kv29-door-tag">' + t('문 열기 ❄️', 'OPEN ❄️') + '</span></div>'
           : '<div class="kv29-door l"></div><div class="kv29-door r"></div>');
       var chipsHtml = (st.stock || []).map(function (it, idx) {
-        var c = fMeta.chips[idx] || { x: 50, y: 20 + (idx * 10) % 65, ico: '📦', ko: it.ko.slice(0, 6), en: it.en.slice(0, 8) };
+        var c = fMeta.chips[idx] || { x: 50, y: 25 + (idx * 10) % 55, img: './assets/props/cup2oz-kuma.webp', ko: it.ko.slice(0, 5), en: it.en.slice(0, 7) };
         var v = opsState.stockState[key + '::' + idx] || '';
-        var thumb = c.thumb ? '<img class="cp-thumb" src="' + c.thumb + '" alt="" />' : '<span>' + c.ico + '</span>';
-        return '<button type="button" class="kv29-chip ' + v + '" style="left:' + c.x + '%;top:' + c.y + '%;" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')" title="' + esc(t(it.ko, it.en)) + '">' +
-          thumb + '<span class="cp-txt">' + esc(t(c.ko, c.en)) + (v === 'ok' ? ' ✓' : (v === 'low' ? ' !' : '')) + '</span>' +
+        return '<button type="button" id="kv30-slot-' + idx + '" class="kv30-item-slot ' + v + '" style="left:' + c.x + '%;top:' + c.y + '%;animation-delay:' + (idx * 0.25) + 's;" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')" title="' + esc(t(it.ko, it.en)) + '">' +
+          '<img class="gi" src="' + (c.img || './assets/props/cup2oz-kuma.webp') + '" style="animation-delay:' + (idx * 0.35) + 's;" alt="" />' +
+          '<span class="gi-lbl">' + esc(t(c.ko, c.en)) + (v === 'ok' ? ' ✓' : (v === 'low' ? ' !' : '')) + '</span>' +
         '</button>';
       }).join('');
+      var trayHtml = '<div class="kv30-tray"><span class="kv30-tray-lbl">🎮<br/>' + t('채우기', 'FILL') + '</span>' +
+        (st.stock || []).map(function (it, idx) {
+          var c = fMeta.chips[idx] || { img: './assets/props/cup2oz-kuma.webp', ko: it.ko.slice(0, 4), en: it.en.slice(0, 5) };
+          var v = opsState.stockState[key + '::' + idx] || '';
+          return '<button type="button" id="kv30-tray-' + idx + '" class="kv30-tray-btn ' + (v === 'low' || !v ? 'need' : '') + '" onclick="window.fkV30FlyItemToSlot(\'' + key + '\',' + idx + ',this)">' +
+            '<img src="' + (c.img || './assets/props/cup2oz-kuma.webp') + '" alt="" />' +
+            '<span>' + esc(t(c.ko, c.en)) + '</span>' +
+          '</button>';
+        }).join('') +
+      '</div>';
       var openCls = (skipDoorAnim || reduced) ? ' open' : '';
       fridgeStageHtml =
         '<div class="kv29-fridge-wrap">' +
@@ -1089,22 +1310,91 @@
             '<div class="kv29-mist" aria-hidden="true"></div>' +
             doorHtml +
           '</div>' +
+          trayHtml +
           '<div class="kv29-fridge-bar">' +
-            '<span>' + t('🧊 칩을 탭하면 있음/부족이 전환돼요', '🧊 Tap any chip inside to toggle OK/Low') + '</span>' +
-            '<button type="button" class="kv26-sm-btn" style="min-height:28px;font-size:10px;padding:2px 8px;" onclick="window.fkV26CloseModal()">' + t('문 닫기', 'Close Doors') + '</button>' +
+            '<span>' + t('✨ 트레이 탭 → 선반으로 쏙! (아이템 탭=부족)', '✨ Tap tray to fly in! Tap shelf item=LOW') + '</span>' +
+            '<button type="button" class="kv26-sm-btn" style="min-height:26px;font-size:10px;padding:2px 8px;" onclick="window.fkV26CloseModal()">' + t('문 닫기', 'Close') + '</button>' +
           '</div>' +
         '</div>';
+    }
+
+    /* ── Visual Specialized Widgets for Every Station (Icon/Character First!) ── */
+    var specialVisualHtml = '';
+    if (key === 'counter_pickup') {
+      specialVisualHtml = '<div class="kv27-sec-title"><span>🥫 ' + t('2oz 소스통 (탭=가득/부족)', '2oz Sauce Cups (Tap)') + '</span><span>12종</span></div>' +
+        '<div class="kv30-vgrid-4">' + TWO_OZ_CUPS.map(function (c) {
+          var v = opsState.stockState['cup2oz::' + c.id] || 'ok';
+          return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV30ToggleCup2oz(\'' + c.id + '\',this)">' +
+            '<span class="vt-st">' + (v === 'ok' ? '✓' : '!') + '</span>' +
+            '<img src="' + c.img + '" alt="" />' +
+            '<span class="vt-lbl">' + esc(t(c.ko, c.en)) + '</span>' +
+          '</button>';
+        }).join('') + '</div>';
+    } else if (key === 'expo_sauce') {
+      var expoPick = ['spicymayo', 'ranch', 'sweetchili', 'kuma', 'buffalo', 'honeymustard'];
+      specialVisualHtml = '<div class="kv30-wash-flow"><span>🧼 1. ' + t('세척', 'WASH') + '</span><span>➜</span><span>🧴 2. ' + t('리필', 'REFILL') + '</span><span>✨</span></div>' +
+        '<div class="kv30-visual-grid">' + expoPick.map(function (id) {
+          var c = TWO_OZ_CUPS.find(function (x) { return x.id === id; });
+          var v = opsState.stockState['cup2oz::' + id] || 'ok';
+          return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV30ToggleCup2oz(\'' + id + '\',this)">' +
+            '<span class="vt-st">' + (v === 'ok' ? '✓' : '!') + '</span>' +
+            '<img src="' + c.img + '" alt="" />' +
+            '<span class="vt-lbl">' + esc(t(c.ko, c.en)) + '</span>' +
+          '</button>';
+        }).join('') + '</div>';
+    } else if (key === 'counter_lemonade') {
+      var tks = [
+        { idx: 0, ico: '🥭', ko: '망고', en: 'Mango', col: 'linear-gradient(180deg,#FDE047,#EAB308)' },
+        { idx: 1, ico: '🍓', ko: '딸기', en: 'Berry', col: 'linear-gradient(180deg,#FDA4AF,#E11D48)' },
+        { idx: 2, ico: '🥝', ko: '키위', en: 'Kiwi', col: 'linear-gradient(180deg,#86EFAC,#16A34A)' },
+        { idx: 3, ico: '🫐', ko: '블루베리', en: 'Blue', col: 'linear-gradient(180deg,#C084FC,#7E22CE)' }
+      ];
+      specialVisualHtml = '<div class="kv30-tank-grid">' + tks.map(function (tk) {
+        var v = opsState.stockState[key + '::' + tk.idx] || 'ok';
+        var h = v === 'low' ? '26%' : '82%';
+        return '<button type="button" class="kv30-tank" onclick="window.fkV29TapChip(\'' + key + '\',' + tk.idx + ')">' +
+          '<div class="liq" style="height:' + h + ';background:' + tk.col + ';"></div>' +
+          '<span class="t-ico">' + tk.ico + '</span>' +
+          '<span class="t-txt">' + esc(t(tk.ko, tk.en)) + (v === 'low' ? ' !' : ' ✓') + '</span>' +
+        '</button>';
+      }).join('') + '</div>';
+    } else if (key === 'hood_fryers') {
+      var gauges = [
+        { idx: 0, ico: '🌭', num: '350°F', ko: '#1 핫도그', en: '#1 Dogs' },
+        { idx: 1, ico: '🍟', num: '375°F', ko: '#2 감튀', en: '#2 Fries' },
+        { idx: 2, ico: '🍗', num: '375°F', ko: '#3 치킨', en: '#3 Chkn' },
+        { idx: 3, ico: '🍳', num: '325°F', ko: '철판', en: 'Griddle' },
+        { idx: 4, ico: '♨️', num: 'STEAM', ko: '4구스팀', en: 'Steam' },
+        { idx: 5, ico: '💧', num: '#3+물', ko: '워머', en: 'Warmer' }
+      ];
+      specialVisualHtml = '<div class="kv30-temp-grid">' + gauges.map(function (g) {
+        var v = opsState.stockState[key + '::' + g.idx] || '';
+        return '<button type="button" class="kv30-gauge ' + (v === 'ok' ? 'ok' : '') + '" onclick="window.fkV29TapChip(\'' + key + '\',' + g.idx + ')">' +
+          '<span style="font-size:20px;">' + g.ico + '</span>' +
+          '<span class="g-num">' + g.num + '</span>' +
+          '<span class="g-lbl">' + esc(t(g.ko, g.en)) + (v === 'ok' ? ' ✓' : '') + '</span>' +
+        '</button>';
+      }).join('') + '</div>';
+    } else if (!fMeta && !st.restroomScene && !st.showSwitches && !st.showColors) {
+      // Visual icon tile grid for POS / Kiosk / Ice / Oolong / Water
+      var quickIcons = ['💻','📅','🖨️','📶','📱','🧊','🍵','💧','🥤','🧻','🔔','⚡'];
+      specialVisualHtml = '<div class="kv30-visual-grid">' + (st.stock || []).map(function (it, idx) {
+        var v = opsState.stockState[key + '::' + idx] || '';
+        var shortTxt = t(it.ko, it.en).split('(')[0].trim().slice(0, 11);
+        return '<button type="button" class="kv30-vtile ' + v + '" onclick="window.fkV29TapChip(\'' + key + '\',' + idx + ')">' +
+          '<span class="vt-st">' + (v === 'ok' ? '✓' : (v === 'low' ? '!' : '')) + '</span>' +
+          '<span class="vt-ico">' + quickIcons[idx % quickIcons.length] + '</span>' +
+          '<span class="vt-lbl">' + esc(shortTxt) + '</span>' +
+        '</button>';
+      }).join('') + '</div>';
     }
 
     var restroomHtml = '';
     if (st.restroomScene) {
       var pinsHtml = RESTROOM_PINS.map(function (p) {
         var stCls = '';
-        if (p.kind === 'stock') {
-          stCls = opsState.stockState[key + '::' + p.idx] || '';
-        } else {
-          stCls = opsState.checkState[key + '::' + p.idx] ? 'ok' : '';
-        }
+        if (p.kind === 'stock') stCls = opsState.stockState[key + '::' + p.idx] || '';
+        else stCls = opsState.checkState[key + '::' + p.idx] ? 'ok' : '';
         var handler = p.kind === 'stock'
           ? 'window.fkV29TapChip(\'' + key + '\',' + p.idx + ')'
           : 'window.fkV27ToggleCheck(\'' + key + '\',' + p.idx + ')';
@@ -1115,7 +1405,7 @@
           '<img src="' + st.restroomScene + '" alt="' + esc(t(st.titleKo, st.titleEn)) + '" />' +
           pinsHtml +
         '</div>' +
-        '<div class="kv29-fridge-bar" style="margin-bottom:6px;"><span>' + t('📍 타월(거울 왼쪽) · 핸드솝(거울 오른쪽) · 각 핀을 탭해 체크하세요', '📍 Towels (Left) · Soap (Right) · Tap pins to check') + '</span></div>';
+        '<div class="kv29-fridge-bar" style="margin-bottom:4px;"><span>' + t('📍 타월(왼) · 핸드솝(오른) · 핀 탭=체크', '📍 Towels(L) · Soap(R) · Tap pins') + '</span></div>';
     }
 
     var colorsHtml = st.showColors ? (
@@ -1131,25 +1421,31 @@
 
     var switchHtml = st.showSwitches ? (
       '<div class="kv26-sw-diagram">' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('좌상단 OFF', 'Top-Left OFF') + '</div>' +
-        '<div class="kv26-sw-cell keep-on" style="grid-column:span 2;">⬆️ ' + t('우상단 ON 유지! (-$3 금지)', 'TOP-RIGHT STAY ON! (-$3!)') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단 1 OFF', 'Bot-1 OFF') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단 2 OFF', 'Bot-2 OFF') + '</div>' +
-        '<div class="kv26-sw-cell">⬇️ ' + t('하단 3 OFF', 'Bot-3 OFF') + '</div>' +
+        '<div class="kv26-sw-cell">⬇️ ' + t('좌상단 OFF', 'Top-L OFF') + '</div>' +
+        '<div class="kv26-sw-cell keep-on" style="grid-column:span 2;">⬆️ ' + t('우상단 ON! (-$3)', 'TOP-R ON! (-$3)') + '</div>' +
+        '<div class="kv26-sw-cell">⬇️ ' + t('하단1 OFF', 'Bot1 OFF') + '</div>' +
+        '<div class="kv26-sw-cell">⬇️ ' + t('하단2 OFF', 'Bot2 OFF') + '</div>' +
+        '<div class="kv26-sw-cell">⬇️ ' + t('하단3 OFF', 'Bot3 OFF') + '</div>' +
+      '</div>' +
+      '<div class="kv30-visual-grid">' +
+        '<div class="kv30-vtile ok"><span class="vt-ico">🌡️</span><span class="vt-lbl">72°F AUTO</span></div>' +
+        '<div class="kv30-vtile"><span class="vt-ico">🟥</span><span class="vt-lbl">' + t('주방 걸레', 'Kit Mop') + '</span></div>' +
+        '<div class="kv30-vtile"><span class="vt-ico">🟦</span><span class="vt-lbl">' + t('홀 걸레', 'Hall Mop') + '</span></div>' +
       '</div>'
     ) : '';
 
+    // Collapse text checklists inside sleek <details> drawer by default!
     var stockList = st.stock || [];
     var stockHtml = stockList.length ? (
-      '<div class="kv27-sec-title"><span>📦 ' + t('보관 스탁 목록 (있음/부족 체크)', 'Required Stock Inside (OK / Low)') + '</span><span>' + prog.stockDone + '/' + prog.stockTotal + (prog.low ? ' · !' + prog.low + ' LOW' : '') + '</span></div>' +
+      '<div class="kv27-sec-title"><span>📦 ' + t('보관 스탁', 'Stock') + '</span><span>' + prog.stockDone + '/' + prog.stockTotal + (prog.low ? ' · !' + prog.low : '') + '</span></div>' +
       '<div class="kv27-list">' +
         stockList.map(function (it, idx) {
           var v = opsState.stockState[key + '::' + idx] || '';
           return '<div class="kv27-stock-row ' + v + '" id="kv29-sr-' + idx + '">' +
             '<span class="kv27-stock-lbl">' + esc(t(it.ko, it.en)) + '</span>' +
             '<span class="kv27-sbtns">' +
-              '<button type="button" class="kv27-sbtn ok ' + (v === 'ok' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'ok\')">OK ✓</button>' +
-              '<button type="button" class="kv27-sbtn low ' + (v === 'low' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'low\')">Low !</button>' +
+              '<button type="button" class="kv27-sbtn ok ' + (v === 'ok' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'ok\')">✓</button>' +
+              '<button type="button" class="kv27-sbtn low ' + (v === 'low' ? 'active' : '') + '" onclick="window.fkV27SetStock(\'' + key + '\',' + idx + ',\'low\')">!</button>' +
             '</span>' +
           '</div>';
         }).join('') +
@@ -1158,7 +1454,7 @@
 
     var checks = st.checks || [];
     var checksHtml = checks.length ? (
-      '<div class="kv27-sec-title"><span>✅ ' + t('현장 점검 체크리스트', 'Station Checklist & SOPs') + '</span></div>' +
+      '<div class="kv27-sec-title"><span>✅ ' + t('체크리스트', 'Checklist') + '</span></div>' +
       '<div class="kv27-list">' +
         checks.map(function (ch, idx) {
           var done = !!opsState.checkState[key + '::' + idx];
@@ -1170,66 +1466,46 @@
       '</div>'
     ) : '';
 
-    var extraBtns = '';
-    if (st.timerAction === 'boba') {
-      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'boba\')">⏱️ ' + t('4시간 보바 타이머', 'Start 4-Hr Boba Timer') + '</button>';
-    }
-    if (st.timerAction === 'dough') {
-      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'dough\')">⏱️ ' + t('2시간 도우 타이머', 'Start 2-Hr Dough Timer') + '</button>';
-    }
-    if (st.calendarAction) {
-      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26PostQuick(4);window.fkV26CloseModal();">📅 ' + t('달력 오늘로 변경 완료', 'Mark Calendar Flipped Today') + '</button>';
-    }
-    if (st.kioskToggles) {
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 ' + t('키오1 상태 전환', 'Toggle K1 Status') + '</button>';
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk2\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 ' + t('키오2 상태 전환', 'Toggle K2 Status') + '</button>';
-    }
-    if (st.hallCycle === 'lemonade') {
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleLemonadeMachine===\'function\')cycleLemonadeMachine();">🍋 ' + t('상태 전환', 'Cycle Status') + '</button>';
-    } else if (st.hallCycle === 'water') {
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleWaterKiosk===\'function\')cycleWaterKiosk();">💧 ' + t('상태 전환', 'Cycle Status') + '</button>';
-    } else if (st.hallCycle === 'pickup') {
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\')cycleHallStation(\'pickup\');">🌿 ' + t('상태 전환', 'Cycle Status') + '</button>';
-    } else if (st.hallCycle === 'restroom') {
-      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleRestroomStatus===\'function\')cycleRestroomStatus();">🚻 ' + t('상태 전환', 'Cycle Status') + '</button>';
-    }
-    if (st.leakButton) {
-      extraBtns += '<button type="button" class="kv26-sm-btn" style="background:#FEE2E2;color:#991B1B;border-color:#DC2626;" onclick="window.fkV26PostQuick(7);window.fkV26CloseModal();">🚨 ' + t('오너에게 누수 신고', 'Report Leak to Owner') + '</button>';
-    }
-    if (prog.low > 0) {
-      extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV27PostLowItems(\'' + key + '\')">📣 ' + t('부족 품목 피드 공유', 'Post Low Stock') + ' (' + prog.low + ')</button>';
-    }
+    var detailsDrawer = (stockHtml || checksHtml)
+      ? '<details class="kv30-details"><summary><span>📋 ' + t('상세 목록 · 체크리스트', 'Details & SOP List') + '</span><span>' + prog.done + '/' + prog.total + ' ▾</span></summary>' + stockHtml + checksHtml + '</details>'
+      : '';
 
-    var heroHtml = (fMeta || st.restroomScene)
-      ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">' +
-          '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
-          '<div style="display:flex;align-items:center;gap:5px;"><img src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:28px;height:28px;object-fit:contain;" /><span style="font-size:10px;font-weight:800;color:#57534E;">' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '</span></div>' +
-        '</div>'
-      : '<div class="kv26-m-hero">' +
-          heroLeft +
-          '<div style="flex:1;min-width:0;">' +
-            '<div style="font-size:10.5px;font-weight:900;color:#B91C1C;margin-bottom:4px;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
-            '<div class="kv26-speech">"' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '"</div>' +
-          '</div>' +
-          heroRightSub +
-        '</div>';
+    var extraBtns = '';
+    if (st.timerAction === 'boba') extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'boba\')">⏱️ ' + t('4h 보바', '4h Boba') + '</button>';
+    if (st.timerAction === 'dough') extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26StartTimer(\'dough\')">⏱️ ' + t('2h 도우', '2h Dough') + '</button>';
+    if (st.calendarAction) extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV26PostQuick(4);window.fkV26CloseModal();">📅 ' + t('달력OK', 'Calendar') + '</button>';
+    if (st.kioskToggles) {
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 K1</button>';
+      extraBtns += '<button type="button" class="kv26-sm-btn" onclick="if(typeof cycleHallStation===\'function\'){cycleHallStation(\'kiosk2\');window.fkV26OpenStation(\'counter_kiosks\');}">📱 K2</button>';
+    }
+    if (st.leakButton) extraBtns += '<button type="button" class="kv26-sm-btn" style="background:#FEE2E2;color:#991B1B;border-color:#DC2626;" onclick="window.fkV26PostQuick(7);window.fkV26CloseModal();">🚨 ' + t('누수신고', 'Leak!') + '</button>';
+    if (prog.low > 0) extraBtns += '<button type="button" class="kv26-sm-btn primary" onclick="window.fkV27PostLowItems(\'' + key + '\')">📣 ' + prog.low + ' LOW</button>';
+
+    var heroHtml = '<div class="kv30-kuma-head">' +
+      '<img class="bk" src="' + btnKuma + '" alt="" />' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:10px;font-weight:900;color:#B91C1C;">' + esc(t(st.badgeKo, st.badgeEn)) + ' · ' + prog.done + '/' + prog.total + '</div>' +
+        '<div style="font-size:11px;font-weight:900;color:#271C19;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(t(cast.bubbleKo, cast.bubbleEn)) + '</div>' +
+      '</div>' +
+      '<img src="' + spriteSrc + '" data-kv26-cast="' + cast.id + '" alt="" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />' +
+    '</div>';
 
     inner.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-        '<div style="font-size:15px;font-weight:900;color:#18181B;line-height:1.25;">' + esc(t(st.titleKo, st.titleEn)) + '</div>' +
+        '<div style="font-size:14.5px;font-weight:900;color:#18181B;line-height:1.2;">' + esc(t(st.titleKo, st.titleEn)) + '</div>' +
         '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal()" aria-label="Close">✕</button>' +
       '</div>' +
       heroHtml +
       fridgeStageHtml +
       restroomHtml +
+      specialVisualHtml +
       colorsHtml +
       switchHtml +
-      stockHtml +
-      checksHtml +
+      detailsDrawer +
       '<div class="kv26-m-actions">' +
-        '<button type="button" class="kv26-sm-btn ok" onclick="window.fkV27CheckAllStation(\'' + key + '\')">✅ ' + t('전체 확인 & 피드 공유', 'Check All & Post') + '</button>' +
+        '<button type="button" class="kv26-sm-btn ok" onclick="window.fkV27CheckAllStation(\'' + key + '\')">✅ ' + t('전체 OK', 'All OK') + '</button>' +
         extraBtns +
-        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal(true);if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙 커뮤니티', 'Prep Community') + '</button>' +
+        '<button type="button" class="kv26-sm-btn" onclick="window.fkV26CloseModal(true);if(typeof openTabById===\'function\')openTabById(\'prep\');">🥣 ' + t('프렙', 'Prep') + '</button>' +
       '</div>';
 
     bg.classList.add('open');
@@ -1500,6 +1776,7 @@
   /* ── Public Action Handlers ── */
   window.fkV26OpenStation = openStationModal;
   window.fkV26CloseModal = closeStationModal;
+  window.fkV26GetProgress = getStationProgress;
 
   window.fkV27SetStock = function (key, idx, val) {
     var sk = key + '::' + idx;
@@ -1508,6 +1785,7 @@
     saveState();
     renderKitchenZone();
     renderPrepCommunity();
+    if (window.fkV30 && window.fkV30.refresh3D) window.fkV30.refresh3D();
     if (activeModalKey === key) openStationModal(key, true);
   };
 
