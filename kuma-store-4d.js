@@ -10,6 +10,7 @@
 
   var THREE = window.THREE;
   var LAYOUT_KEY = 'fk_v31_layout_v1';
+  var CUSTOM_DEFAULT_KEY = 'fk_v34_owner_default_v1';
   var OPEN_SIGNS_KEY = 'fk_v31_open_signs_v1';
   var CONTROLS_KEY = 'fk_v33_controls_v1';
 
@@ -56,6 +57,7 @@
     particleData: [],
     lights: {},
     holoRing: null,
+    holoRing2: null,
     holoCone: null,
     holoTargetActor: null,
     activeCrewId: null,
@@ -64,7 +66,7 @@
     textures: {},
     texLoader: null,
     animTick: 0,
-    // v31/v33 Single Movable Items & Move Mode
+    // v31/v33/v34 Single Movable Items & Move Mode
     moveMode: false,
     lockFixed: true,
     touring: false,
@@ -75,7 +77,8 @@
     moveGrid: null,
     selectRing: null,
     savedLayout: {},
-    // v33 3 Yellow OPEN Signs + 3 Interactive Blinds + 2 Lockable Doors
+    customDefault: {},
+    // v33/v34 3 Yellow OPEN Signs + 3 Interactive Blinds + 2 Lockable Doors + TV Cutaway
     openSignMeshes: {},
     openSignState: { 1: true, 2: true, 3: true },
     blindState: { 1: false, 2: false, 3: false },
@@ -83,6 +86,7 @@
     doorState: { front: true, side: false },
     doorObjs: {},
     walls: {},
+    tvGroups: [],
     corridorCount: 0,
     chairCount: 0
   };
@@ -96,17 +100,18 @@
     restroom: { t: [-5.45, 0.45,  0.15], az: 0.22, po: 0.56, dist: 10.6, fitW: 5.8 }
   };
 
+  // v34 Balanced Real-Store Table Spacing & Breathable Aisles (10 tables, 28 chairs)
   var TABLE_SPECS = [
-    { id: 'T6_L', kind: 'T6', x:  1.1, z:  1.5, w: 2.3,  d: 1.55, seats: 6 },
-    { id: 'T4_L', kind: 'T4', x:  4.4, z:  1.4, w: 1.55, d: 1.45, seats: 4 },
-    { id: 'T6_B', kind: 'T6', x: -1.7, z:  3.0, w: 1.35, d: 1.15, seats: 2 },
-    { id: 'T2_6', kind: 'T2', x: -0.2, z:  3.0, w: 1.2,  d: 1.1,  seats: 2 },
-    { id: 'T2_1', kind: 'T2', x:  4.4, z:  3.5, w: 1.2,  d: 1.05, seats: 2 },
-    { id: 'T2_5', kind: 'T2', x: -4.1, z:  4.9, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_4', kind: 'T2', x: -2.2, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_3', kind: 'T2', x:  0.8, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T2_2', kind: 'T2', x:  2.7, z:  5.3, w: 1.15, d: 1.05, seats: 2 },
-    { id: 'T4_B', kind: 'T4', x:  4.5, z:  5.3, w: 1.55, d: 1.4,  seats: 4 }
+    { id: 'T6_L', kind: 'T6', x:  1.20, z:  1.45, w: 2.25, d: 1.48, seats: 6 },
+    { id: 'T4_L', kind: 'T4', x:  4.45, z:  1.45, w: 1.50, d: 1.40, seats: 4 },
+    { id: 'T6_B', kind: 'T6', x: -2.05, z:  3.25, w: 1.25, d: 1.08, seats: 2 },
+    { id: 'T2_6', kind: 'T2', x:  0.15, z:  3.25, w: 1.18, d: 1.06, seats: 2 },
+    { id: 'T2_1', kind: 'T2', x:  4.45, z:  3.45, w: 1.18, d: 1.04, seats: 2 },
+    { id: 'T2_5', kind: 'T2', x: -4.25, z:  5.20, w: 1.15, d: 1.02, seats: 2 },
+    { id: 'T2_4', kind: 'T2', x: -2.25, z:  5.30, w: 1.15, d: 1.02, seats: 2 },
+    { id: 'T2_3', kind: 'T2', x:  0.65, z:  5.30, w: 1.15, d: 1.02, seats: 2 },
+    { id: 'T2_2', kind: 'T2', x:  2.55, z:  5.30, w: 1.15, d: 1.02, seats: 2 },
+    { id: 'T4_B', kind: 'T4', x:  4.50, z:  5.30, w: 1.50, d: 1.36, seats: 4 }
   ];
 
   var ZONE_ANCHORS = {
@@ -148,6 +153,10 @@
 
   function loadLayout() {
     try {
+      var cd = localStorage.getItem(CUSTOM_DEFAULT_KEY);
+      if (cd) state.customDefault = JSON.parse(cd) || {};
+    } catch (e) { state.customDefault = {}; }
+    try {
       var raw = localStorage.getItem(LAYOUT_KEY);
       if (raw) state.savedLayout = JSON.parse(raw) || {};
     } catch (e) { state.savedLayout = {}; }
@@ -188,7 +197,7 @@
       '.kv30-hide-legacy{display:none !important;}',
       '.kv30-slim-card > .quad-head{display:none !important;}',
       '.kv30-slim-card > .quad-body{padding:0 !important;}',
-      '.kv30-stage-shell{position:relative;width:100%;height:clamp(430px,58vh,540px);border-radius:18px;overflow:hidden;background:#0F141D;border:1.5px solid rgba(56,189,248,.42);box-shadow:0 12px 30px rgba(0,0,0,.48),0 0 18px rgba(14,165,233,.14);touch-action:none;user-select:none;-webkit-user-select:none;}',
+      '.kv30-stage-shell{position:relative;width:100%;height:clamp(490px,65vh,610px);border-radius:18px;overflow:hidden;background:#0F141D;border:1.5px solid rgba(34,211,238,.52);box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 24px rgba(14,165,233,.20);touch-action:none;user-select:none;-webkit-user-select:none;}',
       '.kv30-stage-shell.move-on{border-color:#22D3EE;box-shadow:0 0 0 2px rgba(34,211,238,.55),0 12px 30px rgba(0,0,0,.5);}',
       '.kv30-canvas-wrap{position:absolute;inset:0;}',
       '.kv30-canvas-wrap canvas{width:100%!important;height:100%!important;display:block;outline:none;}',
@@ -695,6 +704,22 @@
     dot.position.set(0, h + 0.28, 0); g.add(dot);
     state.stationDots[key] = dot;
 
+    var pinMap = {
+      fridge_chest:   '🧊 체스트',
+      fridge_freezer: '❄️ 냉동고',
+      fridge_reachin: '❄️ 대형냉장',
+      fridge_prep:    '🍢 프렙대',
+      fridge_boba:    '🧋 보바',
+      fridge_drink:   '🥤 음료'
+    };
+    if (pinMap[key]) {
+      var fPin = makeLabelSprite(pinMap[key], 'rgba(6,24,42,0.92)', '#67E8F9');
+      fPin.scale.set(0.84, 0.22, 1);
+      fPin.position.set(0, h + 0.56, 0);
+      tagHit(fPin, 'station', key);
+      g.add(fPin);
+    }
+
     registerMovable(key, g, { defX: x, defZ: z, baseY: 0, kind: 'kitchen', fixed: true, stationKey: key, labelKo: labelKo, labelEn: labelEn });
     return g;
   }
@@ -1159,9 +1184,10 @@
     c2.position.set(0, 0.30, -0.08); c2.rotation.x = 0.15; cb.add(c2);
     registerMovable('item_chalkboard', cb, { defX: -3.92, defZ: -1.35, baseY: 0, kind: 'prop', labelKo: 'A-프레임 메뉴판', labelEn: 'Chalkboard Sign' });
 
-    // ── 3 Overhead TV Menu Boards (Individually Movable + Fixed-Lockable!) + Neon Logo ──
+    // ── 3 Overhead TV Menu Boards (Individually Movable + Fixed-Lockable + Rear Auto-Cutaway!) + Neon Logo ──
     var tvImgs = ['./assets/menus/board-corndog.webp', './assets/menus/board-sandwich.webp', './assets/menus/board-side-drink.webp'];
     var tvNames = [['메뉴 TV #1 (핫도그)', 'Menu TV #1'], ['메뉴 TV #2 (샌드위치)', 'Menu TV #2'], ['메뉴 TV #3 (사이드·음료)', 'Menu TV #3']];
+    state.tvGroups = [];
     [-3.15, 0.0, 3.15].forEach(function (tx, i) {
       var tvG = new THREE.Group();
       var bezel = new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.38, 0.12), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 }));
@@ -1169,10 +1195,15 @@
       var screen = new THREE.Mesh(new THREE.PlaneGeometry(2.50, 1.24), new THREE.MeshBasicMaterial({ map: loadTex(tvImgs[i]) }));
       screen.position.set(0, 0, 0.07); tagHit(screen, 'tv', i); tagHit(bezel, 'tv', i);
       bezel.add(screen); tvG.add(bezel);
+      state.tvGroups.push(tvG);
       registerMovable('tv_' + (i + 1), tvG, { defX: tx, defZ: -3.02, baseY: 2.52, kind: 'tv', fixed: true, labelKo: tvNames[i][0], labelEn: tvNames[i][1] });
     });
     var neonLogo = new THREE.Sprite(new THREE.SpriteMaterial({ map: loadTex('./kumamainlogo2-transparent.png'), transparent: true }));
     neonLogo.scale.set(0.86, 0.86, 1); neonLogo.position.set(-5.05, 1.98, -3.06); scene.add(neonLogo);
+
+    // ── FOH Staff Zone Anti-Fatigue Floor Mat (visually separates Guest Hall vs FOH Staff Line vs Kitchen!) ──
+    var fohMat = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 1.35), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.88 }));
+    fohMat.rotation.x = -Math.PI / 2; fohMat.position.set(1.0, 0.012, -2.25); fohMat.receiveShadow = true; scene.add(fohMat);
 
     // ── L-Shaped Black-Tile Counter + Red Trim Stripe (EXACT VIDEO ORDER: POS → K1 → Lemonade → K2 → Corner → Oolong → Water → Pickup) ──
     var blkTileMat = new THREE.MeshStandardMaterial({ map: makeBlackTileTexture(), roughness: 0.45, metalness: 0.2 });
@@ -1193,17 +1224,41 @@
     posB.position.y = 0.225; posB.castShadow = true; tagHit(posB, 'station', 'counter_pos'); posG.add(posB);
     var posS = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.36, 0.06), new THREE.MeshBasicMaterial({ color: 0x38BDF8 }));
     posS.position.set(0, 0.44, 0.24); posS.rotation.x = -0.35; posG.add(posS);
+    var posPin = makeLabelSprite('💻 POS', 'rgba(6,24,42,0.9)', '#67E8F9');
+    posPin.scale.set(0.58, 0.18, 1); posPin.position.set(0, 0.76, 0); tagHit(posPin, 'station', 'counter_pos'); posG.add(posPin);
     registerMovable('eq_pos', posG, { defX: -3.1, defZ: -1.2, baseY: 1.13, kind: 'counter', stationKey: 'counter_pos', labelKo: 'POS 단말기', labelEn: 'POS Terminal' });
 
-    function makeKioskGroup() {
+    function makeKioskScreenTexture() {
+      var c = document.createElement('canvas'); c.width = 160; c.height = 220;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#0B172A'; ctx.fillRect(0, 0, 160, 220);
+      ctx.fillStyle = '#EA580C'; ctx.fillRect(8, 8, 144, 34);
+      ctx.fillStyle = '#FEF9C3'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('FLAMING KUMA', 80, 31);
+      ctx.fillStyle = '#1E293B'; ctx.fillRect(12, 52, 136, 76);
+      ctx.fillStyle = '#4ADE80'; ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('ORDER HERE', 80, 96);
+      ctx.fillStyle = '#FACC15'; ctx.fillRect(10, 138, 140, 70);
+      ctx.fillStyle = '#7C2D12'; ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('🧾 영수증 필수!', 80, 166);
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('GRAB RECEIPT!', 80, 192);
+      return new THREE.CanvasTexture(c);
+    }
+    var kioskScrTex = makeKioskScreenTexture();
+    function makeKioskGroup(showBadge) {
       var kg = new THREE.Group();
-      var kb = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.28), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
-      kb.position.y = 0.36; kb.castShadow = true; tagHit(kb, 'station', 'counter_kiosks'); kg.add(kb);
-      var ks = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.54), new THREE.MeshBasicMaterial({ color: 0x86EFAC }));
-      ks.position.set(0, 0.40, 0.145); kg.add(ks);
+      var kb = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.74, 0.28), new THREE.MeshStandardMaterial({ color: 0xF8FAFC }));
+      kb.position.y = 0.37; kb.castShadow = true; tagHit(kb, 'station', 'counter_kiosks'); kg.add(kb);
+      var ks = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56), new THREE.MeshBasicMaterial({ map: kioskScrTex }));
+      ks.position.set(0, 0.40, 0.145); tagHit(ks, 'station', 'counter_kiosks'); kg.add(ks);
+      if (showBadge) {
+        var rBadge = makeLabelSprite('🧾 영수증 꼭!', 'rgba(133,77,14,0.95)', '#FEF08A');
+        rBadge.scale.set(0.86, 0.22, 1); rBadge.position.set(0, 0.96, 0.04); tagHit(rBadge, 'station', 'counter_kiosks'); kg.add(rBadge);
+      }
       return kg;
     }
-    registerMovable('eq_kiosk1', makeKioskGroup(), { defX: -1.85, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #1', labelEn: 'Kiosk #1' });
+    registerMovable('eq_kiosk1', makeKioskGroup(true), { defX: -1.85, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #1 (영수증 꼭!)', labelEn: 'Kiosk #1 (Grab Receipt!)' });
 
     var lemG = new THREE.Group();
     var lemBase = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.38, 0.65), steelMat);
@@ -1214,7 +1269,7 @@
     });
     registerMovable('eq_lemonade', lemG, { defX: -0.58, defZ: -1.16, baseY: 1.13, kind: 'counter', stationKey: 'counter_lemonade', labelKo: '4구 레모네이드', labelEn: '4-Tank Lemonade' });
 
-    registerMovable('eq_kiosk2', makeKioskGroup(), { defX: 0.72, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #2', labelEn: 'Kiosk #2' });
+    registerMovable('eq_kiosk2', makeKioskGroup(false), { defX: 0.72, defZ: -0.96, baseY: 1.13, kind: 'counter', stationKey: 'counter_kiosks', labelKo: '키오스크 #2 (영수증 꼭!)', labelEn: 'Kiosk #2 (Grab Receipt!)' });
 
     // East Pickup Counter with Boxwood Green Wall
     var eastCtr = new THREE.Mesh(new THREE.BoxGeometry(3.85, 1.05, 1.25), new THREE.MeshStandardMaterial({ map: makeBoxwoodTexture(), roughness: 0.9 }));
@@ -1634,18 +1689,24 @@
     state.particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xFFFBEB, size: 0.22, transparent: true, opacity: 0.52, depthWrite: false }));
     scene.add(state.particles);
 
-    // 3D Hologram Floor Ring + Light Cone
+    // 3D Dual Counter-Rotating Hologram Floor Rings + Upgraded Light Beam Cone (Option B)
     var ring = new THREE.Mesh(
       new THREE.PlaneGeometry(1.9, 1.9),
       new THREE.MeshBasicMaterial({ map: makeHoloRingTexture('#67E8F9'), transparent: true, depthWrite: false, side: THREE.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.04; ring.visible = false; scene.add(ring); state.holoRing = ring;
 
-    var cone = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.15, 0.55, 2.35, 24, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.19, side: THREE.DoubleSide, depthWrite: false })
+    var ring2 = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.65, 2.65),
+      new THREE.MeshBasicMaterial({ map: makeHoloRingTexture('#FACC15'), transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide })
     );
-    cone.position.y = 1.2; cone.visible = false; scene.add(cone); state.holoCone = cone;
+    ring2.rotation.x = -Math.PI / 2; ring2.position.y = 0.035; ring2.visible = false; scene.add(ring2); state.holoRing2 = ring2;
+
+    var cone = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.22, 0.52, 2.65, 24, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })
+    );
+    cone.position.y = 1.32; cone.visible = false; scene.add(cone); state.holoCone = cone;
 
     initActors();
     applyPhaseMood(getSafePhase());
@@ -1857,13 +1918,28 @@
     if (state.selectRing && state.moveMode) state.selectRing.position.set(mv.defX, mv.baseY + 0.05, mv.defZ);
   }
 
-  function resetItemLayout() {
+  function saveAsOwnerDefault() {
+    var snap = {};
     Object.keys(state.movables).forEach(function (id) {
       var mv = state.movables[id];
-      mv.group.position.set(mv.defX, mv.baseY, mv.defZ);
-      mv.group.rotation.y = mv.defRotY;
+      snap[id] = { x: Number(mv.group.position.x.toFixed(2)), z: Number(mv.group.position.z.toFixed(2)), rotY: Number(mv.group.rotation.y.toFixed(3)) };
     });
-    state.savedLayout = {};
+    state.customDefault = snap;
+    try { localStorage.setItem(CUSTOM_DEFAULT_KEY, JSON.stringify(snap)); } catch (e) {}
+    try {
+      if (typeof showToast === 'function') showToast(tr('📌 현재 배치를 내 기본 배치로 저장했습니다!', '📌 Saved current layout as your default!'));
+    } catch (e) {}
+  }
+
+  function resetItemLayout() {
+    var hasCustom = state.customDefault && Object.keys(state.customDefault).length > 0;
+    Object.keys(state.movables).forEach(function (id) {
+      var mv = state.movables[id];
+      var cd = hasCustom && state.customDefault[id];
+      mv.group.position.set(cd ? cd.x : mv.defX, mv.baseY, cd ? cd.z : mv.defZ);
+      mv.group.rotation.y = cd ? (cd.rotY || 0) : mv.defRotY;
+    });
+    state.savedLayout = hasCustom ? Object.assign({}, state.customDefault) : {};
     saveLayout();
     state.selectedId = null;
     if (state.selectRing) state.selectRing.visible = false;
@@ -2037,7 +2113,8 @@
     if (actor) {
       actor.jumpVel = 3.2;
       if (state.holoRing) { state.holoRing.visible = true; state.holoRing.position.set(actor.x, 0.045, actor.z); }
-      if (state.holoCone) { state.holoCone.visible = true; state.holoCone.position.set(actor.x, 1.2, actor.z); }
+      if (state.holoRing2) { state.holoRing2.visible = true; state.holoRing2.position.set(actor.x, 0.038, actor.z); }
+      if (state.holoCone) { state.holoCone.visible = true; state.holoCone.position.set(actor.x, 1.32, actor.z); }
       state.camGoalTarget = { x: actor.x * 0.65, y: 0.9, z: actor.z * 0.72 + 0.4 };
     }
     renderHologramCard(m);
@@ -2049,6 +2126,7 @@
   function closeHologram() {
     state.activeCrewId = null; state.holoTargetActor = null;
     if (state.holoRing) state.holoRing.visible = false;
+    if (state.holoRing2) state.holoRing2.visible = false;
     if (state.holoCone) state.holoCone.visible = false;
     var wrap = document.getElementById('kv30HoloOverlay');
     if (wrap) wrap.classList.remove('open');
@@ -2165,6 +2243,11 @@
       lerpWall(state.walls.east, sAz > 0.35);
       lerpWall(state.walls.eastGreen, sAz > 0.35);
       lerpWall(state.walls.divider, cAz < -0.25);
+      // v34 Auto-cutaway overhead TV menu boards when viewing counter from 180° rear!
+      var hideTvs = cAz < -0.25;
+      for (var ti = 0; ti < state.tvGroups.length; ti++) {
+        state.tvGroups[ti].visible = !hideTvs;
+      }
     }
 
     // Smooth Interactive Blind Interpolation (scale.y 0.12 ↔ 1.0)
@@ -2278,9 +2361,11 @@
     }
     if (state.holoRing && state.holoRing.visible) {
       state.holoRing.rotation.z += dt * 1.4;
+      if (state.holoRing2) state.holoRing2.rotation.z -= dt * 0.95;
       if (state.holoTargetActor) {
         state.holoRing.position.set(state.holoTargetActor.x, 0.045, state.holoTargetActor.z);
-        state.holoCone.position.set(state.holoTargetActor.x, 1.2, state.holoTargetActor.z);
+        if (state.holoRing2) state.holoRing2.position.set(state.holoTargetActor.x, 0.038, state.holoTargetActor.z);
+        state.holoCone.position.set(state.holoTargetActor.x, 1.32, state.holoTargetActor.z);
       }
     }
     if (state.selectRing && state.selectRing.visible) state.selectRing.rotation.z -= dt * 1.2;
@@ -2342,14 +2427,14 @@
           '<button type="button" class="kv30-icon-chip" id="kv30AlertChip" onclick="window.fkV30.focusZone(\'kitchen\')">✓</button>' +
         '</div>' +
       '</div>' +
-      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('360° 회전 · 블라인드/문/노란 OPEN사인 탭! · ✋ 이동모드 의자28개 개별이동', '360° orbit · Tap blinds/doors/yellow OPEN signs · ✋ Move chairs & items') + '</div>' +
+      '<div class="kv30-tip-pill" id="kv30TipPill">' + tr('360° 회전 · 장비/냉장고/키오스크 탭 → 풀 홀로그램 HUD!', '360° orbit · Tap any gear/fridge/kiosk → Full Hologram HUD!') + '</div>' +
       '<div id="kv30HoloOverlay" class="kv30-holo-wrap" onclick="window.fkV30.closeHologram()"></div>' +
       '<div id="kv31MoveBar" class="kv31-move-bar">' +
-        '<span id="kv31MoveName" class="kv31-mb-name">' + tr('✋ 아이템을 드래그하세요', '✋ Drag any item') + '</span>' +
+        '<span id="kv31MoveName" class="kv31-mb-name">' + tr('✋ 아이템 드래그', '✋ Drag item') + '</span>' +
         '<button type="button" class="kv31-mb-btn" id="kv33LockBtn" onclick="window.fkV30.toggleFixedLock()">' + tr('🔒고정', '🔒Lock') + '</button>' +
-        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.rotateSelectedItem()">↻ 90°</button>' +
-        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.resetSelectedItem()">↺</button>' +
-        '<button type="button" class="kv31-mb-btn rst" onclick="window.fkV30.resetItemLayout()">' + tr('전체초기화', 'Reset All') + '</button>' +
+        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.rotateSelectedItem()">↻90°</button>' +
+        '<button type="button" class="kv31-mb-btn" onclick="window.fkV30.saveAsOwnerDefault()" title="Save as default">' + tr('📌기본저장', '📌Save') + '</button>' +
+        '<button type="button" class="kv31-mb-btn rst" onclick="window.fkV30.resetItemLayout()">↺</button>' +
         '<button type="button" class="kv31-mb-btn done" onclick="window.fkV30.setMoveMode(false)">✓</button>' +
       '</div>' +
       '<div class="kv30-hud-bot">' +
@@ -2415,6 +2500,7 @@
     moveItemTo: moveItemTo,
     rotateSelectedItem: rotateSelectedItem,
     resetSelectedItem: resetSelectedItem,
+    saveAsOwnerDefault: saveAsOwnerDefault,
     resetItemLayout: resetItemLayout,
     toggleOpenSign: toggleOpenSign,
     getOpenSignState: function () { return Object.assign({}, state.openSignState); },
@@ -2472,7 +2558,7 @@
           state.fridgeDoors = {}; state.stationDots = {}; state.staffActors = [];
           state.customerActors = []; state.movables = {}; state.movableHits = [];
           state.openSignMeshes = {}; state.corridorCount = 0;
-          state.chairCount = 0; state.blindObjs = {}; state.doorObjs = {}; state.walls = {};
+          state.chairCount = 0; state.blindObjs = {}; state.doorObjs = {}; state.walls = {}; state.tvGroups = [];
           mount();
         } else if (state.inited) {
           syncTablesAndStatus();

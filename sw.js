@@ -3,7 +3,7 @@
  * - Offline cache fallback for installable standalone PWA & ?test_owner=1 mode.
  * - Never intercepts Supabase Auth/REST/Realtime or cross-origin requests.
  */
-const CACHE_NAME = 'flaming-kuma-pwa-v33';
+const CACHE_NAME = 'flaming-kuma-pwa-v34';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,8 +11,8 @@ const APP_SHELL = [
   './kuma-features.js?v=5',
   './role-mode.js?v=8',
   './three.min.js',
-  './kuma-ops-v26.js?v=6',
-  './kuma-store-4d.js?v=4',
+  './kuma-ops-v26.js?v=7',
+  './kuma-store-4d.js?v=5',
   './kumamainlogo2-transparent.png',
   './manifest.json',
   './manifest-test.json',
