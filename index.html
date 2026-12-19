@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="Flaming Kuma #342 — 매장 운영 · 4분할 가상매장 현황판 · 재고 및 발주 관리" />
 <meta name="theme-color" content="#1E2026" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -47,18 +47,20 @@
     --font-display: "DIN Condensed", "Arial Narrow", "Roboto Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     height: 100%;
     font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
     background: var(--kuma-tile);
     color: var(--kuma-ink);
     overflow: hidden;
+    -webkit-text-size-adjust: 100%;
   }
   .app {
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;
     width: 100%;
     background:
       radial-gradient(ellipse at 50% -10%, rgba(184, 52, 57, 0.10), transparent 52%),
@@ -68,14 +70,14 @@
 
   /* ── Storefront #342 Charcoal Header with Counter Flame-LED Trim ── */
   .topbar {
-    height: 56px;
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
     background: linear-gradient(180deg, #252830 0%, var(--kuma-charcoal) 100%);
     color: #F8FAFC;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 0 14px;
+    padding: env(safe-area-inset-top, 0px) 14px 0;
     border-bottom: 3px solid var(--kuma-crimson);
     box-shadow: 0 3px 14px rgba(21, 23, 28, 0.24), inset 0 -1px 0 rgba(245, 158, 11, 0.45);
     flex-shrink: 0;
@@ -4835,6 +4837,155 @@
     .kuma-npc.walking .kn-body, .kuma-npc.acting .kn-body, .kuma-npc.hop .kn-body, .tbl-npc-seat,
     .kuma-3d-neon, .kv22-tv-btn::after, .kv22-tank-fill::after, .kv22-eq i, .kv22-note, .kv22-kiosk-bot { animation: none !important; }
   }
+  /* ── Pre-Entry Language Choice Screen (v28 Full Edition · Android & iPhone Safe) ── */
+  .lang-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(234, 88, 12, 0.24), transparent 58%),
+      radial-gradient(circle at 85% 95%, rgba(245, 158, 11, 0.18), transparent 48%),
+      linear-gradient(165deg, #1E2026 0%, #261C1C 52%, #15171C 100%);
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+  .lang-gate.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .lang-gate-card {
+    width: 100%;
+    max-width: 392px;
+    background: linear-gradient(180deg, #FFFDF9 0%, #FAF1E1 100%);
+    border-radius: 26px;
+    border: 3px solid #EA580C;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+    padding: 24px 20px 22px;
+    text-align: center;
+    color: var(--kuma-ink);
+  }
+  .lang-gate-mascot {
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    margin: 0 auto 6px;
+    display: block;
+    filter: drop-shadow(0 8px 14px rgba(184, 52, 57, 0.28));
+  }
+  .lang-gate-wordmark {
+    height: 36px;
+    max-width: 220px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 6px;
+    display: block;
+  }
+  .lang-gate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1E2026;
+    color: #FDE68A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .lang-gate-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1A1C21;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .lang-gate-sub {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #5C5852;
+    margin-bottom: 18px;
+  }
+  .lang-gate-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lang-choice-btn {
+    width: 100%;
+    min-height: 68px;
+    border-radius: 18px;
+    border: 2.5px solid transparent;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .lang-choice-btn:active {
+    transform: scale(0.98);
+  }
+  .lang-choice-btn.ko {
+    background: linear-gradient(135deg, #B83439 0%, #EA580C 100%);
+    color: #FFFFFF;
+    border-color: #9A262B;
+    box-shadow: 0 8px 18px rgba(184, 52, 57, 0.30);
+  }
+  .lang-choice-btn.en {
+    background: linear-gradient(135deg, #1E2026 0%, #334155 100%);
+    color: #FFFFFF;
+    border-color: #475569;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.26);
+  }
+  .lang-choice-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .lang-choice-flag {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .lang-choice-main {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.15;
+    display: block;
+  }
+  .lang-choice-hint {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.88;
+    display: block;
+    margin-top: 2px;
+  }
+  .lang-choice-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    opacity: 0.9;
+    flex-shrink: 0;
+  }
+  .lang-gate-note {
+    margin-top: 16px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #6B655D;
+    font-weight: 600;
+  }
 
 </style>
 </head>
@@ -4880,6 +5031,40 @@
       </div>
       <button type="button" class="auth-signout-btn" id="authDeniedSignoutBtn" onclick="signOutUser()">로그아웃 · 다른 계정으로 로그인</button>
     </div>
+  </div>
+</div>
+
+<!-- PRE-ENTRY LANGUAGE CHOICE SCREEN (v28 Full Edition · No Login Required) -->
+<div class="lang-gate" id="kumaLangGate" role="dialog" aria-modal="true" aria-labelledby="langGateTitle">
+  <div class="lang-gate-card">
+    <img src="./assets/characters/kuma-welcome.webp" alt="Flaming Kuma #342" class="lang-gate-mascot" />
+    <img src="./assets/brand/wordmark.webp" alt="Flaming Kuma" class="lang-gate-wordmark" />
+    <div class="lang-gate-badge">🔥 STORE #342 · FULL EDITION</div>
+    <h1 class="lang-gate-title" id="langGateTitle">언어를 선택하세요</h1>
+    <p class="lang-gate-sub">Choose Your Language</p>
+    <div class="lang-gate-btns">
+      <button type="button" class="lang-choice-btn ko" id="chooseLangKoBtn" onclick="chooseEntryLanguage('ko')">
+        <span class="lang-choice-left">
+          <span class="lang-choice-flag" aria-hidden="true">🇰🇷</span>
+          <span>
+            <span class="lang-choice-main">한국어</span>
+            <span class="lang-choice-hint">한국어로 바로 입장하기</span>
+          </span>
+        </span>
+        <span class="lang-choice-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="lang-choice-btn en" id="chooseLangEnBtn" onclick="chooseEntryLanguage('en')">
+        <span class="lang-choice-left">
+          <span class="lang-choice-flag" aria-hidden="true">🇺🇸</span>
+          <span>
+            <span class="lang-choice-main">English</span>
+            <span class="lang-choice-hint">Enter directly in English</span>
+          </span>
+        </span>
+        <span class="lang-choice-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <p class="lang-gate-note">입장 후 메뉴(설정)에서 언제든 언어를 바꿀 수 있어요.<br />You can switch languages anytime inside Menu.</p>
   </div>
 </div>
 
@@ -5277,12 +5462,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="./kuma-data.js?v=4"></script>
 <script>
-  // Non-destructive feature toggle: set to false to restore MVP & Points/Quests UI anytime
-  window.FK_HIDE_MVP_AND_POINTS = true;
-  // Non-destructive feature toggle: set to false to restore Google login screen anytime
+  // Non-destructive feature toggle: false = Full Version (MVP & Points/Quests visible)
+  window.FK_HIDE_MVP_AND_POINTS = false;
+  // Non-destructive feature toggle: true = Direct entry without Google login (all login code preserved)
   window.FK_DISABLE_LOGIN_SCREEN = true;
-  // Non-destructive feature toggle: set to false to restore KO/EN language toggle anytime
-  window.FK_ENGLISH_ONLY = true;
+  // Non-destructive feature toggle: false = Bilingual Korean / English enabled
+  window.FK_ENGLISH_ONLY = false;
 
   let isEn = !!window.FK_ENGLISH_ONLY;
   let isOwner = true;
@@ -10601,6 +10786,47 @@
     renderSyncStatus();
     renderAuthGate();
   }
+
+  function chooseEntryLanguage(lang) {
+    isEn = (lang === 'en');
+    const isTestParam = new URLSearchParams(window.location.search).get('test_owner') === '1';
+    const ownerDisplayName = isTestParam
+      ? (isEn ? 'Test Owner' : '테스트 관리자')
+      : (isEn ? 'Store Owner' : '매장 관리자');
+    if (authSession && authSession.user && authSession.user.user_metadata) {
+      authSession.user.user_metadata.full_name = ownerDisplayName;
+    }
+    if (authMember && authMember.role === 'owner') {
+      authMember.display_name = ownerDisplayName;
+    }
+    applyLanguageDom();
+    renderInventory();
+    renderPrepPanel();
+    renderSchedulePanel();
+    renderTeamPanel();
+    renderProgressUI();
+    if (typeof window.renderRecipesPanel === 'function') window.renderRecipesPanel();
+    if (typeof window.renderPhotosPanel === 'function') window.renderPhotosPanel();
+    if (typeof window.renderMvpRoster === 'function') window.renderMvpRoster();
+    syncHomeInventoryBadges();
+    renderNavAndDock();
+    syncHomeTeamBar();
+    renderLiveCallBanner();
+    renderSyncStatus();
+    renderAuthGate();
+    if (window.FKRoleMode) {
+      if (typeof window.FKRoleMode.renderSettings === 'function') window.FKRoleMode.renderSettings();
+      if (typeof window.FKRoleMode.apply === 'function') window.FKRoleMode.apply();
+    }
+    if (typeof window.renderKumaOpsV26 === 'function') window.renderKumaOpsV26();
+    const gate = document.getElementById('kumaLangGate');
+    if (gate) {
+      gate.classList.add('hidden');
+      gate.setAttribute('aria-hidden', 'true');
+    }
+    if (typeof ensureNpcLoop === 'function') ensureNpcLoop();
+  }
+  window.chooseEntryLanguage = chooseEntryLanguage;
 
   function toggleRole() {
     isOwner = !isOwner;
